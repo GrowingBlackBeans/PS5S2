@@ -1,0 +1,271 @@
+# The Kokiri benchmark route: house, then stops A, B, C and D, 62 s each, by minimap steering.
+# Made by gbb-tools/steer/kokiri-four-stops/build.py from runKW2 (14 Nov 2026, t134-gbb9): the STEER points
+# are Vampinity's steer-route.py on the KW2 capture, the stands and facings are KW2's. Read build.py.
+# Start: your house save (the 11 Nov one, top of the load list), EDEN_TEST_DISCARD_SAVE=1 so it stays on top.
+# After the load Link stands on the house floor at minimap 829,900.
+# Opening (title, Continue, load) as Vampinity's tools/Vampinity/routes scripts. Clock: seconds count from
+# EDEN_GUEST_START; lines after a WAIT or STEER count from the moment it was met (test_harness.h).
+# Buttons: A through the game's mapping (opening, as Vampinity's), L2 = the targeting button you pressed in KW2.
+
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading. No input. Up to 240 s for the hearts (a cold shader store is slow).
+0 WAIT 240 LOOK 44 56 63 26 9x3:removed 80
+
+# --- leg to stop A (out of the house, hopped down, facing down the main path): 4 walked points, then P 843,887 and the stand 843,869 (P->S heads 2 deg)
+1 STEER 45 829,900 833,896 837,896 841,894 843,887 r=4
+0.2 STEER 10 843,887 r=2
+0.2 STEER 20 843,869 r=3
+# stop A: KW2 faced 338 deg; L2, turn -24 deg, L2
+0.3 L2 150
+1.1 LSTICK 76 12 150
+1.8 L2 150
+# then turn -15 deg at a time until the view is KW2's (score 60), at most 24 turns
+3.5 LSTICK 95 5 120
+4.1 L2 150
+4.9 LSTICK 95 5 120
+5.5 L2 150
+6.3 LSTICK 95 5 120
+6.9 L2 150
+7.7 LSTICK 95 5 120
+8.3 L2 150
+9.1 LSTICK 95 5 120
+9.7 L2 150
+10.5 LSTICK 95 5 120
+11.1 L2 150
+11.9 LSTICK 95 5 120
+12.5 L2 150
+13.3 LSTICK 95 5 120
+13.9 L2 150
+14.7 LSTICK 95 5 120
+15.3 L2 150
+16.1 LSTICK 95 5 120
+16.7 L2 150
+17.5 LSTICK 95 5 120
+18.1 L2 150
+18.9 LSTICK 95 5 120
+19.5 L2 150
+20.3 LSTICK 95 5 120
+20.9 L2 150
+21.7 LSTICK 95 5 120
+22.3 L2 150
+23.1 LSTICK 95 5 120
+23.7 L2 150
+24.5 LSTICK 95 5 120
+25.1 L2 150
+25.9 LSTICK 95 5 120
+26.5 L2 150
+27.3 LSTICK 95 5 120
+27.9 L2 150
+28.7 LSTICK 95 5 120
+29.3 L2 150
+30.1 LSTICK 95 5 120
+30.7 L2 150
+31.5 LSTICK 95 5 120
+32.1 L2 150
+32.9 LSTICK 95 5 120
+33.5 L2 150
+34.3 LSTICK 95 5 120
+34.9 L2 150
+35.7 LSTICK 95 5 120
+36.3 L2 150
+2.8 MAYBE 37 LOOK 0 80 780 840 16x9:removed 60
+# fingerprints of KW2's view at video 43 s and 103 s; between them the stand
+1.0 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+62 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+
+# --- leg to stop B (the back of the forest, facing the Kokiri blocking the path): 8 walked points, then P 815,833 and the stand 806,823 (P->S heads 304 deg)
+1 STEER 45 843,869 839,866 836,862 832,857 829,852 826,846 823,841 819,837 815,833 r=4
+0.2 STEER 10 815,833 r=2
+0.2 STEER 20 806,823 r=3
+# stop B: KW2 faced 286 deg; L2, turn -18 deg, L2
+0.3 L2 150
+1.1 LSTICK 89 7 150
+1.8 L2 150
+# then turn -15 deg at a time until the view is KW2's (score 60), at most 24 turns
+3.5 LSTICK 95 5 120
+4.1 L2 150
+4.9 LSTICK 95 5 120
+5.5 L2 150
+6.3 LSTICK 95 5 120
+6.9 L2 150
+7.7 LSTICK 95 5 120
+8.3 L2 150
+9.1 LSTICK 95 5 120
+9.7 L2 150
+10.5 LSTICK 95 5 120
+11.1 L2 150
+11.9 LSTICK 95 5 120
+12.5 L2 150
+13.3 LSTICK 95 5 120
+13.9 L2 150
+14.7 LSTICK 95 5 120
+15.3 L2 150
+16.1 LSTICK 95 5 120
+16.7 L2 150
+17.5 LSTICK 95 5 120
+18.1 L2 150
+18.9 LSTICK 95 5 120
+19.5 L2 150
+20.3 LSTICK 95 5 120
+20.9 L2 150
+21.7 LSTICK 95 5 120
+22.3 L2 150
+23.1 LSTICK 95 5 120
+23.7 L2 150
+24.5 LSTICK 95 5 120
+25.1 L2 150
+25.9 LSTICK 95 5 120
+26.5 L2 150
+27.3 LSTICK 95 5 120
+27.9 L2 150
+28.7 LSTICK 95 5 120
+29.3 L2 150
+30.1 LSTICK 95 5 120
+30.7 L2 150
+31.5 LSTICK 95 5 120
+32.1 L2 150
+32.9 LSTICK 95 5 120
+33.5 L2 150
+34.3 LSTICK 95 5 120
+34.9 L2 150
+35.7 LSTICK 95 5 120
+36.3 L2 150
+2.8 MAYBE 37 LOOK 0 80 780 840 16x9:removed 60
+# fingerprints of KW2's view at video 119 s and 179 s; between them the stand
+1.0 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+62 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+
+# --- leg to stop C (after the ivy wall, at the large rock, looking out over the cliff): 7 walked points, then P 829,800 and the stand 841,804 (P->S heads 101 deg)
+1 STEER 51 806,823 808,816 810,808 813,805 817,800 821,798 825,797 829,800 r=4
+0.2 STEER 10 829,800 r=2
+0.2 STEER 20 841,804 r=3
+# stop C: KW2 faced 160 deg; L2, turn +59 deg, L2
+0.3 L2 150
+1.1 LSTICK 237 62 150
+1.8 L2 150
+# then turn +15 deg at a time until the view is KW2's (score 60), at most 24 turns
+3.5 LSTICK 161 5 120
+4.1 L2 150
+4.9 LSTICK 161 5 120
+5.5 L2 150
+6.3 LSTICK 161 5 120
+6.9 L2 150
+7.7 LSTICK 161 5 120
+8.3 L2 150
+9.1 LSTICK 161 5 120
+9.7 L2 150
+10.5 LSTICK 161 5 120
+11.1 L2 150
+11.9 LSTICK 161 5 120
+12.5 L2 150
+13.3 LSTICK 161 5 120
+13.9 L2 150
+14.7 LSTICK 161 5 120
+15.3 L2 150
+16.1 LSTICK 161 5 120
+16.7 L2 150
+17.5 LSTICK 161 5 120
+18.1 L2 150
+18.9 LSTICK 161 5 120
+19.5 L2 150
+20.3 LSTICK 161 5 120
+20.9 L2 150
+21.7 LSTICK 161 5 120
+22.3 L2 150
+23.1 LSTICK 161 5 120
+23.7 L2 150
+24.5 LSTICK 161 5 120
+25.1 L2 150
+25.9 LSTICK 161 5 120
+26.5 L2 150
+27.3 LSTICK 161 5 120
+27.9 L2 150
+28.7 LSTICK 161 5 120
+29.3 L2 150
+30.1 LSTICK 161 5 120
+30.7 L2 150
+31.5 LSTICK 161 5 120
+32.1 L2 150
+32.9 LSTICK 161 5 120
+33.5 L2 150
+34.3 LSTICK 161 5 120
+34.9 L2 150
+35.7 LSTICK 161 5 120
+36.3 L2 150
+2.8 MAYBE 37 LOOK 0 80 780 840 16x9:removed 60
+# fingerprints of KW2's view at video 204 s and 280 s; between them the stand
+1.0 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+62 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+
+# --- leg to stop D (the shop sign, facing it): 15 walked points, then P 859,865 and the stand 858,858 (P->S heads 347 deg)
+1 STEER 69 841,806 844,811 848,815 851,821 854,826 857,831 862,829 867,827 871,831 873,838 874,845 874,853 872,860 867,864 863,867 859,865 r=4
+0.2 STEER 10 859,865 r=2
+0.2 STEER 20 858,858 r=3
+# stop D: KW2 faced 258 deg; L2, turn -89 deg, L2
+0.3 L2 150
+1.1 LSTICK 1 127 150
+1.8 L2 150
+# then turn -15 deg at a time until the view is KW2's (score 60), at most 24 turns
+3.5 LSTICK 95 5 120
+4.1 L2 150
+4.9 LSTICK 95 5 120
+5.5 L2 150
+6.3 LSTICK 95 5 120
+6.9 L2 150
+7.7 LSTICK 95 5 120
+8.3 L2 150
+9.1 LSTICK 95 5 120
+9.7 L2 150
+10.5 LSTICK 95 5 120
+11.1 L2 150
+11.9 LSTICK 95 5 120
+12.5 L2 150
+13.3 LSTICK 95 5 120
+13.9 L2 150
+14.7 LSTICK 95 5 120
+15.3 L2 150
+16.1 LSTICK 95 5 120
+16.7 L2 150
+17.5 LSTICK 95 5 120
+18.1 L2 150
+18.9 LSTICK 95 5 120
+19.5 L2 150
+20.3 LSTICK 95 5 120
+20.9 L2 150
+21.7 LSTICK 95 5 120
+22.3 L2 150
+23.1 LSTICK 95 5 120
+23.7 L2 150
+24.5 LSTICK 95 5 120
+25.1 L2 150
+25.9 LSTICK 95 5 120
+26.5 L2 150
+27.3 LSTICK 95 5 120
+27.9 L2 150
+28.7 LSTICK 95 5 120
+29.3 L2 150
+30.1 LSTICK 95 5 120
+30.7 L2 150
+31.5 LSTICK 95 5 120
+32.1 L2 150
+32.9 LSTICK 95 5 120
+33.5 L2 150
+34.3 LSTICK 95 5 120
+34.9 L2 150
+35.7 LSTICK 95 5 120
+36.3 L2 150
+2.8 MAYBE 37 LOOK 0 80 780 840 16x9:removed 60
+# fingerprints of KW2's view at video 311 s and 379 s; between them the stand
+1.0 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+62 MAYBE 1 LOOK 0 80 780 840 16x9:removed 100
+
+5 END
