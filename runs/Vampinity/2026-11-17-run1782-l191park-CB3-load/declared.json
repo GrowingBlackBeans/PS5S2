@@ -1,0 +1,17 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1782-l191park-CB3-load",
+ "batch": "park wait pair, 17 Nov, six starts in the order CB1 PW1 PW2 CB2 CB3 PW3",
+ "arm": "CB3: control",
+ "arm_lines": [],
+ "control": true,
+ "route": "route-field-to-past-field.works-run1397.txt",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "notes": "Build T191 (eboot sha16 c7a41ac1c9207bdf). Settings: play settings v4.0 plus two test lines (EDEN_TEST_DISCARD_SAVE=1, EDEN_UP_FAULT_LOG=1). Handheld, 1x. Scripted field route: a save in the field, walked by minimap steering to the gate, the load into the next area (load start = EDEN_TEST wait_met line=92), then about 300 s there. Park wait pair, order CB1 PW1 PW2 CB2 CB3 PW3. The bench marks it not valid: stalled 22 s in gameplay (from about 235 s app time), then went on. That stall is the big load of this route; the start went on after it. Batch note: runs/Vampinity/2026-11-17-park-wait-pair-README.md.",
+ "written": "2026-11-21"
+}
