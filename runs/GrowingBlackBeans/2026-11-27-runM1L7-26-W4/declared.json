@@ -1,0 +1,30 @@
+{
+  "run_id": "runM1L7-26-W4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 6 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L7: the JIT set out, against this batch's own controls.",
+  "batch": "M1 batch L7",
+  "batch_position": 26,
+  "rules_sha1_12": "f79d40a9ebd4",
+  "arm": {
+    "name": "M1L7-w",
+    "unit": "the JIT set",
+    "lines_removed": [
+      "EDEN_JIT_TABLE",
+      "EDEN_JIT_FCMP_ADC",
+      "EDEN_JIT_CHECKBIT_FLAGS",
+      "EDEN_JIT_FREE_MOVES",
+      "EDEN_JIT_R13",
+      "EDEN_JIT_PAGE_REUSE"
+    ]
+  }
+}
