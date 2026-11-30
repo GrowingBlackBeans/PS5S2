@@ -1,0 +1,18 @@
+[EglantinePS5 diag] +1ms diagnostic build 01.219.028 (Nov 28 2026 13:36:42), firmware sdk_version 0x09400008, pid 237, uid 1/1
+[EglantinePS5 diag] +7ms PS5 keyboard module: 0
+[EglantinePS5 diag] +9ms requesting filesystem access
+[EglantinePS5 diag] +25ms filesystem access returned status=0, uid 1/1 gid 1/1
+[EglantinePS5 diag] +49ms trace file /data/eglantineps5/logs/boot-trace.txt
+[EglantinePS5 diag] +51ms logs and crash handler ready (/data/eglantineps5/logs)
+[EglantinePS5 diag] +52ms app folder candidate /app0: eboot yes, font yes
+[EglantinePS5 diag] +56ms app folder candidate /system_ex/app/PPSA98515: eboot no, font no
+[EglantinePS5 diag] +59ms app folder candidate /data/homebrew/PPSA98515: eboot yes, font yes
+[EglantinePS5 diag] +63ms app folder candidate /mnt/sandbox/PPSA98515_000/app0: eboot no, font no
+[EglantinePS5 diag] +68ms app folder: /app0
+[EglantinePS5 diag] +377ms launcher closed: a game was chosen
+[EglantinePS5 diag] +1932ms opening the controllers
+[EglantinePS5 diag] +1939ms controllers open
+[EglantinePS5 diag] +1941ms opening the graphics window (Vulkan)
+[EglantinePS5 diag] +1943ms graphics window open
+[EglantinePS5 diag] +2363ms loading the game
+[EglantinePS5 diag] +9722ms game loaded (status 0)
