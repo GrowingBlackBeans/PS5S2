@@ -36,6 +36,13 @@ with the whole cache restored before every start. Rules: `batch-l4-rules/BATCH-L
 | L4B | h | hold | 0 of 4 starts count: the route stalled at the field walk's first point |
 | L4B | j | quiet | all p > 0.6 |
 
+Where each number comes from, per start, so anyone can check it the same way:
+- **at the black (MiB):** not a run.json field. It is the `available_mib=` value of the last `RADV_PS5_MEMORY` line in
+  `stderr.log` before the route's `EDEN_TEST wait_met line=92`, in log order (the rule since 21 Nov; for a crashed
+  start, the crash copy's stderr). `eglog/memfree.py show RUN` prints the same figure first, as "at the black".
+- **refusals, s under 16 MiB, worst after the black, load, field walk:** run.json's `graphics_refusals`,
+  `seconds_under_16_mib`, `worst_after_black_ms`, `load_s` and `win_field_walk_fps` (scorer 10).
+
 ## The two-mix call, per unit
 | Unit | L4 | L4B | Call |
 |---|---|---|---|
@@ -68,8 +75,9 @@ moved in both, and every moved group here has one.
 
 ## How far to trust it
 - Identical controls give a false move in about 3-4% of arms. L4B moved in four of six groups, and three of them
-  (d, e, g) on the same number, with ranges overlapping the controls' and p values of 0.004-0.009 (the floor for
-  4 v 12 is 0.0011). Read them as leads for the singles, not findings.
+  (d, e, g) on the same number, with ranges overlapping the controls' and p values of 0.004-0.009. The floor for
+  4 v 12 is 1/1820, about 0.0005 (the value r and b hit), so these sit 8 to 17 times above it. Read them as leads
+  for the singles, not findings. (Corrected 1 Dec: this said the floor was 0.0011. Thanks, Vampinity.)
 - Placement is the clean result: two mixes, eight of eight arm starts below every control.
 - The design gives nine singles, more than planned. Next: rules for nine single-unit arms plus L7's w split, frozen
   before the first start, about two nights. h needs a measure that survives the fixed frame step.
