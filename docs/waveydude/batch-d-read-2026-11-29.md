@@ -1,6 +1,6 @@
 # Batch D on the 9.40: the three wait settings (29 Nov 2026)
 
-Trinity's batch D, run on waveydude's base PS5 on 9.40, read against its own controls only (D-RULES, "Read against your own controls only").
+Vampinity's batch D, run on waveydude's base PS5 on 9.40, read against its own controls only (D-RULES, "Read against your own controls only").
 
 **Result: no arm harms survival. Guest-write wait at 2 s loads faster (GAIN: load, weak). All three arms show a refusal lead. Nothing else moved.** Nothing is adopted from D alone. By the rules, a lead goes to a 4-against-4 confirm batch.
 
@@ -75,3 +75,13 @@ Every start reached the game, finished the route and closed normally. There were
 ## Next
 
 A 4-against-4 confirm of G (guest write at 2 s) on load, with refusals recorded for all three arms. It can run on this console with the same seed and save.
+
+## Review notes (GrowingBlackBeans, 1 Dec 2026)
+
+Added at review, with waveydude's read unchanged above. All 24 starts were rescored with stk_score 10, and every number in the table matched. None of these notes changes a call.
+
+- **The setup isn't D's control.** Every start ran T186W (version line `Nov 28 2026 13:36:42`; the alpha T186's is `Nov 14 2026 23:24:15`), with `EDEN_UP_W_HEAP_RESERVE_FIX=1` in every env, controls included. stderr shows it on (`EDEN_UP_W_HEAP_RESERVE_FIX on: ...`). That line is the only difference from the control env. So this batch reads T186W with the heap reserve fix, on 9.40, from the clean seed. The comparison inside the batch holds; it isn't the alpha T186 control.
+- **The rules.** D's rules are Vampinity's [#2 comment of 26 Nov](https://github.com/Vampinity/GreenHatBoy/discussions/2#discussioncomment-19919764) and its [27 Nov amendment](https://github.com/Vampinity/GreenHatBoy/discussions/2#discussioncomment-19952002) (the env echo must match). `D-RULES`, `config-d.json`, `ORDER.txt` and amendment 5 (the clean-seed restore) aren't on GHB. The posted rules put the whole cache back from one copy, as in C; this batch used the clean seed instead. The scorer labels these starts `warm` (a prepared store was loaded); "cold" above means no driver caches.
+- **G's gain is a split, not a shift.** Gate loads fall into two groups, about 142 s and about 166 s. All 4 G starts are in the fast group, against 2 of 12 controls, 2 of 4 J and 1 of 4 T. G's load also clears a two-sided permutation test (p 0.0005, the floor for 4 against 12). A confirm should count which group each start lands in, not only the mean.
+- **J's wait never acted.** None of the 24 starts has the JIT wait line (`JIT code cache: no memory for its next part`), so J's load lead (permutation p 0.037) and refusal lead (p 0.05) are chance here. G's own waits can't be seen, because the fault log (`EDEN_UP_FAULT_LOG`) was off.
+- **Next:** G's confirm moves to GrowingBlackBeans's console.
