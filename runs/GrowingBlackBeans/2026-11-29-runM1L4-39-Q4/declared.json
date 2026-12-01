@@ -1,0 +1,30 @@
+{
+  "run_id": "runM1L4-39-Q4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 6 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L4: group q out, against this batch's own controls.",
+  "batch": "M1 batch L4",
+  "batch_position": 39,
+  "rules_sha1_12": "933454efc152",
+  "arm": {
+    "name": "M1L4-q",
+    "unit": "group q",
+    "lines_removed": [
+      "EDEN_PIPELINE_MEMORY_GATE_MIB",
+      "EDEN_PIPELINE_MEMORY_GATE_MS",
+      "EDEN_PIPELINE_MEMORY_GATE_WORKERS",
+      "MESA_SHADER_CACHE_MAX_SIZE",
+      "EDEN_UP_STALE_TARGETS",
+      "EDEN_UP_OOT_POLL_BACKOFF"
+    ]
+  }
+}
