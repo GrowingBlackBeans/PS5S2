@@ -1,0 +1,29 @@
+{
+  "run_id": "runM1L4-06-S1",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 5 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L4: group s out, against this batch's own controls.",
+  "batch": "M1 batch L4",
+  "batch_position": 6,
+  "rules_sha1_12": "933454efc152",
+  "arm": {
+    "name": "M1L4-s",
+    "unit": "group s",
+    "lines_removed": [
+      "EDEN_UP_KEEP_BOOT_PIPELINES",
+      "EDEN_UP_KEEP_BOOT_PIPELINES_FLOOR_MIB",
+      "RADV_PS5_DISK_CACHE_PUT_NEW",
+      "EDEN_UP_TC_OOM_SPARE_FRAMES",
+      "EDEN_JIT_DISPATCH_BITS"
+    ]
+  }
+}

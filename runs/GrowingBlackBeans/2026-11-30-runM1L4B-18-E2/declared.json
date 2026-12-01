@@ -1,0 +1,28 @@
+{
+  "run_id": "runM1L4B-18-E2",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 4 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L4B: group e out, against this batch's own controls.",
+  "batch": "M1 batch L4B",
+  "batch_position": 18,
+  "rules_sha1_12": "5c3bd38d129e",
+  "arm": {
+    "name": "M1L4B-e",
+    "unit": "group e",
+    "lines_removed": [
+      "EDEN_UP_TC_OOM_SPARE_FRAMES",
+      "EDEN_UP_IR_FREE_RUNTIME",
+      "MESA_SHADER_CACHE_MAX_SIZE",
+      "EDEN_UP_FRITCHII_WIDEAFF"
+    ]
+  }
+}
