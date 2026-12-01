@@ -1,0 +1,6 @@
+# runM1L7-06-Z1-freeze1, batch L7 start 6 of 28, first try: IR free at boot builds out (EDEN_UP_IR_FREE removed) (2026-11-25)
+
+- Batch L7, lane 7's re-opened lines (alpha T186 01.219.028, base PS5 13.60, handheld 1x, warm field route c4fada64155f, rules f79d40a9ebd4 with amendments 1 and 2 in docs/GrowingBlackBeans/batch-l7-rules/). Run on the runner (Vampinity's PR 38 at 31ace18) with the whole cache restored before the start. The read is in docs/GrowingBlackBeans/batch-l7-read-2026-11-27.md.
+- Sitting: the first sitting (25-26 Nov), start 6. Boot warm: 80,770 known, 3 records read (3 own), Total Pipeline Count 4.
+- **Froze; not read** (amendment 1, point 5). At about 159 s the back thread stopped inside "present: submitting the copy to the swapchain", with the GPU idle and nothing queued. Frames stopped, the route's STEER timed out at 182 s, and the runner's 30 s rule stopped the batch at 197 s (a guest thread had waited 30 s for the GPU thread). The console stopped answering. No crash file. The free block was 1,293 MiB at 151 s.
+- Z1 was rerun as the rules say; the counted Z1 is runM1L7-06-Z1. No other z start froze, so this single freeze is reported beside the read and isn't a call.
