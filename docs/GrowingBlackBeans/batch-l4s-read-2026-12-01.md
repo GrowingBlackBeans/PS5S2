@@ -43,12 +43,14 @@ in `stderr.log` before `EDEN_TEST wait_met line=92`; the other five are run.json
 | L4 s | s under 16 MiB | d |
 | L4 s | refusals, at the black, load | **open**: UP_KEEP_BOOT_PIPELINES / _FLOOR_MIB never run alone |
 | L4B g | at the black | k |
-| L4B g | load | **open**: UP_SHADER_REMOVAL_REFRESH never run alone |
+| L4B g | load | **open**: no single explains it. Its partners alone: j quiet, k under the bar (p 0.017); the third, UP_SHADER_REMOVAL_REFRESH, can't act on this route (below). So j and k together, or chance |
 | L4B d | at the black | **open**: UP_FIRST_START_LIST_WRITE, UP_DRIVER_CACHE_EVERY never run alone |
 | L4B e | at the black | **open**: UP_IR_FREE_RUNTIME, UP_FRITCHII_WIDEAFF never run alone |
 
 So of the nine units that moved in both mixes, three moved alone, five of the eight run alone didn't, and the ninth
-(UP_SHADER_REMOVAL_REFRESH) wasn't run alone. The quiet five's mix moves come either from a partner in the group or
+(UP_SHADER_REMOVAL_REFRESH) wasn't run, because it can't act on this route: its line (`stages looked up again after
+a removal that freed programs`) is in none of 101 field-route controls nor in an hour of play, so on or off it takes
+the same early return (L7W's rules, 1 Dec). Its two mix moves (L4 r, L4B g) go to their partners: L4 r's to a. The quiet five's mix moves come either from a partner in the group or
 from two units together. The open rows name the partners a next singles batch would have to run.
 
 ## Erratum to the rules
