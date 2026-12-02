@@ -1,0 +1,25 @@
+{
+  "run_id": "runM1L7W-14-E2",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 1 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L7W: free moves out, against this batch's own controls.",
+  "batch": "M1 batch L7W",
+  "batch_position": 14,
+  "rules_sha1_12": "01f5e7c8dbf5",
+  "arm": {
+    "name": "M1L7W-e",
+    "unit": "free moves",
+    "lines_removed": [
+      "EDEN_JIT_FREE_MOVES"
+    ]
+  }
+}
