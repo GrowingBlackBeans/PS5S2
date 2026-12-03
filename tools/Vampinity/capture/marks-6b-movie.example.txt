@@ -1,0 +1,7 @@
+# 6b movie marks (example), for the baseline new-game v9 route. <name> <seconds-from-anchor> [# note]
+# The anchor for this route is C (the moment the overwrite dialog cleared). The opening movies play with no
+# button from ~C+147 to the logo ~C+162; the first outdoor shot is ~C+191-195. These stills are pulled
+# POST-HOC from the recording (grab_stills from-video) -- do NOT grab live during a movie (see the spec).
+logo     150.0   # mid opening movie (AV1 decode active)
+logo2    158.0   # late opening movie, before the logo at ~162
+outdoor  193.0   # first outdoor shot after the movie/black

@@ -1,0 +1,7 @@
+# Far-tree streak marks (example): where the castle wall + the far trees above it are in view on the field route.
+# On T191 the far trees render as cyan blocky streaks above the wall; T221p should be clean. Set seconds per route.
+# Compare with:  pair_ab.py --control <T221p stills> --arm <T191bsq stills> --marks this --region <x,y,w,h>
+# where the region is the horizontal strip just above the castle wall (example for 1920x1080: 480,240,960,140).
+cwall1   10.0   # castle wall in frame, far trees above it
+cwall2   18.0
+cwall3   26.0

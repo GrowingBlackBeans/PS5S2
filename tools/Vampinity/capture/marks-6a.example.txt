@@ -1,0 +1,8 @@
+# 6a / network picture marks (example). One per line: <name> <seconds-from-anchor> [# note]
+# seconds are measured from the run's anchor (the stop clock / section start the kit uses).
+# Pick seconds where each mechanism's content is on screen on the chosen route. Edit per route.
+distant   3.0    # distant fence / trees / hard edges   -> OOT_MAX_RESOLUTION (upscale softness at 1080p out)
+foliage   8.0    # leaves and plants                     -> RADV_MESH_COMPUTE
+fog      15.0    # bright / foggy exposure               -> OOT_VISUAL_WORKAROUND
+matrix   30.0    # a lit scene driving the matrix/post   -> TENSOR / TENSOR_ONLY / TENSOR_BACKGROUND / NET_BARRIER
+upscale  45.0    # upscaler-stress (fine detail)         -> UPSCALE_SAME_SIZE
