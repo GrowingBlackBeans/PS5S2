@@ -63,6 +63,35 @@ def find_events(rows, threshold, pair_gap):
     return events
 
 
+def classify(events, luma_fn, lit_luma=70.0, lit_peak=12.0):
+    """Split events into (confirmed garbage, lit-scene rejects, lone spikes). `luma_fn(t)` returns a frame's mean luma.
+    An in+out pair counts as garbage unless it is a LIT scene (luma > lit_luma) with only a weak peak (< lit_peak) —
+    that is a couple of slow gameplay frames, not garbage. Validated so it still keeps real junk: a dark hex-on-black
+    burst (luma ~49, peak ~13.7) and a bright banded burst (luma ~113, peak ~19.7) both stay confirmed."""
+    confirmed, lit_reject, lone = [], [], []
+    for e in events:
+        if e["spikes"] < 2:
+            lone.append(e)
+            continue
+        luma = luma_fn((e["start"] + e["end"]) / 2.0)
+        e["luma"] = luma
+        if luma is not None and luma > lit_luma and e["peak"] < lit_peak:
+            lit_reject.append(e)
+        else:
+            confirmed.append(e)
+    return confirmed, lit_reject, lone
+
+
+def frame_luma(video, t):
+    """Mean luma (0-255) of the frame at time t. The real junk is dark (near-black load) or a hard-banded burst;
+    a bright, lit gameplay frame that only just clears the scene-score threshold is a slow frame, not garbage."""
+    cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-ss", f"{t:.3f}", "-i", str(video),
+           "-frames:v", "1", "-vf", "signalstats,metadata=print", "-f", "null", "-"]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    m = re.search(r"signalstats\.YAVG[=:]\s*([0-9.]+)", out.stderr)
+    return float(m.group(1)) if m else None
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="detect the field-load full-screen garbage frame(s)")
     p.add_argument("video")
@@ -70,6 +99,10 @@ def main(argv=None):
     p.add_argument("--threshold", type=float, default=9.0, help="scene-score flag level (calibrated ~9)")
     p.add_argument("--pair-gap", type=float, default=0.9, help="merge spikes within this many seconds (junk in+out)")
     p.add_argument("--dump", action="store_true", help="print every frame's score")
+    p.add_argument("--lit-luma", type=float, default=70.0,
+                   help="a candidate whose own frame is brighter than this is a LIT scene, not the load black")
+    p.add_argument("--lit-peak", type=float, default=12.0,
+                   help="a lit-scene candidate must score at least this to count (else it's a slow frame, not garbage)")
     a = p.parse_args(argv)
 
     start = dur = None
@@ -89,14 +122,18 @@ def main(argv=None):
 
     events = find_events(rows, a.threshold, a.pair_gap)
     peak_overall = max(s for _t, s in rows)
-    # the junk jumps IN and back OUT within pair_gap -> an event with >=2 spikes. A lone spike (1) is more likely a
-    # legit sharp black->picture return; report it separately, don't count it as confirmed garbage.
-    confirmed = [e for e in events if e["spikes"] >= 2]
-    lone = [e for e in events if e["spikes"] == 1]
-    print(f"{a.video}: {len(confirmed)} garbage event(s) confirmed, {len(lone)} lone spike(s) to check  "
-          f"(threshold {a.threshold}, peak score seen {peak_overall:.2f})")
+    # Classify each event:
+    #  - lone spike (1): a legit sharp black->picture return, not garbage.
+    #  - in+out pair (>=2) in a LIT scene with only a weak peak: a couple of slow gameplay frames, NOT garbage.
+    #  - in+out pair that is dark (load black) OR a strong peak: real garbage.
+    confirmed, lit_reject, lone = classify(events, lambda t: frame_luma(a.video, t), a.lit_luma, a.lit_peak)
+    print(f"{a.video}: {len(confirmed)} garbage event(s) confirmed, {len(lit_reject)} bright-scene spike(s) rejected, "
+          f"{len(lone)} lone spike(s)  (threshold {a.threshold}, peak score seen {peak_overall:.2f})")
     for e in confirmed:
-        print(f"  GARBAGE {e['start']:8.3f}-{e['end']:8.3f} s  span {e['end']-e['start']:.2f}s  peak {e['peak']:.1f}  spikes {e['spikes']}")
+        lu = f"{e['luma']:.0f}" if e.get("luma") is not None else "?"
+        print(f"  GARBAGE {e['start']:8.3f}-{e['end']:8.3f} s  span {e['end']-e['start']:.2f}s  peak {e['peak']:.1f}  luma {lu}")
+    for e in lit_reject:
+        print(f"  reject  {e['start']:8.3f} s  peak {e['peak']:.1f}  luma {e['luma']:.0f}  (lit scene + weak peak — slow frame, not garbage)")
     for e in lone:
         print(f"  lone    {e['start']:8.3f} s  peak {e['peak']:.1f}  (single spike — verify vs the legit picture-return)")
     sys.exit(2 if confirmed else 0)

@@ -284,6 +284,33 @@ def test_junk_detect(tmp):
     ev2 = junk_detect.find_events(junk_detect.scene_scores(cleanv), 9.0, 0.9)
     check("junk_detect: clean video -> 0 events", len(ev2) == 0, f"events={ev2}")
 
+    # --- luma gate (classify): deterministic, one event at a time with its own injected luma. Mirrors the real cases.
+    def one(peak, spikes, luma):
+        c, r, l = junk_detect.classify([{"start": 1.0, "end": 1.3 if spikes >= 2 else 1.0, "peak": peak, "spikes": spikes}],
+                                       lambda t, v=luma: v)
+        return ("confirmed" if c else "reject" if r else "lone")
+    check("junk_detect gate: dark hex-on-black junk (luma 49, peak 13.7) -> GARBAGE", one(13.7, 2, 49.0) == "confirmed")
+    check("junk_detect gate: bright banded junk (luma 113, peak 19.7) -> GARBAGE", one(19.7, 2, 113.0) == "confirmed")
+    check("junk_detect gate: lit slow-frame spike (luma 104, peak 9.6) -> rejected", one(9.6, 2, 104.0) == "reject")
+    check("junk_detect gate: dark weak spike (luma 20, peak 9.2) -> GARBAGE (dark, kept at 9)", one(9.2, 2, 20.0) == "confirmed")
+    check("junk_detect gate: lone spike -> not garbage", one(19.3, 1, 104.0) == "lone")
+
+    # --- real-clip validation (skip if absent): set JUNK_REAL_CLIPS to a dir of eyeballed-junk mp4s; each MUST read
+    # GARBAGE. Locally point it at the fldt clips; in the public repo it's unset -> skipped.
+    rc = os.environ.get("JUNK_REAL_CLIPS")
+    if rc and Path(rc).is_dir():
+        clips = sorted(set(Path(rc).glob("*junk*.mp4")) | set(Path(rc).glob("*burst*.mp4")))
+        for cl in clips[:6]:
+            ev = junk_detect.find_events(junk_detect.scene_scores(str(cl)), 9.0, 0.9)
+            ungated = [e for e in ev if e["spikes"] >= 2]
+            if not ungated:  # no confirmed event even without the gate -> no junk in this clip to validate (e.g. a clean control)
+                print(f"  (skip {cl.name}: no confirmed event even ungated — nothing to validate)")
+                continue
+            c, _r, _l = junk_detect.classify(ev, lambda t, v=str(cl): junk_detect.frame_luma(v, t))
+            check(f"junk_detect real-clip: gate keeps the junk: {cl.name}", len(c) >= 1, "gate dropped a real junk event!")
+    else:
+        print("note: real-clip validation skipped (set JUNK_REAL_CLIPS to a dir of eyeballed-junk mp4s to run it)")
+
 
 def main():
     if not subprocess.run(["which", "ffmpeg"], capture_output=True).returncode == 0:
