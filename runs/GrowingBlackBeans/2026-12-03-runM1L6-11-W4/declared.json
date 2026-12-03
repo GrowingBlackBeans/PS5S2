@@ -1,0 +1,25 @@
+{
+  "run_id": "runM1L6-11-W4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 1 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L6: kernel resource cap out, against this batch's own controls.",
+  "batch": "M1 batch L6",
+  "batch_position": 11,
+  "rules_sha1_12": "82e1f633cf5d",
+  "arm": {
+    "name": "M1L6-w",
+    "unit": "kernel resource cap",
+    "lines_removed": [
+      "EDEN_KERNEL_RESOURCE_MIB"
+    ]
+  }
+}
