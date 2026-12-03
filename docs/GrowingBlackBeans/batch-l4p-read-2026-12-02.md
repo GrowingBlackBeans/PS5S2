@@ -10,11 +10,13 @@ from lane 4's two mixes (`batch-l4-read-2026-11-30.md`, #54) and the singles tha
 - 36 of 36 ran, all restored and warm, 0 in the fast state, no crash, no hang. **12 of 12 controls counted.**
 - **All six units were quiet alone.** No number reached the bar (p < 0.01) in any arm. The closest was a's time under
   16 MiB (p 0.040).
-- **None of them carries one of the five open mix moves** (L4 q, L4 s, L4B d, e, g). By the rules each of those stays
-  open as two units together, or as a false move. The all-quiet-off batch (9b) is the one that can catch a pair.
-- **Placement carries lane 4's threads move alone.** Wide affinity, its partner in L4B e, is quiet alone, so L4S's
-  placement result (field walk -1.3 fps) needs no share from it.
-- Nothing is adopted or removed: phase 4 explains the control.
+- **None of them carries one of the five open mix moves** (L4 q, L4 s, L4B d, e, g). Those stay open. The rules don't
+  say what each one is; our guess, not the rules', is two units together or a false move, and the all-quiet-off batch
+  (9b) is where a pair would show.
+- This batch says nothing about placement: wide affinity was never its partner (placement is in L4 r / L4B b, wide
+  affinity in L4 t / L4B e).
+- Nothing is adopted or removed: phase 4 explains the control. Quiet here is no reason to switch any of the six off
+  (see "What this can and can't see").
 
 ## Proof the arms took
 Every arm's env was the control's less its unit (the kit's settings check, from the heap.log echo). Each unit's own
@@ -27,6 +29,8 @@ line was in all 12 controls and in none of its arm's 4 starts:
 
 b has no line of its own, so its proof is heap.log's `EDEN_ENV EDEN_UP_KEEP_BOOT_PIPELINES=1` echo: present in 12 of
 12 controls and absent in 4 of 4 arm starts. That gives b "no harm seen", the best quiet verdict the rules allow it.
+But the route never put b to work: every one of the 36 starts logs `evicted 0` in its runtime pipeline lines, so
+"not exercised" describes it better.
 
 What each unit stops doing, counted beside the tries (reported, not tested):
 - a: 1 build waited at the gate in every control, 0 in the arm;
@@ -41,7 +45,7 @@ The smallest two-sided p with 4 v 12 is 1/1820, about 0.0005. Medians are arm v 
 | Unit | Mix move it was a candidate for | Call | Nearest number (arm v controls) |
 |---|---|---|---|
 | a memory gate (3 lines) | L4 q: refusals, worst after the black | quiet | s under 16 MiB 16-18 v 10-46 (p 0.040); refusals 3-11 v 0-26 (p 0.75) |
-| b keep boot pipelines (2 lines) | L4 s: refusals, at the black, load | no harm seen | worst after the black 1,256-5,052 v 1,220-4,253 ms (p 0.13); at the black 1,081 v 1,175 MiB median (p 0.31) |
+| b keep boot pipelines (2 lines) | L4 s: refusals, at the black, load | no harm seen (not exercised: evicted 0 in 36 of 36) | worst after the black 1,256-5,052 v 1,220-4,253 ms (p 0.13); at the black 1,081 v 1,175 MiB median (p 0.31) |
 | d first-start list write | L4B d: at the black | quiet | worst after the black (p 0.15); walk 18.68-19.10 v 18.61-19.64 fps (p 0.19) |
 | e driver cache every | L4B d: at the black | quiet | s under 16 MiB 8-26 v 10-46 (p 0.14); at the black (p 0.40) |
 | f IR free at runtime | L4B e: at the black | quiet | walk 19.26-19.53 v 18.61-19.64 fps (p 0.10); at the black (p 0.39) |
@@ -57,7 +61,7 @@ field walk 19.22 fps, distinct failed shapes 3.5.
   - e and g were expected to do little at the black.
 - **b was the likeliest to carry a move (L4 s's), and it didn't.** Boot pipelines evicted before use would show as
   more refusals or a longer load. Neither moved: refusals had a median of 5 against 7.5, and the load 21.8 s against
-  20.7 s.
+  20.7 s. No pipeline was evicted in any start, though, so the route never tested it.
 - **f's up to ~240 MiB of IR held near 78 s didn't show at the black, about 70 s later.** So the pool doesn't keep what
   it grew there, at least not at a size 4 v 12 can see.
 
@@ -80,7 +84,7 @@ field walk 19.22 fps, distinct failed shapes 3.5.
 With this, **lane 4 has no single-unit start left.** The five open moves go to 9b.
 
 ## Short loads
-Two arm starts loaded fast: e1 in 8.1 s and a1 in 10.7 s, against a control low of 11.2 s. L7W had four, spread over three
+Two arm starts loaded fast: E3 in 8.1 s and A3 in 10.7 s, against a control low of 11.2 s. L7W had four, spread over three
 arms, and L4S had a control at 11.4 s, so the route can give a short load in any arm. They're reported, not called.
 
 ## What this can and can't see
@@ -88,3 +92,12 @@ Identical controls give a false move on one of the six numbers in about 3-4% of 
 about one time in five. A quiet unit here means its effect, if it has one, is under what 4 against 12 sees on this
 route: handheld, from a warm start, through the gate load and the field walk. It says nothing about long play, docked
 play, other firmware, or the picture.
+
+The memory units (a the gate, b keep boot, f IR free) never acted indoors on this route, and indoors (a shop) is where
+memory pressure now shows. So nothing here is a reason to remove any of the six from the play settings: all six stay
+on in v4.0b, and any removal from those settings goes to Vampinity first.
+
+## Changed after review (3 Dec)
+From Vampinity's review of #58: the placement line is withdrawn (wide affinity was never its partner); the either/or for
+the open mix moves is marked as ours, not the rules'; b is described as not exercised; the short loads are E3 and A3
+(the values were right); and the paragraph above on removal was added.
