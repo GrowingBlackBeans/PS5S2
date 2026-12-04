@@ -338,5 +338,6 @@ The scorer missed 5 crashed GHB runs (w13-w18) and scored them unknown. Test: `t
 
 ## 4 Dec 2026: runner_record.py
 The runner's own record of a start (`result.json` / `runner-result.json`): ending, kind (completed, crashed, froze,
-route miss, void), thread, route miss line. Where it exists it outranks the scorer's survival. Adopted from the cycle-1
-evaluation (written by Fable B). `python3 -I runner_record.py --test`: 7 cases.
+route miss, void), thread, route miss line. A reader only: the scorer doesn't use it yet; when it's wired in,
+`trusted()` lets a clear record outrank the scorer's survival and sends an unreadable or odd one back to the scorer.
+Adopted from the cycle-1 evaluation (written by Fable B). `python3 -I runner_record.py --test`: 8 cases.

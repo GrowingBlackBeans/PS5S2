@@ -1,5 +1,7 @@
 """STK runner_record.py (adopted 4 Dec 2026 from the cycle-1 evaluation; written by Fable B). A small reader for the runner's own record of a start (result.json or runner-result.json in the run folder).
-Where it exists, the runner's record outranks the scorer's survival: the scorer can't see a runner refusal.
+A reader only: the scorer doesn't use it yet (review of #66). When it's wired in, `trusted()` decides: a clear record
+(completed, crashed, froze, route miss, void) outranks the scorer's survival, because the scorer can't see a runner
+refusal; an unreadable or odd record ("other") falls back to the scorer instead of winning.
 
     outcome(run_folder) -> None when there is no record, else dict(ending, kind, detail, seconds, thread)
 kind: completed (script_end) | crashed (crash) | froze (freeze) | route_miss (script_stopped: a WAIT or STEER timed out)
@@ -24,6 +26,11 @@ def outcome(folder):
     return None
 
 
+def trusted(o):
+    """True when a runner record should outrank the scorer's survival: present, readable, and of a known kind."""
+    return o is not None and o.get('kind') in ('completed', 'crashed', 'froze', 'route_miss', 'void')
+
+
 def test():
     import tempfile
     d = pathlib.Path(tempfile.mkdtemp())
@@ -38,7 +45,8 @@ def test():
     (d / 'result.json').write_text(json.dumps(dict(ending='script_end'))); assert outcome(d)['kind'] == 'completed'
     (d / 'runner-result.json').write_text(json.dumps(dict(ending='crash', detail='x'))); assert outcome(d)['kind'] == 'crashed'   # runner-result.json first
     (d / 'runner-result.json').write_text('{broken'); assert outcome(d)['kind'] == 'other'
-    print('runner_record.py: 7 cases pass')
+    assert trusted(dict(kind='crashed')) and not trusted(dict(kind='other')) and not trusted(None)
+    print('runner_record.py: 8 cases pass')
 
 
 if __name__ == '__main__':

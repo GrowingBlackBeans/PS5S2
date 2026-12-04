@@ -105,7 +105,7 @@ def report(path):
         g = s["guard"]
         L += ["## Copy guard", "", f"{g['copies_per_5s']} page copies per 5 s; pool peak {g['pool_peak']} of "
               f"{g['pool_size']}; full {g['pool_full']} times.", ""]
-    L += ["## Hitches (frames ≥ 100 ms in play)", ""]
+    L += ["## Hitches (a frame ≥ 100 ms and ≥ 2× its window's mean without it; stalls ≥ 500 ms reported)", ""]
     if s["hitches"]:
         L += ["| Log s | Worst ms | fps | Likely cause |", "|---|---|---|---|"]
         for h in s["hitches"]:

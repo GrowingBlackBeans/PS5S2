@@ -11,23 +11,52 @@ the black" is from line 92 to script_end. The marks are stderr's `at=` and eden_
 (stk_score.py). A line is in a window when its stamp is; the 10 s and 600-present lines describe the time before them.
 Prints facts only; the calls are BATCH-I1-RULES.md's.
 """
-import json, pathlib, re, statistics as st, sys
+import bisect, gzip, hashlib, json, pathlib, re, statistics as st, sys
+
+FIELD_ROUTE = {'fe9a3ed5049b', 'c4fada64155f'}   # sha1[:12] of the field route's script (the scorer's windows.json)
+
+
+def _read(d, name):
+    """A run file, plain or packed (.gz), as text; '' if absent (review of #66: packed runs are all .gz)."""
+    for p in (d / name, d / (name + '.gz')):
+        if p.exists():
+            return (gzip.open(p, 'rt', errors='replace') if p.suffix == '.gz' else open(p, errors='replace')).read()
+    return ''
 
 STAMP = re.compile(r'^\[\s*([\d.]+)\]')
 
 
 def marks(d):
-    L = (d / 'stderr.log').read_text(errors='replace').split('\n') if (d / 'stderr.log').exists() else []
-    at = lambda ln: next((float(m.group(1)) for l in L if f'wait_met line={ln} ' in l + ' ' and (m := re.search(r'at=([\d.]+)', l))), None)
-    end = next((float(m.group(1)) for l in L if 'script_end' in l and (m := re.search(r'at=([\d.]+)', l))), None)
+    """The field route's places on the app clock (review of #66):
+    - the route is checked first: script.txt's fingerprint must be the field route's, else no places (route=other);
+      a folder without script.txt is read but marked route=unchecked;
+    - walk: 8 s after the route's line 46 to line 92;
+    - after: the scorer's after-the-black window, from 70 s after the load's lowest 5 s line (looked for within 45 s
+      of the last 55+ fps line after line 92) to script_end. It used to start at line 92 and so took in the load;
+    - black: line 92 to script_end, the load and what follows, for the load census."""
+    script = _read(d, 'script.txt')
+    route = 'unchecked' if not script else ('field' if hashlib.sha1(script.encode()).hexdigest()[:12] in FIELD_ROUTE else 'other')
+    if route == 'other':
+        return dict(walk=None, after=None, black=None, route=route)
+    L = _read(d, 'stderr.log').split('\n')
+    gs = next((float(m.group(1)) for l in L if (m := re.search(r'EDEN_GUEST_START[^\d]*([\d.]+)', l))), 0.0)
+    at = lambda ln: next((float(m.group(1)) + gs for l in L if f'wait_met line={ln} ' in l + ' ' and (m := re.search(r'at=([\d.]+)', l))), None)
+    end = next((float(m.group(1)) + gs for l in L if 'script_end' in l and (m := re.search(r'at=([\d.]+)', l))), None)
     a46, a92 = at(46), at(92)
-    return dict(walk=(a46 + 8, a92) if a46 is not None and a92 is not None else None,
-                after=(a92, end) if a92 is not None and end is not None else None)
+    after = None
+    if a92 is not None and end is not None:
+        E = [(float(m.group(1)), float(m.group(2))) for l in _read(d, 'eden_log.txt').split('\n') if (m := APP5.match(l))]
+        fast = [e for e in E if e[0] > a92 and e[1] >= 55]
+        if fast:
+            cand = [e for e in E if fast[-1][0] < e[0] <= fast[-1][0] + 45]
+            if cand: after = (min(cand, key=lambda e: e[1])[0] + 70, end)
+    black = (a92, end) if a92 is not None and end is not None else None   # from the gate: the load itself, then play
+    return dict(walk=(a46 + 8, a92) if a46 is not None and a92 is not None else None, after=after, black=black, route=route)
 
 
 def stamped(d, pat):
     out = []
-    for l in (d / 'eden_log.txt').read_text(errors='replace').split('\n'):
+    for l in _read(d, 'eden_log.txt').split('\n'):
         if pat in l and (m := STAMP.match(l)): out.append((float(m.group(1)), l))
     return out
 
@@ -36,7 +65,7 @@ def inside(rows, w): return [r for r in rows if w and w[0] <= r[0] <= w[1]]
 
 
 def pairs(d):
-    H = (d / 'heap.log').read_text(errors='replace').split('\n')
+    H = _read(d, 'heap.log').split('\n')
     head = next((l for l in H if l.startswith('EDEN_UP_CPU_PAIR_PROBE cpus=')), None)
     if head is None: return dict(ok=False, why='no EDEN_UP_CPU_PAIR_PROBE line in heap.log')
     cpus = [int(c) for c in re.search(r'cpus=([\d,]+)', head).group(1).split(',')]
@@ -46,7 +75,7 @@ def pairs(d):
         if m := re.match(r'EDEN_UP_CPU_PAIRS cpu=(\d+) rt_ns=(\S+)', l):
             T[int(m.group(1))] = [None if v in ('-', '-1') else int(v) for v in m.group(2).split(',')]
     kind = lambda ns: None if ns is None else 'sibling' if ns < 60 else 'one CCX' if ns < 200 else 'across CCXs'
-    env = (d / 'env.txt').read_text(errors='replace') if (d / 'env.txt').exists() else ''
+    env = _read(d, 'env.txt')
     place = dict(re.findall(r'(\w+)=([\d,]+)', (re.search(r'^EDEN_PS5_PLACE=(.*)$', env, re.M) or [None, ''])[1]))
     fb = None
     if 'GPU' in place and 'GPUBack' in place:
@@ -97,7 +126,7 @@ def shape(d):
         if S: out[f'game_speed_{name}'] = round(sum(float(m.group(2)) for m in S) / sum(float(m.group(3)) for m in S), 3)
         B = [m for t, m in inside([(t, BINS.search(l)) for t, l in stamped(d, 'presents shape:')], w) if m]
         if B: out[f'frame_bins_{name}'] = [sum(int(m.group(k)) for m in B) for k in range(1, 8)]
-    L = [m for t, m in inside([(t, LOADS.search(l)) for t, l in stamped(d, 'EDEN_UP_LOAD_CENSUS')], M['after']) if m]
+    L = [m for t, m in inside([(t, LOADS.search(l)) for t, l in stamped(d, 'EDEN_UP_LOAD_CENSUS')], M['black']) if m]   # the load census counts from the black (the load itself)
     by = {}
     for m in L:
         s = by.setdefault(m.group(2).strip(), dict(events=0, MiB=0, again=0)); s['events'] += int(m.group(3)); s['MiB'] += int(m.group(5)); s['again'] += int(m.group(7))
@@ -116,21 +145,28 @@ def heap_clock(d):
     """heap.log lines carry no time. Its EDEN_VULKAN_FRAME lines come every ~5 s with their own length; their start is
     fitted to the app's 5 s fps lines (eden_log, the app's clock) by the smallest mean fps difference. Returns
     (offset_s, mean_fps_error, lines matched) and each heap.log line's time (that of the frame line before it)."""
-    H = (d / 'heap.log').read_text(errors='replace').split('\n')
-    E = [(float(m.group(1)), float(m.group(2))) for l in (d / 'eden_log.txt').read_text(errors='replace').split('\n') if (m := APP5.match(l))]
+    H = _read(d, 'heap.log').split('\n')
+    E = [(float(m.group(1)), float(m.group(2))) for l in _read(d, 'eden_log.txt').split('\n') if (m := APP5.match(l))]
     vf = [(i, float(m.group(1)), float(m.group(2))) for i, l in enumerate(H) if (m := VF.match(l))]
     if not vf or not E: return None, [None] * len(H)
     cum, c = [], 0.0
     for _, s, _ in vf: c += s; cum.append(c)
-    best = None
-    for k in range(0, 1201):        # 0 to 120 s in 0.1 s steps
+    et = [e[0] for e in E]
+    # review of #66: the whole plausible range (not 0-120 s), a bisect lookup (not a scan), and the middle of tied best
+    # shifts (not the earliest)
+    lo_k, hi_k = int((et[0] - cum[-1] - 10) * 10), int((et[-1] + 10) * 10)
+    scored = []
+    for k in range(lo_k, hi_k + 1):
         t0, err, gap, n = k / 10, 0.0, 0.0, 0
         for c, (_, _, f) in zip(cum, vf):
-            near = min(E, key=lambda e: abs(e[0] - (t0 + c)))
-            if abs(near[0] - (t0 + c)) < 1.5: err += abs(near[1] - f); gap += abs(near[0] - (t0 + c)); n += 1
-        if n >= max(10, len(vf) // 2):
-            key = (round(err / n, 3), gap / n)      # fps first, then how close the windows' ends sit
-            if best is None or key < best[3]: best = (t0, round(err / n, 3), n, key)
+            x = t0 + c; i = bisect.bisect_left(et, x)
+            near = min((E[j] for j in (i - 1, i) if 0 <= j < len(E)), key=lambda e: abs(e[0] - x))
+            if abs(near[0] - x) < 1.5: err += abs(near[1] - f); gap += abs(near[0] - x); n += 1
+        if n >= max(10, len(vf) // 2): scored.append(((round(err / n, 3), round(gap / n, 2)), t0, n))
+    best = None
+    if scored:
+        top = min(s[0] for s in scored); ties = [s for s in scored if s[0] == top]; m = ties[len(ties) // 2]
+        best = (m[1], m[0][0], m[2], m[0])
     if best is None: return None, [None] * len(H)
     best = best[:3]
     t, times, j = None, [], 0
@@ -142,7 +178,7 @@ def heap_clock(d):
 
 def passes(d):
     fit, times = heap_clock(d)
-    H = (d / 'heap.log').read_text(errors='replace').split('\n')
+    H = _read(d, 'heap.log').split('\n')
     if not any(l.startswith('EDEN_GPU_PASS ') for l in H):
         fail = next((l for l in H if l.startswith('EDEN_GPU_PASS failed=')), None)
         return dict(ok=False, why=fail or 'no EDEN_GPU_PASS line in heap.log')
@@ -190,13 +226,18 @@ def test():
     ld = lambda t: (f'[{t:12.6f}] Kernel.SVC <Info> common/nx2_load_census.h:127:Report: EDEN_UP_LOAD_CENSUS 10.0 s: file reads: 40 (4.0/s), 12 MiB, '
                     '30 distinct, 10 seen again within 60 s (5 distinct), 0 untracked; top: a x2 (+1 again)\n')
     (d / 'eden_log.txt').write_text(lw(100, 300.0, 100.0, 120.0, 480.0) + lw(110, 320.0, 90.0, 130.0, 460.0) + lw(200, 1.0, 1.0, 1.0, 997.0)
-                                    + sp(120, 30.0, 33.0) + sp(300, 35.0, 36.0) + ld(200) + ld(210))
+                                    + sp(120, 30.0, 33.0) + sp(300, 35.0, 36.0) + ld(200) + ld(210)
+                                    # the load after line 92: a fast stretch, then its low point; "after" starts 70 s later (240 s)
+                                    + '[  160.000000] Service <Info> x: nx2:vi2 5 s: 300 frames, 60.0 fps, mean 16 ms\n'
+                                    + '[  170.000000] Service <Info> x: nx2:vi2 5 s: 5 frames, 1.0 fps, mean 999 ms\n')
     p = pairs(d); assert p['ok'] and p['front_back'] == dict(front=6, back=8, rt_ns=330, kind='across CCXs'), p
     assert p['groups'] == [[0, 1, 6, 7], [8]], p['groups']
     l = listwait(d); assert l['lines'] == 2 and l['ms_per_s'] == dict(working=31.0, stopped_for_recorder=9.5, blocked_on_chip=12.5, idle=47.0), l
     assert l['blocked_on_chip_ms_per_present'] == 0.83 and l['entries']['blocking'] == 280, l
     s = shape(d); assert s['game_speed_walk'] == round(30 / 33, 3) and s['game_speed_after_black'] == round(35 / 36, 3), s
     assert s['frame_bins_walk'] == [0, 10, 200, 300, 80, 8, 2] and s['loads_after_black']['file reads'] == dict(events=80, MiB=24, again=20), s
+    (d / 'script.txt').write_text('not the field route\n'); assert marks(d)['route'] == 'other' and marks(d)['walk'] is None
+    (d / 'script.txt').unlink()
     (d / 'heap.log').write_text(''); assert not pairs(d)['ok']
     # passes: app 5 s lines every 5 s from 20 s; heap.log frame lines whose first window ends at 25 s (offset 20)
     app = ''.join(f'[{20 + 5 * k:12.6f}] Service <Info> nx2_gsv.h:2426:PresentClientBuffer: nx2:vi2 5 s: 90 frames, {15 + (k * 7919 % 97) / 20:.2f} fps, mean 55 ms\n'

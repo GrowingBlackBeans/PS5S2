@@ -16,13 +16,14 @@ Standard-library Python. Works on packed runs (`runs/<author>/<date>-<id>/`) and
 | `probes.py pairs\|listwait\|shape\|passes RUN` | (4 Dec 2026, from batch I1) The alpha's log-only probes: CPU pair round trips, the front by state, frame shape and game speed, GPU time per pass. `--test` checks each reader on lines built from the source's format strings. |
 | `tests/` | Parser and timeline tests on synthetic data; run after changing either. |
 
-**Hitches (changed 4 Dec 2026, `tests/test_hitch_rule.py`).**
-- `Run.hitches()` counts a frame of at least 100 ms **and** at least 2.5× its window's mean frame (`relative=False` gives
-  the old 100 ms-only rule).
-- Windows with a frame of 500 ms or more and 40 or more frames stay labelled "load", but they are now reported as
-  "stall or short load" instead of dropped.
-- "GPU thread behind" needs the wait at 20 ms or more **and** 1.5× the run's usual. Under full wait every window waits
-  ~40 ms, so the old test named no cause.
+**Hitches (changed 4 Dec 2026, revised after review; `tests/test_hitch_rule.py`).**
+- `Run.hitches()` counts a frame of at least 100 ms **and** at least 2× its window's mean frame without that worst
+  frame. `relative=False` is the old rule exactly.
+- Windows labelled "load" with a frame of 500 ms or more and 20 or more frames are reported as "stall or short load".
+- "GPU thread behind" needs a wait of 100 ms or more, or 20 ms and 1.5× the usual wait (the median of the play windows
+  within 60 s). Under full wait every window waits ~40 ms, so a fixed 20 ms named no cause.
+- **What moves:** `summary()["hitches"]` and runreport's hitch section change for every run. No published batch read
+  uses `hitches()`: their numbers come from the scorer and batch_kit.
 
 Regimes (all tools; details in LOGS.md):
 - **light:** no present wait and the back idle; the game's CPU sets the pace.
