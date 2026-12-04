@@ -429,19 +429,37 @@ class Run:
     def play(self, regime=None):
         return [w for w in self.windows if w.kind == "play" and (regime is None or w.regime == regime)]
 
-    def hitches(self, threshold_ms=100.0):
-        """Play windows with a frame over the threshold, each with its likely cause (what else happened in it)."""
+    def hitches(self, threshold_ms=100.0, relative=True):
+        """Windows holding a long frame, each with a likely cause (what else happened in it).
+
+        4 Dec 2026 (the cycle-1 evaluation):
+        - relative=True (default): a hitch is a frame of at least threshold_ms AND at least 2.5x the window's mean frame,
+          so a 71 ms-a-frame stretch whose frames reach 100 ms isn't called hitchy. relative=False is the old rule.
+        - Windows with a frame of 500 ms or more and 40 frames or more are labelled "load" (a 5 s line can't tell a
+          stall from a short load such as a door). They used to be dropped here; now they are reported, with the cause
+          "stall or short load (frame >= 500 ms)". Place them with the route's windows to tell which.
+        - "GPU thread behind" needs the present wait at 20 ms or more AND at least 1.5x the run's median wait in play:
+          under full wait every window waits 40 ms or more, so the old test named no cause.
+        """
+        play_fence = sorted(w.fence_ms for w in self.windows if w.kind == "play")
+        usual = play_fence[len(play_fence) // 2] if play_fence else 0.0
         out = []
         for w in self.windows:
-            if w.kind != "play" or w.worst_ms < threshold_ms:
+            stall_or_load = w.kind == "load" and w.frames >= 40 and w.worst_ms >= 500
+            if w.kind != "play" and not stall_or_load:
+                continue
+            limit = max(threshold_ms, 2.5 * w.mean_ms) if relative else threshold_ms
+            if w.worst_ms < limit:
                 continue
             if w.pipeline_ms >= 50:
                 cause = f"shaders built in play ({w.pipelines}, {w.pipeline_ms:.0f} ms)"
-            elif w.fence_ms >= 20:
-                cause = "GPU thread behind (fence wait >= 20 ms/frame)"
+            elif stall_or_load:
+                cause = "stall or short load (frame >= 500 ms)"
+            elif w.fence_ms >= 20 and w.fence_ms >= 1.5 * usual:
+                cause = "GPU thread behind (fence >= 20 ms/frame and 1.5x the run's usual)"
             else:
                 cause = "unattributed"
-            out.append({"t": w.t, "worst_ms": w.worst_ms, "fps": w.fps, "cause": cause})
+            out.append({"t": w.t, "worst_ms": w.worst_ms, "fps": w.fps, "cause": cause, "kind": w.kind})
         return out
 
     def summary(self):

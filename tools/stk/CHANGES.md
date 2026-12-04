@@ -331,3 +331,12 @@ one every 5 s). It is not a count.
   counts driver out-of-memory callbacks). Huge images skip this path.
 - Over the 1,521 rows rescored (every packed run on `main` and our two batches), only crashed starts change; no
   survival, eligibility or floor moves. 8 new tests, 154 in all; the 8 fail on the old code.
+
+## 4 Dec 2026: crash summaries
+`runfolder.crash_files` also takes `crash-summary*.txt`, the crash report as packed into GHB by waveydude's packer.
+The scorer missed 5 crashed GHB runs (w13-w18) and scored them unknown. Test: `tests/test_crash_summary.py`.
+
+## 4 Dec 2026: runner_record.py
+The runner's own record of a start (`result.json` / `runner-result.json`): ending, kind (completed, crashed, froze,
+route miss, void), thread, route miss line. Where it exists it outranks the scorer's survival. Adopted from the cycle-1
+evaluation (written by Fable B). `python3 -I runner_record.py --test`: 7 cases.

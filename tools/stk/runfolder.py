@@ -83,8 +83,9 @@ class RunFolder:
         found: list[Path] = []
         for base in (self.path, self.path / "logs"):
             if base.is_dir():
+                # 4 Dec 2026: also crash-summary*.txt, the same report as packed into GHB by waveydude's packer
                 found += [p for p in base.glob("crash-*.txt")
-                          if re.fullmatch(r"crash-\d{8}-\d{6}\.txt", p.name)]
+                          if re.fullmatch(r"crash-(\d{8}-\d{6}|summary[\w.-]*)\.txt", p.name)]
         if not found:
             return [], 0
         ver, last = self.boot_version(), self.last_app_time()
