@@ -55,8 +55,15 @@ No other number moved in any arm. Proof: each arm's own line is in each of its 4
 - ASTC decode 0.3% (0.8%).
 
 The two large depth targets (4096² D32, 12288² D16) record passes (64 and 288 a report) but 0.0 ms. The busy share
-agrees with `EDEN_GPU_TIME`'s 55-58%. The 38-41 ms a frame earlier read from `EDEN_GPU_TIME` was at lower fps and can
-overcount. This probe times each pass.
+agrees with `EDEN_GPU_TIME`'s 55-58%.
+
+**Corrected 4 Dec evening:** this paragraph first said the earlier "38-41 ms a frame on the field walk" came from
+`EDEN_GPU_TIME` overcounting at lower fps. That was wrong. 38-41 ms is the **after-the-black** figure, carried under
+the field walk's name.
+- A read of 466 alpha field-route runs with eglog (its `EDEN_GPU_TIME` placement fixed the same day) gives the walk
+  30.1 ms a frame, the same as this probe's 30.1-30.8.
+- After the black the two timers do differ: `EDEN_GPU_TIME` 41.7-42.7 ms against this probe's 35.3-35.5, in the same
+  four runs. Which is right there is open; `EDEN_GPU_TIME` also counts upload submissions.
 
 **s: frame shape, game speed, loads:**
 - Game speed: 0.73-0.86 on the walk, about 0.70 after the black.
