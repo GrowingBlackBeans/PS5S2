@@ -65,7 +65,26 @@ def main():
             ("field stretch has GPU time", len(field_in) >= 4),
             ("field stretch reads ~30 ms a frame", all(abs(x - 30.0) < 1.0 for x in field_in)),
             ("later stretch reads ~42 ms a frame", all(abs(x - 42.0) < 1.0 for x in late_in)),
+            # review of #65: the fit must land on the true offset (the GPU clock starts 14.3 s into eden's clock), not
+            # one window early, and a window at a stretch's edge must get its own GPU time, not the next window's
+            ("offset within 1 s of the truth (14.3)", r.gpu_offset is not None and abs(r.gpu_offset - 14.3) < 1.0),
+            ("the walk's last window reads ~30, not the load's", abs(field[-1] - 30.0) < 6.0),
         ]
+        # review of #65: a truncated last GPU line, or one with text in front of it, must not crash load() or shift
+        # the other lines
+        with open(os.path.join(folder, "heap.log"), "a") as f:
+            f.write("xx EDEN_GPU_TIME wall_ms=5000.0 busy_ms=1.0 submissions=1 max_ms=1.00 cumulative_ns=1\n")
+            f.write("EDEN_GPU_TIME wall_ms=5000.0 busy_ms=12")
+        r2 = eglog.load(folder)
+        checks.append(("a truncated or prefixed GPU line is skipped", len(r2.gpu) == len(r.gpu) and r2.gpu_offset == r.gpu_offset))
+        # review of #65: stderr-only lines with nothing to fit stay end-aligned (shift 0), not at -7.5 s
+        sfold = os.path.join(d, "runs", "Tester", "2026-12-04-GA2"); os.makedirs(sfold)
+        with gzip.open(os.path.join(sfold, "eden_log.txt.gz"), "wt") as f:
+            f.writelines(vi(12.0 + 5 * k, 100) for k in range(1, 9))
+        with open(os.path.join(sfold, "stderr.log"), "w") as f:
+            f.writelines("EDEN_GPU_TIME wall_ms=5000.0 busy_ms=2000.0 submissions=10 max_ms=1.00\n" for _ in range(8))
+        r3 = eglog.load(sfold)
+        checks.append(("stderr with nothing to fit stays end-aligned", "no fit" in (r3.gpu_align or "") and abs(r3.gpu_offset - (r3.windows[-1].t - 40.0)) < 0.01))
         bad = [n for n, ok in checks if not ok]
         for n, ok in checks: print(("ok  " if ok else "FAIL"), n)
         if bad:
