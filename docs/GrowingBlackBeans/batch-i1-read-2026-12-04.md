@@ -12,7 +12,7 @@ amendments 1 (arm s also times GPU passes) and 2 (the rerun) beside it. Runs: `r
 - **The rerun counts:** 18 of 18 ran, all met the gate, warm, none fast, no crash, no hang, 6 of 6 controls eligible.
   The first sitting (3 Dec) ran just after a console restart and 17 of 18 missed the gate, so none of it is packed
   (amendment 2). This one ran on a console up more than 2 hours.
-- **Costs:** p showed no cost. l and s each moved field-walk fps, by about 0.6 and 0.8. Their readings carry that, and
+- **Costs:** p showed no cost. l and s each moved field-walk fps, by about 0.6 and 0.7 (median differences). Their readings carry that, and
   neither goes on where fps is compared.
 - **Which work fills the GPU's time on the field walk:** 30.6 ms a frame. 72% of it is render targets under 64 MiB
   (about 22 ms), 18% the game's compute, and uploads plus ASTC decode about 1.3%.
@@ -44,17 +44,19 @@ No other number moved in any arm. Proof: each arm's own line is in each of its 4
 
 - "Stopped for the back" is the front draining the back's ring (`GpuSplit::DrainAt`, `WaitFor` in the T186 source):
   about 7,700 waits a second, or roughly 415 a frame.
-- Blocked on the GPU, about 11.5 ms a frame, matches the 12.5 ms found on T186 on 15 Nov.
+- Blocked on the GPU, about 11.5 ms a frame, close to the 12.5 ms found on T186 on 15 Nov.
 
-**s: GPU time by kind** (`EDEN_GPU_PASS_BUCKET`). Field walk, with after the black in brackets:
-- total 30.1-30.8 ms a frame (35.3-35.5); busy 56-59% of wall time;
+**s: GPU time by kind** (`EDEN_GPU_PASS_BUCKET`). Field walk, with after the black in brackets. Both are the scorer's own
+windows: the field walk from 8 s after the route's line 46 to line 92, and after the black from 70 s after the load's
+low point to the end.
+- total 30.1-30.8 ms a frame (42.3-42.8); busy 56-59% of wall time;
 - render targets under 64 MiB 72-73% (79%);
 - the game's compute 18% (14%);
 - copies and blits 4.5% (3%);
 - buffer uploads about 1% (0.7%);
 - ASTC decode 0.3% (0.8%).
 
-The two large depth targets (4096² D32, 12288² D16) record passes (64 and 288 a report) but 0.0 ms. The busy share
+The two large depth targets (4096² D32 of 64 MiB, 12288² D16 of 288 MiB) record 0.0 ms. The busy share
 agrees with `EDEN_GPU_TIME`'s 55-58%.
 
 **Corrected 4 Dec evening:** this paragraph first said the earlier "38-41 ms a frame on the field walk" came from
@@ -62,8 +64,10 @@ agrees with `EDEN_GPU_TIME`'s 55-58%.
 the field walk's name.
 - A read of 466 alpha field-route runs with eglog (its `EDEN_GPU_TIME` placement fixed the same day) gives the walk
   30.1 ms a frame, the same as this probe's 30.1-30.8.
-- After the black the two timers do differ: `EDEN_GPU_TIME` 41.7-42.7 ms against this probe's 35.3-35.5, in the same
-  four runs. Which is right there is open; `EDEN_GPU_TIME` also counts upload submissions.
+- After the black the two timers agree: 42.3-42.8 ms a frame by this probe on the scorer's window, the same as
+  `EDEN_GPU_TIME`. *(Corrected again after review: an earlier version gave 35.3-35.5 here and called the timers
+  different. That figure came from the probe reader's own window, which starts at the gate and so includes the load.
+  It wasn't the GPU's time after the black.)*
 
 **s: frame shape, game speed, loads:**
 - Game speed: 0.73-0.86 on the walk, about 0.70 after the black.
