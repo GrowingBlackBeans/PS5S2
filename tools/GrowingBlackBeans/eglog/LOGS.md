@@ -103,7 +103,16 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
 **`EDEN_GPU_TIME wall_ms busy_ms submissions max_ms ...`** (in stderr; eglog aligns at the session end, or one window earlier when GPU busy against fps fits better)
 - Switch: `EDEN_GPU_TIME=1`.
 - What: host GPU busy time per ~5 s, covering upload and graphics submissions.
-- Pitfalls: the lines have **no timestamps**. Tools align them to the eden 5 s windows by the end of the session. Treat a single window as approximate and a regime average as reliable.
+- Pitfalls: the lines have **no timestamps**. Treat a single window as approximate and a regime average as reliable.
+- **Alignment (fixed 4 Dec 2026).** eglog used to count the lines back from the session's end, one per window. The
+  GPU lines keep a ~5 s clock through loads that log one long frame line, so on cold starts every line before the
+  load landed on the wrong window: cold field walks read 1-12 ms a frame against about 30.
+  - Now, when the lines are in heap.log (the alpha), each is placed in time: by its running wall clock, its place
+    among heap.log's `EDEN_VULKAN_FRAME` blocks, and an fps fit of those blocks to eden's 5 s lines.
+  - In stderr only, the GPU clock's end is anchored at the last window.
+  - Each window gets the GPU busy time that overlaps it.
+  - `Run.gpu_align` says which way a run was placed, and how well.
+  - Test: `tests/test_gpu_align.py`.
 
 ## Game threads (guest)
 
