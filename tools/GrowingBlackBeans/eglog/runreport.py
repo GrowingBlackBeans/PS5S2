@@ -60,8 +60,8 @@ def report(path):
                  f"{f(g['gpu_busy_pct'], 0)}{'%' if g['gpu_busy_pct'] is not None else ''} |")
     L += ["", "Per-frame ms unless noted. Light = fence wait < 1 ms with the back idle 20% or more (the game's CPU sets "
           "the pace); queued = no fence wait but the back over 80% busy (the GPU side throttles through the command "
-          "queue); heavy = fence wait ≥ 5 ms. Back busy from the split's idle figure; host GPU from stderr, aligned "
-          f"{'one window before the end' if s.get('gpu_align') == -1 else 'at the end'} of the session.", ""]
+          "queue); heavy = fence wait ≥ 5 ms. Back busy from the split's idle figure; host GPU placed in time: "
+          f"{s.get('gpu_align') or 'no GPU time lines'}.", ""]
     hv = run.play("heavy")
     if hv and any(w.drains for w in hv):
         tot = {}

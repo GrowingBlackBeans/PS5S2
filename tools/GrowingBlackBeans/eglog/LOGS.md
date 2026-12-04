@@ -108,10 +108,15 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
   GPU lines keep a ~5 s clock through loads that log one long frame line, so on cold starts every line before the
   load landed on the wrong window: cold field walks read 1-12 ms a frame against about 30.
   - Now, when the lines are in heap.log (the alpha), each is placed in time: by its running wall clock, its place
-    among heap.log's `EDEN_VULKAN_FRAME` blocks, and an fps fit of those blocks to eden's 5 s lines.
-  - In stderr only, the GPU clock's end is anchored at the last window.
+    among heap.log's `EDEN_VULKAN_FRAME` blocks (read in one pass with full patterns, so a truncated or prefixed line
+    is skipped), and a fit of those blocks to eden's 5 s lines. The fit compares each block's fps with the
+    overlap-weighted fps of the windows it covers; of equally good shifts it keeps those that match the most blocks,
+    then takes the middle.
+  - In stderr only, the GPU clock's end is anchored at the last window, then shifted up to ±7.5 s by the busy/fps
+    correlation. With nothing to fit it stays at the end.
   - Each window gets the GPU busy time that overlaps it.
-  - `Run.gpu_align` says which way a run was placed, and how well.
+  - `Run.gpu_align` (and `summary()["gpu_align"]`) says which way a run was placed and how well, with a warning when
+    few blocks matched or the line order is inconsistent. `gpu_offset_s` is the shift in seconds.
   - Test: `tests/test_gpu_align.py`.
 
 ## Game threads (guest)
