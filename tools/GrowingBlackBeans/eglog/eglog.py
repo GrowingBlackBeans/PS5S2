@@ -32,8 +32,7 @@ Definitions (keep them in one place; see LOGS.md for every line family):
     back busy     1000 - "back idle" from the split's per-second line, per frame (no profiler needed)
     split         "GPU split per second" lines come every 10 s with per-second averages; a window takes the line whose
                   10 s interval holds the window's midpoint.
-    GPU time      EDEN_GPU_TIME lines on stderr have no timestamps; aligned at the session end, or one window earlier
-                  when that correlates better (GPU busy against fps): right in about 60% of runs at end-1.
+    GPU time      EDEN_GPU_TIME lines have no timestamps; placed in time (4 Dec: heap.log fit, else end-anchored; LOGS.md)
 Standard library only.
 """
 from __future__ import annotations
@@ -42,6 +41,7 @@ import csv
 import gzip
 import json
 import os
+import bisect
 import re
 import statistics as st
 import sys
@@ -54,6 +54,8 @@ SPLIT = re.compile(r"GPU split per second: back idle ([\d.]+) ms, (\d+) ring wor
 SITE = re.compile(r"([a-z][a-z \-]+?) ([\d.]+) ms \((\d+)/s, longest ([\d.]+) ms\)")
 PIPE = re.compile(r"(Graphics|Compute) pipeline built on the GPU thread in ([\d.]+) ms: ([^\n]*)")
 GPUTIME = re.compile(r"EDEN_GPU_TIME wall_ms=([\d.]+) busy_ms=([\d.]+) submissions=(\d+) max_ms=([\d.]+)")
+HEAP_FRAME = re.compile(r"EDEN_VULKAN_FRAME frames=(\d+) seconds=([\d.]+) ")
+HEAP_GPU = re.compile(r"EDEN_GPU_TIME wall_ms=([\d.]+) busy_ms=([\d.]+) submissions=(\d+) max_ms=([\d.]+)(?: |$)")
 SVCPROF = re.compile(r"EDEN_GBB_SVCPROF t(\d+) (\d+) ms, (\d+) frames \(([\d.]+) ms/frame\): in svc (\d+) ms "
                      r"\(([\d.]+)/frame\), outside (\d+) ms \(([\d.]+)/frame\)")
 GUARD = re.compile(r"EDEN_UP_AHEAD_GUARD copies: (\d+) pages copied before a write .*?most (\d+) of (\d+)\), "
@@ -260,9 +262,22 @@ class Run:
                 self.gpu_source = "stderr"
         if not self.gpu and self.heap_path:
             with _open(self.heap_path) as fh:
-                self.gpu = [(float(m[1]), float(m[2]), int(m[3]), float(m[4])) for m in GPUTIME.finditer(fh.read())]
+                heap = fh.read()
+            # One pass, one full pattern per line kind (review of #65): heap.log is one stdout, so line order is time
+            # order. A truncated or prefixed line matches neither and is skipped, so the GPU lines and their place
+            # among the frame blocks can't drift apart.
+            seq, gpu = [], []
+            for line in heap.split("\n"):
+                m = HEAP_FRAME.match(line)
+                if m:
+                    seq.append(("F", int(m[1]), float(m[2]))); continue
+                m = HEAP_GPU.match(line)
+                if m:
+                    gpu.append((float(m[1]), float(m[2]), int(m[3]), float(m[4]))); seq.append(("G", len(gpu) - 1))
+            self.gpu = gpu
             if self.gpu:
                 self.gpu_source = "heap.log"
+                self.heap_seq = seq
         if not self.stderr_path:
             err = ""
         if err:
@@ -333,29 +348,124 @@ class Run:
         fa = self.env.get("EDEN_NX2_FRAMES_AHEAD")
         self.era = "full-wait" if (fa is not None and fa != "1") or (stand and st.median(stand) > 15) else (
             "ahead-1" if fa == "1" else "unknown")
-        # GPU time: end-aligned, or one window earlier when that fits better
+        # GPU time (4 Dec 2026): placed in time, not counted from the end. The GPU lines run on their own ~5 s clock
+        # and keep coming through loads with no presents, so counting them back from the session's end shifted every
+        # line before a long load (cold starts read 1-12 ms a frame on the field walk instead of ~30). Now:
+        # - heap.log (the alpha): each GPU line's time is its running wall clock; its place among the frame blocks
+        #   (heap.log's line order) fixes that clock against the blocks' own running clock; the blocks are fitted
+        #   to eden's 5 s lines by fps (the shift with the smallest mean fps difference).
+        # - stderr only: the GPU clock is anchored at the last window, then shifted up to +-7.5 s to the most
+        #   negative busy/fps correlation (the old rule's idea, on time instead of counts).
+        # Each window gets the GPU busy time that overlaps it.
         self.gpu_offset = None
+        self.gpu_align = None
         if self.gpu and self.windows:
-            def corr(off):
-                pairs = [(self.gpu[k][1] / self.gpu[k][0], self.windows[k + off].fps) for k in range(len(self.gpu))
-                         if 0 <= k + off < len(self.windows) and self.windows[k + off].kind == "play"]
-                if len(pairs) < 6:
-                    return 0.0
-                xs, ys = [p[0] for p in pairs], [p[1] for p in pairs]
-                mx, my = st.mean(xs), st.mean(ys)
-                sx = sum((x - mx) ** 2 for x in xs) ** .5
-                sy = sum((y - my) ** 2 for y in ys) ** .5
-                return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy) if sx and sy else 0.0
-            end = len(self.windows) - len(self.gpu)
-            off = min((end, end - 1), key=corr)          # GPU busy goes down as fps goes up: most negative wins
-            self.gpu_offset = off - end
-            for k, g in enumerate(self.gpu):
-                j = k + off
-                if 0 <= j < len(self.windows) and self.windows[j].frames:
-                    w = self.windows[j]
-                    w.gpu_busy_pct = round(g[1] / g[0] * 100, 1)
-                    w.gpu_ms_per_frame = round(g[1] / w.frames, 2)
-                    w.gpu_submissions_per_frame = round(g[2] / w.frames, 1)
+            spans = self._gpu_spans()
+            if spans:
+                for w in self.windows:
+                    a, b = w.t - 5.0, w.t
+                    busy = subs = cover = 0.0
+                    for s0, s1, g in spans:
+                        o = min(b, s1) - max(a, s0)
+                        if o > 0:
+                            f = o / (s1 - s0); busy += g[1] * f; subs += g[2] * f; cover += o
+                    if cover >= 4.0 and w.frames:
+                        w.gpu_busy_pct = round(busy / (cover * 1000.0) * 100, 1)
+                        w.gpu_ms_per_frame = round(busy * 5.0 / cover / w.frames, 2)
+                        w.gpu_submissions_per_frame = round(subs * 5.0 / cover / w.frames, 1)
+
+    def _gpu_spans(self):
+        """[(start s, end s, gpu line)] on the eden clock, or [] if the lines can't be placed (review of #65 applied)."""
+        cum, ends = 0.0, []
+        for g in self.gpu:
+            cum += g[0] / 1000.0; ends.append(cum)
+        warn = []
+        seq = getattr(self, "heap_seq", None)
+        if self.gpu_source == "heap.log" and seq and sum(1 for s in seq if s[0] == "F") >= 6:
+            # The blocks' clock, and the GPU clock's offset c against it from the line order: a GPU line written between
+            # two blocks ended after the first block's end and before the next block's end.
+            fcum, blocks, prev_end, waiting = 0.0, [], None, []
+            lo, hi = -1e18, 1e18
+            for s in seq:
+                if s[0] == "F":
+                    start = fcum; fcum += s[2]
+                    blocks.append((start, fcum, s[1] / s[2] if s[2] else 0.0))
+                    for k in waiting: hi = min(hi, fcum - ends[k])
+                    waiting, prev_end = [], fcum
+                else:
+                    if prev_end is not None: lo = max(lo, prev_end - ends[s[1]])
+                    waiting.append(s[1])
+            if lo > -1e17 and hi < 1e17:
+                if lo > hi: warn.append("line order inconsistent")
+                c = (lo + hi) / 2 if lo <= hi else lo
+            else:
+                c = lo if lo > -1e17 else (hi if hi < 1e17 else 0.0)
+            # The blocks against eden's 5 s lines. Each block's fps is compared with the overlap-weighted fps of the
+            # windows it covers at shift d, so the cost has one sharp minimum instead of a flat 5 s band; of any tie,
+            # the middle is taken (the earliest tie put each window one window early).
+            wt = [w.t for w in self.windows]; wf_ = [w.fps for w in self.windows]
+            def cost(d):
+                diffs, used = [], 0
+                for a, b, fps in blocks:
+                    a += d; b += d; num = den = 0.0
+                    i = bisect.bisect_right(wt, a)
+                    while i < len(wt) and wt[i] - 5.0 < b:
+                        o = min(b, wt[i]) - max(a, wt[i] - 5.0)
+                        if o > 0: num += wf_[i] * o; den += o
+                        i += 1
+                    if den >= 0.8 * (b - a):
+                        diffs.append(abs(num / den - fps)); used += 1
+                return (st.mean(diffs) if len(diffs) >= 6 else 1e9), used
+            lo_d = self.windows[0].t - blocks[-1][1] - 30; hi_d = self.windows[-1].t - blocks[0][1] + 30
+            grid = [lo_d + 0.5 * i for i in range(int((hi_d - lo_d) / 0.5) + 1)]
+            scored = [(cost(d), d) for d in grid]
+            best_cost = min(x[0][0] for x in scored) if scored else 1e9
+            if best_cost > 5.0:
+                # review of #65: say the fit was rejected, so the report doesn't read "no GPU time lines"
+                self.gpu_align = ("heap fit rejected (no shift matched 6 blocks)" if best_cost >= 1e9 else
+                                  f"heap fit rejected (mean fps diff {best_cost:.2f} > 5); GPU time not placed")
+                return []
+            # of the shifts as good as the best, keep those that match the most blocks (a wrong shift parks blocks in
+            # gaps with no windows, where they can't disagree), then take the middle of what's left
+            near = [(cv, d) for (cv, d) in scored if cv[0] <= best_cost + 1e-6]
+            most = max(cv[1] for cv, d in near)
+            ties = [d for cv, d in near if cv[1] == most]
+            best = ties[len(ties) // 2]
+            used = cost(best)[1]
+            if used < 0.5 * len(blocks): warn.append(f"only {used} of {len(blocks)} blocks matched")
+            self.gpu_offset = round(best + c, 1)
+            self.gpu_align = f"heap fit (mean fps diff {best_cost:.2f}, {used} blocks)" + (f"; warning: {', '.join(warn)}" if warn else "")
+            off = best + c
+            return [(e - g[0] / 1000.0 + off, e + off, g) for e, g in zip(ends, self.gpu)]
+        # stderr: anchor the GPU clock's end at the last window, then shift up to +-7.5 s to the most negative busy/fps
+        # correlation. If no shift is better than another (too few pairs, flat fps or busy), stay at the end: shift 0.
+        base = self.windows[-1].t - ends[-1]
+        def corr(s):
+            pairs = []
+            for e, g in zip(ends, self.gpu):
+                t = e + base + s
+                w = next((x for x in self.windows if x.t - 5.0 <= t <= x.t and x.kind == "play"), None)
+                if w: pairs.append((g[1] / g[0], w.fps))
+            if len(pairs) < 6: return 0.0
+            xs, ys = [p[0] for p in pairs], [p[1] for p in pairs]
+            mx, my = st.mean(xs), st.mean(ys)
+            sx = sum((x - mx) ** 2 for x in xs) ** .5; sy = sum((y - my) ** 2 for y in ys) ** .5
+            return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy) if sx and sy else 0.0
+        shifts = [-7.5 + 0.5 * i for i in range(31)]
+        cs = {s: corr(s) for s in shifts}
+        low = min(cs.values())
+        if max(cs.values()) - low < 1e-9:
+            s, how = 0.0, "no fit, end-aligned"
+        elif low >= 0:
+            # review of #65: no shift gives a negative correlation (an edge shift with too few pairs reads 0.0, which
+            # would otherwise win against positive ones): stay at the end
+            s, how = 0.0, "no negative correlation, end-aligned"
+        else:
+            s = min((x for x in shifts if cs[x] <= low + 1e-9), key=abs); how = f"corr {low:.2f}"
+        # review of #65: name where the lines came from; a heap.log run with too few frame blocks to fit lands here too
+        src = "stderr" if self.gpu_source != "heap.log" else "heap.log (under 6 frame blocks, no fit)"
+        self.gpu_offset, self.gpu_align = round(base + s, 1), f"{src}, end-anchored ({how})"
+        return [(e - g[0] / 1000.0 + base + s, e + base + s, g) for e, g in zip(ends, self.gpu)]
 
     # ---- views ---------------------------------------------------------------------------------------------
     def play(self, regime=None):
@@ -384,7 +494,7 @@ class Run:
         out = {"run": self.name, "build": self.build, "firmware": self.firmware, "era": self.era,
                "menu": self.menu, "marks": [round(t, 1) for t, _ in self.marks],
                "flights": self.flights,
-               "door_s": self.door_t, "gpu_align": self.gpu_offset,
+               "door_s": self.door_t, "gpu_align": self.gpu_align, "gpu_offset_s": self.gpu_offset,
                "author": self.meta.get("author"), "route": (self.meta.get("route") or {}).get("script"),
                "play_windows": len(play), "play_fps": agg(play, "fps"),
                "worst_ms": max((w.worst_ms for w in play), default=None),
