@@ -1,0 +1,33 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1991-held128-ALL1-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "ALL (control + the eight speed switches together: the FC, EE, JP, RB, QC, RN, DP and WP lines) (start ALL1)",
+ "arm_lines": [
+  "EDEN_JIT_LIGHT_DMB=1",
+  "EDEN_JIT_PLAIN_ORDERED=1",
+  "EDEN_UP_DEFER_PROTECT=1",
+  "EDEN_UP_EXACT_EMPTY_SUBMITS=1",
+  "EDEN_UP_JIT_REGALLOC_BITS=1",
+  "EDEN_UP_L1515_QUERY_CHEAP=1",
+  "EDEN_UP_L1516_FENCE_CHEAP=1",
+  "EDEN_UP_L1520_WORDS_POOL=1",
+  "EDEN_UP_L1520_WORDS_POOL_MIB=16",
+  "EDEN_UP_REPORT_NO_ALLOC=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 422 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (422 s). Handheld, T197M. Walk speed 19.16 new pictures a second, against a control band of 19.17 to 19.82., just under the lowest control",
+ "written": "2026-11-19"
+}

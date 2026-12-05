@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1979-held128-WP2-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "WP (control + EDEN_UP_L1520_WORDS_POOL=1 + EDEN_UP_L1520_WORDS_POOL_MIB=16 (command list copies reused, 16 MiB pool)) (start WP2)",
+ "arm_lines": [
+  "EDEN_UP_L1520_WORDS_POOL=1",
+  "EDEN_UP_L1520_WORDS_POOL_MIB=16"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 408 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (408 s). Handheld, T197M. Walk speed 19.84 new pictures a second, against a control band of 19.17 to 19.82., a little over the top control",
+ "written": "2026-11-19"
+}

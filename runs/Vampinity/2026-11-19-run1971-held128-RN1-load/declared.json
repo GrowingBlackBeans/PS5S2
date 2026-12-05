@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1971-held128-RN1-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "RN (control + EDEN_UP_REPORT_NO_ALLOC=1; reports without an allocation) (start RN1)",
+ "arm_lines": [
+  "EDEN_UP_REPORT_NO_ALLOC=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 257 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 257 s into the run, about 50 s after the load mark: the automatic index reads it as the game-side crash, with two 10 s memory waits on two CPU cores running out just before it. Handheld, T197M. Its walk speed was 19.26 new pictures a second, inside the control band 19.17 to 19.82. RN2 did not crash.",
+ "written": "2026-11-19"
+}

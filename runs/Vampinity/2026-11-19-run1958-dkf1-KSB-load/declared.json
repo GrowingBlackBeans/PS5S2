@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1958-dkf1-KSB-load",
+ "batch": "pair-cycles",
+ "kit": "pair-cycles",
+ "arm": "both halves together (park wait + keep-pass), first or second start of the cycle (cycle 1, start B)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard field route: the save loads in the field, the script walks to the gate, the big load starts, then a screenshot look and a stick push in the area past the field, ending about 300 s after the load mark",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 528 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (528 s). Docked, T196. The second start of the cycle; no crash and no near-freeze.",
+ "written": "2026-11-19"
+}

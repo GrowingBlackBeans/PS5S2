@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1995-held128-CB11-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "C (control: play settings v4.0 plus the held128 control lines, nothing added) (start CB11)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 410 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (410 s). Handheld, T197M, a control of the band 19.17 to 19.82 walk speed.",
+ "written": "2026-11-19"
+}
