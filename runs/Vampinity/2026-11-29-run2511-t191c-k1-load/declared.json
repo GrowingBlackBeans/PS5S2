@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2511-t191c-k1-load",
+ "batch": "t191c",
+ "kit": "t191c",
+ "arm": "store probe: T191 on a test copy of the caches (v4.0b)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (671)",
+ "ending": "time_limit, 303 s",
+ "script": "route-lk-crawl.txt",
+ "available_vram_gib": "6.00",
+ "notes": "T191 kept the store it found ('store prep_5093ab9e reused (671 pipelines)', no 'translate differently' line); the gate reads DAMAGE only because 671 is under its 78,707 floor. The copied store was already small before this start. Ran to the 300 s limit.",
+ "written": "2026-11-29"
+}

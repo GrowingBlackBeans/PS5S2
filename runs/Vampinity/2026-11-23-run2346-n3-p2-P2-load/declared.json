@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2346-n3-p2-P2-load",
+ "batch": "n3",
+ "kit": "n3",
+ "arm": "P2 (EDEN_UP_L1639_PARK_WAIT=1)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "indoor talk route (N3): field, big load, town, a door, inside, the walk up and the talk presses",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78757)",
+ "ending": "crash, 462 s",
+ "script": "route-n3-talk.txt",
+ "available_vram_gib": "6.00",
+ "notes": "crash 50.2 s after the door: VK_ERROR_OUT_OF_DEVICE_MEMORY on GPUBack with the script's picture read open (class B, very likely). Field 22.15 fps.",
+ "written": "2026-11-23"
+}

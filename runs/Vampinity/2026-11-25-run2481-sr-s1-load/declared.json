@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2481-sr-s1-load",
+ "batch": "sr",
+ "kit": "sr",
+ "arm": "S1 (EDEN_UP_SHADOW_REGISTERS=1), cold store",
+ "arm_lines": [
+  "EDEN_UP_SHADOW_REGISTERS=1"
+ ],
+ "counted": true,
+ "route": "crawl route with the door fix",
+ "intended_cache": "cold: the switch moves the store to its own folder, empty at boot",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_ca537760 new (0)",
+ "ending": "crash, 483 s",
+ "script": "route-sr-crawl.txt",
+ "available_vram_gib": "6.00",
+ "notes": "S moves the store to its own folder, so S1 booted with an empty store (0 pipelines). 0 rejected draws (cold and S cannot be split from one start); froze inside at the same point as K1 and crashed about 63 s later, the same crash form. Field 17.2 fps (cold).",
+ "written": "2026-11-25"
+}

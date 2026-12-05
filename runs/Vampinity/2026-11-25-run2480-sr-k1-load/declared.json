@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2480-sr-k1-load",
+ "batch": "sr",
+ "kit": "sr",
+ "arm": "K1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "crawl route with the door fix",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ending": "crash, 491 s",
+ "script": "route-sr-crawl.txt",
+ "available_vram_gib": "6.00",
+ "notes": "got indoors (door fix), froze about 28 s after the indoors check and crashed about 30 s later: SIGSEGV in generated code on a guest CPU thread. 776 rejected draws, all the 0x26b0 program; shadow pair 2.00 a frame.",
+ "written": "2026-11-25"
+}

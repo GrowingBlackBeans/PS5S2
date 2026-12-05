@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2391-t203s-reuse-RC1-load",
+ "batch": "t203s",
+ "kit": "t203s",
+ "arm": "RC1 (reuse check, T206)",
+ "arm_lines": [
+  "EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T206"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_end, 519 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. T206 read the store back: prep_c7869791 reused, 78,757 pipelines known, 0 left to prepare.",
+ "written": "2026-11-23"
+}

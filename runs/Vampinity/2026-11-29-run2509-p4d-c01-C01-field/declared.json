@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2509-p4d-c01-C01-field",
+ "batch": "p4d",
+ "kit": "p4d",
+ "arm": "C01 (control 1 of 12)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the store was emptied in place at boot (0 known, 1,214 left) after the restore from the warm-up's copy, so the kit's gate does not count it",
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186W"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "script_end, 493 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end with no crash, but on a store emptied at boot (0 known, 1,214 left): the restored copy held the app's own records.",
+ "written": "2026-11-29"
+}

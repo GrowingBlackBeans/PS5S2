@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2435-a1s-03-n1-N1-load",
+ "batch": "a1s",
+ "kit": "a1s",
+ "arm": "N1 (EDEN_NX2_MME_NATIVE=1)",
+ "arm_lines": [
+  "EDEN_NX2_MME_NATIVE=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "script_end, 514 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean; field 19.02, after the load 13.77 fps.",
+ "written": "2026-11-24"
+}

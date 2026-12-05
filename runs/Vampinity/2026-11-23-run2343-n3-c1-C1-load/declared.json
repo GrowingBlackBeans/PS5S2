@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2343-n3-c1-C1-load",
+ "batch": "n3",
+ "kit": "n3",
+ "arm": "C1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route (N3): field, big load, town, a door, inside, the walk up and the talk presses",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 917 s",
+ "script": "route-n3-talk.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Indoors by the video; the picture crawled from about door +40 s and came back about door +100 s. Field 18.40 fps.",
+ "written": "2026-11-23"
+}

@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2500-p4p-w0-W0-field",
+ "batch": "p4p",
+ "kit": "p4p",
+ "arm": "W0 (warm-up, GBB's control env, T186)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "W0 is batch D's warm-up start: by the kit's design it is never a counted start",
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "crash, 404 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "store kept (78,758 known, 0 left). Crash after 404 s at the same point as run2498: the identical SIGSEGV on VkPipelineBuilder, lowest free block 2 MiB, builders still running.",
+ "written": "2026-11-28"
+}

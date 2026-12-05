@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2395-n2r-entry-P0-load",
+ "batch": "n2r",
+ "kit": "n2r",
+ "arm": "P0 (entry, plain, standard route)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "crash, 237 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "entry start: crash 237 s after the app started, inside the big load's black: SIGSEGV on CPUCore_5 in generated code (class G). Play up to the load was seen (field 18.8 fps).",
+ "written": "2026-11-24"
+}

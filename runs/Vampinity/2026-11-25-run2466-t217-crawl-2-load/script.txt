@@ -1,0 +1,186 @@
+# Crash repro route (13 Nov 2026): the owner's newest save, loaded in the field, walked by minimap steering
+# across the field to the gate, over the bridge and into the gate passage, where the load into the area past the
+# field starts (the load that crashed in both hand sessions of 13 Nov: hand-20261113-0622 at ~770 s of its video,
+# hand-20261113-0959 at ~1040 s). Then 300 s in the new area if the load is survived, then END.
+# Read: console/drafts-2026-11-13/crash-repro/README.md. v2 (13 Nov, after the first start run1390, which walked into
+# the moat left of the bridge): new approach + ZL camera reset before the push. v3 (after run1393): approach on
+# x 896. v4 (after run1394-1396: v3 reached the load once in three, run1395, which crashed there; the other two
+# stuck on a stone ruin at ~900,773): around the ruin on the owner's line, then the last steer aims at the gate
+# itself. v1/v2/v3 kept as route-field-to-past-field.v1.txt / .v2.txt / .v3.txt. v4 has not run on a console.
+#
+# Save: console/save-backups/test-field-to-past-field-20261113 (a plain copy of REDACT-own-after-play-20261113-1018),
+# always with the runner's save put back (--save) and EDEN_TEST_DISCARD_SAVE=1, so the owner's save is never written.
+# Its newest entry is the field autosave the 09:59 session wrote at ~973 s of its video ("Saving..." on the dirt
+# path, minimap ~936,841; slot_04, the dirt-path picture). No later save in that session (checked frame by frame
+# up to the black at ~1040 s). The load list is newest first and the cursor starts on the newest, so the proven
+# "A on the newest save, A on Load" picks it with no cursor moves.
+#
+# Clock: seconds count from EDEN_GUEST_START. Lines after a WAIT, MAYBE or STEER count from the moment that line
+# was met (test_harness.h with sprint/waitfor/front.diff; STEER: console/minimap-steer/steer.diff).
+# Stick: raw 0-255, 128 centre, y=0 is up on the stick = where the camera looks.
+#
+# LOOK grids (make-look.py):
+#   title    bottom line of the title menu, whichever item is lit           (proven, unchanged)
+#   load     the gold "Load" bar at the top of the load screen              (proven, unchanged)
+#   fieldmap NEW: the field minimap's left part (the two red roofs and the oval), 845 820 48 80 8x8,
+#            cut from hand-20261113-0622 at 612 s. Scores (min 80): 100 on every field frame of both sessions
+#            (0622: 606-768 s, from the first frame after the load up to inside the gate passage; 0959: 930-1036 s),
+#            0 on the black of the load (0622 770-800 s, 0959 1040-1050 s), 18-31 on village frames, -53 on the
+#            title, -4 on the load list. The player's marker never comes near this part of the map on this route.
+
+# --- Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# --- Load screen: A on the newest save (the field one), A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# --- Loading the field. No input. The hand session's in-game load of the same kind of save took ~25 s; 240 s for a
+# cold start (as d3). Met = the field minimap is on screen. A village minimap (wrong save) does not match: the
+# script then stops here (wait_timeout), which is the sign to pick another entry (README, "Tune").
+0 WAIT 240 LOOK 845 820 48 80 8x8:removed 80
+# --- The field. The place card shows for ~5 s after the load; in the hand session the player moved from ~10 s.
+# STEER from 8 s (also keeps its looks away from the load). The path: the owner's own line on the dirt path from the
+# save point north-north-west to the bridge in front of the gate. Points from steer-route.py (step 5, r=4) on
+# hand-20261113-0622 613-761 s and hand-20261113-0959 971-1032 s; the two agree within 2-3 per mille up to 907,777,
+# the 0622 line (straighter) is used from there, up to 903,772 (v2: the old last three points 900,766 898,761
+# 897,757 are replaced by the approach below).
+# Walk: ~65 per mille at ~1.2 a second = ~55 s at the owner's speed; small flying plant enemies come out of the
+# ground near 922,803 (both sessions fought there) and can knock the player about: timeout 150 s.
+# First start (run1390): all 14 points met in 73 s (a 24 s stand between points 4 and 5, where the minimap over the
+# bright dirt path was not read as a map).
+8 STEER 150 936,841 933,833 931,825 928,817 925,809 922,802 918,796 914,790 910,783 907,777 903,772 r=4
+# --- v2: the approach on the gate line. The bridge and the gate passage lie on a line a little west of north,
+# x = 897 + (y - 756) / 12 per mille (both owner walks: 896.8,754.8 / 896.5,750.2 / 896.1,743.9 and 896.5,755.4 /
+# 896.3,750.7 / 896.1,744.7). v1 ended 30 degrees west of it (900,766 -> 897,757 with r=4, met at ~898.4,762.9) with
+# the camera at 315-330 degrees: the straight push went north-west, off the road, into the moat left of the bridge.
+# v3 (after run1393, v2: 896,770 897,755 overshot west to 895.1, came in 6 deg east of north, pushed up x 897.1 on
+# the bridge's right stone rail and stuck on the gate post at 897.2,744.2): 896,771 896,763 896,755 r=2. It worked
+# once (run1395: x 896.1-896.6 north, the load came 9 s after the met). Twice (run1394, run1396) the straight leg
+# from ~904.8,774 west to 896,771 ran into a stone ruin whose north-east corner is at ~900.6,772.9 and he stood
+# against it for 40 s (steer_timeout point=0/3); run1395 scraped past it at y 772.7.
+# v4, step 1: around the ruin. 901,767 is on both owner walks (900.7-901.4,766.7-768.7) and the leg to it from
+# ~904.8,774 passes the ruin's corner ~3.5 per mille to the east. 896,768 is on the grass west of the road (v2 and
+# run1395 walked 895-896,769-771). 896,763 starts the leg north; with r=2 it is met at ~896.5,765, on x 896-897.
+0 STEER 40 901,767 896,768 896,763 r=2
+# v4, step 2: steer AT the gate passage (896,744, between the owner's 896.1-896.9 and run1395's 895.3) and stop
+# 8 per mille short of it, at y ~758, where the wedge still reads (it reads down to y 754-755). The heading at the
+# met then points at the passage: a sideways error e at the met turns the heading by only e/8 radians (v3's near
+# point 896,755 with r=2: e/2, which is what sent run1395's push 8-13 degrees west of north).
+0 STEER 30 896,744 r=8
+# --- The gate. ZL puts the camera behind the player, who faces the way the last steered stretch went: at the
+# passage. Then push straight on: up the bridge and through the gate passage. run1395: the black came 9 s after the
+# met; the owner sessions 7-8 s after 897,757. Straight push 12 s.
+0.2 ZL 150
+1.0 LSTICK 128 0 12000
+# Only if the minimap is still there after that (the GONE below drops every line not started yet): he is stuck at a
+# gate post or on a stone ledge beside the deck (run1393: right ledge, 897.2,744.2). Push up-right 25 degrees for
+# 3 s (off a left post or ledge, sliding along the wall into the passage), up-left 25 degrees for 3 s (off the right
+# ledge onto the deck, the way run1393 needed), then straight up 6 s. Stick relative to the camera, no ZL here (he
+# faces sideways after a nudge, so a ZL would turn the camera away from the gate).
+13.2 LSTICK 182 13 3000
+16.4 LSTICK 74 13 3000
+19.6 LSTICK 128 0 6000
+# Met = the field minimap is gone = the load into the area past the field has started (the screen goes black with
+# the small loading mark bottom right). Looks stop the moment it is met. Not met in 30 s = the push and the nudges
+# missed the gate: the script stops (wait_timeout), README "Tune".
+1.5 WAIT 30 GONE 845 820 48 80 8x8:removed 80
+# --- The load. No input and no frame looks for 120 s: the load is the thing under test (one long frame, ~2.1 GB
+# of graphics memory wanted). A crash here ends the test as a crash (the runner), the script never gets further.
+# At 120 s, a look only to label the run: met = the FIELD minimap is back (the player never left the field, e.g. the
+# GONE above was a menu or a game-over screen, the run does not count); skipped = not in the field.
+120 MAYBE 20 LOOK 845 820 48 80 8x8:removed 80
+# --- In the new area (if the load was survived): stand ~20 s, a short walk forward 6 s (away from the gate, into
+# the new area: the camera looks the way the player came in), stand, END at 160 s after the MAYBE section starts,
+# so ~300 s after the black. auto-run-wait.py ends the test 10 s after script_done.
+20 LSTICK 128 0 6000
+# ===== DRAFT 15 Nov 2026: everything above is route-field-to-past-field.works-run1397.txt (the copy in
+# drafts-2026-11-13/t181-tests that the gate runs 1616-1618 ran, md5 adcc8c55...) byte for byte, minus its "160 END".
+# Below: the owner's second crash of 15 Nov (hand-20261115-0748 video 1453-1577 s): from the arrival point to the
+# first building on the right, through its door, a talk with the guard inside, then 60 s indoors. Not run on a console.
+# Read README-indoor-route.txt in this folder first.
+#
+# Where the lines above leave him (gate runs 1617/1618, minimap pinned by eye on the video): the load ends with a
+# short walk-in and the place card; he stands at the arrival point, minimap 883.6,945.4, camera north (same spot as
+# the owner's 883.7,945.8 at 1453.5 s). The unchanged "20 LSTICK 128 0 6000" above walks him 6 s north, past the guard,
+# to the top of the small entrance square, minimap ~883,909 (run1617 video 370 s) / ~883,916 (run1618 380 s).
+# The building is behind him: its door is on the west wall of the small orange box east of the square, ~893,929.
+#
+# Minimap steering here (the app's detector run on the videos): good reads at the arrival point (100 %) and on the
+# owner's walk across the square to the door (22 of 22 at 5/s, camera turning west to east); FALSE reads with both
+# flags set once he is north of ~930 in the gate runs (run1617 from 362 s: 818,890 / 851,901 / 912,794) and at
+# times indoors. Why is not known (a guess: the pale wedge over the pale map). So: a timed walk back into the zone
+# that read well, a camera reset, then short STEERs with short timeouts (a steer_timeout stops the script).
+# New LOOK grids (make-look.py, cut from hand-20261115-0748 frames, 1280 wide; scores in the README):
+#   open    the "(A) Open" text next to the button diamond, at the door (1528.0 s; one positive frame only)
+#   talk    the "(A) Talk" text, same place (1564.5 s); "Pick Up" scores <=59, "Open" <0
+#   indoor  the minimap round the building's box with the marker inside it (1555 s); >=80 on every indoor frame
+#           1531.5-1576.5 s but only 59-66 at 1530.5-1531 s (inside, before his camera turned), <=59 outdoors:
+#           so it is used as a label only, not as a gate
+#   dialog  "Hide (L)  Conversation Log (Y)" bottom right, shown while a dialogue is open (1475 s)
+# Section clock: the section below started at the MAYBE (line 97) = 140 s after the GONE (300.0 s from the GONE to
+# script_end in runs 1616-1618); the 6 s walk above holds 20-26 s of it.
+#
+# --- Back south into the square: stick down = toward the camera, which trails behind him after the walk north.
+# ~5.7 per mille of the map's height a second (run1617 359.4-361.8 s), 3.5 s = ~20: from ~909-916 to ~929-936.
+# The exit arch back to the field is south of 946: 3.5 s cannot reach it from 909.
+26.5 LSTICK 128 255 3500
+# ===== door3 (16 Nov 2026, desk; not run on a console). From here on NO minimap. Anchor = where the walk back on
+# line 132 ends: both door starts agree there (minimap reads run1656 883.5,928.5 / run1691 883.7,929.4; camera 0 deg =
+# north; he faces south). Old 135 (reset), 138-139 (STEERs) are gone: indoor-route/FIX.md. Stand 30 s, fps come back.
+60.0 LSTICK 253 106 500
+62.0 RIGHT_STICK 500
+64.0 RIGHT_STICK 500
+# 136: one tap turns him to the door (step ~890.8,928.3, ~87 deg; aimed 80: the camera drags ~7 deg as he moves). 137-138: Reset Camera, held 500 ms, twice (run1691's 150 ms press changed nothing); then stand 10 s.
+74.0 LSTICK 128 0 1200
+75.6 LSTICK 128 0 1200
+77.2 LSTICK 128 0 1200
+78.8 LSTICK 128 0 1200
+80.4 LSTICK 128 0 1200
+82.0 LSTICK 64 18 1000
+83.4 LSTICK 192 18 2000
+85.6 LSTICK 128 255 600
+86.4 LSTICK 0 128 1200
+87.8 LSTICK 128 0 1500
+89.5 LSTICK 255 128 2400
+92.1 LSTICK 128 0 1500
+# 140-144 small pushes straight on, 145-146 up-left then up-right 30 deg (along the wall if he stopped beside the door). N2 (the I2 fix, longin-read/RESULTS.md question 1): the five lines above this comment step back 0.6 s, sidestep left 1.2 s (in I2 the door was on his left), push 1.5 s, sidestep right 2.4 s (twice as far: covers a start left of the door), push 1.5 s. The WAIT looks from the first push: Open cuts the push and drops the rest; none by 94 s = the script stops (was 88 s).
+74.0 WAIT 20 LOOK 570 802 74 14 32x1:removed 90
+3.0 WAIT 3 LOOK 570 802 74 14 32x1:removed 90  # reader-fixes 23 Nov, NOT RUN: the met WAIT let go of the stick (test_harness.h Pass()); settle 3 s, look for Open again (3 s), A only if still there
+0.3 A 300
+# Did the door take the A? No frame looks for 6 s after it (looks near a door load went with crashes before, see
+# zelda-door-steer-first-visit.txt). He has had no stick since the label showed, so the Open label gone = the press
+# opened the door (the open grid is <=61 on every other frame checked). Still there after 6-14 s = the script stops.
+6.0 WAIT 8 GONE 570 802 74 14 32x1:removed 90
+# Label only: met = his marker is inside the building's box on the minimap. May be skipped on a good run (the grid
+# reached 80 only after the owner had turned his camera inside).
+0 MAYBE 4 LOOK 886 910 28 36 8x8:removed 80
+# --- Indoors. Stand ~25 s as the owner did (1532-1555 s, among the pots), then to the guard at the back of the room
+# (straight ahead from the door view; ahead and a little right after the owner's camera turn). ZL = target: with
+# the guard in front it turns him to the guard. Walk until "(A) Talk" shows (the walk is cut there), at most 4 s.
+22.0 ZL 150
+22.5 LSTICK 128 0 4000
+22.5 MAYBE 6 LOOK 596 782 62 48 12x3:removed 90
+# Fallback, dropped if Talk is already up (looked for at 0 and 0.5 s). (checker) A second ZL first: the guard
+# walks about the room (back left of the pots at 1530.5 s, back middle-right at 1555 s), so aim at him again,
+# then push 2 s. The ZL ends at 0.85 s, before the push starts: no strafing.
+0.7 ZL 150
+1.0 LSTICK 128 0 2000
+0 MAYBE 16 LOOK 596 782 62 48 12x3:removed 90
+# N2: the Talk mark above waits 16 s (I1's 4 s ended about 0.2 s before the Talk prompt was drawn, 2 looks at the crawl). The Talk grid on 163 and 169 is recut from I1's docked video (desk/g_recut.out). In E and T alike the walk lines up to here are the same; met or skipped, the next section starts.
+# T presses Talk: 300 ms (at 1 picture a second a short press can fall between pictures), at I1's own times after its Talk mark (0.3, then 12, 16, 20, 24 s). The dialogue look below starts at 2.0 s; once met, the presses not yet made are dropped (the harness drops the rest of a section). E: the same lines as comments, no press.
+0.3 A 300
+12.0 A 300
+16.0 A 300
+20.0 A 300
+24.0 A 300
+# Label only, never a stop (MAYBE): met = a dialogue box is up. Up to 90 s after the Talk mark (I1's dialogue box came about 69 s after its first press). In E it cannot be met; it is kept so E reads frames back as T does.
+2.0 MAYBE 88 LOOK 765 955 220 35 22x2:removed 75
+# The stand: no input for 300 s, so a crawl either comes back or is seen not to. Then the end; the runner closes the app 10 s later.
+300 END
+# ===== N2 kit, 21 Nov 2026 (made by drafts-2026-11-21/n2-indoor-talk/make-n2-plans.py; NEVER RUN on a console before this kit). Kind T. Lines 1 to 146 are route-indoor-door4.txt (sha256 e642eee11ed59e9e...) byte for byte; then the door fix (5 lines), the door WAIT 14 -> 20, door4 149 to 168 with the Talk grid recut on 163, the Talk mark with 16 s, and the talk and stand part above. E and T differ only in the A lines (comments in E).

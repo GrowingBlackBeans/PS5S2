@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2388-t209-d-d1-D1-load",
+ "batch": "t209",
+ "kit": "t209",
+ "arm": "D1 (EDEN_UP_RT_STANDIN_HOLD=5000 + EDEN_UP_DESC_FRAME_GUARD=1)",
+ "arm_lines": [
+  "EDEN_UP_DESC_FRAME_GUARD=1",
+  "EDEN_UP_FLASH_COUNT=1",
+  "EDEN_UP_RT_STANDIN_HOLD=5000"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 536 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. One 3 s hold during the arrival; the guard waited 0 times and was at most 1 frame behind.",
+ "written": "2026-11-23"
+}

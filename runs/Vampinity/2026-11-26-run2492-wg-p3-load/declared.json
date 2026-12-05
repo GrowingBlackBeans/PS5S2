@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2492-wg-p3-load",
+ "batch": "wg",
+ "kit": "wg",
+ "arm": "P3, load 2 (T191, play settings v4.0b)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "town route with a long stand (the standard route, END at 1,200 s)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "script_end, 1560 s",
+ "script": "route-wg-town-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, no crash, 0 Hang watch; town 13.27 fps (fixed window), field 19.0.",
+ "written": "2026-11-26"
+}

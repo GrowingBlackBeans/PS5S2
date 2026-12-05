@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2392-t203s-proof-PC1-load",
+ "batch": "t203s",
+ "kit": "t203s",
+ "arm": "PC1 (proof start, T191)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78757)",
+ "ending": "script_end, 518 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean; T191 still reused its own store prep_5093ab9e after the set pass.",
+ "written": "2026-11-23"
+}

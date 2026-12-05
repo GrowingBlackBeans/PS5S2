@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2505-w0f-W0-field",
+ "batch": "w0f",
+ "kit": "w0f",
+ "arm": "W0 + EDEN_UP_W_HEAP_RESERVE_FIX=1 (entry gate, try B)",
+ "arm_lines": [
+  "EDEN_UP_W_HEAP_RESERVE_FIX=1"
+ ],
+ "counted": true,
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186W"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "script_end, 550 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end (550 s), no crash; store kept (78,758/0). The spare served 2 growths leaving 1 piece; area load 149 s; lowest free 6 MiB.",
+ "written": "2026-11-28"
+}

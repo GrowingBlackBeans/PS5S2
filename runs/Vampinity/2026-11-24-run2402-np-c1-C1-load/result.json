@@ -1,0 +1,125 @@
+{
+  "number": 1,
+  "name": "np-c1-C1-load",
+  "folder": "run2402-np-c1-C1-load",
+  "ending": "crash",
+  "detail": "std::bad_alloc on CPUCore_2 at eboot+0xbba75",
+  "seconds": 535,
+  "game_after": 6,
+  "frames": 118,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    13.5535,
+    0.2
+  ],
+  "crash": {
+    "time": "2026-11-24 03:33:29, 535 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "std::bad_alloc",
+    "where": "eboot+0xbba75",
+    "thread": "CPUCore_2 (0x880f58b40)",
+    "memory": "largest free block 2 MiB of 12352 MiB, heap 1664 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261124-033329.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-np-c1-C1-load.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-np-c1-C1-load.txt events=39 waits=17",
+    "wait_met line=32 at=46.184 score=96 looks=61",
+    "wait_met line=35 at=48.745 score=99 looks=4",
+    "wait_met line=42 at=53.770 score=0 looks=10",
+    "wait_met line=46 at=78.881 score=100 looks=51",
+    "steer_point line=57 at=86.925 point=1/11 looks=1 seen=1",
+    "steer_point line=57 at=88.944 point=2/11 looks=5 seen=3",
+    "steer_point line=57 at=91.957 point=3/11 looks=11 seen=9",
+    "steer_point line=57 at=96.933 point=4/11 looks=21 seen=18",
+    "steer_point line=57 at=100.966 point=5/11 looks=29 seen=23",
+    "steer_point line=57 at=104.497 point=6/11 looks=36 seen=27",
+    "steer_point line=57 at=109.554 point=7/11 looks=46 seen=37",
+    "steer_point line=57 at=113.522 point=8/11 looks=54 seen=44",
+    "steer_point line=57 at=117.543 point=9/11 looks=62 seen=52",
+    "steer_point line=57 at=121.040 point=10/11 looks=69 seen=59",
+    "steer_point line=57 at=124.565 point=11/11 looks=76 seen=66",
+    "steer_met line=57 at=124.565 point=11/11 looks=76 seen=66",
+    "steer_point line=70 at=128.629 point=1/3 looks=9 seen=9",
+    "steer_point line=70 at=132.672 point=2/3 looks=17 seen=17",
+    "steer_point line=70 at=135.135 point=3/3 looks=22 seen=22",
+    "steer_met line=70 at=135.135 point=3/3 looks=22 seen=22",
+    "steer_point line=75 at=138.727 point=1/1 looks=8 seen=8",
+    "steer_met line=75 at=138.727 point=1/1 looks=8 seen=8",
+    "wait_met line=92 at=148.305 score=14 looks=17",
+    "wait_skipped line=97 at=288.307 best=16 looks=40 seen=8x8:removed",
+    "wait_met line=153 at=365.364 score=99 looks=7",
+    "wait_met line=154 at=368.382 score=99 looks=1",
+    "wait_met line=159 at=374.429 score=66 looks=1",
+    "wait_skipped line=162 at=378.430 best=48 looks=8 seen=8x8:removed",
+    "wait_skipped line=168 at=406.932 best=33 looks=6 seen=12x3:removed",
+    "wait_met line=174 at=413.128 score=99 looks=5"
+  ]
+}

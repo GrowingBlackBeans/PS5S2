@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2485-wg-w2-load",
+ "batch": "wg",
+ "kit": "wg",
+ "arm": "W2, load 1 (T217 + EDEN_UP_DEPTH_FEEDBACK_RECHECK=1 + EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1)",
+ "arm_lines": [
+  "EDEN_UP_DEPTH_FEEDBACK_RECHECK=1",
+  "EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1"
+ ],
+ "counted": true,
+ "route": "town route with a long stand (the standard route, END at 1,200 s)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ending": "script_end, 1550 s",
+ "script": "route-wg-town-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, no crash, 0 Hang watch; town 17.41 fps (fixed window), field 21.7; a 469 ms GPU submission.",
+ "written": "2026-11-25"
+}

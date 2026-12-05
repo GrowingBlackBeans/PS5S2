@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2502-w0g-W0-field",
+ "batch": "w0g",
+ "kit": "w0g",
+ "arm": "W0 with EDEN_PIPELINE_MEMORY_GATE_MS=30000 (was 2000)",
+ "arm_lines": [
+  "EDEN_PIPELINE_MEMORY_GATE_MS=30000",
+  "unset: EDEN_PIPELINE_MEMORY_GATE_MS=2000"
+ ],
+ "counted": false,
+ "why_not_counted": "the change under test did not act: the app caps the gate wait at 10 s, so the kit's gate read NOT SHOWN and stopped after this start",
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "crash, 403 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "store kept (78,758 known, 0 left). The app printed 'waiting at most 10000 ms'. Crash after 403 s: the identical SIGSEGV on VkPipelineBuilder as runs 2498 and 2500; a 44 s stall.",
+ "written": "2026-11-28"
+}
