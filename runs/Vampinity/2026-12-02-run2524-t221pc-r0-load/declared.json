@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2524-t221pc-r0-load",
+ "batch": "t221pc",
+ "kit": "t221pc",
+ "arm": "R0 (one warm start on the built store)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "long shop walk (sr)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78789)",
+ "notes": "stall then went on: in the town shop the game ran at very low fps for about 50 s (app ~436-477 s), then went on to the end of the script (792 s). No draws skipped (0 in 18,027 frames); far terrain and shadows present by eye on the stills.",
+ "written": "2026-12-02"
+}

@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2533-t221psqp1-load",
+ "batch": "t221psq",
+ "kit": "t221psq",
+ "arm": "P (EDEN_UP_L1868_PADDED_SQUARE=1) p1",
+ "arm_lines": [
+  "EDEN_UP_L1868_PADDED_SQUARE=1"
+ ],
+ "counted": true,
+ "route": "route-sr-crawl.r0c.txt (sr with the door ladder)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78821)",
+ "notes": "clean in the shop: no stall (0 s under 5 fps); 1 refused image; peak render-target 1,404 MiB; worst frame 769 ms.",
+ "written": "2026-12-03"
+}
