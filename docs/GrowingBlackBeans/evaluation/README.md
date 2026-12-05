@@ -24,12 +24,15 @@ Behind them (local only, not in GHB):
 - `SEAM-MAP.md`: which STK number reads which part of the emulator.
 - `RUBRIC.md`: how the sealed read and the joined assessment are compared.
 - `briefs/`: v1 (used by cycle 1) and v2 (from cycle 2): `COMMON`, `domain-{speed,smooth,stable}`, `join`. The sealed brief
-  is `holistic-sealed-v1` (approved by the key holder). A v2 that points at COMMON-v2 needs the key holder's approval.
+  is `holistic-sealed-v2` from cycle 2 (approved by the key holder, 5 Dec); cycle 1 used `holistic-sealed-v1`.
 - `tools/GrowingBlackBeans/evaluation/`: `snapshot.py`, `stk_audit.py`, `seal.py`, and the bookkeeping scripts. Tests
   are in its `tests/`.
 
 ## Approvals
-- `briefs/holistic-sealed-v1.md`: approved by the key holder (GrowingBlackBeans), 4 Dec 2026, as written.
+- `briefs/holistic-sealed-v1.md`: approved by the key holder (GrowingBlackBeans), 4 Dec 2026, as written. One-line change
+  approved 5 Dec: the seal command takes `--key-fp` (#67's seal.py refuses it without).
+- `briefs/holistic-sealed-v2.md`: approved by the key holder, 5 Dec 2026, as written (COMMON-v2, the `--key-fp` seal
+  line). Cycle 2 uses it.
 
 ## A full cycle
 Run at the end of a phase, or when a delta changes a claim in (a). It costs about 5 agent runs and several hours.
@@ -38,7 +41,7 @@ Run at the end of a phase, or when a delta changes a claim in (a). It costs abou
 |---|---|---|---|
 | 0 | Claude | STK audit: are the readers each domain needs checked? Fix and test any that aren't | `stk_audit.py` (part of the snapshot) |
 | 1 | Claude | A snapshot of the whole corpus through the STK | `python3 -I tools/GrowingBlackBeans/evaluation/snapshot.py` |
-| 2 | Fable A | The holistic read, sealed when done. Claude only launches it, with the frozen brief and the cycle name, and reads nothing it writes | `briefs/holistic-sealed-v1.md` |
+| 2 | Fable A | The holistic read, sealed when done. Claude only launches it, with the frozen brief and the cycle name, and reads nothing it writes | `briefs/holistic-sealed-v2.md` (v1 for cycle 1) |
 | 3 | Claude, Fable B | Speed, smooth and stable, each analyst separately | `briefs/domain-*-v1.md` |
 | 4 | Claude | Join the six domain reads into one holistic assessment | `briefs/join-v1.md` |
 | 5 | the key holder, then Claude | The key holder unseals; Claude cuts both reports into claims, the key holder checks the cut, Claude scores it | `seal.py unseal <cycle>`, `RUBRIC.md` |

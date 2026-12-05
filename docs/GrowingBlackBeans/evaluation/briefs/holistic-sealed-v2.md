@@ -1,4 +1,4 @@
-# Brief: the sealed holistic read (v2, drafted 4 Dec 2026 after cycle 1; for Fable A; NOT YET APPROVED by the key holder)
+# Brief: the sealed holistic read (v2, drafted 4 Dec 2026 after cycle 1; for Fable A; approved by the key holder 5 Dec 2026)
 
 **Changes from v1, and only these:** it points at `COMMON-v2.md`, which names the readers added after cycle 1
 (`eglog/probes.py`, `stk/runner_record.py`), keys copies by folder path, and has a `cache` column. The question, the

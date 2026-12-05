@@ -93,7 +93,7 @@ These change what the next cycle reads. Snapshot **2026-12-04-4** is the first m
 **Briefs and maps:**
 - COMMON, domain and join briefs are now v2 (the cycle-1 blind spots added).
 - The seam map is v2.
-- The sealed brief stays v1 until the key holder approves a change.
+- The sealed brief for cycle 2 is holistic-sealed-v2, approved by the key holder on 5 Dec.
 
 **Effect on CURRENT.md (cycle 1):** none rewritten. These change groupings at the edges (older eras, cold-like runs),
 not the alpha's warm field-route figures: walk 18.45 fps, back 30.4, GPU 30.1 on 449 warm runs. Cycle 2 will restate

@@ -30,7 +30,7 @@ they meet: for example, whether what makes a place slow also makes it hitch or r
   exception to COMMON's "don't read `EVALUATION/sealed/`": your own staging folder, and nothing else there.
 - When `REPORT.md`, `claims.csv` and `COMMANDS.md` are complete, seal them:
 
-      python3 -I tools/GrowingBlackBeans/evaluation/seal.py seal <cycle> EVALUATION/sealed/<cycle>/staging
+      python3 -I tools/GrowingBlackBeans/evaluation/seal.py seal <cycle> EVALUATION/sealed/<cycle>/staging --key-fp <fingerprint>
 
   This encrypts the folder to the key holder's key and deletes the plaintext. Check that `staging/` is gone.
 - **Your final reply contains only the seal line the command printed,** the run counts you read, and anything you
