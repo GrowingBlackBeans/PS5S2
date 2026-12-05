@@ -1,0 +1,17 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2265-longin-l2-L2-load",
+ "batch": "long stand and indoor kit, stand 2",
+ "arm": "L2: plain settings",
+ "arm_lines": [],
+ "control": true,
+ "route": "route-longin-town-stand.txt",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "notes": "Build T191 (eboot sha16 c7a41ac1c9207bdf). Settings: play settings v4.0b (v4.0 plus EDEN_NX2_TC_SUPERSEDED=1 and EDEN_UP_DRAIN_TO_POOL=1) plus two test lines (EDEN_TEST_DISCARD_SAVE=1, EDEN_UP_FAULT_LOG=1), nothing else. Docked, 1x. Scripted long stand: the field route with the stand in the town stretched to about 10 minutes, no input after the short walk. The bench marks it not valid: stalled 35 s in gameplay (from about 221 s app time), then went on. That stall is the big load of this route; the start went on after it. Batch note: runs/Vampinity/2026-11-21-docked-v40b-plain-README.md.",
+ "written": "2026-11-21"
+}
