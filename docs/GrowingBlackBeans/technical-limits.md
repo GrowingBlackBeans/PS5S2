@@ -35,7 +35,7 @@ On paper the PS5 is the bigger machine. Emulation costs differ by subsystem, tho
 ## Memory: the immovable wall for "everywhere"
 
 - The Switch 2 gives the game up to about 12 GB; the PS5 gives a title about 12.5 GB. The emulator must hold the game's memory, plus host copies of textures and buffers (decoded textures are larger), plus its own code and caches.
-- Memory margins already dip into "out of memory" in about half the runs in both datasets, Kokiri included. Bigger areas (Castle Town, the field) already crash for testers.
+- Memory margins already dip into "out of memory" in about half the runs in both datasets, Kokiri included. Bigger areas (the town, the field) already crash for testers.
 - Swap, streaming and eviction push the wall back, at the cost of hitches. RAM is the one constraint no engineering removes.
 
 ## Expectations
@@ -44,7 +44,7 @@ On paper the PS5 is the bigger machine. Emulation costs differ by subsystem, tho
 |---|---|---|---|
 | Stable 30 in Kokiri | Achievable | Moderately high, a little higher after the review | Every stage has measured headroom against 33 ms and nothing is saturated in heavy views. The work: cheaper draws on the back, a deeper present, about 10% off the game chain, boot prep that builds what's on disk. |
 | 30 in most of the game (field, villages, dungeons) | Likely, with dips | Medium | Draw counts and memory rise. The PS5 Pro (same CPU at 3.85 GHz, bigger GPU) reportedly averages 29-34 in the house: a hint, not proof. |
-| 30 everywhere, including Castle Town and set pieces | Uncertain | Low to medium, slightly lower after the review | Memory is the wall, and we already touch it in Kokiri. |
+| 30 everywhere, including the town and set pieces | Uncertain | Low to medium, slightly lower after the review | Memory is the wall, and we already touch it in Kokiri. |
 | 60 in gameplay | Very unlikely | High | Needs the game chain at 16.7 ms, faster than the real Switch 2 if the game targets 30, and likely a game patch. A deeper pipeline overlaps frames but can't shorten the game's own 33 ms. |
 | 60 in cutscenes and menus | Already happens | Measured | The intro is paced at 60. |
 
