@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2550-t191bsqfl-fla-t2-load",
+ "batch": "field-load picture A/B, block A",
+ "kit": "t191bsqfl",
+ "arm": "block A start t2",
+ "arm_lines": [
+  "EDEN_UP_L1868_PADDED_SQUARE=1",
+  "EDEN_UP_GPU_PASS_TIME=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsq"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "notes": "clean: no junk frame found by eye in the load and the fade-in; load black 16.7 s; worst frame 691 ms. Ran to the 300 s time limit.",
+ "written": "2026-12-03"
+}

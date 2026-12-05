@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2528-fldt-s3-load",
+ "batch": "fldt",
+ "kit": "fldt",
+ "arm": "one arm, start s3 (EDEN_UP_ASTC_DECODE_TIME=1)",
+ "arm_lines": [
+  "EDEN_UP_ASTC_DECODE_TIME=1",
+  "EDEN_UP_GPU_PASS_TIME=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bt"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "notes": "ran to the 300 s time limit, no crash; frames over 100 ms in the load window 88; worst frame 868.6 ms. Picture not judged by this kit.",
+ "written": "2026-12-02"
+}
