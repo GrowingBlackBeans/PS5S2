@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2525-t221pc-pc1-load",
+ "batch": "t221pc",
+ "kit": "t221pc",
+ "arm": "PC1 (T191 proof start on the same test copy)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "route-field-to-past-field.works-run1397.txt",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "notes": "proof passed: T191 reused its store prep_5093ab9e (78,758 pipelines) on the copy after T221p's store build. Ran the field route to the end of the script (499 s), no crash; picture not judged.",
+ "written": "2026-12-02"
+}
