@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1842-n193a-CB0-load",
+ "batch": "t191-t193-blocks",
+ "kit": "t191-t193-blocks",
+ "arm": "CB0 (control, T193 block a)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "warm-up start right after the install, logged but not judged by the kit's own rule",
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T193"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Throwaway control after the install of T193: longest memory wait 0.1 s, no hang report. A guest panic while closing.",
+ "written": "2026-11-18"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1864-m191ts-TS2-load",
+ "batch": "m191ts-reverse",
+ "kit": "m191ts-reverse",
+ "arm": "TS2 (EDEN_NX2_TC_SUPERSEDED=1)",
+ "arm_lines": [
+  "EDEN_NX2_TC_SUPERSEDED=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black at the load 25.0 s, worst frame 3.6 s; it waited for memory like a control did.",
+ "written": "2026-11-18"
+}

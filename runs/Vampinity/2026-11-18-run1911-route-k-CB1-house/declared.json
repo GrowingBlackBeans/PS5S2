@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1911-route-k-CB1-house",
+ "batch": "house-stand",
+ "kit": "house-stand",
+ "arm": "CB1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the house-door route: continue a save copy, leave the house, a short walk, then a long stand outside the house",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 358 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end after 358 s; fps median 25, last 25 on the game's counter. At the stand outside the house the controls read 23.4 to 24.9.",
+ "written": "2026-11-18"
+}

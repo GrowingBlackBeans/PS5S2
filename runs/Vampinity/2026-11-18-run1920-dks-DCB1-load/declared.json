@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1920-dks-DCB1-load",
+ "batch": "docked-nine",
+ "kit": "docked-nine",
+ "arm": "DCB1 (docked control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 526 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end after 526 s; fps median 14, last 14 on the game's counter.",
+ "written": "2026-11-18"
+}

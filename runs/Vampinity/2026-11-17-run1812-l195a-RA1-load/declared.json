@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1812-l195a-RA1-load",
+ "batch": "t195-arms",
+ "kit": "t195-arms",
+ "arm": "RA1 (range age: EDEN_UP_L2054_RANGE_AGE=1, give back unused glued buffers)",
+ "arm_lines": [
+  "EDEN_UP_L2054_RANGE_AGE=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 523 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Every count line read 0 entries alive, so the route gave the switch nothing to act on. Field 18.69 fps, after the load 13.31 fps; longest wait for memory 4.9 s; one hang-watch report. Script end after 523 s.",
+ "written": "2026-11-17"
+}

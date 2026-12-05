@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1739-l193j-C3-load",
+ "batch": "jit-table",
+ "kit": "jit-table",
+ "arm": "C (EDEN_JIT_TABLE=0)",
+ "arm_lines": [
+  "EDEN_JIT_TABLE=0",
+  "unset: EDEN_JIT_TABLE=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Before the load 19.5 fps, after the load 13.2 fps, black 33.8 s, longest wait 2.1 s, longest frozen picture 1.45 s. One hang report at the load (single wait of 5.2 s).",
+ "written": "2026-11-17"
+}

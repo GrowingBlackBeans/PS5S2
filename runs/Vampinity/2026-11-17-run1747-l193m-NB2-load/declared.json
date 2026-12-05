@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1747-l193m-NB2-load",
+ "batch": "list193-n2",
+ "kit": "list193-n2",
+ "arm": "NB (group M07, two switches)",
+ "arm_lines": [
+  "EDEN_NX2_TC_PAST_CRITICAL=1",
+  "EDEN_UP_RT_OOM_SKIP=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 32.3 s, longest wait 3.0 s, longest frozen picture 1.10 s, 3 flashes. Again no line from one of the two switches.",
+ "written": "2026-11-17"
+}

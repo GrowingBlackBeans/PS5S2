@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1709-gate193-CB2-unset",
+ "batch": "gate193",
+ "kit": "gate193",
+ "arm": "CB (control), sitting 1, start 2",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T193"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 523 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "No hang report, longest wait 3.2 s, black 24.1 s, 8.4 s under 1 fps, 12 refused images.",
+ "written": "2026-11-16"
+}

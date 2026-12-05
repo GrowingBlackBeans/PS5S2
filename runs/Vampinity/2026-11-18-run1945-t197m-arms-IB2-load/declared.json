@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1945-t197m-arms-IB2-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "IB (control + EDEN_UP_L2163_INLINE_INDEX=1) (start IB2)",
+ "arm_lines": [
+  "EDEN_UP_L2163_INLINE_INDEX=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 425 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (425 s). Handheld, T197M. The switch never fired (0 inline index draws). Median 14.3 fps. One 0.2 s white frame after the big load, then about 0.5 s of bright orange and red patches on a figure at the right of the picture. No control has it, but the switch did nothing here, so it is no verdict on the switch.",
+ "written": "2026-11-18"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1824-l195kp-KP2-load",
+ "batch": "t195-kp-pair",
+ "kit": "t195-kp-pair",
+ "arm": "KP2 (keep depth-read pass: EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1)",
+ "arm_lines": [
+  "EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 521 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Field 22.97 fps on the game's counter, after the load 18.60 fps; black at the load 24.9 s, longest wait for memory 2.5 s. Flashes in the 6 s walk after the load: 20; standing: 0. Script end after 521 s.",
+ "written": "2026-11-17"
+}

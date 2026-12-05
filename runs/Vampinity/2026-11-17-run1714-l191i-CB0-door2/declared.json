@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1714-l191i-CB0-door2",
+ "batch": "t191-door",
+ "kit": "t191-door",
+ "arm": "CB (control, proving start of the house-door route, take 2)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The route stopped at the door check; no indoor part was measured.",
+ "route": "the house-door route, take 2: a walk from the load to a town building's door and a press on the door's prompt",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_stopped, 448 s",
+ "script": "route-indoor-door2.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second proving start of take 2. The route stopped when the check for the \"Open\" prompt at the door (line 148) timed out after about 350 s of script, 6 looks. Whether the player character stood at the door was not looked at; the later door read puts the failures of take 2 on the walk to the door. Black at the load 43.0 s; ran 448 s.",
+ "written": "2026-11-17"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1686-ovk188-CB2-control",
+ "batch": "hog-heap",
+ "kit": "hog-heap",
+ "arm": "CB (control: the owner's play settings plus two test lines, nothing taken away)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 525 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Nothing taken away. Ran to script end (525 s), no crash. Black at the load 34 s, 12.9 s under 1 fps, longest memory wait 3904 ms (counter), 13.4 fps in the last minute. The heap's \"given back\" reads 0 in every log line.",
+ "written": "2026-11-16"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1871-d195-KP1-load",
+ "batch": "d195",
+ "kit": "d195",
+ "arm": "KP1 (EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1, before its control)",
+ "arm_lines": [
+  "EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 508 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Keep-pass arm run before its control to reverse the earlier order. Ended at script end after 508 s. The reverse pair's black-at-the-load cost for the switch was +3.8 s with a standard error of 2.6 s: no call.",
+ "written": "2026-11-18"
+}

@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1696-l191w-WL3-tail8",
+ "batch": "t191-wait",
+ "kit": "t191-wait",
+ "arm": "WL (CH with the wait limit 30 s; EDEN_UP_GUEST_WRITE_WAIT_MS=30000)",
+ "arm_lines": [
+  "EDEN_UP_GUEST_WRITE_WAIT_MS=30000",
+  "unset: EDEN_UP_GUEST_WRITE_WAIT_MS=10000"
+ ],
+ "counted": true,
+ "route": "the load route with the stay after the load lengthened to 8 minutes",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 718 s",
+ "script": "route-load-tail8.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Sitting 1. Ran to script end (718 s), 13.9 fps in the last minute. One memory wait of 18817 ms (past the old 10 s limit) ended with a block; 5 hang reports. A 10 s limit would have cut that wait off.",
+ "written": "2026-11-16"
+}
