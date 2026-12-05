@@ -3157,6 +3157,12 @@ class Batch:
         folder = run.folder
         if not (folder / "eden_log.txt").exists():
             return None
+        # 5 Dec (GrowingBlackBeans): a shader set start (EDEN_UP_SHADER_SET_PREPASS=1, lane 5's store builds) runs its
+        # pass before the game and ends at the title: it never reaches the field, so its windows are the title's. When
+        # the store is already complete the game can reach the title in under 90 s, and the title's work a frame would
+        # read as the FAST state and stop the plan. Such a start is not read for it.
+        if "EDEN_UP_SHADER_SET_PREPASS=1" in run.test.env_text.splitlines():
+            return None
         ws = [w for w in fast_state_eglog().load(str(folder)).windows
               if w.ring_kwords_per_frame and 90 <= w.t <= 140]
         if not ws:

@@ -2103,6 +2103,37 @@ def _(root, out, folder):
         p.append(f"an aside folder is left: {warm_asides(root)}")
     return p
 
+@case("52 the FAST check skips a shader set start (it ends at the title) and still reads every other start")
+def _(root, out, folder):
+    p = []
+    run_folder = folder / "run"
+    run_folder.mkdir()
+    (run_folder / "eden_log.txt").write_text("")
+    class Window:  # the title: 60k ring words a frame from 90 to 140 s, which reads as the FAST state
+        def __init__(self, t):
+            self.t, self.ring_kwords_per_frame, self.fps = t, 60.0, 30.0
+    class Log:
+        windows = [Window(t) for t in range(90, 141, 5)]
+    class Eglog:
+        @staticmethod
+        def load(path):
+            return Log()
+    saved = list(tool._EGLOG)
+    tool._EGLOG[:] = [Eglog]
+    try:
+        for env, fast in ((["EDEN_UP_SHADER_SET=1", "EDEN_UP_SHADER_SET_PREPASS=1"], False),
+                          (["EDEN_UP_SHADER_SET_PREPASS=0"], True), ([], True)):
+            run = type("Run", (), {})()
+            run.folder = run_folder
+            run.test = type("Test", (), {"env_text": "\n".join(env)})()
+            said = tool.Batch.fast_state(run)
+            if bool(said) != fast:
+                p.append(f"env {env}: {'FAST' if said else 'not FAST'} ({said})")
+    finally:
+        tool._EGLOG[:] = saved
+    return p
+
+
 def _as_test(name, run):
     def test(self):
         problems = run()
