@@ -176,7 +176,18 @@ def stop_rules_module():
 NETWORK_ERROR = re.compile(r"No route to host|Network is unreachable|Host is down|timed out|Connection refused|"
                            r"Connection reset")
 
-PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live"}
+PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy",
+             "freeze_wait", "save_copy"}
+# save_copy (5 Dec, GrowingBlackBeans): after this test, with the app closed, the console's two live cache folders are
+# copied whole into a new copy of that name beside --warm-copy's (warm_cache.make_copy, with its SHA-256 list), before
+# anything else moves. A later test of the same plan may restore from it (warm_copy). Lane 5 builds a shader store per
+# arm this way with nobody at the console: a set start from a recipe seed, saved; a second set start from that copy,
+# saved; a proof start on the finished copy. Without it the batch end puts the owner's caches back over the new store.
+# freeze_wait (4 Dec, GrowingBlackBeans): a test's own freeze limit in s (30 or more), in place of --freeze-wait's. DG's
+# clean-seed controls (90 s) and I1's warm starts (30 s) share one sitting.
+# warm_copy (3 Dec, GrowingBlackBeans): a test's own whole-cache copy, by folder name, beside --warm-copy's. A lane 5
+# arm runs on a shader store of its own while the controls of the same sitting run on the default copy.
+WARM_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}")
 LIVE_KEYS = {"phases", "order", "period", "rounds", "settle", "start"}
 LIVE_NAME = re.compile(r"[A-Za-z0-9_.-]{1,24}")
 TITLE = re.compile(r"[0-9a-fA-F]{16}")
@@ -210,7 +221,58 @@ ENDINGS = {
     "cold_not_back": "COLD START: CACHES NOT BACK",
     "warm_failed": "WHOLE-CACHE RESTORE STOPPED HALF WAY",
     "warm_not_back": "WHOLE-CACHE RESTORE: THE OWNER'S CACHES NOT BACK",
+    "save_copy_failed": "THE LIVE CACHES COULD NOT BE SAVED AS A COPY",
+    "env_not_taken": "THE APP DID NOT TAKE THIS env.txt",
+    "fast_state": "THE GAME RAN IN THE FAST STATE",
+    "app_elsewhere": "THE APP IS MOUNTED FROM ANOTHER FOLDER",
 }
+
+
+# 2 Dec (GrowingBlackBeans): ShadowMount mounts a copy of the app folder found on a USB drive in place of the one in
+# app.env_folders ("Duplicate PPSA98515 ignored: /data/homebrew/PPSA98515, existing: /mnt/usb1/PPSA98515"). The app
+# then reads that copy's env.txt from /app0, never the one this tool writes (L4P start 1, and the play sessions of
+# 30 Nov and 2 Dec, whose saves went to the discard copy). Its newest mount line for the app says where /app0 is from.
+APP_MOUNT = re.compile(rb"nullfs mounted: (\S+) -> /system_ex/app/" + re.escape(APP.encode()) + rb"[ \t]*\r?$", re.M)
+
+
+def app_mount_source(log):
+    """The folder ShadowMount's newest mount of the app came from, None if its log has no such line."""
+    found = APP_MOUNT.findall(log or b"")
+    return found[-1].decode(errors="replace") if found else None
+
+
+def app_mount_problem(log, folders):
+    """None when the app is mounted from one of folders (or no mount is logged yet), else why not."""
+    source = app_mount_source(log)
+    if source is None or source.rstrip("/") in {f.rstrip("/") for f in folders}:
+        return None
+    return (f"ShadowMount mounts the app from {source}, not {', '.join(folders)}, so the app would read that "
+            f"folder's env.txt and not this start's. Take out the drive that holds it (or move its {APP} folder "
+            "off the drive), reboot the console, then --new-boot")
+
+
+FAST_STATE_K = 110  # 27 Nov: the line state-check.py uses (REDO-SPLIT-FINDING.md)
+_EGLOG = []
+
+
+def fast_state_eglog():
+    """eglog.py from this file's folder (copied beside it, like state-check.py), else from its place in the
+    GreenHatBoy tree (tools/GrowingBlackBeans/eglog, 5 Dec). Without it no start begins."""
+    if not _EGLOG:
+        own = pathlib.Path(__file__).resolve().parent
+        here = [str(folder) for folder in (own, own.parent.parent / "GrowingBlackBeans" / "eglog")
+                if (folder / "eglog.py").is_file()][:1]
+        sys.path[:0] = here
+        try:
+            import eglog
+        except ImportError as error:
+            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({own}) nor in the GreenHatBoy tree: the FAST "
+                                     f"state check can't run, so no start begins. Copy it there ({error})") from None
+        finally:
+            for folder in here:
+                sys.path.remove(folder)
+        _EGLOG.append(eglog)
+    return _EGLOG[0]
 
 
 class NoAnswer(Exception):
@@ -246,6 +308,9 @@ class Test:
     live: dict | None = None  # switches changed while the game runs (live_problems made it whole)
     cold: bool = False  # EDEN_TEST_COLD=1 or --cold: shader store and driver cache aside for this start
     cold_set: bool = False  # EDEN_TEST_COLD_SET=1: the shader set (recipe and index) aside too
+    warm_copy: str | None = None  # this test's own whole-cache copy: a folder beside --warm-copy's
+    save_copy: str | None = None  # after this test: the live caches copied into a new copy of this name
+    freeze_wait: float | None = None  # this test's own freeze limit (s), in place of --freeze-wait's
 
     @property
     def slug(self):
@@ -648,17 +713,59 @@ def load_plan(path):
                 bad(problem)
             if flags["record"]:
                 bad("live and record together: a recorded route is not a fixed spot")
+        own_copy = entry.get("warm_copy")  # absent or null: the batch's --warm-copy
+        if own_copy is not None and (not isinstance(own_copy, str) or not WARM_NAME.fullmatch(own_copy)):
+            bad("warm_copy must be a copy's folder name (letters, digits, . _ -), found beside --warm-copy's")
+            own_copy = None
+        save_copy = entry.get("save_copy")  # absent or null: nothing saved after this test
+        if save_copy is not None and (not isinstance(save_copy, str) or not WARM_NAME.fullmatch(save_copy)):
+            bad("save_copy must be a new copy's folder name (letters, digits, . _ -), made beside --warm-copy's")
+            save_copy = None
+        own_wait = entry.get("freeze_wait")  # absent or null: the batch's --freeze-wait
+        if own_wait is not None and (isinstance(own_wait, bool) or not isinstance(own_wait, (int, float))
+                                     or not 30 <= own_wait <= 600):
+            bad("freeze_wait must be a number of seconds from 30 to 600: under 30 would stop starts the old rule let run")
+            own_wait = None
         tests.append(Test(number, name, title, seconds, env, script, flags["may_hang"], flags["record"],
                           str(entry.get("note", "")), config, live, cold=cold_lines == ["1"],
-                          cold_set=set_lines == ["1"]))
+                          cold_set=set_lines == ["1"], warm_copy=own_copy,
+                          freeze_wait=None if own_wait is None else float(own_wait), save_copy=save_copy))
     slugs = [test.slug for test in tests]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
         problems.append(f"two tests share the name {slug}")
     if sum(test.may_hang for test in tests) > 1:
         problems.append("more than one may_hang test: at most one per console boot")
+    saves = [test.save_copy for test in tests if test.save_copy]
+    for name in sorted({n for n in saves if saves.count(n) > 1}):
+        problems.append(f"two tests save the copy {name}: each save_copy makes a new copy")
+    made = set()
+    for test in tests:
+        if test.warm_copy in saves and test.warm_copy not in made:
+            problems.append(f"{test.name} restores from {test.warm_copy} before the test that saves it")
+        if test.save_copy and test.save_copy == test.warm_copy:
+            problems.append(f"{test.name} saves over the copy it restores from ({test.save_copy})")
+        if test.save_copy:
+            made.add(test.save_copy)
     if problems:
         sys.exit("The plan has problems, nothing was done:\n  " + "\n  ".join(problems))
     return tests
+
+
+def copy_for(test, args):
+    """The whole-cache copy a test is restored from: its own (warm_copy, beside --warm-copy's) or --warm-copy."""
+    if args.warm_copy is None or test.warm_copy is None:
+        return args.warm_copy
+    return args.warm_copy.parent / test.warm_copy
+
+
+def copies_of(tests, args):
+    """Every copy the batch restores from that must be there before it starts, the default first, each once. A copy an
+    earlier test of the plan saves (save_copy) is checked when a test restores from it, not before."""
+    out, saved = [], {test.save_copy for test in tests if test.save_copy}
+    for folder in [args.warm_copy, *(copy_for(test, args) for test in tests)]:
+        if folder is not None and folder not in out and not (folder != args.warm_copy and folder.name in saved):
+            out.append(folder)
+    return out
 
 
 def newest_config_copy(root):
@@ -764,6 +871,26 @@ def print_plan(tests, args, blocks):
               f"before the next start, or at the end): {len(tests)} set(s) for this plan, each about as big as the copy"
               + warm_copy_size(args.warm_copy) + ". The runner never deletes them: remove them by hand when you "
               "no longer need them (summary.md lists them).")
+        own = [test for test in tests if test.warm_copy is not None]
+        if own:
+            print(f"{len(own)} test(s) restore from their own copy instead, beside {args.warm_copy.name}:")
+            for test in own:
+                print(f"   {test.number}. {test.name}: {test.warm_copy}")
+        saving = [test for test in tests if test.save_copy is not None]
+        if saving:
+            print(f"{len(saving)} test(s) save the live caches as a new copy beside {args.warm_copy.name} once the app "
+                  "has closed after them (save_copy):")
+            for test in saving:
+                print(f"   {test.number}. {test.name} -> {test.save_copy}")
+    own_waits = [test for test in tests if test.freeze_wait is not None]
+    if own_waits:
+        print(f"\nOWN FREEZE RULES: {len(own_waits)} test(s) stop the batch at their own wait instead of "
+              f"{getattr(args, 'freeze_wait', 30):g} s:")
+        for test in own_waits:
+            print(f"   {test.number}. {test.name}: {test.freeze_wait:g} s")
+    if getattr(args, "freeze_wait", 30) != 30:
+        print(f"\nFREEZE RULE: a guest thread waiting {args.freeze_wait:g} s for the GPU thread stops the batch "
+              "(the default is 30 s).")
     if getattr(args, "launcher", "websrv") != "websrv":
         print(f"\nLAUNCHER: {launchers.describe(args)}. Files, logs and listings are still read through websrv's /fs.")
     hang = [test for test in tests if test.may_hang]
@@ -1251,8 +1378,10 @@ def differs(one, other):
     return shortest > 0 and one[:shortest] != other[:shortest]
 
 
-def find_stop(data):
-    """(kind, the log line) if these log bytes hold a freeze or a device-lost."""
+def find_stop(data, freeze_wait=30):
+    """(kind, the log line) if these log bytes hold a freeze or a device-lost. A freeze is a guest thread that has
+    waited freeze_wait s or more for the GPU thread (--freeze-wait; 30 unless a plan's load is known to stall longer:
+    DG's clean-seed load, 3 Dec, waited 20-30 s in starts that went on to finish)."""
     def line_at(position):
         start = data.rfind(b"\n", 0, position) + 1
         end = data.find(b"\n", position)
@@ -1262,7 +1391,7 @@ def find_stop(data):
     if position >= 0:
         return "device_lost", line_at(position)
     for match in WAITED.finditer(data):
-        if int(match[1]) >= 30:
+        if int(match[1]) >= freeze_wait:
             return "freeze", line_at(match.start())
     return None
 
@@ -1760,6 +1889,7 @@ class Batch:
             for folder in ENV_FOLDERS:
                 if console.list(folder) is None:
                     raise Stop("not_started", f"{folder} is not there")
+            self.check_app_mount("Start-up check")
             if self.args.confirmed_closed:
                 self.forget_sandboxes()
             else:
@@ -2005,6 +2135,7 @@ class Batch:
                 late = self.args.save_late or self.closed_at is None
                 since = 0.0 if late else time.monotonic() - self.closed_at
                 time.sleep(max(0.0, self.args.settle - since))
+            fast_state_eglog()  # refuses before anything moves if eglog.py isn't beside this file
             early = self.wait_save_job()  # first: no write and no start goes to the console meanwhile
             opened = self.check_closed()
             self.restore_save(early, again=opened)
@@ -2014,10 +2145,25 @@ class Batch:
             self.cold_aside(run)  # EDEN_TEST_COLD=1 / --cold only; refuses (nothing moved) while the app runs
             self.start(run)
             self.finish_run(run, self.watch(run))
+            # 27 Nov (GrowingBlackBeans): a start that ran another env.txt tested something else. 23 starts in a
+            # row did that after a freeze (the app took the env.txt that was there before the batch, every time),
+            # and the note below was all that said so. Stop at the first: its files are kept, the next --go
+            # waits for --new-boot (reboot first) or --clear-stop.
+            missing = self.env_missing(run)
+            if missing:
+                raise Stop("env_not_taken", f"the app did not report {len(missing)} env.txt line(s), the first "
+                                            f"{missing[0]}: it read another env.txt. Reboot the console, then --new-boot")
+            # 27 Nov (GrowingBlackBeans): 14 starts of L7's redo ran in a state no earlier start had (about half the
+            # field's work a frame, ~28 fps, 7 gate misses), for two hours, unseen until the desk. Same check as
+            # state-check.py: stop at the first such start; its files are kept.
+            fast = self.fast_state(run)
+            if fast:
+                raise Stop("fast_state", fast + ". It doesn't count; bring the result to the desk before any more starts")
             if self.args.discard_save_reuse:
                 self.save_clean = self.discard_save_confirmed(run)
             if not self.cold_back(run):  # before save_ahead: no rename while the save goes back
                 return
+            self.warm_save(run)  # save_copy only: the live caches into a new copy, the app closed, nothing moved yet
             self.save_ahead(test)
         except (Stop, NoAnswer) as caught:
             stop = caught if isinstance(caught, Stop) else Stop("no_answer", str(caught))
@@ -2069,6 +2215,18 @@ class Batch:
         self.save_clean = False  # the dropped start played: its save goes back before the rerun
         self.say(f"Network drop resumed ({how}): {run.test.name} runs again")
         return True
+
+    def check_app_mount(self, when):
+        """Stops (app_elsewhere) when ShadowMount has the app mounted from a folder this tool doesn't write."""
+        log = self.console.read(SHADOWMOUNT_LOG)
+        if log is None:
+            self.say(f"{when}: WARNING: no ShadowMount log at {SHADOWMOUNT_LOG}, so where the app is mounted from "
+                     "can't be checked")
+            return
+        problem = app_mount_problem(log, ENV_FOLDERS)
+        if problem:
+            raise Stop("app_elsewhere", problem)
+        self.say(f"{when}: the app is mounted from {app_mount_source(log) or 'nowhere yet (no mount logged)'}")
 
     def latch(self, stop, name):
         """From here the next --go refuses until the owner says they looked."""
@@ -2244,9 +2402,10 @@ class Batch:
         self.warm.say = self.warm_say
         self.warm.last_note = None
         try:
-            _, info, total = warm_cache.check_copy(self.args.warm_copy, DATA)
-            self.warm_say(f"Whole-cache restore: copy {self.args.warm_copy.name}, {total['files']} files, "
-                          f"{warm_cache.human(total['bytes'])}, made {info.get('made')}: matches its SHA-256 list")
+            for folder in copies_of(self.tests, self.args):  # every copy, before anything moves
+                _, info, total = warm_cache.check_copy(folder, DATA)
+                self.warm_say(f"Whole-cache restore: copy {folder.name}, {total['files']} files, "
+                              f"{warm_cache.human(total['bytes'])}, made {info.get('made')}: matches its SHA-256 list")
             self.warm_note = self.warm.set_aside(self.args.warm_copy.name, self.warm_keep())
         except warm_cache.WarmRefused as error:
             raise Stop("not_started", f"whole-cache restore refused, nothing was moved: {error}") from error
@@ -2266,7 +2425,7 @@ class Batch:
             return
         self.warm.say = self.warm_say
         try:
-            record = self.warm.restore(self.args.warm_copy, self.warm_note, self.warm_keep())
+            record = self.warm.restore(copy_for(run.test, self.args), self.warm_note, self.warm_keep())
         except warm_cache.WarmRefused as error:
             run.result["warm_restore"] = {"ok": False, "why": str(error)}
             raise Stop("not_started", f"whole-cache restore refused, nothing written: {error}") from error
@@ -2278,6 +2437,29 @@ class Batch:
             self.warm.say = self.say
         run.result["warm_restore"] = record
         self.warm_say(f"Whole-cache restore before {run.test.name}: done ({run.folder.name})")
+
+    def warm_save(self, run):
+        """save_copy: once the app has closed after this test, both live cache folders copied whole into a new copy
+        beside --warm-copy's (warm_cache.make_copy: listed before and after, SHA-256 list). The batch stops if it
+        can't: a later test may restore from it."""
+        name = run.test.save_copy
+        if not name or self.args.warm_copy is None:
+            return
+        folder = self.args.warm_copy.parent / name
+        self.warm.say = self.warm_say
+        try:
+            info = warm_cache.make_copy(self.warm, folder, {"from": f"the live caches after {run.test.name}",
+                                                            "batch": self.folder.name, "test": run.test.name,
+                                                            "ending": run.result.get("ending")}, test_cache=True)
+        except warm_cache.WarmRefused as error:
+            run.result["save_copy"] = {"ok": False, "copy": name, "why": str(error)}
+            raise Stop("save_copy_failed", f"the live caches could not be saved as {name}: {error}") from error
+        finally:
+            self.warm.say = self.say
+        run.result["save_copy"] = {"ok": True, "copy": name, "files": info["files"], "bytes": info["bytes"],
+                                   "seconds": info["seconds"], "digest": info["digest"]}
+        self.warm_say(f"Saved after {run.test.name}: the live caches as the copy {name}, {info['files']} files, "
+                      f"{warm_cache.human(info['bytes'])} in {info['seconds']:.0f} s")
 
     def warm_back(self):
         """At the batch end: the test caches renamed aside to .old-<time> and the owner's caches renamed back, once
@@ -2339,6 +2521,8 @@ class Batch:
             self.save_state()
             notify(self.args, "EglantinePS5 test", f"'{test.name}' may hang the GPU and is starting now")
 
+        # A drive plugged in during the batch is mounted at once (L4P, 2 Dec: 09:01, during start 1's restore).
+        self.check_app_mount("Before /launch")
         # The app boots the title only if this file is there, and takes it away: this start, no other.
         console.touch(BOOT_ONCE)
         self.say("Starting the app through " + ("ProsperoMgr's launch call" if self.launcher is not None else "/launch"))
@@ -2585,6 +2769,11 @@ class Batch:
             raise Stop("system_error", f"{what}, and there is no crash file. "
                                        "Look for a CE error on screen, it needs someone to press OK")
 
+    def freeze_wait_for(self, run):
+        """The freeze limit for this start: the test's own (freeze_wait in the plan), else --freeze-wait."""
+        own = getattr(run.test, "freeze_wait", None)
+        return self.args.freeze_wait if own is None else own
+
     def follow(self, run, logs):
         """Bring the local logs up to date and look for a freeze. Returns the eden log's size."""
         console = self.console
@@ -2592,7 +2781,7 @@ class Batch:
         found = None
         for follower in run.others:
             entry = logs.get(posixpath.basename(follower.remote)) or {}
-            found = found or find_stop(follower.update(console, entry.get("size")))
+            found = found or find_stop(follower.update(console, entry.get("size")), self.freeze_wait_for(run))
         folder = console.list(EDEN_DIR) or {}
         size = (folder.get("eden_log.txt") or {}).get("size")
         if not run.eden_fresh:
@@ -2606,7 +2795,7 @@ class Batch:
                 self.game_seen(run)
             if WAITED.search(new):
                 run.last_wait = time.monotonic()
-            found = found or find_stop(new)
+            found = found or find_stop(new, self.freeze_wait_for(run))
         if found:
             raise Stop(*found)
         return size
@@ -2701,14 +2890,14 @@ class Batch:
             entry = (eden if folder == EDEN_DIR else logs).get(name)
             if entry:
                 follower.remote = f"{folder}/{name}"
-                found = found or find_stop(follower.update(console, entry.get("size")))
+                found = found or find_stop(follower.update(console, entry.get("size")), self.freeze_wait_for(run))
         if found:
             raise Stop(*found)
 
     def check_crash_files(self, run):
         """A device-lost can end in a normal crash report. It stops the batch all the same."""
         for path in sorted(run.folder.glob("crash-*")):
-            found = find_stop(path.read_bytes())
+            found = find_stop(path.read_bytes(), self.freeze_wait_for(run))
             if found:
                 raise Stop(*found)
 
@@ -2955,14 +3144,42 @@ class Batch:
             run.note(f"caches: not asked to be a cold start, but the boot log reads as {reads}: the store was new "
                      "(a first start on this console, or the caches were not in place)")
 
-    def check_env_seen(self, run):
-        """The app prints every env.txt line it took. A missing one means the run tested something else."""
+    @staticmethod
+    def env_missing(run):
+        """The env.txt lines the app did not report taking (it prints every line it took). [] if no heap log."""
         logs = sorted(run.folder.glob("crash-*-heap.log")) or [run.folder / "heap.log"]
         if not logs[-1].exists():
-            return
+            return []
         with open(logs[-1], "rb") as log:
             text = log.read(1 << 20).decode(errors="replace")  # they come first
-        missing = [line for line in run.test.env_text.splitlines() if f"EDEN_ENV {line}" not in text]
+        return [line for line in run.test.env_text.splitlines() if f"EDEN_ENV {line}" not in text]
+
+    @staticmethod
+    def fast_state(run):
+        """The field's work a frame (median ring k words of the 5 s windows from 90 to 140 s): under 110k is the
+        FAST state of 27 Nov (76-94k; every other start 124-154k). A text if so, else None (no field windows too)."""
+        folder = run.folder
+        if not (folder / "eden_log.txt").exists():
+            return None
+        # 5 Dec (GrowingBlackBeans): a shader set start (EDEN_UP_SHADER_SET_PREPASS=1, lane 5's store builds) runs its
+        # pass before the game and ends at the title: it never reaches the field, so its windows are the title's. When
+        # the store is already complete the game can reach the title in under 90 s, and the title's work a frame would
+        # read as the FAST state and stop the plan. Such a start is not read for it.
+        if "EDEN_UP_SHADER_SET_PREPASS=1" in run.test.env_text.splitlines():
+            return None
+        ws = [w for w in fast_state_eglog().load(str(folder)).windows
+              if w.ring_kwords_per_frame and 90 <= w.t <= 140]
+        if not ws:
+            return None
+        ring = statistics.median(w.ring_kwords_per_frame for w in ws)
+        fps = statistics.median(w.fps for w in ws)
+        if ring >= FAST_STATE_K:
+            return None
+        return f"the field ran at {ring:.0f}k ring words a frame and {fps:.1f} fps (normal: 110k or more)"
+
+    def check_env_seen(self, run):
+        """The app prints every env.txt line it took. A missing one means the run tested something else."""
+        missing = self.env_missing(run)
         if missing:
             run.note("env.txt lines the app did not report: " + " ".join(missing))
 
@@ -3119,7 +3336,10 @@ class Batch:
             if self.warm_recovered:
                 lines.append(f"- start-up check, before the first test: {self.warm_recovered}")
             if warm_note:
-                lines.append(f"- copy: {warm_note.get('copy')}, checked against its SHA-256 list before every start")
+                others = sorted({test.warm_copy for test in self.tests if test.warm_copy is not None} -
+                                {warm_note.get('copy')})
+                lines.append(f"- copy: {warm_note.get('copy')}" + (f" (and {', '.join(others)} for the tests that name "
+                             "their own)" if others else "") + ", checked against its SHA-256 list before every start")
                 owner = [f"{t['path']} ({t['before']['files']} files, {cold_caches.human(t['before']['bytes'])})"
                          for t in warm_note["trees"].values() if t.get("before")]
                 lines.append("- the owner's caches set aside for the batch: " + (", ".join(owner) or "none there") +
@@ -3271,6 +3491,10 @@ def parse_args():
                         help="put the save back right before each start, after the whole --settle pause, as "
                              "before, not while this Mac finishes the test before")
     parser.add_argument("--settle", type=float, default=4, help="seconds for files to finish after an ending")
+    # added 3 Dec 2026 (GrowingBlackBeans): DG's clean-seed load stalls 20-30 s and is not a freeze
+    parser.add_argument("--freeze-wait", type=float, default=30,
+                        help="a guest thread waiting this many seconds for the GPU thread stops the batch as a freeze "
+                             "(default 30; at least 30)")
     parser.add_argument("--max-log-mib", type=float, default=256, help="most of one log to copy while a test runs")
     parser.add_argument("--out-root", type=Path, default=OUT_ROOT)
     parser.add_argument("--tools", type=Path, default=TOOLS, help="where run-report.py and fog-score.py are")
@@ -3291,6 +3515,8 @@ def parse_args():
                              "the moment the old full pause would have ended (default off; saves no game time)")
     parser.add_argument("--launch-check-every", type=float, default=0.5)
     args = parser.parse_args()
+    if args.freeze_wait < 30:
+        parser.error("--freeze-wait can't be under 30 s: that would stop starts the old rule let run")
     if not args.host:
         parser.error("no console address: give --host or set console.host in runner-config.json")
     if args.launcher not in launchers.KINDS:
@@ -3321,11 +3547,22 @@ def main():
     if args.warm_copy is not None and any(test.cold for test in tests):
         sys.exit("--warm-copy and a cold start in one batch: the whole-cache restore would put the caches back "
                  "under the cold start. Run them as two batches. Nothing was done.")
+    own = [test.name for test in tests if test.warm_copy is not None or test.save_copy is not None]
+    if own and args.warm_copy is None:
+        sys.exit("warm_copy names a test's own copy, found beside --warm-copy's: give --warm-copy too (" +
+                 ", ".join(own) + "). Nothing was done.")
+    if args.warm_copy is not None:
+        for test in tests:
+            target = args.warm_copy.parent / test.save_copy if test.save_copy else None
+            if target is not None and (target == args.warm_copy or (target.exists() and any(target.iterdir()))):
+                sys.exit(f"save_copy {test.save_copy} ({test.name}) is there already: a copy is never written over. "
+                         "Nothing was done.")
     if args.warm_copy is not None and args.go:
-        try:
-            warm_cache.check_copy(args.warm_copy, DATA)
-        except warm_cache.WarmRefused as error:
-            sys.exit(f"The whole-cache copy is not good: {error}. Nothing was sent to the console.")
+        for folder in copies_of(tests, args):
+            try:
+                warm_cache.check_copy(folder, DATA)
+            except warm_cache.WarmRefused as error:
+                sys.exit(f"The whole-cache copy {folder.name} is not good: {error}. Nothing was sent to the console.")
     lone = [test.name for test in tests if test.cold_set and not test.cold]
     if lone:
         sys.exit(f"{cold_caches.SET_LINE}=1 needs a cold start ({cold_caches.COLD_LINE}=1 or --cold): " +
