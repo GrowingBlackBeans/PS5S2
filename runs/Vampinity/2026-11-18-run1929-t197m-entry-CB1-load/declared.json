@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1929-t197m-entry-CB1-load",
+ "batch": "t197m-entry",
+ "kit": "t197m-entry",
+ "arm": "C (control: play settings v4.0 plus the two test lines, nothing new set) (entry check, try 1)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The runner's ending is no_answer: the console dropped off the network at the end of the run, so no numbers are taken from it.",
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "no_answer, 457 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The first try of the entry check. The script ran to its end and the app closed, then the console stopped answering the runner (it passed 24 hours since its start), so the run has no runner ending. Its last town pictures and the black screen through the drop are the only recording of the screen at such a drop.",
+ "written": "2026-11-18"
+}

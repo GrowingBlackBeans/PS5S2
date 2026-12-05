@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1811-l195a-CB2-load",
+ "batch": "t195-arms",
+ "kit": "t195-arms",
+ "arm": "CB2 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 510 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Field 19.64 fps, after the load 13.59 fps, black at the load 41.0 s, longest wait for memory 2.7 s. Two white broken pictures after the load. Script end after 510 s.",
+ "written": "2026-11-17"
+}

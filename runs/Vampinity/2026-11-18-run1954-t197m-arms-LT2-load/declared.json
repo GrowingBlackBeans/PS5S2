@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1954-t197m-arms-LT2-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "LT (control + EDEN_UP_L_LAZY_UNTRACK=1, the switch alone, for timing) (start LT2)",
+ "arm_lines": [
+  "EDEN_UP_L_LAZY_UNTRACK=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 424 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (424 s). Handheld, T197M. 8.12 million pages held over the start. Median 14.1 fps. After the big load a broken picture (black with patches of field sky), a 0.3 s white frame with red speckles and the broken picture again; no control has the white frame, and LT1 is clean, so it is one start, not a verdict.",
+ "written": "2026-11-18"
+}

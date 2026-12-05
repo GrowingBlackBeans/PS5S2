@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1802-l191n4-NA2-load",
+ "batch": "n4",
+ "kit": "n4",
+ "arm": "NA (group G04, two switches)",
+ "arm_lines": [
+  "EDEN_UP_L1094_DMACLEAR=1",
+  "EDEN_UP_L1436_ENGINE_TRACKED=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 521 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 35.8 s, stall 62 s, longest frozen picture 2.24 s, mean 14.6 fps, 10.8 s lost in hitches, worst frame 7.4 s. One hang report at the load and one full-scene flash.",
+ "written": "2026-11-17"
+}

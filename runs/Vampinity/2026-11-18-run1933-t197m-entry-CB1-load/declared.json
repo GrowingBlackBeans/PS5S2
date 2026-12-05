@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1933-t197m-entry-CB1-load",
+ "batch": "t197m-entry",
+ "kit": "t197m-entry",
+ "arm": "C (control: play settings v4.0 plus the two test lines, nothing new set) (entry check, retry 2)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The runner's ending is no_answer (timed out) and the game never started.",
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5 (mode not in the logs: the game did not start)",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "no_answer, None s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "notes": "The runner timed out before the game started, so there is no run to read.",
+ "written": "2026-11-18"
+}

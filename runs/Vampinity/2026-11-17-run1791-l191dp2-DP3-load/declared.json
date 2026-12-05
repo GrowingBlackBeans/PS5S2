@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1791-l191dp2-DP3-load",
+ "batch": "t191-dp-row",
+ "kit": "t191-dp-row",
+ "arm": "DP3 (CB + EDEN_UP_DRAIN_TO_POOL=1)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_TO_POOL=1"
+ ],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 514 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Nothing taken away. Ran to script end (514 s), no crash, no hang report. Black at the load 34.8 s, 20.4 s under 2 fps, longest memory wait 4.9 s, 66 block waits, 13.7 fps after the load. In the short walk after the load: worst frame 0.46 s, 12 flashes. The weakest DP start seen so far (above every earlier DP start on black); the next start was good again, so it is one bad start, not a slide.",
+ "written": "2026-11-17"
+}

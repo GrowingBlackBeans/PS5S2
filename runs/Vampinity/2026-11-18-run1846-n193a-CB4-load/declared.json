@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1846-n193a-CB4-load",
+ "batch": "t191-t193-blocks",
+ "kit": "t191-t193-blocks",
+ "arm": "CB4 (control, T193 block a)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T193"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Longest memory wait 3.8 s, no hang report. The largest flash outside the title moment was an enemy close to the camera in the field.",
+ "written": "2026-11-18"
+}

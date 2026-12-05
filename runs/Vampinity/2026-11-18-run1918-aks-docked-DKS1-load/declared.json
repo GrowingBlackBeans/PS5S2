@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1918-aks-docked-DKS1-load",
+ "batch": "docked-first-pair",
+ "kit": "docked-first-pair",
+ "arm": "DKS1 (docked keep-pass + park wait: EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1 and EDEN_UP_L1639_PARK_WAIT=1)",
+ "arm_lines": [
+  "EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1",
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 259 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed after 259 s, inside the big load: an invalid memory access on a CPU core thread, at an address outside the app's own code, with the memory pool at 0 MiB free and two lost fault waits. Fps median 26, last 0 at the end. First keep-pass + park wait start of its batch.",
+ "written": "2026-11-18"
+}

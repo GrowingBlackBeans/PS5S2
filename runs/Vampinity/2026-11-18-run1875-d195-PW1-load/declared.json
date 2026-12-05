@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1875-d195-PW1-load",
+ "batch": "d195",
+ "kit": "d195",
+ "arm": "PW1 (EDEN_NX2_POOL_WALK=1, pre-test)",
+ "arm_lines": [
+  "EDEN_NX2_POOL_WALK=1"
+ ],
+ "counted": false,
+ "why_not_counted": "A pre-test of a memory-counter question for a later build, not a timing run.",
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Pre-test for a later build (does the free-memory counter stay a few MiB through the walk and the load?), not a timing run. Ended at script end after 509 s; the first minute of its video shows the wrong input.",
+ "written": "2026-11-18"
+}

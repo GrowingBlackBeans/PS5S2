@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1769-l191late-n1-CB1-load",
+ "batch": "n1-rerun",
+ "kit": "n1-rerun",
+ "arm": "CB (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 513 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black at the load 23.0 s, longest memory wait 2.1 s, longest frozen picture in the first walk 320 ms, 6.5 s lost in hitches, worst frame 4.3 s, 10 s under 2 fps after the load.",
+ "written": "2026-11-17"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1863-m191ts-CB2-load",
+ "batch": "m191ts-reverse",
+ "kit": "m191ts-reverse",
+ "arm": "CB2 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 507 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black at the load about 45 s, the poorest of the batch, and clearly worse than the two arms in the side-by-side clip.",
+ "written": "2026-11-18"
+}

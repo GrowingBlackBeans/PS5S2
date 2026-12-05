@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1705-l191d-CB3-load",
+ "batch": "t191-dp",
+ "kit": "t191-dp",
+ "arm": "CB (control: the owner's play settings plus two test lines, nothing taken away)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 518 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "16 Nov, sitting 1, nothing taken away. Ran to script end (518 s), no crash. Black at the load 41.3 s, 24.4 s under 2 fps around the load, longest memory wait 4428 ms, longest frozen picture in the first walk after the load 803 ms.",
+ "written": "2026-11-16"
+}

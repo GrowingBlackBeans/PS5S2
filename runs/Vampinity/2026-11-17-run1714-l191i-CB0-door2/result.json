@@ -1,0 +1,116 @@
+{
+  "number": 1,
+  "name": "l191i-CB0-door2",
+  "folder": "run1714-l191i-CB0-door2",
+  "ending": "script_stopped",
+  "detail": "EDEN_TEST wait_timeout line=148 at=350.403 best=-10 looks=6 seen=12x3:removed",
+  "seconds": 448,
+  "game_after": 7,
+  "frames": 99,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    16.662,
+    23.222
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-l191i-CB0-door2.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-l191i-CB0-door2.txt events=28 waits=19",
+    "wait_met line=32 at=46.060 score=90 looks=61",
+    "wait_met line=35 at=48.586 score=99 looks=4",
+    "wait_met line=42 at=53.614 score=0 looks=10",
+    "wait_met line=46 at=78.583 score=100 looks=50",
+    "steer_point line=57 at=86.636 point=1/11 looks=1 seen=1",
+    "steer_point line=57 at=88.649 point=2/11 looks=5 seen=3",
+    "steer_point line=57 at=91.626 point=3/11 looks=11 seen=9",
+    "steer_point line=57 at=96.671 point=4/11 looks=21 seen=17",
+    "steer_point line=57 at=107.712 point=5/11 looks=43 seen=21",
+    "steer_point line=57 at=111.717 point=6/11 looks=51 seen=27",
+    "steer_point line=57 at=115.712 point=7/11 looks=59 seen=35",
+    "steer_point line=57 at=119.726 point=8/11 looks=67 seen=42",
+    "steer_point line=57 at=123.757 point=9/11 looks=75 seen=50",
+    "steer_point line=57 at=127.249 point=10/11 looks=82 seen=57",
+    "steer_point line=57 at=130.301 point=11/11 looks=88 seen=63",
+    "steer_met line=57 at=130.301 point=11/11 looks=88 seen=63",
+    "steer_point line=70 at=134.362 point=1/3 looks=9 seen=9",
+    "steer_point line=70 at=137.861 point=2/3 looks=16 seen=16",
+    "steer_point line=70 at=139.863 point=3/3 looks=20 seen=20",
+    "steer_met line=70 at=139.863 point=3/3 looks=20 seen=20",
+    "steer_point line=75 at=143.410 point=1/1 looks=8 seen=8",
+    "steer_met line=75 at=143.410 point=1/1 looks=8 seen=8",
+    "wait_met line=92 at=153.003 score=0 looks=17",
+    "wait_skipped line=97 at=293.007 best=16 looks=40 seen=8x8:removed",
+    "steer_point line=138 at=330.442 point=1/1 looks=12 seen=11",
+    "steer_met line=138 at=330.442 point=1/1 looks=12 seen=11",
+    "steer_point line=139 at=339.197 point=1/1 looks=18 seen=16",
+    "steer_met line=139 at=339.197 point=1/1 looks=18 seen=16",
+    "wait_skipped line=145 at=347.400 best=12 looks=10 seen=12x3:removed",
+    "wait_timeout line=148 at=350.403 best=-10 looks=6 seen=12x3:removed",
+    "script_stopped at=350.403"
+  ]
+}

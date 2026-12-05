@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1941-t197m-arms-HA1-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "HA (control + EDEN_UP_L2051_HANDLES=1) (start HA1)",
+ "arm_lines": [
+  "EDEN_UP_L2051_HANDLES=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 414 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (414 s). Handheld, T197M. The switch acted (it binds the empty texture from about 127 s on; 64,229 draw lookups over the start). Median 14.3 fps, in the controls' 14.0 to 14.6.",
+ "written": "2026-11-18"
+}

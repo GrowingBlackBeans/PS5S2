@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1832-l195m4-M42-load",
+ "batch": "t195-m04",
+ "kit": "t195-m04",
+ "arm": "M42 (TC superseded + ASTC backoff: EDEN_NX2_TC_SUPERSEDED=1, EDEN_NX2_ASTC_DECODE_BACKOFF=1)",
+ "arm_lines": [
+  "EDEN_NX2_ASTC_DECODE_BACKOFF=1",
+  "EDEN_NX2_TC_SUPERSEDED=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 530 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Field 19.20 fps on the game's counter, after the load 13.64 fps. Black at the load 19.0 s, longest wait for memory 0.10 s, block waits 1; standing flashes after the load: 2. Script end after 530 s.",
+ "written": "2026-11-17"
+}

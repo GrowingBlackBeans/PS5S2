@@ -1,0 +1,33 @@
+# run1933-t197m-entry-CB1-load
+game not named in the logs, build ?
+Missing logs: stderr, eden, heap (numbers from them show as -)
+
+Duration: unknown
+Ended: no crash report; auto-run says no_answer (timed out)
+
+FPS: no frame samples in heap.log
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       0.0      326     -326
+first 3D at, s                  -       90         
+over budget from, s             -      185         
+frames shown                    -     8407         
+fps median                      -     22.2         
+fps last minute                 -     17.5         
+pool free MiB                   -        6         
+largest free MiB                -        2         
+guest MiB                       -     6158         
+images MiB                      -     2386         
+image count                     -     1155         
+VMA MiB                         -     3287         
+heap pieces MiB                 -     1376         
+heap large MiB                  -      335         
+jit MiB                         -      464         
+tables MiB                      -      114         
+collector counts MiB            -     6139         
+images deleted                  -    53543         
+images downloaded               -    15417         
+refusal reports                 0       36      -36
+images refused                  0      435     -435
+buffers refused                 0       68      -68

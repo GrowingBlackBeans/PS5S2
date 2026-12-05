@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1684-ovk188-NK1-nokeep",
+ "batch": "hog-heap",
+ "kit": "hog-heap",
+ "arm": "NK (CB with the play file's heap-keeps-arenas line left out)",
+ "arm_lines": [
+  "unset: EDEN_HEAP_KEEP_ARENAS=1"
+ ],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Nothing taken away. Ran to script end (516 s), no crash. Black at the load 31 s, 8.7 s under 1 fps, longest memory wait 3203 ms (counter), 13.6 fps in the last minute. The heap's \"given back\" reads 0 in every log line.",
+ "written": "2026-11-16"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1799-l191n4-NE2-load",
+ "batch": "n4",
+ "kit": "n4",
+ "arm": "NE (group G08, EDEN_UP_EXACT_EMPTY_SUBMITS=1)",
+ "arm_lines": [
+  "EDEN_UP_EXACT_EMPTY_SUBMITS=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 537 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 29.0 s, stall 17 s, longest frozen picture 262 ms, mean 15.8 fps, 6.5 s lost in hitches, worst frame 5.0 s. The switch skipped 32,768 empty flushes in all.",
+ "written": "2026-11-17"
+}

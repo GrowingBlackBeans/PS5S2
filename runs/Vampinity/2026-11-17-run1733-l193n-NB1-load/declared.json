@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1733-l193n-NB1-load",
+ "batch": "list193-n1",
+ "kit": "list193-n1",
+ "arm": "NB (group M02, EDEN_NX2_MEMORY_GB=10)",
+ "arm_lines": [
+  "EDEN_NX2_MEMORY_GB=10"
+ ],
+ "counted": false,
+ "why_not_counted": "The game never reached its first screen with this switch, so the start is not counted as a measure (it is the finding that the switch is harmful).",
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "restart, 358 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The game never got to its first screen: with the 10 GiB layout the game wrote to unmapped memory, stopped itself, retried once and the app went back to its own home screen after 358 s. No crash file. The queue stopped here and the other seven planned starts of this batch did not run.",
+ "written": "2026-11-17"
+}

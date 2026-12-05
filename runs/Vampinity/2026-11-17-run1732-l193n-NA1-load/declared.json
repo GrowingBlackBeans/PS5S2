@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1732-l193n-NA1-load",
+ "batch": "list193-n1",
+ "kit": "list193-n1",
+ "arm": "NA (group M01, five switches)",
+ "arm_lines": [
+  "EDEN_DESCRIPTOR_START_DIV=8",
+  "EDEN_NX2_AREA_EVICT_GUARD=1",
+  "EDEN_UP_COLD_HINT_GATE=1",
+  "EDEN_UP_L1520_WORDS_POOL=1",
+  "EDEN_UP_L1520_WORDS_POOL_MIB=16"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black at the load 26.5 s, longest memory wait 2.5 s, longest frozen picture 508 ms, 8 flashes in the first walk, no hang report. Four of the five switches printed their own log line.",
+ "written": "2026-11-17"
+}
