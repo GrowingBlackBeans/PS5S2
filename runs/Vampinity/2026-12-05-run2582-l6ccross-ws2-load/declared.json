@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2582-l6ccross-ws2-load",
+ "batch": "l6ccross sitting 2",
+ "arm": "ws2",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "long shop walk (sr)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "new build, long walk: GLITCHED - tiled garbage at the town fade (~0.13 s).",
+ "written": "2026-12-05"
+}

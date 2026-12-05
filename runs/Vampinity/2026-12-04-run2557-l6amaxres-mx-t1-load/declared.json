@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2557-l6amaxres-mx-t1-load",
+ "batch": "l6a-maxres",
+ "arm": "mx-t1",
+ "arm_lines": [
+  "EDEN_NX2_OOT_MAX_RESOLUTION=0 (off)"
+ ],
+ "control": false,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "off",
+ "w_switches": "off",
+ "notes": "MAX_RES off: glitch - pale wash at the town fade (~185.5 s).",
+ "written": "2026-12-04"
+}
