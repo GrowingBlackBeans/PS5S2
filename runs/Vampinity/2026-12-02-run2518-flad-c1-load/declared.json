@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2518-flad-c1-load",
+ "batch": "flad",
+ "kit": "flad",
+ "arm": "C (control) c1",
+ "arm_lines": [
+  "EDEN_UP_GPU_PASS_TIME=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "notes": "ran to the 300 s time limit, no crash; frames over 100 ms in the load window 78; worst frame 720.6 ms. Picture not judged by this kit.",
+ "written": "2026-12-02"
+}
