@@ -130,3 +130,78 @@ loads it only for a plan with `live`, which this folder does not support.
   stop it (N3).
 
 Not checked: any contact with a console, OBS, a save put-back, ProsperoMgr, and Linux.
+
+## 27 Nov 2026 (GrowingBlackBeans): stop when the app didn't take the start's env.txt
+`auto-run.py`. After a start finishes, if the app did not report every
+env.txt line the runner wrote (`EDEN_ENV <line>` in heap.log, the same check as the "env.txt lines the app did not
+report" note), the batch stops with the new ending `env_not_taken`; the start's files are kept and the next `--go` waits
+for `--new-boot` or `--clear-stop`. Why: in batch L7's second sitting (26 Nov) all 23 starts took the env.txt that was
+in the app folder before the batch, after a freeze the night before, and only a note said so. All 44 offline cases in
+`tests/test_cold_start.py` pass (Python 3.12); checked against a bad start (L7 Y2: stops) and two good ones (go on).
+
+## 27 Nov 2026 (GrowingBlackBeans): stop at a start in the FAST state
+`auto-run.py`. After a start finishes and its env check passes, the
+runner reads the field's work a frame from the start's own eden_log.txt (median ring k words of the 5 s windows from
+90 to 140 s, through `eglog.py`) and stops with the new ending `fast_state` below 110k: the same rule as
+`automation/state-check.py`. Why: 14 starts of L7's redo (27 Nov, 00:17-02:14) ran at ~81k words and ~28 fps against
+124-154k in every other start, and nothing said so until the desk. A start with no field windows (a crash before
+90 s) is not judged. `eglog.py` must be beside `auto-run.py`: without it the first start refuses before anything
+moves (ending `tool_error`). All 44 offline cases pass (Python 3.12, with `eglog.py` beside it); checked against two
+FAST redo starts (C3, C9: stop) and two normal ones (C10, Z1: go on).
+
+## 2 Dec 2026 (GrowingBlackBeans): stop when the app is mounted from another folder
+`auto-run.py`. At start-up and right before each `/launch`, the runner
+reads ShadowMount's log and takes its newest `nullfs mounted: <folder> -> /system_ex/app/PPSA98515` line. If `<folder>`
+isn't one of `app.env_folders`, the batch stops with the new ending `app_elsewhere` before the app starts (env.txt goes
+back as for any stop). Why: with a USB drive in the console that holds a `PPSA98515/` copy, ShadowMount mounts that copy
+as the app ("Duplicate PPSA98515 ignored: /data/homebrew/PPSA98515, existing: /mnt/usb1/PPSA98515"), and the app reads
+the copy's env.txt from /app0. L4P's start 1 (2 Dec) ran 8 minutes on it before `env_not_taken` caught it. The two
+play sessions of 30 Nov and 2 Dec ran on it too, and their saves went to the discard copy. Checked on L4P start 1's
+log: whole, it stops (`/mnt/usb1/PPSA98515`); cut before the drive's 09:01 mount, it goes on (`/data/homebrew/PPSA98515`).
+No mount line, a trailing slash or CRLF, and another title's mount all go on. All 44 offline cases pass (Python 3.12).
+Not checked on a console yet.
+
+## 5 Dec 2026 (GrowingBlackBeans): save the live caches as a copy after a test (save_copy)
+`auto-run.py` and `warm_cache.py`. A plan entry may carry `"save_copy": "<name>"`: once the app has closed
+after that test and its checks have passed, both live cache folders are copied whole into a new copy of that name beside
+`--warm-copy`'s (`warm_cache.make_copy`: listed before and after, SHA-256 list, `copy.json` naming the batch, the test
+and its ending), before the next save goes back and before anything else moves. A later test of the same plan may
+restore from it with `warm_copy`. Why: lane 5 builds a shader store per arm. Inside a whole-cache batch the store a set
+start builds lives only in the test caches, and the batch end puts the owner's caches back over it, so `--make-warm-copy`
+afterwards copied the wrong thing. With `save_copy` one unattended plan can do a set start from a recipe seed (saved), a
+second set start from that copy (saved), and a proof start on the finished copy, for each arm.
+- Refused before anything moves: without `--warm-copy`; a bad name; a test that restores from a copy before the test that
+  saves it; two tests saving the same name; a test saving over the copy it restores from; a copy of that name already
+  there (never written over).
+- Copies a plan saves are checked when a test restores from them, not at the batch start.
+- If the save fails, the batch stops with the new ending `save_copy_failed` before the next start; the owner's caches go
+  back as for any stop.
+- `make_copy(..., test_cache=True)`: inside a batch the owner's folders are aside on purpose, so the leftover check that
+  `--make-warm-copy` makes (a test cache left live) is skipped for this call only.
+- The plan print lists each save. All 51 offline cases pass (Python 3.14, in the build container): 49 (built, saved,
+  built on, saved again, proof start on it; the owner's back), 50 (the refusals), 51 (a save that fails stops the batch
+  before the next start). Not checked on a console yet.
+
+## 5 Dec 2026 (GrowingBlackBeans): the FAST check skips shader set starts
+`Batch.fast_state` returns nothing for a test whose env has `EDEN_UP_SHADER_SET_PREPASS=1`. A set start runs its pass
+before the game and ends at the title, so its 90-140 s windows (when the store is already complete) are the title's and
+would read as the FAST state, stopping lane 5's build plan. Every other start is read as before. Offline case 52;
+52 of 52 pass in the eps5-build container.
+
+## 3 Dec 2026 (GrowingBlackBeans): a test's own whole-cache copy (warm_copy)
+`auto-run.py`. A plan entry may carry `"warm_copy": "<name>"`: that test restores from the copy of that name beside
+`--warm-copy`'s instead of `--warm-copy`'s own. Why: lane 5 runs each mix on a shader store of its own in the same
+sitting as controls on the shared copy (taking out a line in the store's name needs a store of its own). Every copy the
+plan names is checked before anything moves; the plan print lists the tests with their own copy. Offline case 45.
+
+## 3 Dec 2026 (GrowingBlackBeans): --freeze-wait
+`auto-run.py`. The guest thread's wait for the GPU thread that stops the batch as a freeze becomes a setting
+(`--freeze-wait`, default 30 s, as before). Why: batch DG's clean-seed load stalls 20-30 s and is not a freeze.
+
+## 4 Dec 2026 (GrowingBlackBeans): a test's own freeze limit (freeze_wait)
+`auto-run.py`. A plan entry may carry `"freeze_wait": <s>` (30 to 600) in place of `--freeze-wait`'s. Why: DG's
+clean-seed controls (90 s) and I1's warm starts (30 s) shared one sitting. Offline case 48.
+
+## 5 Dec 2026 (GrowingBlackBeans): where eglog.py is found
+`auto-run.py`. The FAST check's `eglog.py` is taken from beside `auto-run.py` as before, else from its place in the
+GreenHatBoy tree (`tools/GrowingBlackBeans/eglog/eglog.py`), so a checkout of the repository runs without a copy.

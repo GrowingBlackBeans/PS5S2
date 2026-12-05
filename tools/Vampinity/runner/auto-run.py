@@ -256,17 +256,21 @@ _EGLOG = []
 
 
 def fast_state_eglog():
-    """eglog.py from this file's folder (copied beside it, like state-check.py). Without it no start begins."""
+    """eglog.py from this file's folder (copied beside it, like state-check.py), else from its place in the
+    GreenHatBoy tree (tools/GrowingBlackBeans/eglog, 5 Dec). Without it no start begins."""
     if not _EGLOG:
-        here = str(pathlib.Path(__file__).resolve().parent)
-        sys.path.insert(0, here)
+        own = pathlib.Path(__file__).resolve().parent
+        here = [str(folder) for folder in (own, own.parent.parent / "GrowingBlackBeans" / "eglog")
+                if (folder / "eglog.py").is_file()][:1]
+        sys.path[:0] = here
         try:
             import eglog
         except ImportError as error:
-            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({here}): the FAST state check can't "
-                                     f"run, so no start begins. Copy it there ({error})") from None
+            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({own}) nor in the GreenHatBoy tree: the FAST "
+                                     f"state check can't run, so no start begins. Copy it there ({error})") from None
         finally:
-            sys.path.remove(here)
+            for folder in here:
+                sys.path.remove(folder)
         _EGLOG.append(eglog)
     return _EGLOG[0]
 
