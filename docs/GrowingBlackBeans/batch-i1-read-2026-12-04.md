@@ -59,7 +59,7 @@ after the load's low point to the scorer's play end (script_done + 10 s).
 `EDEN_GPU_TIME` on the same windows (eglog's placement, #65): 28.9-29.8 ms a frame on the walk (42.0-42.4), busy
 54-55% (59%). The two large depth targets (4096² D32 of 64 MiB, 12288² D16 of 288 MiB) record 0.0 ms.
 
-*(Recomputed after review of #66: the reader's windows sat 4-23 s early, on the script's clock instead of the app's,
+*(Recomputed after review of #66: the reader's windows sat early by the guest start (how much depends on the run), on the script's clock instead of the app's,
 because it looked for the guest start in the wrong log. The walk moved from 30.1-30.8 to 28.8-29.7 ms; after the black
 didn't move; the shares moved by a point or less.)*
 
