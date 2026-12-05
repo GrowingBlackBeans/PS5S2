@@ -17,6 +17,12 @@ batch.
 - **t: quiet.** "Removed, no harm seen", the best verdict t can reach. No crash, no `bad_alloc` on the GPU thread.
 - **Named, not a move:** n's field walk ran a little slower (median 18.73 fps against 19.09; three of four n starts
   below the slowest control), p 0.063. Above the bar, and in the direction the rules didn't expect for n.
+- **But n is not quiet everywhere: after the black it carries `MEMORY_REPORT_THREAD`'s cost.** In all four n
+  starts, every 5 s window after the black has one frame of 207-250 ms (controls: 88-105 ms), and play there runs
+  13.4-13.6 fps against the controls' 13.7-14.2. The six numbers can't see it (below). Batch C's z (that line alone)
+  shows the same thing, and C's read called it "no harm seen": **a correction to C's read**
+  (`batch-c-memory-2026-11-25.md`, note at its top). The other 37 lines add
+  nothing to it.
 - **Nothing changes in the play settings.** As the rules say, a quiet result is no reason to switch a line off; the
   play settings change only through Vampinity.
 
@@ -60,6 +66,34 @@ GPU `bad_alloc` caught: 0 in every start.
 | 14 N4 | n | 0 | 1,259 | 18 | 1,442.2 | 20.1 | 19.21 |
 | 15 T4 | t | 1 | 1,225 | 24 | 1,204.8 | 18.4 | 19.50 |
 | 16 C8 | C | 12 | 1,190 | 32 | 1,744.5 | 23.6 | 19.13 |
+
+## Outside the six numbers: a stall in every window after the black
+Our evaluation snapshot (`tools/GrowingBlackBeans/evaluation`, #67) reads every 5 s window of every run by place. After the black, n differs
+from the controls in every start, with no overlap:
+
+| After the black (median per start) | n (4) | t (4) | Controls (8) |
+|---|---|---|---|
+| worst frame of a 5 s window, ms | 214-218 | 94-96 | 93-98 |
+| fps | 13.4-13.6 | 13.8-14.1 | 13.7-14.2 |
+| back busy, ms a frame | 38.8-40.2 | 37.1-37.8 | 36.4-37.6 |
+| windows with a hitch (#66's rule) | all | 0-2% | 0-2% |
+
+- **When:** from the first window of play after the load to the end of the script, about one 210-250 ms frame in
+  every window. The field walk before the black doesn't show it.
+- **Why the six miss it:** "worst after the black" is the run's single worst frame, which the load itself sets
+  (1.2-3.7 s), and field-walk fps is read before the black. A stall that repeats once a window after the load, and
+  costs about half a frame a second, falls between them.
+- **Which line:** `MEMORY_REPORT_THREAD`. Every single-arm batch's after-the-black windows were checked in the snapshot:
+  only batch C's z (`MEMORY_REPORT_THREAD` out alone, 4 starts) shows it, at 216-220 ms a window and 13.5 fps. n
+  matches it, so the other 37 lines add nothing. C's rules give the mechanism: with the line out, "the low-memory burst
+  report and the heap trim run on the GPU thread again". After the black, memory is at the wall, so the report fires
+  every window and holds the GPU thread about 120 ms; before the black there's room and it doesn't fire (inferred from
+  the rules' text and the timing, not traced in the source).
+- **Not a call under the frozen rules,** which are the six numbers. By them n is quiet and stays quiet. What it
+  changes is the substance: **37 of the 38 are quiet together; `MEMORY_REPORT_THREAD` is not quiet,** and C's
+  "no harm seen" for z is corrected. It's on in the control and in the play settings, so nothing breaks.
+- **For the next batch rules:** add a seventh number, the median worst frame of the windows after the black (or their
+  fps), so a stall that repeats every window can't hide behind the load's one long frame.
 
 ## Against the expectations written before start 1
 - **n, "most likely quiet":** it was. The memory lines the rules thought likeliest to show together at the black (the
