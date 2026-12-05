@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1576-landfield-AL2-stats",
+ "batch": "t185-landfield",
+ "kit": "t185-landfield",
+ "arm": "AL2: frame ahead on plus the counting switch (repeat of AL1)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "Never reached gameplay: it hung in the save load before the first gameplay look.",
+ "route": "the long field route from a worn-in save: field walks, a scripted fight and pause-menu cycles, no big load",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "freeze, 139 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Hung at about 108 s in the save load, the same place as AL1; the runner's freeze line stopped the queue at 138 s.",
+ "written": "2026-11-14"
+}

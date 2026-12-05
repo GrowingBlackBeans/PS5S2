@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1565-memroom185-hog-LH1-hold2700",
+ "batch": "t185-memroom",
+ "kit": "t185-memroom",
+ "arm": "LH1: CH plus a longer pack-before-the-load target (EDEN_UP_LOAD_HOLD_FREE_MIB=2700/512 instead of 2200/512)",
+ "arm_lines": [
+  "EDEN_UP_LOAD_HOLD_FREE_MIB=2700/512",
+  "unset: EDEN_UP_LOAD_HOLD_FREE_MIB=2200/512"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "crash, 341 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 75.2 s, then a crash 134 s after the load: the driver refused a buffer the size of a full 1080p frame twice (VK_ERROR_OUT_OF_DEVICE_MEMORY) while the picture was crawling.",
+ "written": "2026-11-14"
+}

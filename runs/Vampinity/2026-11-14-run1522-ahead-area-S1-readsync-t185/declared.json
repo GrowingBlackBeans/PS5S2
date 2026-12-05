@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1522-ahead-area-S1-readsync-t185",
+ "batch": "ahead-area",
+ "kit": "ahead-area",
+ "arm": "S (read sync alone: EDEN_UP_AHEAD_READ_SYNC=1, one frame ahead)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_READ_SYNC=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 498 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through (498 s). 0 cloth blinks a minute at the gate view. Whole-run median 12.8 fps, last minute 12.1, about 3 under the on-start.",
+ "written": "2026-11-14"
+}

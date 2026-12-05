@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1653-fix190-UL3-unlocked",
+ "batch": "t190-fix",
+ "kit": "t190-fix",
+ "arm": "UL (CH + EDEN_UP_BC_DOWNLOAD_UNLOCKED=1, the fix candidate on)",
+ "arm_lines": [
+  "EDEN_UP_BC_DOWNLOAD_UNLOCKED=1"
+ ],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T190"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 377 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Fix on, 512 MiB taken away. Crashed after 377 s on a game thread (CPUCore_0). Longest named wait 10058 ms; 37 pages brought in ahead of the lock; 40 hang-watch lines.",
+ "written": "2026-11-15"
+}

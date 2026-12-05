@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1539-loadwinb185-RB2-control",
+ "batch": "loadwin-b",
+ "kit": "loadwin-b",
+ "arm": "RB (control: reclaim base, frame ahead off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 500 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through. Graphics thread waited once (2.4 s), black screen 22.7 s, 13.8 fps from 45 to 70 s after the load began. Fails the wait line.",
+ "written": "2026-11-14"
+}

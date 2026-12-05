@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1587-dockedcb185-DCB1-docked",
+ "batch": "t185-docked-cb",
+ "kit": "t185-docked-cb",
+ "arm": "DCB1: CB docked (console_mode docked, full resolution, handheld settings otherwise unchanged)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "Never reached gameplay: the console dropped off the network before the first gameplay look and did not return.",
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "no_answer, 1043 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The console stopped answering (network drop) and did not come back within 15 minutes; the start ended with no result.",
+ "written": "2026-11-15"
+}

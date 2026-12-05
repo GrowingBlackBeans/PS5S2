@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1511-loadwin185-RT1-readthrough",
+ "batch": "loadwin",
+ "kit": "loadwin",
+ "arm": "RT (read-through always on: EDEN_UP_GPU_READ_THROUGH=2, EDEN_UP_FAULT_RESERVE=1, EDEN_UP_FAULT_LAST_TRY=1)",
+ "arm_lines": [
+  "EDEN_UP_FAULT_LAST_TRY=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=2"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 495 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through, graphics thread never waited. Black screen 20.4 s. 11.4 fps through the whole stay, about 3 under the control.",
+ "written": "2026-11-14"
+}

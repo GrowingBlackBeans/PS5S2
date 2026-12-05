@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1667-ovc188-CH1-ht",
+ "batch": "hog-wait",
+ "kit": "hog-wait",
+ "arm": "CH (control: hog 512 + hitch log, wait limit 10 s; EDEN_TEST_POOL_HOG_MIB=512, EDEN_UP_HITCH_TRACE=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 238 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control, wait limit 10 s, 512 MiB taken away. Crashed after 238 s inside the black of the load (about 37 s after the load mark), on the drawing thread at an address outside the game's memory. No lost wait and no last try; longest wait 4648 ms. Not a crash at the wait limit; the read marks it as possibly a third kind of crash.",
+ "written": "2026-11-15"
+}

@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1524-ahead-area-B2-off-t185",
+ "batch": "ahead-area",
+ "kit": "ahead-area",
+ "arm": "B (frame ahead off: the three frame-ahead lines removed)",
+ "arm_lines": [
+  "unset: EDEN_GBB_GUARD_EARLY=2",
+  "unset: EDEN_NX2_FRAMES_AHEAD=1",
+  "unset: EDEN_UP_AHEAD_GUARD=3"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "crash, 201 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 201 s in, at the load, with the out-of-device-memory stop. With the first B start: both off starts crashed at this load, with no load window under them.",
+ "written": "2026-11-14"
+}

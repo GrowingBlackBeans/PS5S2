@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1642-last188-CB1-before190",
+ "batch": "t188-last",
+ "kit": "t188-last",
+ "arm": "CB1: a second last start on this build, after the next build was put back out again",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end (509 s), median 14 fps and 13 fps at the end. A repeat of run1639 after the first try of the next build had one crash.",
+ "written": "2026-11-15"
+}

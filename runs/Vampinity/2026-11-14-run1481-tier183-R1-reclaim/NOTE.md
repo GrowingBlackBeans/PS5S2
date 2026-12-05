@@ -1,0 +1,15 @@
+# run1481-tier183-R1-reclaim
+
+One start of the early 14 Nov probe kits (handheld, 1x): frame-ahead variants, a shader cold start, guard probes or a graphics scale tier.
+
+- **Kit:** scale-tier
+- **Arm:** R (control: reclaim base)
+- **Build:** T183/T184
+- **store_at_boot:** prep_5093ab9e reused (78722)
+- **ending:** script_end, 541 s
+- **script:** route-field-to-past-field.t175-stand.txt
+- **available_vram_gib:** 6.00
+- **Route:** the route from the field to the area past the field, with a stand at the gate
+- **Date:** 2026-11-14
+- **Result:** Ran to the end (541 s). Whole-run median 14.9 fps, last minute 14.8, worst frame 3.9 s.
+- **Counted:** yes

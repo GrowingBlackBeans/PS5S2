@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1560-dynfpsb185-NB1-nodiv",
+ "batch": "t185-dynfps",
+ "kit": "t185-dynfps",
+ "arm": "NB1: no divider (frame ahead off base)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the long field route from a worn-in save: field walks, a scripted fight and pause-menu cycles, no big load",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 667 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The game's clock in slow stretches, read from the fairy's bobbing next to the player: 0.353 Hz at about 14 fps. Script end, no flashes over the whole picture.",
+ "written": "2026-11-14"
+}

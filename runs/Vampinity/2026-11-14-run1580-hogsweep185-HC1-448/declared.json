@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1580-hogsweep185-HC1-448",
+ "batch": "t185-hogsweep",
+ "kit": "t185-hogsweep",
+ "arm": "HC: CB with 448 MiB taken away (EDEN_TEST_POOL_HOG_MIB=448)",
+ "arm_lines": [
+  "EDEN_TEST_POOL_HOG_MIB=448",
+  "unset: EDEN_TEST_POOL_HOG_MIB=256"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 497 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through: black 61.0 s, 58.7 s under 1 fps, fps back about 86 s after the load, 13.1 fps from +70 s. Level with 384 on time, a little worse on swap failures (3122), refused images (265) and frozen picture (17.4 s). The name card was drawn over an empty black scene twice.",
+ "written": "2026-11-14"
+}

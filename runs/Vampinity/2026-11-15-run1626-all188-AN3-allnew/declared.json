@@ -1,0 +1,37 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1626-all188-AN3-allnew",
+ "batch": "t188-allnew",
+ "kit": "t188-allnew",
+ "arm": "AN3: the 13 new switches (third AN start)",
+ "arm_lines": [
+  "EDEN_GBB_PS5_PRIO=1",
+  "EDEN_GBB_THREAD_PRIO_LOG=1",
+  "EDEN_GBB_TRANSCODE_LOW=1",
+  "EDEN_NX2_GRAPHICS_PIPELINE_LOW_MEMORY_GUARD=1",
+  "EDEN_UP_BC_DELETE_FRAMES=2",
+  "EDEN_UP_L1639_PARK_WAIT=1",
+  "EDEN_UP_L1783_SPAN=1",
+  "EDEN_UP_L1789_WRITE_FILTER=1",
+  "EDEN_UP_L1816_RELEASE=1",
+  "EDEN_UP_STAGING_CAP_MIB=64",
+  "EDEN_UP_SWIZZLE_CHUNKS=1",
+  "EDEN_UP_TC_COLLECT_FIXES=1",
+  "EDEN_UP_TC_KEEP_GPU_FRAMES=300"
+ ],
+ "counted": false,
+ "why_not_counted": "Never reached gameplay: it vanished in the opening movie before the script pressed any button.",
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "system_error, 104 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The app disappeared about 93 s in, during the opening movie and before any button was pressed: no crash file, no error line, 6.5 GiB free, the PS5 home screen came up. It fits the app being ended from outside. The runner stopped the queue, so CB4 and AN4 never ran.",
+ "written": "2026-11-15"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1584-dpconfirm185-CH2-hog-control",
+ "batch": "t185-dpconfirm",
+ "kit": "t185-dpconfirm",
+ "arm": "CH2 (control): CB with 512 MiB taken away",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 502 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through: black 88.1 s, 159.0 s under 1 fps, 83.9 s of frozen picture, fps back about 227 s after the load, 1.3 fps from +70 s to the end.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1571-readsync-field-S1-readsync-t185",
+ "batch": "t185-readsync",
+ "kit": "t185-readsync",
+ "arm": "S1: A plus read sync (EDEN_UP_AHEAD_READ_SYNC=1)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_READ_SYNC=1"
+ ],
+ "counted": true,
+ "route": "the long field route from a worn-in save: field walks, a scripted fight and pause-menu cycles, no big load",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 670 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "0 whole-ground flashes in the first 150 s (the second meter counted 1, at the moment the picture came up). 19.1 fps after the first 150 s, 84 frames over 100 ms. Script end.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1543-chipwaitb185-MOFF2-stats",
+ "batch": "chipwait-b",
+ "kit": "chipwait-b",
+ "arm": "MOFF (frame ahead off, load window, driver reserve, plus counting lines EDEN_UP_SUBMIT_STATS=1 and EDEN_UP_L949_STATS=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 494 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The script ran to its end (494 s). Whole-run median 14.2 fps, last minute 13.9, worst frame 8.3 s. The repeat of MOFF, 0.4 fps from the first.",
+ "written": "2026-11-14"
+}

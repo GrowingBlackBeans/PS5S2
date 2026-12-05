@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1619-prio188-PP1-probe",
+ "batch": "t188-prio-probe",
+ "kit": "t188-prio-probe",
+ "arm": "PP: CB plus a thread-priority log and the PS5 priority switch",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The console stopped answering (network drop), so the start gave no result; it was redone as run1620.",
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "no_answer, 203 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The console stopped answering (network drop) at 203 s and the start was redone as run1620.",
+ "written": "2026-11-15"
+}

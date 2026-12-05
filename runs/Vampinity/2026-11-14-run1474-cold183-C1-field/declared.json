@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1474-cold183-C1-field",
+ "batch": "cold-field",
+ "kit": "cold-field",
+ "arm": "C (control: normal boot build)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 496 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (496 s). The pool also hit 0 to 2 MiB free at the load, but almost nothing new was built. It lived at a price: median 15.0 fps, worst frame 11.3 s, the texture collector deleted 19,721 images.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1641-gate190-CB2-unset",
+ "batch": "t190-gate",
+ "kit": "t190-gate",
+ "arm": "CB (control: the owner's play settings plus two test lines, fix switch unset)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T190"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 257 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "First gate sitting. Crashed after 257 s at the field load on a game thread (CPUCore_3), nothing taken away: largest free block 0 of 12,352 MiB, 114 images and 10 buffers refused. The log shows the stuck-lock form: the thread that copies finished downloads back waited 12.7 s for a block while holding the lock the drawing side needs, and a hang report came 4 s before the crash. The gate failed on this start.",
+ "written": "2026-11-15"
+}

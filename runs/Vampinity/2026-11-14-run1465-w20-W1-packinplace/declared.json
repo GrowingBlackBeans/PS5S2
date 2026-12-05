@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1465-w20-W1-packinplace",
+ "batch": "w20",
+ "kit": "w20",
+ "arm": "W (pack in place)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the start never began: the save could not be put back",
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5 (mode not in the logs: the game did not start)",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "not_started, None s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "notes": "The start never began: putting the save back on the console failed before the game ran. Nothing was measured. Not counted.",
+ "written": "2026-11-14"
+}
