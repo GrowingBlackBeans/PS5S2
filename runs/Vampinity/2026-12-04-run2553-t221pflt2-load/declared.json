@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2553-t221pflt2-load",
+ "batch": "T221p field-load",
+ "arm": "fl-t2",
+ "arm_lines": [],
+ "control": false,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "clean.",
+ "written": "2026-12-04"
+}

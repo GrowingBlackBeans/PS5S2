@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2564-l6bmov-c-t2-load",
+ "batch": "l6b-movie",
+ "arm": "c-t2",
+ "arm_lines": [],
+ "control": true,
+ "counted": false,
+ "route": "first-start opening (zelda-first-start-watch-wait-30s.v9.txt)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "Ran the opening on a cold shader store (new, 0 pipelines), so it does not count as a smoothness measure.",
+ "written": "2026-12-04"
+}

@@ -1,0 +1,95 @@
+{
+  "number": 1,
+  "name": "l6bmov-c-t2-load",
+  "folder": "run2564-l6bmov-c-t2-load",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 591,
+  "game_after": 6,
+  "frames": 127,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    24.9125,
+    21.394
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-l6bmov-c-t2-load.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-l6bmov-c-t2-load.txt events=74 waits=9",
+    "wait_met line=31 at=45.966 score=92 looks=60",
+    "wait_met line=35 at=47.585 score=88 looks=1",
+    "wait_met line=38 at=49.107 score=99 looks=4",
+    "wait_met line=42 at=50.729 score=100 looks=3",
+    "wait_met line=46 at=53.279 score=0 looks=6",
+    "wait_met line=109 at=502.804 score=100 looks=139",
+    "wait_met line=115 at=511.065 score=99 looks=4",
+    "wait_met line=118 at=511.111 score=99 looks=1",
+    "script_end line=127 at=571.111",
+    "script_done at=571.111"
+  ]
+}
