@@ -6,11 +6,457 @@ The rows T135 to T183 were added on 14 Nov 2026, shortened, from the same list a
 test counts are scripted starts unless a row says the build was played by hand. The rows T184 to T187 were
 added on 15 Nov 2026 the same way, and the rows T188 to T190 later that day; their counts are scripted starts
 in handheld at 1x, except where the T186 row says played by hand.
+T191 to T226 (15 Nov to 5 Dec 2026) are in the next section, in their own format; the table below covers T190 and earlier.
 
 Names are `T<number>-<main change>`; the number kept counting from the old `ocarina-next` builds. Patch numbers
 (four digits, for example `0586`) and switch names (`EDEN_...`) are written in full, so a search finds them.
 Switches are listed one row each in [SWITCHES.md](SWITCHES.md). "Built on" is the base the build list names
 ("T133 + ...", "T19 plus ..."); `-` where it names none. Findings behind the newest verdicts are in [findings/](findings/).
+
+## Builds T191 to T226 (Vampinity's test builds, 15 Nov to 5 Dec 2026)
+
+This section uses its own format: one short entry per build, oldest first within each line. The table further down
+(newest first) covers T190 and earlier.
+
+The engine source of these builds is held until the beta, so this page has no code, diffs or patch text. It gives
+only what each build changes, whom it ports and what it did on the console. Every count comes from starts on a base
+PS5 on firmware 12.40. Handheld or docked is given where the run notes name it.
+
+Most switches are off unless set in env.txt, and the build then behaves as its base. Where a change has no switch,
+or a switch is on by default, its line says so. "Keeps the store" means a player's built shader store carries over.
+"Moves the store" means the store has to be rebuilt on the console, which takes hours.
+
+Two lines branch from T191:
+- **T192 to T226** carry ports and our own changes forward. None of them became a play build. T194, T203, T221,
+  T221p and T226 move the store.
+- **The T191b line** (T191b-credit, T191-hs, T191bW, T191bt, T191bsq, T191bsqW) keeps T191's store. Only changes
+  proven in copy boots reach the play build. Vampinity's play build has been on this line since 1 Dec.
+
+No build on this page has a public release; the public build is still alpha-t186 with play settings v4.0. T191bW was
+offered to waveydude as a test build on 2 Dec (draft release with install steps). No result came back. No other build
+here went to testers.
+
+### T191 and the T192-T226 line
+
+#### T191 (15 Nov, on T190)
+- Lichii #1218 (Nanoc6, with PantACRO4life and zortos293) is now off unless `EDEN_UP_L1218=1`. It was on by default
+  in T189 and T190.
+- `EDEN_UP_L1731_CAN_EVICT=1`: Lichii #1731 part 1 (moonzzeyy).
+- `EDEN_UP_TC_STALE_AGE=<frames>`: stale-image clean-up after an Eglantine commit by kraibse.
+- `EDEN_UP_FB_SKIP_NO_MEMORY=1`: framebuffer guard after a commit by TheSkelly.
+- Ours: a lock tag on every hang report, marker lines at image bursts, and a refused-image count.
+- Keeps the store.
+- Verdict:
+  - First check passed on 16 Nov (3 control starts, a play-path start, store kept).
+  - The play build from 16 Nov to 1 Dec: v4.0, then v4.0b from 19 Nov.
+
+#### T192 (16 Nov, on T191)
+- `EDEN_UP_JIT_GROUP_STATS=1`: one JIT count line every 10 s (log only).
+- `EDEN_UP_JIT_FLUSH_EMPTY_TABLES=1`: after lethevimlet, part 1 of a JIT clear change.
+- `EDEN_UP_JIT_TEST_CLEAR_S=<s>`: a forced full JIT clear, for tests (lethevimlet).
+- Keeps the store.
+- Verdict: not run on its own; it went to the console as part of T193.
+
+#### T193 (16 Nov, on T192)
+Twelve patches (about nine upstream items), each off unless set:
+- Lichii #1939 (`EDEN_UP_L1939_DMACLEAR_RUNS`), #1911 (`EDEN_UP_L1911_AS_FREES`) and #1868 padded depth square
+  (`EDEN_UP_L1868_PADDED_SQUARE`).
+- Lichii #1906 (`EDEN_UP_L1906_DEFERRED_MAP`), #1897 (`EDEN_UP_L1897_TC_LANDING`) and #1903
+  (`EDEN_UP_L1903_MAPPED_READ`).
+- Eglantine's collector count, idle age and image reuse, by kraibse (`EDEN_UP_TC_GC_ITERATIONS`, `EDEN_UP_TC_IDLE_AGE`,
+  `EDEN_UP_IMAGE_REUSE_MIB`).
+- Ocarina2's ASTC opaque memo (`EDEN_UP_ASTC_OPAQUE_MEMO`).
+- Keeps the store.
+- Verdict:
+  - Its entry gate stopped in 2 of 2 sittings on 16 Nov. One start in each had 20 hang-watch lines and a black screen
+    of 40.6 and 43.4 s.
+  - On 18 Nov, with nothing set, it matched T191 on hang-watch reports: 0 in 9 starts on each build. Soft signals
+    against it: a longer time under 2 fps at the load (median 15.9 s against 9.5 s) and a longer black (35.6 s against
+    32.5 s).
+  - Its patches went on in T199.
+
+#### T194 (16 Nov, on T193)
+- oot-bc250's small-vector buffer list (no switch: always active).
+- Lichii #1807/#1832 (`EDEN_UP_L1807_ROUTES`), #1853 (`EDEN_UP_L1853_TABLE_PRUNE`) and #863 points and lines as
+  compute (`EDEN_UP_L863_MESH_POINTS`).
+- The shader stamp exemption (`EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1`).
+- **Moves the store.**
+- Verdict: not run; its patches went into T203.
+
+#### T195 (17 Nov, on T191)
+Four ports, each off unless set:
+- `EDEN_UP_L2052_REARM_WAKE=1` (Lichii #2052): a thread that waits again on a counter that already moved is woken at
+  once.
+- `EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1` (keep-pass; after an Eglantine commit by Tobim6).
+- `EDEN_UP_L2054_RANGE_AGE=1` (Lichii #2054): a glued buffer no draw used in 60 frames is given back.
+- `EDEN_UP_L1653_RADV_CACHE=1` (Lichii #1653): no separate pipeline file. The driver's own disk cache keeps the
+  pipelines.
+- Keeps the store.
+- Verdict (17 Nov):
+  - The entry gate stopped. All 3 starts reached the end of the script, but one had hang-watch lines (also seen on
+    T191) and two had a memory wait out of range.
+  - The arms batch ran 14 of 14 to the end.
+  - Keep-pass, in its arms and an interleaved pair: about the same on screen in the field (17.6 to 18.2 fps), +3.2 fps
+    standing after the load (13.8 to 17.0). Its costs: a longer black at the load in all 3 pairs, and a few more
+    flashes while standing.
+
+#### T196 (18 Nov, on T195)
+- `EDEN_UP_W_HEAP_RESERVE_FIX=1`: waveydude's heap reserve fix. Each 32 MiB piece of the heap's spare is committed on
+  its own.
+- `RADV_PS5_BUDGET_FREE_PIECES=1`: the driver's memory budget counts every free 2 MiB piece (after
+  mihawk-99/PS5_Mesa).
+- Both off unless set. Keeps the store.
+- Verdict (18 Nov, handheld, 16 starts, all ended normally):
+  - Entry passed.
+  - The heap fix filled its spare, but the case it is for never came up in these runs, so its benefit was untested
+    here and no harm was shown. On T186 it had cut crashes on big area loads from 3 of 4 starts to 0 of 3. It went
+    live later in T191bsqW.
+  - The budget switch acted: 29-63 out-of-device-memory lines against 104-415 in the controls. Speed and load were
+    unchanged.
+  - Docked: 6 starts on T196 with T195's keep-pass and a park wait together gave 1 crash and 1 near-freeze.
+
+#### T197M (18 Nov, on T196)
+Four Lichii ports, each off unless set:
+- #2051 (zortos293) `EDEN_UP_L2051_HANDLES`, against wall-trim colour flashes.
+- #2163 `EDEN_UP_L2163_INLINE_INDEX`.
+- the-cashman's lazy untrack, `EDEN_UP_L_LAZY_UNTRACK`.
+- #2164 (tasarren) `EDEN_UP_L2164_SHARED_LAYOUTS`.
+
+Also ours: a first microphone input (`EDEN_UP_MIC=1`). It uses waveydude's published ring layout and Porpoise's
+run-time loading approach, with no code copied. Keeps the store.
+
+Verdict (18 Nov night): 23 of 23 starts reached the end of the script, with 0 hang-watch lines and 0 crashes. Every
+arm stayed inside the controls' fps band (14.0-14.6 median). Two caveats:
+- The inline index fix never fired on this route.
+- The mic test found the stream but could not reach the library; this was fixed in T198.
+
+#### T198 (19 Nov, on T197M)
+- Lichii #1329 (zortos293): one more term under `EDEN_UP_EXACT_EMPTY_SUBMITS`.
+- `EDEN_UP_E909_PREPO_10500=1`: after an Eglantine commit by kraibse.
+- `EDEN_UP_L1331_OWN_LINE=1` (Lichii #1331).
+- `EDEN_UP_L1479_READ_SKIP=1/2` (Lichii #1479, the read half of stephenjayakar's change).
+- No switch (always active): Lichii #2161 (dzervas) and #2100.
+- The microphone library is looked for in more ways.
+- Switches off unless set. Keeps the store.
+- Verdict (handheld, v4.0):
+  - The 19 Nov run was cut short.
+  - The 20 Nov rerun ran 22 of 22 starts to the end of the script, with no crash and 0 lost waits. No arm showed a
+    gain or a harm against 10 controls.
+  - The "unimplemented 10500" line was gone in 3 of 3.
+  - `READ_SKIP=1` skipped no reads on this route, so it was not judged. `=2` acted but gave no speed gain.
+
+#### T199 (19 Nov, on T198)
+- A test-script screenshot that finds no memory is dropped instead of ending the session. **This switch is on by
+  default**; `EDEN_UP_SHOT_OOM_SKIP=0` turns it off.
+- `EDEN_UP_E_SYNCPT_MIRROR=1`: Eglantine's syncpoint mirror.
+- `EDEN_UP_L1977_IDLE_SUBMIT=1` (Lichii #1977).
+- T193's twelve patches, carried over.
+- `EDEN_UP_JIT_ONE_COMPILE`.
+- Keeps the store.
+- Verdict:
+  - An entry and one arm ran on 19 Nov. Then 20 docked starts on T199 + v4.0b ran on 20 Nov, all clean, and no arm
+    moved speed.
+  - The single-compile JIT switch avoided about 58 MiB of duplicate compiles (JIT pool peak 416-432 MiB against
+    464-496 MiB).
+
+#### T200 (19 Nov, on T199)
+- Four switches against a crash where a game thread's memory wait ends lost: `EDEN_UP_SIGNAL_STACK`,
+  `EDEN_UP_LOST_STOP`, `EDEN_UP_LOST_KEEP` and `EDEN_UP_LOST_SPARE_MS`.
+- All off unless set. Keeps the store.
+- Verdict (19 Nov, on v4.0):
+  - The keep reserve rescued 4 of 4 lost last tries, with no crash. Without it, all 5 starts with a lost last try
+    crashed 1-4 s later (2 controls here, 3 on T199).
+  - There is no crash-rate verdict: 0 of 9 against 2 of 10 could happen by chance about 1 time in 4.
+  - Possible cost: heap give-ups at exit appeared only in keep starts.
+
+#### T201 (19 Nov, on T200)
+Three ports, each off unless set:
+- `EDEN_UP_OOT_HEAP_TIDY=1`: after Fritchii, idea from Longshot PR #1478.
+- `EDEN_UP_L1460_CLAIM_FIRST=1`: Lichii #1460 by atmanli and AmateurWizrd, PS5 port by heydemoura.
+- `EDEN_UP_L2215_BACK_TRIMS=1`: Lichii #2215 by DuskDarf1.
+- Keeps the store.
+- Verdict (20 Nov, docked): the entry gate passed with three clean controls, and the arms ended clean.
+
+#### T202 (19 Nov, on T201)
+- `EDEN_UP_REACH_COUNT=1`: 29 places count whether the code a switch would change is reached on the route (log only).
+- Off unless set. Keeps the store.
+- Verdict: one out-of-memory crash in a docked control start (run2168), counted in the docked control tally.
+
+#### T203 (20 Nov, on T202)
+- T194's changes, renumbered.
+- Two batches of ports, every new switch off unless set.
+- **Moves the store on purpose.**
+- Verdict:
+  - The first store build on 20 Nov was started without the two settings the whole-game pass needs, so that pass never
+    ran.
+  - On 22 Nov the pass hit its time limit with the store partial.
+  - A second pass on 23 Nov completed it (78,757 records).
+
+#### T204 (20 Nov, on T203)
+- The microphone through a link-time import (after waveydude's W-32/W-33).
+- Off unless `EDEN_UP_MIC=1`, but every start now needs the system's audio input library.
+- Keeps T203's store.
+- Verdict (21 Nov):
+  - 4 starts started and played like T203. The audio input import loaded in 3 of 3.
+  - One new "Direct allocation failed" line came up once in each of three starts (no cause claimed).
+  - The game never turned its microphone on.
+
+#### T205 (20 Nov, on T204)
+- `EDEN_UP_L2266_ROUND_BITS=1`: Lichii #2266 by danieljesus, rounding modes in the x64 FRINT fallback.
+- Off unless set. Keeps the store.
+- Verdict (21 Nov): 5 starts played like T204. The switch took but made no difference, so it is parked.
+
+#### T206 (20 Nov, on T205)
+- `EDEN_UP_QUAD_LUT_RETIRE=1`: after niakw/Prospero.Eden-Encore-vendor, from Lichii #414.
+- A humming feed for the microphone (`EDEN_UP_MIC_HUM_FEED=1`).
+- Both off unless set. Keeps the store.
+- Verdict (21 Nov):
+  - 6 starts played like T205.
+  - The quad switch never acted on the route (the game drew no quads).
+  - The humming feed was not judged by the scripted starts. A later hand test on T210 still got silence.
+
+#### T207 (20 Nov, on T206)
+- `EDEN_UP_RT_STANDIN_HOLD=<ms>`: holds the last frame while a render target has no memory.
+- `EDEN_UP_RADV_MESH_SKIP=1`: a driver change after BXYMartin's work (heydemoura/PS5_Longshot PR 49).
+- Both off unless set. Keeps the store.
+- Verdict: not run; T208 carries its changes.
+
+#### T208 (21 Nov, on T207)
+- `EDEN_UP_FLASH_COUNT=1`: waveydude's shown-frame flash counter (GreenHatBoy PR 29), unchanged.
+- Count lines for older switches.
+- `EDEN_UP_REFUSAL_KINDS=1` and `EDEN_UP_PACK_REFUSAL_STAMP=1`.
+- All off unless set. Keeps the store.
+- Verdict (23 Nov, 19 starts, store kept):
+  - The flash counter works at no speed cost. It caught 2 of 2 whole-screen flashes seen in the video.
+  - One crash, in a plain control start.
+  - Indoors, the switch arms were faster than the two controls: a lead only.
+
+#### T209 (22 Nov, on T208)
+Five ports, each off unless set:
+- `EDEN_UP_L2357_FEEDBACK_VIEWS` (Lichii PR 2357).
+- `EDEN_UP_DESC_FRAME_GUARD` (after Fritchii).
+- `EDEN_UP_LAZY_FONTS` (Eglantine PR 929, nowhere02).
+- `EDEN_UP_L2414_UNSWIZZLE_BOUND` (Lichii #2414, azeselh).
+- `EDEN_UP_L2360_SPARSE_SKIP` (Lichii #2360, mastorok).
+- Keeps the store.
+- Verdict:
+  - Played by hand on 22 Nov.
+  - 23 Nov night: with the feedback views switch, the town was faster in 4 of 4 starts (median about 13.2 to 16.9 fps)
+    and the field about 17% faster.
+  - It is a lead only, because of a flash-rule loss sign and two stalls at the same town spot.
+
+#### T210 (22 Nov, on T209)
+- A start-up microphone probe and port choice (`EDEN_UP_MIC_PROBE`, `EDEN_UP_MIC_PORT`).
+- Off unless set. Keeps the store.
+- Verdict (23 Nov hand test): all probe tries and game openings read silence while the console's own mic meter moved.
+  The follow-up is in T211 and T212.
+
+#### T211 (23 Nov, on T210)
+- `EDEN_UP_DEPTH_FEEDBACK_RECHECK=1`: waveydude's depth feedback recheck, GreenHatBoy PR 34.
+- `EDEN_UP_REFUSAL_PROBE=1`.
+- Microphone renames and `EDEN_UP_MIC_KEEP_OPEN`.
+- `EDEN_UP_TIDY_RATE_31M=1`.
+- All off unless set. Keeps the store.
+- Verdict (24 Nov, 25 starts, 0 crashes). Town fps medians:
+  - 13.1 with neither;
+  - 17.2 with T209's feedback views;
+  - 17.8 with waveydude's recheck;
+  - 17.6 with both (the recheck does nothing while feedback views is set).
+
+  Both are leads until clips and a direct confirm:
+  - Feedback views stalled at the town spot in 3 of 6 starts, with memory squeeze lines.
+  - The recheck did not stall, but showed more raw flashes at the arrival.
+
+#### T212 (23 Nov, on T211)
+- The update check is off in this build. There is no switch, on purpose.
+- `EDEN_UP_FAST_MEMCMP=1|2`: after mihawk's PS5_Lichii (Codeberg).
+- No new imports. Keeps the store.
+- T212a and T212b add microphone test packages.
+- Verdict (23 Nov, quick test on T212b):
+  - All 7 new imports in T212b resolved on firmware 12.40.
+  - One microphone opening gave real samples, which is the basis for T213's `EDEN_UP_MIC_HQ`.
+
+#### T213 (23 Nov, on T212b)
+- `EDEN_UP_PACK_REFUSAL_FIT=1` and `EDEN_UP_PACK_SPARE_BLOCKS`: waveydude's W-40 refusal fit (GreenHatBoy PR 44),
+  under his switch names.
+- `EDEN_UP_MIC_HQ=1`.
+- All off unless set. Keeps the store.
+- Verdict: one plain start passed (25 Nov); no verdict yet.
+
+#### T214 (24 Nov, on T213)
+- `EDEN_JIT_LAZY_CACHE=1`: from heydemoura/EglantinePS5 PR #136.
+- `EDEN_UP_H135_COMMIT_WAIT=1`: our own change after PR #135.
+- The test hook `EDEN_SPARSE_COMMIT_TEST=<n>`.
+- All off unless set. Keeps the store.
+- Verdict: one plain start passed (25 Nov); no verdict yet.
+
+#### T215 (24 Nov, on T214)
+- waveydude's PR 44 v2 changes, under his existing switches.
+- Keeps the store.
+- Verdict: one plain start passed (25 Nov); no verdict yet.
+
+#### T216 (24 Nov, on T215)
+- `EDEN_SWAP=1` and `EDEN_CRAM_UNITS=1`: from heydemoura/EglantinePS5.
+- Both off unless set. `EDEN_SWAP=1` writes to the SSD, capped per session and per day.
+- Keeps the store.
+- Verdict: one plain start passed (25 Nov); no verdict yet.
+
+#### T217 (24 Nov, on T216)
+- `EDEN_UP_SKIPDRAW_COUNT=1`: counts draws skipped for want of a pipeline (log only), after waveydude's
+  rejected-shader report.
+- Off unless set.
+- Keeps the store against its own base. In a later probe on a copy of a T191 store, one record that translated
+  differently reset the whole store. T221p's `EDEN_UP_PREP_DROP_MISMATCH` is the fix for that.
+- Verdict:
+  - Its crawl kit (25 Nov) had 1 crash or hang in 3 starts. All 3 stalled in the load and none reached the indoor test
+    spot, so that kit gave no verdict.
+  - The town shop stall hit it too: one start stalled for 72 s there (run2482).
+  - waveydude's recheck (25-26 Nov gate): town about +31% (+28 to +37%), 12 of 12 starts clean, but 400 ms+ GPU
+    submissions in 4 of 6 recheck starts. The control was T191, not T217 without the recheck, so the gain mixes build
+    and switch.
+
+#### T218 (26 Nov, on T217)
+- `EDEN_UP_LOST_ROUNDS=<1-6>`: a backstop for an indoor crash.
+- Off unless set. Keeps the store.
+- Verdict: not run.
+
+#### T219 (27 Nov, on T218)
+Upstream ports, each off unless set:
+- `EDEN_UP_L2608_NO_BASE_VIEW` (Lichii #2608).
+- `EDEN_UP_QUERY_STABLE_SLOTS` (Lichii PR 2627).
+- `EDEN_UP_FENCE_STOP_LOCKED` (Lichii #2609).
+- `EDEN_UP_NVHOST_CTRL_EVENTS` (Lichii #2623 and #2624).
+- Keeps the store.
+- Verdict: not run.
+
+#### T220 (27 Nov, on T219)
+Each off unless set:
+- `EDEN_UP_BIG_LIFE_LOG`.
+- `EDEN_UP_COMPUTE_CBUF_GUARD` (after Lichii).
+- `EDEN_UP_L2151_WRITE_LOG_CAP` (Lichii #2151).
+- `EDEN_UP_ASTC_FUSED_BC` (after Djihads80's Eglantine work).
+- `EDEN_UP_L2235_DESC_BOUNDS` (Lichii #2235).
+- `EDEN_UP_POOL_LEDGER_FIX`.
+- Lichii #2488 (no switch: always active).
+- Keeps the store.
+- Verdict: not run.
+
+#### T221 (27 Nov, on T220)
+The store-rebuild series, each off unless set:
+- `EDEN_UP_R2P_MASKED` (Lichii #2577, Reiixan), expected to cut mesh compile stutter.
+- `EDEN_UP_MESH_NO_VERTEX_INPUT` (Lichii #2012/#2022).
+- Four translation guards:
+  - `EDEN_UP_L2480_GUARD`;
+  - `EDEN_UP_L2301_GUARD`, which has no effect in our tree;
+  - `EDEN_UP_L1616_GUARD`;
+  - `EDEN_UP_L1825_GUARD`.
+- **Moves the store.**
+- Verdict: not run as its own build.
+
+#### T221p (28 Nov, on T221)
+- `EDEN_UP_PREP_DROP_MISMATCH=1`: a store survives one record that translates differently.
+- **Moves the store again** (a store of its own, built on the console 1-2 Dec).
+- Verdicts:
+  - Town shop stall with Lichii #1868 padded square: 0 of 3 against 3 of 3 without (3 Dec; the route differed).
+  - Fixed-view A/B (3 Dec): inconclusive, 0 of 3 against 0 of 3.
+  - Far trees were drawn properly in 2 of 2 starts, where the T191 line shows flat pale silhouettes. Different settings
+    files were used.
+  - Field load (4 Dec): junk frames in 2 of 3 starts on T221p against 0 of 3 on T191bsq. Settings files differed, and
+    this junk comes and goes on both lines.
+
+#### T222 (27 Nov, on T220)
+- `EDEN_UP_BIG_BUFFER_NO_JOIN` (Lichii #1534, JohnsGoated).
+- `EDEN_UP_GPU_LATENCY_HOLD` (after an Eglantine commit).
+- Both off unless set. Keeps the store.
+- Verdict: not run.
+
+#### T223 (28 Nov, on T222)
+Each off unless set:
+- `EDEN_UP_L1736_CLEAR_LIST` (Lichii #1736, zortos293).
+- `EDEN_UP_L2619_FENCE_STOP_FIRST` (Lichii #2619, danieljesus).
+- `EDEN_UP_L2312_SMALL_SUBMIT` (Lichii #2312, after Fritchii).
+- Keeps the store.
+- Verdict: not run.
+
+#### T224 (paused)
+Planned as T223 plus T221p's store guard plus waveydude's heap fix. Paused on 1 Dec; nothing was built.
+
+#### T225 (1 Dec, on T221p; built 5 Dec)
+- `EDEN_UP_TSC_CLOCK=1`: after heydemoura/PS5_Longshot PR #101. Keeps the store.
+- `EDEN_UP_PRECHII_BG_TRANSLATE=1`: Prechii's background translation (BenjiLangQc). Moves the store when set.
+- Both off unless set.
+- 5 Dec: first built with the release source checks on. That build found and fixed some host-build drift and eight
+  stale checks. Not installed on its own; T226 is built on it.
+
+#### T226 (5 Dec, on T225)
+Built with the source checks on. Three changes, each after someone else's work:
+- Lichii d4acca9200 (zortos293): a dynarmic race fix. A thread that clears the CPU's code cache could leave a CPU core
+  running a code page it had already changed. Now the clear bumps a counter, and the core reloads the page when the
+  counter moves. No switch, always on.
+- `EDEN_UP_L2797_LIST_COPY_BATCH=1`: Lichii #2797 (zortos293). A batch of command-list page copies takes one barrier
+  pair instead of one per 4 KiB page. With `EDEN_UP_REACH_COUNT=1`, the count `list_copy_batch` shows how many pairs
+  it saves on a route.
+- `EDEN_UP_L1639_PARK_WAIT=2`: after an Eglantine commit by kraibse (its guest fence wait). On top of `=1` (Lichii
+  #1639 by DuskDarf1, already in the line), the frames-ahead probe parks too, and one fence action is armed per fence. `=1` and
+  unset work as before.
+- Both switches are off unless set. None of the three changes moves the store, but T226's translation differs from
+  T191's and T221p's, so it needs a store of its own (about four hours on the console).
+- Checked upstream but not taken: Lichii #1265 (no perf-map work per JIT block). The PS5 build already leaves that
+  call out.
+- Verdict: built and checked on 5 Dec, not run on the console yet. First comes a night that builds its store on a test
+  copy, then a night with all new switches unset as a control, `PARK_WAIT` unset against `=1` against `=2`, and
+  `LIST_COPY_BATCH`.
+
+### The T191b line (keeps T191's store)
+
+#### T191b-credit (30 Nov, on T191)
+- T212's update check off (no switch), so an upstream update can no longer replace the build.
+- The About screen's credit line (no switch).
+- Verdict: the play build from 1 Dec to 3 Dec, with v4.0b.
+
+#### T191-hs (1 Dec, on T191)
+- `EDEN_UP_HALF_BIG_DEPTH`: a half-size host image for the large shadow map.
+- Counts around it.
+- Off unless set.
+- Verdict: not run yet.
+
+#### T191bW (1 Dec, on T191b-credit)
+- waveydude's heap reserve fix (`EDEN_UP_W_HEAP_RESERVE_FIX`).
+- Verdict:
+  - Offered to waveydude as a test build on 2 Dec; no result came back.
+  - Not used as a play build; T191bsqW carries the same fix.
+
+#### T191bt (2 Dec, on T191b-credit)
+- `EDEN_UP_ASTC_DECODE_TIME=1`: CPU time of each ASTC decode (log only).
+- Verdict (kit fldt, 3 starts):
+  - The decode burst is not the main cause of the slow field load. It is about 1,040-1,095 decodes and about 0.4 s
+    of CPU on the GPU thread.
+  - Garbage frames at the field load in 2 of 3 starts, as on T191.
+
+#### T191bsq (3 Dec, on T191b-credit)
+- `EDEN_UP_L1868_PADDED_SQUARE=1`: Lichii #1868, a padded depth target is looked up as the square it is.
+- A 10 s count line for it (log only).
+- Off unless set. Keeps the store.
+- Verdict: fixes the town shop stall, where walking in dropped to 0.3-2.9 fps and once crashed.
+  - Copy boots: 2 of 2 kept the store, no shop stall, lowest 22.3 and 22.8 fps.
+  - Play build with v4.0c (v4.0b plus that one line) from 3 Dec to 4 Dec.
+
+#### T191bsqW (3 Dec, on T191bsq): the current play build, with v4.0d
+- `EDEN_UP_W_HEAP_RESERVE_FIX=1`: waveydude's heap reserve fix.
+- `EDEN_UP_AS_UNMAP_ROUNDUP=1`: Eden #4841, an unmapped GPU buffer frees its whole rounded-up size.
+- `EDEN_UP_PS5_FAST_CLOCK=1`: host and driver time from the CPU's counter. The idea is from heydemoura/PS5_Longshot
+  PR #101; the code is our own.
+- All three are off unless set; v4.0d sets all three. Keeps the store.
+- Verdicts:
+  - Copy boots (3-4 Dec): 2 of 2 kept the store with all three switches on, no shop stall, lowest 21.3-22.1 fps.
+    Play build since 4 Dec.
+  - The unmap switch is set but not yet exercised: no unaligned unmap happened on the test route.
+  - **Open: junk at the town load fade.**
+    - After a long session on one boot, T191bsqW showed full-screen garbage at the town load fade in 5 of 9
+      short-walk starts.
+    - On a fresh boot (kit l6c-cross, 4-5 Dec, two sittings), T191bsq had 0 of 8 and T191bsqW 1 of 8 (run2582).
+    - The kit l6e-buildage (both builds on a long-running console) will tell whether this is the build or the
+      session.
 
 ## Notes on two builds
 
