@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2314-nr1-08-a3b-A3b-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "A3b (control + EDEN_NX2_VSYNC_HZ=120)",
+ "arm_lines": [
+  "EDEN_NX2_VSYNC_HZ=120"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Field 18.63 fps, after the load 13.31 (-0.11 / +0.11 against K3). Black at the load 36.6 s and worst load frame 10,040 ms, both past every control; back to 12 fps after 86 s.",
+ "written": "2026-11-22"
+}

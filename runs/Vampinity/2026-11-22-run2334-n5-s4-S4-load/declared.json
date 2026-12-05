@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2334-n5-s4-S4-load",
+ "batch": "n5",
+ "kit": "n5",
+ "arm": "S4 (plain)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "route miss: the first steering line back to the gate never saw the minimap arrow, so the start never reached the second big load and gives no result on the kit's question",
+ "route": "return route (N5): field, big load, town, back out to the field, back to the gate, the second big load, a 120 s stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_stopped, 629 s",
+ "script": "route-n5-return.txt",
+ "available_vram_gib": "6.00",
+ "notes": "back in the field after the load back out (black 11.7 s); the first steering line back to the gate saw the minimap arrow in 0 of 80 looks and the script stopped. No crash. Load 1 was the kit's heaviest: black 42.3 s, back to 12 fps after 109 s, frames of 11.4 and 10.3 s.",
+ "written": "2026-11-22"
+}

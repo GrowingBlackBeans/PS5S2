@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2309-nr1-03-a2a-A2a-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "A2a (control + EDEN_UP_TEX_SHARE=1, EDEN_UP_TEX_SHARE_MIB=2560, EDEN_UP_INSTANCE_RUNS=1, EDEN_UP_LOOP_SKIP=1, EDEN_UP_BOOT_ALL_STATES=1)",
+ "arm_lines": [
+  "EDEN_UP_BOOT_ALL_STATES=1",
+  "EDEN_UP_INSTANCE_RUNS=1",
+  "EDEN_UP_LOOP_SKIP=1",
+  "EDEN_UP_TEX_SHARE=1",
+  "EDEN_UP_TEX_SHARE_MIB=2560"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 508 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Field 19.18 fps, after the load 13.58 (+0.30 / +0.07 against its chunk's control K1). The four A2 switches printed their own lines; the BOOT_ALL_STATES boot line read 0 records.",
+ "written": "2026-11-22"
+}
