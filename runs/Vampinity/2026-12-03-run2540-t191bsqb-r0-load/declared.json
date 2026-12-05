@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2540-t191bsqb-r0-load",
+ "batch": "t191bsqb",
+ "kit": "t191bsqb",
+ "arm": "first boot 2",
+ "arm_lines": [
+  "EDEN_UP_L1868_PADDED_SQUARE=1",
+  "EDEN_UP_GPU_PASS_TIME=1"
+ ],
+ "counted": true,
+ "route": "route-sr-crawl.r0c.txt (sr with the door ladder)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsq"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "notes": "store kept on the crossed-build boot; no shop stall: lowest 5 s line 22.8 fps, worst frame 94 ms; ran to the end.",
+ "written": "2026-12-03"
+}

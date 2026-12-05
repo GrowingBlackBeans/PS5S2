@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2512-t191s-set-load",
+ "batch": "t191s",
+ "kit": "t191s",
+ "arm": "S1 (set start 1)",
+ "arm_lines": [
+  "EDEN_UP_SHADER_SET=1"
+ ],
+ "counted": false,
+ "why_not_counted": "store-building start: the shader pass runs at the title screen for the whole start, so it never reaches gameplay (by design)",
+ "route": "route-field-to-past-field.works-run1397.txt",
+ "intended_cache": "empty store (built in this start), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e new (0)",
+ "notes": "never reached gameplay (by design). The set pass took 40,049 of 77,557 keys (40,042 kept, 7 failed) in 7,757 s and stopped at its time cap with 37,508 left: PARTIAL. The store booted empty (0 pipelines) and held 41,187 records after.",
+ "written": "2026-12-01"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2517-t221pc-ss2-load",
+ "batch": "t221pc",
+ "kit": "t221pc",
+ "arm": "SS2 (set start 2)",
+ "arm_lines": [
+  "EDEN_UP_SHADER_SET=1"
+ ],
+ "counted": false,
+ "why_not_counted": "store-building start: the shader pass runs at the title screen for the whole start, so it never reaches gameplay (by design)",
+ "route": "route-field.txt",
+ "intended_cache": "the store SS1 left (partial), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (39435)",
+ "notes": "never reached gameplay (by design). Booted on SS1's 39,435 records; the pass took the remaining 39,354 keys (39,351 kept, 3 failed) in 6,220 s: COMPLETE, 78,789 records.",
+ "written": "2026-12-02"
+}

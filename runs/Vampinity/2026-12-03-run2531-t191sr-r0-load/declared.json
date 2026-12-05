@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2531-t191sr-r0-load",
+ "batch": "t191sr",
+ "kit": "t191sr",
+ "arm": "one start",
+ "arm_lines": [
+  "EDEN_UP_GPU_PASS_TIME=1"
+ ],
+ "counted": true,
+ "route": "route-sr-crawl.r0c.txt (sr with the door ladder)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191b-credit"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "notes": "stall then crash: in the shop the 5 s lines fell under 5 fps from app ~471 (0.3-2.9 fps, worst frame 8,638 ms), then VK_ERROR_OUT_OF_DEVICE_MEMORY on GPUBack at app ~499.",
+ "written": "2026-12-03"
+}

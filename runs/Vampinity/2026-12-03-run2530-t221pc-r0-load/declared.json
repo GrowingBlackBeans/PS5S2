@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2530-t221pc-r0-load",
+ "batch": "t221pc",
+ "kit": "t221pr0c",
+ "arm": "R0 with the door-ladder route",
+ "arm_lines": [],
+ "counted": true,
+ "route": "route-sr-crawl.r0c.txt (sr with the door ladder)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78821)",
+ "notes": "stall then went on: inside the shop fps fell to 0.2-1.1 for about 50 s (app ~418-479), back to 15-25 by ~484; a second dip to 4.3-4.6 fps at ~554-564; ran to the end (842 s). 0 draws skipped in 16,840 frames; all six stills clean by eye.",
+ "written": "2026-12-03"
+}
