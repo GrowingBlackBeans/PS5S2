@@ -210,7 +210,29 @@ ENDINGS = {
     "cold_not_back": "COLD START: CACHES NOT BACK",
     "warm_failed": "WHOLE-CACHE RESTORE STOPPED HALF WAY",
     "warm_not_back": "WHOLE-CACHE RESTORE: THE OWNER'S CACHES NOT BACK",
+    "env_not_taken": "THE APP DID NOT TAKE THIS env.txt",
+    "fast_state": "THE GAME RAN IN THE FAST STATE",
 }
+
+
+FAST_STATE_K = 110  # 27 Nov: the line state-check.py uses (REDO-SPLIT-FINDING.md)
+_EGLOG = []
+
+
+def fast_state_eglog():
+    """eglog.py from this file's folder (copied beside it, like state-check.py). Without it no start begins."""
+    if not _EGLOG:
+        here = str(pathlib.Path(__file__).resolve().parent)
+        sys.path.insert(0, here)
+        try:
+            import eglog
+        except ImportError as error:
+            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({here}): the FAST state check can't "
+                                     f"run, so no start begins. Copy it there ({error})") from None
+        finally:
+            sys.path.remove(here)
+        _EGLOG.append(eglog)
+    return _EGLOG[0]
 
 
 class NoAnswer(Exception):
@@ -2005,6 +2027,7 @@ class Batch:
                 late = self.args.save_late or self.closed_at is None
                 since = 0.0 if late else time.monotonic() - self.closed_at
                 time.sleep(max(0.0, self.args.settle - since))
+            fast_state_eglog()  # refuses before anything moves if eglog.py isn't beside this file
             early = self.wait_save_job()  # first: no write and no start goes to the console meanwhile
             opened = self.check_closed()
             self.restore_save(early, again=opened)
@@ -2014,6 +2037,20 @@ class Batch:
             self.cold_aside(run)  # EDEN_TEST_COLD=1 / --cold only; refuses (nothing moved) while the app runs
             self.start(run)
             self.finish_run(run, self.watch(run))
+            # 27 Nov (GrowingBlackBeans): a start that ran another env.txt tested something else. 23 starts in a
+            # row did that after a freeze (the app took the env.txt that was there before the batch, every time),
+            # and the note below was all that said so. Stop at the first: its files are kept, the next --go
+            # waits for --new-boot (reboot first) or --clear-stop.
+            missing = self.env_missing(run)
+            if missing:
+                raise Stop("env_not_taken", f"the app did not report {len(missing)} env.txt line(s), the first "
+                                            f"{missing[0]}: it read another env.txt. Reboot the console, then --new-boot")
+            # 27 Nov (GrowingBlackBeans): 14 starts of L7's redo ran in a state no earlier start had (about half the
+            # field's work a frame, ~28 fps, 7 gate misses), for two hours, unseen until the desk. Same check as
+            # state-check.py: stop at the first such start; its files are kept.
+            fast = self.fast_state(run)
+            if fast:
+                raise Stop("fast_state", fast + ". It doesn't count; bring the result to the desk before any more starts")
             if self.args.discard_save_reuse:
                 self.save_clean = self.discard_save_confirmed(run)
             if not self.cold_back(run):  # before save_ahead: no rename while the save goes back
@@ -2955,14 +2992,36 @@ class Batch:
             run.note(f"caches: not asked to be a cold start, but the boot log reads as {reads}: the store was new "
                      "(a first start on this console, or the caches were not in place)")
 
-    def check_env_seen(self, run):
-        """The app prints every env.txt line it took. A missing one means the run tested something else."""
+    @staticmethod
+    def env_missing(run):
+        """The env.txt lines the app did not report taking (it prints every line it took). [] if no heap log."""
         logs = sorted(run.folder.glob("crash-*-heap.log")) or [run.folder / "heap.log"]
         if not logs[-1].exists():
-            return
+            return []
         with open(logs[-1], "rb") as log:
             text = log.read(1 << 20).decode(errors="replace")  # they come first
-        missing = [line for line in run.test.env_text.splitlines() if f"EDEN_ENV {line}" not in text]
+        return [line for line in run.test.env_text.splitlines() if f"EDEN_ENV {line}" not in text]
+
+    @staticmethod
+    def fast_state(run):
+        """The field's work a frame (median ring k words of the 5 s windows from 90 to 140 s): under 110k is the
+        FAST state of 27 Nov (76-94k; every other start 124-154k). A text if so, else None (no field windows too)."""
+        folder = run.folder
+        if not (folder / "eden_log.txt").exists():
+            return None
+        ws = [w for w in fast_state_eglog().load(str(folder)).windows
+              if w.ring_kwords_per_frame and 90 <= w.t <= 140]
+        if not ws:
+            return None
+        ring = statistics.median(w.ring_kwords_per_frame for w in ws)
+        fps = statistics.median(w.fps for w in ws)
+        if ring >= FAST_STATE_K:
+            return None
+        return f"the field ran at {ring:.0f}k ring words a frame and {fps:.1f} fps (normal: 110k or more)"
+
+    def check_env_seen(self, run):
+        """The app prints every env.txt line it took. A missing one means the run tested something else."""
+        missing = self.env_missing(run)
         if missing:
             run.note("env.txt lines the app did not report: " + " ".join(missing))
 
