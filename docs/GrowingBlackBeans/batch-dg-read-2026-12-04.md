@@ -45,7 +45,7 @@ Distinct failed image shapes, beside the tries: 0-4 v 0-4 (p 0.53). Loads, sorte
 | G2 | 1 | 4 ms | 0 | got a block |
 | C6 | 1 | 84 ms | 0 | got a block |
 | C8 | 1 | 22 ms | 0 | got a block |
-| C9 | 1 | 2 ms | 0 | got a block |
+| C9 (crashed; not one of the 12 eligible) | 1 | 2 ms | 0 | got a block |
 | C10 | 1 | 203 ms | 0 | got a block |
 | C11 | 1 | 3 ms | 0 | got a block |
 | **C12** | **9** | **2,094 ms** | **2** | got a block |
@@ -60,8 +60,7 @@ The rules also ask whether the loads split like D's (~142 and ~166 s). They don'
 Three controls (starts 3, 5 and 11, all in the second sitting) crashed 377-398 s into the start, during the clean
 seed's long load after the gate. Each was a SIGSEGV at address 0x0000001004000020, at the same code location outside the
 app's code (0x00000008000b8766), twice on VkPipelineBuilder and once on GPUBack. The largest free block was 9-22 MiB.
-No g start crashed: 3 of 15 against 0 of 4 is chance by itself. The three reruns (17-19) didn't crash. Their NOTE.md
-files carry the runner's crash record.
+No g start crashed: 3 of 15 against 0 of 4 is chance by itself. The three reruns (17-19) didn't crash.
 
 The crashed controls' (C2, C4, C9) `NOTE.md` files carry the runner's crash record: the address, thread and time. Their
 `run.json` reads `crash_class: none / no_crash_evidence` because the console's crash reports weren't packed, so the
