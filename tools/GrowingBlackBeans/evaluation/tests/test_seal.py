@@ -48,6 +48,14 @@ class Seal(unittest.TestCase):
         self.staging()
         with self.assertRaises(SystemExit): seal.seal('t', self.ev / 'sealed', self.fp)
 
+    def test_symlinked_staging_refused(self):
+        # review of #67: rmtree would have deleted whatever the link points to
+        target = self.ev / 'elsewhere'; target.mkdir(); (target / 'keep.txt').write_text('x')
+        (self.ev / 'sealed/t').mkdir(parents=True); (self.ev / 'sealed/t/staging').symlink_to(target)
+        with self.assertRaises(SystemExit): seal.seal('t', self.ev / 'sealed/t/staging', self.fp)
+        with self.assertRaises(SystemExit): seal.seal('t', target, self.fp)
+        self.assertTrue((target / 'keep.txt').exists())
+
     def test_cycle_name_cannot_escape_sealed(self):
         for bad in ('../x', '..', '.hidden', 'a/b', ''):
             with self.assertRaises(SystemExit): seal.check_cycle(bad)

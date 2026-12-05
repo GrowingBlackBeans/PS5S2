@@ -79,8 +79,11 @@ def make_key():
 
 def seal(cycle, folder, key_fp=None):
     check_cycle(cycle)
-    folder = pathlib.Path(folder).resolve()
     out = EV / 'sealed' / cycle
+    # review of #67: a symlinked staging folder would resolve to its target on both sides of the check below
+    if pathlib.Path(folder).is_symlink() or (out / 'staging').is_symlink() or out.is_symlink():
+        sys.exit(f'refusing: {out / "staging"} or the folder given is a symlink')
+    folder = pathlib.Path(folder).resolve()
     # review of #67: seal deletes the folder, so only the cycle's own staging folder is accepted
     if folder != (out / 'staging').resolve() or not folder.is_dir():
         sys.exit(f'refusing: seal only takes {out / "staging"} (got {folder})')
