@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1448-reclaim181-R1-waitreclaim",
+ "batch": "reclaim181",
+ "kit": "reclaim181",
+ "arm": "R1 (V plus wait reclaim)",
+ "arm_lines": [
+  "EDEN_UP_WAIT_RECLAIM=1"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 511 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Through the load; ended at the script end (511 s). The three R starts used 1, 43 and 29 reclaim passes.",
+ "written": "2026-11-13"
+}

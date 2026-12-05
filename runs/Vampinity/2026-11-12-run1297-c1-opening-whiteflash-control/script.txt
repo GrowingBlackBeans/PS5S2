@@ -1,0 +1,104 @@
+# Zelda New Game, hands-free: the WAIT form of zelda-newgame-full.txt. Title, New Game, the overwrite dialog, the intro
+# movies, skip the Navi/Deku Tree cutscene, control in Link's house, camera swing, run to the door, A.
+# Sections count from the moment the WAIT before them was met (test_harness.h with sprint/waitfor/front.diff).
+# Save: a six-slot REDACT save (ocarina-REDACT-before-door-2026-11-08), so the overwrite dialog shows; without it the
+# dialog WAIT times out and the script stops.
+# Every menu press waits for its screen and checks it took: run255 (8 Nov 02:51) pressed A twice before the dialog came
+# and then sat on Cancel for 3.5 minutes.
+# LOOK grids (make-look.py, cut from REDACT's 8 Nov 02:18 recording and auto-run frames; scores checked on both,
+# see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right. REDACT, 8 Nov 03:42: TRIANGLE brings up the prompt, then Start (OPTIONS/+) skips.
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+# Title, no input before it (an A there picks Continue).
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+# DOWN to New Game. The second DOWN only plays if New Game has not lit up 2 s after the first.
+1.5 DOWN 150
+3.5 DOWN 150
+1.6 WAIT 5 LOOK 551 802 23 28 6x3:removed
+# New Game.
+0.5 A 150
+0 WAIT 15 LOOK 350 385 300 90 24x4:removed
+# The dialog. Start was lit at once in REDACT's runs, Cancel in run255. Looked at from 0.6 s: if Start is lit the UP is
+# dropped, otherwise UP lights it; the stick is a second try in case the d-pad does not move this dialog [G].
+1.5 UP 150
+3.5 LSTICK 128 0 250
+0.6 WAIT 6 LOOK 400 555 195 95 16x4:removed
+# Start. The second A only plays if the dialog is still up 3 s later.
+0.4 A 150
+3.0 A 150
+0 WAIT 10 GONE 350 385 300 90 24x4:removed
+# C = the dialog went. The movies play by themselves: black load to C+16.5, tapestry, nightmare, ZELDA logo
+# C+147.5-162, Deku Tree black load, then the forest hill at C+191 to C+195 (REDACT's runs and T54). + every 4 s from
+# C+165 (after the logo): the first + in the hill shot shows "Skip (+)". Once it shows, the rest is dropped.
+165 TRIANGLE 150
+169 TRIANGLE 150
+173 TRIANGLE 150
+177 TRIANGLE 150
+181 TRIANGLE 150
+185 TRIANGLE 150
+189 TRIANGLE 150
+193 TRIANGLE 150
+197 TRIANGLE 150
+201 TRIANGLE 150
+205 TRIANGLE 150
+209 TRIANGLE 150
+213 TRIANGLE 150
+217 TRIANGLE 150
+221 TRIANGLE 150
+225 TRIANGLE 150
+229 TRIANGLE 150
+233 TRIANGLE 150
+237 TRIANGLE 150
+241 TRIANGLE 150
+245 TRIANGLE 150
+249 TRIANGLE 150
+253 TRIANGLE 150
+257 TRIANGLE 150
+261 TRIANGLE 150
+265 TRIANGLE 150
+269 TRIANGLE 150
+273 TRIANGLE 150
+277 TRIANGLE 150
+281 TRIANGLE 150
+285 TRIANGLE 150
+289 TRIANGLE 150
+293 TRIANGLE 150
+297 TRIANGLE 150
+301 TRIANGLE 150
+305 TRIANGLE 150
+309 TRIANGLE 150
+313 TRIANGLE 150
+317 TRIANGLE 150
+321 TRIANGLE 150
+165 WAIT 160 LOOK 925 958 52 27 12x3:removed
+# Skip (+) is up: + again skips. If that + is lost, the cutscene plays out (house at about C+418), still inside 260 s.
+0.3 OPTIONS 150
+1.3 PLUS 150
+0 WAIT 260 LOOK 390 917 215 35 24x3:removed
+# House: "Saving..." for 3 s, Link facing the door, camera behind him. First movement 5.5 s after the hint, like REDACT
+# (730.5 -> 736 in run 2): swing the camera right, back, ZL to put it behind Link [G].
+5.5 RSTICK 255 128 1500
+7.2 RSTICK 0 128 1500
+8.9 ZL 200
+# Run to the door (stick up is y=0) until "A Open" shows; the run is cut off there. REDACT needed 2 to 2.5 s.
+9.5 LSTICK 128 0 4000
+9.5 MAYBE 5 LOOK 568 782 75 48 12x3:removed
+# Fallback if he stopped short: a short push forward, dropped if A Open is already up (looked for at 0 and 0.5 s).
+0.8 LSTICK 128 0 1500
+0 WAIT 3 LOOK 568 782 75 48 12x3:removed
+# A Open is up: the stick is let go. A three times without looking: no picture readbacks in the 1 s where the
+# crash came (4 of 4 door openings). If the first A opened the door, the others land in its animation.
+0.4 A 150
+1.4 A 150
+2.4 A 150
+# Stand still 20 s (REDACT's run 1 hung on the "Kokiri Forest" card 13 s after A), then the script is done.
+# auto-run-wait.py ends the test 10 s later, or holds on while a GPU wait is being logged.
+20 END

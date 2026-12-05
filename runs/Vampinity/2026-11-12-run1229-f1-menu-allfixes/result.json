@@ -1,0 +1,26 @@
+{
+  "number": 1,
+  "name": "f1-menu-allfixes",
+  "folder": "run1229-f1-menu-allfixes",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 272,
+  "game_after": 6,
+  "frames": 61,
+  "notes": [],
+  "fps": [
+    24.578,
+    15.858
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f1-menu-allfixes.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f1-menu-allfixes.txt events=37 waits=5",
+    "wait_met line=28 at=45.506 score=96 looks=60",
+    "wait_met line=31 at=47.528 score=99 looks=3",
+    "wait_met line=38 at=52.563 score=0 looks=10",
+    "wait_met line=40 at=77.037 score=89 looks=49",
+    "script_end line=72 at=239.039",
+    "script_done at=239.039"
+  ]
+}

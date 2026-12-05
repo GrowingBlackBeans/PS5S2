@@ -1,0 +1,31 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1420-mode177-M2-bringback",
+ "batch": "mode177",
+ "kit": "mode177",
+ "arm": "M2 (read-through mode 2)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_AT_AREA=1",
+  "EDEN_UP_DRAIN_TO_POOL=2",
+  "EDEN_UP_FAULT_GPU=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=2",
+  "EDEN_UP_HEAP_HOLD_AT_LOAD=20",
+  "EDEN_UP_RESERVE_SCRATCH_MIB=32",
+  "EDEN_UP_RESERVE_TABLES=1"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 522 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Through the load (began 168.1 s); about 15.4 fps in the area past the field, the control's speed. Ended at the script end (522 s).",
+ "written": "2026-11-13"
+}

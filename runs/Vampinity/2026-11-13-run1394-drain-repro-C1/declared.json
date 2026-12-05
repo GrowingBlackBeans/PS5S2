@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1394-drain-repro-C1",
+ "batch": "drain-repro",
+ "kit": "drain-repro",
+ "arm": "C1 (control, drain counted only)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the route stood against an obstacle before the gate, so the big load was not reached",
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T166"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33659)",
+ "ending": "script_stopped, 264 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Route version 3. The steering stopped at point 0 of 3 after 40 s against an obstacle before the gate; the load was not reached. Build T166.",
+ "written": "2026-11-13"
+}

@@ -1,0 +1,52 @@
+{
+  "number": 2,
+  "name": "u1-stand-fastcpu-on",
+  "folder": "run1215-u1-stand-fastcpu-on",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 291,
+  "game_after": 7,
+  "frames": 65,
+  "notes": [
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "unsafe_cpu": true
+    },
+    "games": {
+      "0400486024DEC000": {
+        "performance": {
+          "unsafe_cpu": true
+        }
+      }
+    }
+  },
+  "live": {
+    "written_after": 155,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    24.383,
+    23.696
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-u1-stand-fastcpu-on.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-u1-stand-fastcpu-on.txt events=12 waits=7",
+    "wait_met line=19 at=45.824 score=96 looks=61",
+    "wait_met line=22 at=47.848 score=99 looks=3",
+    "wait_met line=29 at=52.878 score=0 looks=10",
+    "wait_met line=31 at=74.691 score=99 looks=44",
+    "wait_met line=34 at=78.741 score=99 looks=5",
+    "wait_met line=38 at=78.777 score=99 looks=1",
+    "script_end line=46 at=261.777",
+    "script_done at=261.777"
+  ]
+}

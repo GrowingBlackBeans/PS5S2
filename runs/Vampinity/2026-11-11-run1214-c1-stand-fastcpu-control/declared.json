@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1214-c1-stand-fastcpu-control",
+ "batch": "fastcpu-stand",
+ "kit": "fastcpu-stand",
+ "arm": "C1 (control: Faster CPU emulation off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the door-wait route, standing variant: the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 290 s",
+ "script": "batch-live-stand-guard-cost-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 290 s. Standing mean 24.13 fps, worst frame 88.6 ms, 1.7 flashes a minute. The same spot and camera in every start.",
+ "written": "2026-11-11"
+}

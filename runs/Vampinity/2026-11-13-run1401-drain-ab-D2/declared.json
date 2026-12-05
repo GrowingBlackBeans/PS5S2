@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1401-drain-ab-D2",
+ "batch": "drain-ab",
+ "kit": "drain-ab",
+ "arm": "D2 (drain on)",
+ "arm_lines": [
+  "EDEN_UP_PRESSURE_DRAIN=1",
+  "EDEN_UP_PRESSURE_DRAIN_PENDING_MIB=256"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T166"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33661)",
+ "ending": "script_end, 515 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Drain on. About 24 s black, then about 297 s in the area past the field at 14 to 16 fps (checked on video frames). Finished at 515 s. One of two survivors of the group; it began the load later than the starts that died.",
+ "written": "2026-11-13"
+}

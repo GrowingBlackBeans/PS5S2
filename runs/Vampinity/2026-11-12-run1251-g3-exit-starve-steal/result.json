@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "name": "g3-exit-starve-steal",
+  "folder": "run1251-g3-exit-starve-steal",
+  "ending": "crash",
+  "detail": "std::bad_alloc on GPUBack at eboot+0xb8655",
+  "seconds": 81,
+  "game_after": 7,
+  "frames": 23,
+  "notes": [],
+  "fps": [
+    59.539500000000004,
+    60.05
+  ],
+  "crash": {
+    "time": "2026-11-12 03:23:01, 81 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "std::bad_alloc",
+    "where": "eboot+0xb8655",
+    "thread": "GPUBack (0x880f5ee40)",
+    "memory": "largest free block 3545 MiB of 12352 MiB, heap 1088 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261112-032301.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-g3-exit-starve-steal.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-g3-exit-starve-steal.txt events=103 waits=11",
+    "wait_met line=31 at=45.827 score=89 looks=60",
+    "wait_met line=34 at=47.853 score=99 looks=3",
+    "wait_met line=41 at=52.886 score=0 looks=10"
+  ]
+}

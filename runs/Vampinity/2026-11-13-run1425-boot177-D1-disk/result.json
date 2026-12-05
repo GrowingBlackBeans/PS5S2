@@ -1,0 +1,94 @@
+{
+  "number": 3,
+  "name": "boot177-D1-disk",
+  "folder": "run1425-boot177-D1-disk",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 199,
+  "game_after": 6,
+  "frames": 49,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    31.14,
+    30.968
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-boot177-D1-disk.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-boot177-D1-disk.txt events=14 waits=8",
+    "wait_met line=25 at=44.862 score=87 looks=60",
+    "wait_met line=28 at=46.885 score=99 looks=3",
+    "wait_met line=35 at=51.911 score=0 looks=10",
+    "wait_met line=37 at=72.599 score=98 looks=42",
+    "wait_met line=40 at=76.610 score=99 looks=5",
+    "wait_met line=44 at=76.655 score=98 looks=1",
+    "wait_met line=54 at=123.221 score=98 looks=4",
+    "script_end line=60 at=150.222",
+    "script_done at=150.222"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "number": 2,
+  "name": "g0-exit-starve-off",
+  "folder": "run1250-g0-exit-starve-off",
+  "ending": "crash",
+  "detail": "std::bad_alloc on GPUBack at eboot+0xb8655",
+  "seconds": 81,
+  "game_after": 6,
+  "frames": 23,
+  "notes": [],
+  "fps": [
+    59.3865,
+    59.989
+  ],
+  "crash": {
+    "time": "2026-11-12 03:21:07, 81 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "std::bad_alloc",
+    "where": "eboot+0xb8655",
+    "thread": "GPUBack (0x880f5ee40)",
+    "memory": "largest free block 3509 MiB of 12352 MiB, heap 1120 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261112-032107.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-g0-exit-starve-off.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-g0-exit-starve-off.txt events=103 waits=11",
+    "wait_met line=31 at=45.872 score=89 looks=60",
+    "wait_met line=34 at=47.894 score=99 looks=3",
+    "wait_met line=41 at=52.936 score=0 looks=10"
+  ]
+}

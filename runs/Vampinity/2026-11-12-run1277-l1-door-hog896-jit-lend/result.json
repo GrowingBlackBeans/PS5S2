@@ -1,0 +1,28 @@
+{
+  "number": 1,
+  "name": "l1-door-hog896-jit-lend",
+  "folder": "run1277-l1-door-hog896-jit-lend",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 145,
+  "game_after": 6,
+  "frames": 34,
+  "notes": [],
+  "fps": [
+    51.6775,
+    21.325
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-l1-door-hog896-jit-lend.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-l1-door-hog896-jit-lend.txt events=12 waits=7",
+    "wait_met line=18 at=49.874 score=93 looks=66",
+    "wait_met line=21 at=51.896 score=99 looks=3",
+    "wait_met line=28 at=56.916 score=0 looks=10",
+    "wait_met line=30 at=78.702 score=99 looks=43",
+    "wait_met line=33 at=82.725 score=99 looks=5",
+    "wait_met line=37 at=82.766 score=99 looks=1",
+    "script_end line=45 at=102.768",
+    "script_done at=102.768"
+  ]
+}

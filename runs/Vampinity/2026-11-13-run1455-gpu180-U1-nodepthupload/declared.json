@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1455-gpu180-U1-nodepthupload",
+ "batch": "gpu180",
+ "kit": "gpu180",
+ "arm": "U1 (big depth image's creation upload skipped)",
+ "arm_lines": [
+  "EDEN_UP_BIG_DEPTH_NO_UPLOAD=128"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field with a 33 s stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 248 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Died at the load (248 s) on a graphics out-of-device-memory error on the Vulkan worker, so skipping the 288 MiB upload did not save the load.",
+ "written": "2026-11-13"
+}

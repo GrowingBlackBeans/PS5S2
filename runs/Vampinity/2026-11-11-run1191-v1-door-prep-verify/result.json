@@ -1,0 +1,38 @@
+{
+  "number": 4,
+  "name": "v1-door-prep-verify",
+  "folder": "run1191-v1-door-prep-verify",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 293,
+  "game_after": 6,
+  "frames": 68,
+  "notes": [],
+  "live": {
+    "written_after": 158,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.569000000000003,
+    20.87
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-v1-door-prep-verify.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-v1-door-prep-verify.txt events=12 waits=7",
+    "wait_met line=19 at=46.529 score=96 looks=61",
+    "wait_met line=22 at=48.553 score=99 looks=3",
+    "wait_met line=29 at=53.577 score=0 looks=10",
+    "wait_met line=31 at=75.715 score=99 looks=44",
+    "wait_met line=34 at=79.778 score=99 looks=5",
+    "wait_met line=38 at=79.823 score=99 looks=1",
+    "script_end line=46 at=262.823",
+    "script_done at=262.823"
+  ]
+}

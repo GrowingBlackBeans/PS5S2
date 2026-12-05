@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1251-g3-exit-starve-steal",
+ "batch": "t130-starve",
+ "kit": "t130-starve",
+ "arm": "G3 (EDEN_UP_HEAP_STEAL=3)",
+ "arm_lines": [
+  "EDEN_UP_HEAP_STEAL=3"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 81 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crash 81 s in at the same step. First refusal 402,440 bytes; the fatal second one was a different, larger request (1,207,304 bytes), which hints the steal served the request that killed the others, but no counter shows it.",
+ "written": "2026-11-12"
+}

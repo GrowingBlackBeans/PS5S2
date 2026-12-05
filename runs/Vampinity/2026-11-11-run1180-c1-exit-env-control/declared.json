@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1180-c1-exit-env-control",
+ "batch": "exit-vma",
+ "kit": "exit-vma",
+ "arm": "C1 (control, first start of the batch)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 235 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 235 s; crossed (black at 138.4 s on the census clock). Area-change low 57 MiB, whole-play low 57, driver slack median 484 MiB; no refusal. A shader-build frame of 562 ms at the start of the first area.",
+ "written": "2026-11-11"
+}

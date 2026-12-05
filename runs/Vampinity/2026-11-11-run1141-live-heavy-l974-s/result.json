@@ -1,0 +1,53 @@
+{
+  "number": 1,
+  "name": "live-heavy-l974-s",
+  "folder": "run1141-live-heavy-l974-s",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 393,
+  "game_after": 7,
+  "frames": 89,
+  "notes": [],
+  "live": {
+    "written_after": 133,
+    "seconds": 244.0,
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    16.27,
+    16.308
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-live-heavy-l974-s.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-live-heavy-l974-s.txt events=7 waits=7",
+    "wait_met line=29 at=48.133 score=91 looks=65",
+    "wait_met line=32 at=50.167 score=99 looks=3",
+    "wait_met line=39 at=55.198 score=0 looks=10",
+    "wait_met line=41 at=75.416 score=89 looks=41",
+    "steer_point line=43 at=76.462 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=77.964 point=2/13 looks=4 seen=4",
+    "steer_point line=43 at=79.485 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=80.946 point=4/13 looks=10 seen=10",
+    "steer_point line=43 at=82.998 point=5/13 looks=14 seen=13",
+    "steer_point line=43 at=84.962 point=6/13 looks=18 seen=17",
+    "steer_point line=43 at=85.970 point=7/13 looks=20 seen=19",
+    "steer_point line=43 at=87.973 point=8/13 looks=24 seen=23",
+    "steer_point line=43 at=88.989 point=9/13 looks=26 seen=25",
+    "steer_point line=43 at=90.495 point=10/13 looks=29 seen=28",
+    "steer_point line=43 at=92.003 point=11/13 looks=32 seen=31",
+    "steer_point line=43 at=94.026 point=12/13 looks=36 seen=34",
+    "steer_point line=43 at=95.541 point=13/13 looks=39 seen=37",
+    "steer_met line=43 at=95.541 point=13/13 looks=39 seen=37",
+    "wait_met line=44 at=96.581 score=19 looks=1",
+    "script_end line=46 at=348.584",
+    "script_done at=348.584"
+  ]
+}

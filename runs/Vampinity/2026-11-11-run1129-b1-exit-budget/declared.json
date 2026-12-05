@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1129-b1-exit-budget",
+ "batch": "t126-exit",
+ "kit": "t126-exit",
+ "arm": "B1 (budget on, EDEN_UP_AREA_BUDGET=1)",
+ "arm_lines": [
+  "EDEN_UP_AREA_BUDGET=1"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 220 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene. 18 bursts vetoed, no capped pass, 2,247 MiB deleted, lowest largest free block 70 MiB. It built 173 shader pipelines as the first start of its batch, which explains its worst frames (738 ms) and lower fps, not the budget.",
+ "written": "2026-11-11"
+}

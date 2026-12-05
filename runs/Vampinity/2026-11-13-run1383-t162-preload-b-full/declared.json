@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1383-t162-preload-b-full",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "b (pass with no limit)",
+ "arm_lines": [
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (2661)",
+ "ending": "script_end, 950 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (950 s). Full-pass start run after a; the pass slowed as in the kit's summary.",
+ "written": "2026-11-13"
+}

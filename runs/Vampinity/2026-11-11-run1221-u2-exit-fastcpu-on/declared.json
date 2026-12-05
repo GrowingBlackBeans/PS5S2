@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1221-u2-exit-fastcpu-on",
+ "batch": "fastcpu-exit",
+ "kit": "fastcpu-exit",
+ "arm": "U2 (Faster CPU emulation on)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 216 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 216 s; crossed, no device lost. Whole-run fps 28.7; walk 20.6, area change 36.3, next area 40.9; 24 pipelines built in play (worst frame 238 ms), inside the 13 to 31 of the other T129 exit starts that day.",
+ "written": "2026-11-11"
+}

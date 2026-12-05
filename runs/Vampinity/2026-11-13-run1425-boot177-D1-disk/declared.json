@@ -1,0 +1,35 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1425-boot177-D1-disk",
+ "batch": "boot177",
+ "kit": "boot177",
+ "arm": "D1 (disk-flush lines)",
+ "arm_lines": [
+  "EDEN_UP_BOOT_CACHE_TEXT=1",
+  "EDEN_UP_DRIVER_CACHE_SKIP_SAME=1",
+  "EDEN_UP_LOG_FLUSH_MS=250",
+  "RADV_PS5_CACHE_FAST=1",
+  "RADV_PS5_CACHE_FLUSH_MIB=16",
+  "RADV_PS5_CACHE_FLUSH_S=60",
+  "RADV_PS5_CACHE_MEM_PENDING=1",
+  "RADV_PS5_DISK_CACHE_DRAIN_EXIT=5",
+  "RADV_PS5_DISK_CACHE_PUT_NEW=2",
+  "RADV_PS5_DISK_CACHE_SKIP_KNOWN=1",
+  "RADV_PS5_DISK_CACHE_ZLIB_LEVEL=1",
+  "unset: RADV_PS5_LONGLIVED_ARENA=0"
+ ],
+ "counted": true,
+ "route": "the house-door route (warm start, no big load)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 199 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "No big load. Ended at the script end (199 s). Index fps 29.4. Held 64 to 96 MiB more heap; the unchanged-file skip never acted.",
+ "written": "2026-11-13"
+}

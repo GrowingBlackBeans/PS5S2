@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1226-c1-exit-allfixes-control",
+ "batch": "t130-fixes-exit",
+ "kit": "t130-fixes-exit",
+ "arm": "C1 (control, fixes off)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The script mistook a short flicker of the hearts for the talk starting and stopped pressing, so the walk never got out of the town stretch (a script miss, not an emulator fault).",
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_stopped, 220 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script stopped about 172 s of app time in, in front of the exit, with no crash and about 33 fps to the end. Its town part is usable only loosely: 291 ms of pipeline builds, lowest largest free block 78 MiB. Says nothing about the area change.",
+ "written": "2026-11-12"
+}

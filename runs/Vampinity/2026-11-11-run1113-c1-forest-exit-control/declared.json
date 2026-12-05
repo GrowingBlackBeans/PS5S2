@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1113-c1-forest-exit-control",
+ "batch": "exit-gate",
+ "kit": "exit-gate",
+ "arm": "C1 (control: no gate, burst 100)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 215 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 215 s; crossed to the next area (black at 153.1 s). Free block 821 MiB at the black, two 'no single free 16 MiB range' asks in the first area, 53 pipelines built in play (worst frame 700 ms), one junk frame (a dark band over the picture).",
+ "written": "2026-11-11"
+}

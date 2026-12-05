@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1154-control1-stand-guard-cost",
+ "batch": "guard-cost",
+ "kit": "guard-cost",
+ "arm": "C1 (control: no guard)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the door-wait route, standing variant: the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T120"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 294 s",
+ "script": "batch-live-stand-guard-cost-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 294 s. Standing mean 24.33 fps, p99 76.3 ms, worst frame 97 ms; the only start of the kit with a dark flash.",
+ "written": "2026-11-11"
+}

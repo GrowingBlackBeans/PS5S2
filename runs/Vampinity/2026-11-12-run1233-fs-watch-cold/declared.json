@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1233-fs-watch-cold",
+ "batch": "t130-default",
+ "kit": "t130-default",
+ "arm": "D cold (default settings, empty caches)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game with the whole opening watched, then the house wait",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 246 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "First start on empty caches. The picture stalled after the opening, the emulator gave up waiting three times (4 s each), then read garbled draw commands (one draw type of 3734, where only 0 to 14 exist) and crashed on the graphics back thread at 246 s.",
+ "written": "2026-11-12"
+}

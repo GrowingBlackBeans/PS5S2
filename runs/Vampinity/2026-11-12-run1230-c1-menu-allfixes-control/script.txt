@@ -1,0 +1,72 @@
+# v2 (11 Nov 2026 12:35): the B cycles close the menu with OPTIONS, not CIRCLE. Frame check of batch-t125-menu showed CIRCLE is
+# "Select" here and leaves the menu open, so v1 ran 6 opens and 5 closes with the menu up at the end, and every second
+# "A cycle" started by closing the menu. v2 = six real open-and-close cycles (A: REDACT's own presses, B: OPTIONS, OPTIONS).
+# Numbers from v1 runs (T120, T125) are not like for like with v2 runs: compare inside one batch only.
+# Pause-menu cycles in Hyrule Field (11 Nov 2026): the short form of REDACT's field crash. In his walk the pause menu
+# threw away 772 images (546 MiB) and closing it rebuilt 901 images in 7 frames; the app died of memory 20 s later.
+# Save: REDACT-hyrule-field-entry-20261111 (the overlook, past the owl). Cycle A = his own presses (OPTIONS, TOUCHPAD, L1,
+# CROSS at his gaps), cycle B = OPTIONS then CIRCLE (Back). After each cycle a short walk forward, as he did.
+# Fixed times, no WAITs inside: the menu does not depend on where Link stands. Check the frames for what each cycle did.
+# Zelda Continue, then stand still: the WAIT form of zelda-continue-stand-fast.txt. Sections count from the moment the
+# WAIT before them was met, see test_harness.h with sprint/waitfor/front.diff. No A once the game shows its hearts, where
+# the old script kept pressing A every 4 s until 96 s (j1: Link was in control at about 70 s, so about six of them landed in play).
+# Ends 60 s after the hearts, about what j1-j5 stood (control at ~73 s, time limit at ~137 s of guest time).
+# Needs a build with the WAIT patch and auto-run-wait.py (which ends the test 10 s after script_done).
+# LOOK grids (make-look.py, cut from REDACT's 8 Nov 02:18 recording and auto-run frames; scores checked on both,
+# see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+# Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# Load screen: A on the newest save, A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading (17-28 s on the house save). No input.
+0 WAIT 60 LOOK 44 56 63 26 9x3:removed 80
+# In the game. Six cycles of 24 s, A B A B A B.
+8.000 OPTIONS 179
+11.169 TOUCHPAD 175
+13.418 L1 153
+17.586 CROSS 183
+22.000 LSTICK 128 0 2500
+25.000 LSTICK 128 255 2500
+32.000 OPTIONS 179
+38.000 OPTIONS 179
+46.000 LSTICK 128 0 2500
+49.000 LSTICK 128 255 2500
+56.000 OPTIONS 179
+59.169 TOUCHPAD 175
+61.418 L1 153
+65.586 CROSS 183
+70.000 LSTICK 128 0 2500
+73.000 LSTICK 128 255 2500
+80.000 OPTIONS 179
+86.000 OPTIONS 179
+94.000 LSTICK 128 0 2500
+97.000 LSTICK 128 255 2500
+104.000 OPTIONS 179
+107.169 TOUCHPAD 175
+109.418 L1 153
+113.586 CROSS 183
+118.000 LSTICK 128 0 2500
+121.000 LSTICK 128 255 2500
+128.000 OPTIONS 179
+134.000 OPTIONS 179
+142.000 LSTICK 128 0 2500
+145.000 LSTICK 128 255 2500
+162.000 END

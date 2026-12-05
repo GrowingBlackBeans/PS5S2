@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1384-t162-preload-b-second",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "b second start (should skip the pass)",
+ "arm_lines": [
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": false,
+ "why_not_counted": "never reached the game: an early wait timed out",
+ "route": "the house-door route (warm start, second start of a pass test)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (5923)",
+ "ending": "script_stopped, 343 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Stopped at 343 s when the script's wait for the title timed out, so there was no gameplay.",
+ "written": "2026-11-13"
+}

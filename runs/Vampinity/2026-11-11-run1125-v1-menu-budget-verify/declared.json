@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1125-v1-menu-budget-verify",
+ "batch": "t126-menu",
+ "kit": "t126-menu",
+ "arm": "V1 (check switch alone, EDEN_UP_AREA_BUDGET_VERIFY=1, budget off)",
+ "arm_lines": [
+  "EDEN_UP_AREA_BUDGET_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "pause-menu route: six pause-menu visits at the field overlook, each opened and closed",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 264 s",
+ "script": "zelda-field-menu-cycles-v2.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran without the budget switch, so the check mode did nothing and printed no budget line: in effect a second control. 8,026 images (7,126 MiB) deleted after the hearts, worst frame at a close 364 to 464 ms, lowest largest free block 255 MiB. Ran to script end.",
+ "written": "2026-11-11"
+}

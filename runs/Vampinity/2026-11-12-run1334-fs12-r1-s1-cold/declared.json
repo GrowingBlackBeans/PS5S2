@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1334-fs12-r1-s1-cold",
+ "batch": "untagged-v12",
+ "kit": "untagged-v12",
+ "arm": "r1 cold (r1 settings + EDEN_UP_BUILD_BURST_LOG=1, a log-only measuring line; empty caches)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (12 Nov build)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 604 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Cold start that reached the script's end (604 s), with both door surges (+576 and +544 MiB), 1 refused image and the thinnest outside memory of the surviving cold starts (median 34 MiB). The new measuring lines were written to no collected log, so the question it was meant to answer (which thread asks for the wave) is not answered.",
+ "written": "2026-11-12"
+}

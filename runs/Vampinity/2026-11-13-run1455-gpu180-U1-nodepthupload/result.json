@@ -1,0 +1,119 @@
+{
+  "number": 2,
+  "name": "gpu180-U1-nodepthupload",
+  "folder": "run1455-gpu180-U1-nodepthupload",
+  "ending": "crash",
+  "detail": "VK_ERROR_OUT_OF_DEVICE_MEMORY on VulkanWorker at eboot+0xb9c95",
+  "seconds": 248,
+  "game_after": 7,
+  "frames": 62,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    28.225,
+    10.891
+  ],
+  "crash": {
+    "time": "2026-11-13 22:58:35, 248 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "VK_ERROR_OUT_OF_DEVICE_MEMORY",
+    "where": "eboot+0xb9c95",
+    "thread": "VulkanWorker (0x880f51f40)",
+    "memory": "largest free block 0 MiB of 12352 MiB, heap 1344 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261113-225835.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-gpu180-U1-nodepthupload.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-gpu180-U1-nodepthupload.txt events=13 waits=11",
+    "wait_met line=51 at=45.823 score=96 looks=61",
+    "wait_met line=54 at=47.856 score=97 looks=3",
+    "wait_met line=61 at=52.892 score=0 looks=10",
+    "wait_met line=65 at=77.794 score=93 looks=50",
+    "steer_point line=76 at=85.822 point=1/11 looks=1 seen=1",
+    "steer_point line=76 at=87.843 point=2/11 looks=5 seen=3",
+    "steer_point line=76 at=91.843 point=3/11 looks=13 seen=11",
+    "steer_point line=76 at=96.867 point=4/11 looks=23 seen=19",
+    "steer_point line=76 at=110.469 point=5/11 looks=50 seen=24",
+    "steer_point line=76 at=113.945 point=6/11 looks=57 seen=28",
+    "steer_point line=76 at=118.465 point=7/11 looks=66 seen=37",
+    "steer_point line=76 at=122.520 point=8/11 looks=74 seen=44",
+    "steer_point line=76 at=126.517 point=9/11 looks=82 seen=52",
+    "steer_point line=76 at=129.558 point=10/11 looks=88 seen=58",
+    "steer_point line=76 at=133.541 point=11/11 looks=96 seen=66",
+    "steer_met line=76 at=133.541 point=11/11 looks=96 seen=66",
+    "steer_point line=89 at=137.591 point=1/3 looks=9 seen=9",
+    "steer_point line=89 at=141.609 point=2/3 looks=17 seen=17",
+    "steer_point line=89 at=144.135 point=3/3 looks=22 seen=22",
+    "steer_met line=89 at=144.135 point=3/3 looks=22 seen=22",
+    "steer_point line=94 at=147.159 point=1/1 looks=7 seen=7",
+    "steer_met line=94 at=147.159 point=1/1 looks=7 seen=7",
+    "wait_skipped line=99 at=180.160 best=-44 looks=2 seen=16x4:removed",
+    "wait_met line=116 at=189.238 score=-10 looks=16"
+  ]
+}

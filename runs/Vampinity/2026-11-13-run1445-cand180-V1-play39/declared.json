@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1445-cand180-V1-play39",
+ "batch": "cand180",
+ "kit": "cand180",
+ "arm": "V1 (play candidate v3.9 as a whole)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T180"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 508 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Through the load; ended at the script end (508 s). The hold released after 690 ms; about 15.6 fps in the area past the field.",
+ "written": "2026-11-13"
+}

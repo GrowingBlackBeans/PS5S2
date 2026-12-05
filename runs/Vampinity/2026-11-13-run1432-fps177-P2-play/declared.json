@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1432-fps177-P2-play",
+ "batch": "fps177",
+ "kit": "fps177",
+ "arm": "P2 (play candidate lines)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field with a 33 s stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 546 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Stand route. Through the load; ended at the script end (546 s), about 15.9 fps in the area past the field.",
+ "written": "2026-11-13"
+}

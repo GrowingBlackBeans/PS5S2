@@ -1,0 +1,26 @@
+{
+  "number": 3,
+  "name": "f2-menu-allfixes",
+  "folder": "run1231-f2-menu-allfixes",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 264,
+  "game_after": 7,
+  "frames": 60,
+  "notes": [],
+  "fps": [
+    24.908,
+    15.131
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f2-menu-allfixes.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f2-menu-allfixes.txt events=37 waits=5",
+    "wait_met line=28 at=45.450 score=95 looks=60",
+    "wait_met line=31 at=47.469 score=99 looks=3",
+    "wait_met line=38 at=52.491 score=0 looks=10",
+    "wait_met line=40 at=78.339 score=91 looks=52",
+    "script_end line=72 at=240.339",
+    "script_done at=240.339"
+  ]
+}

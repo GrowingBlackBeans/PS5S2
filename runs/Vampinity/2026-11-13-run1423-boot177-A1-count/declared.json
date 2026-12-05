@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1423-boot177-A1-count",
+ "batch": "boot177",
+ "kit": "boot177",
+ "arm": "A1 (counting only)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the house-door route (warm start, no big load)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 202 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "No big load. Ended at the script end (202 s). Index fps 29.0. The arena was only counted, not used.",
+ "written": "2026-11-13"
+}

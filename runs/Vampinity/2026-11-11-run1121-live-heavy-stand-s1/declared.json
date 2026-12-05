@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1121-live-heavy-stand-s1",
+ "batch": "heavy-stand",
+ "kit": "heavy-stand",
+ "arm": "S1 (first start of the T126 pair; both live arms identical)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered heavy-view route: 13 steering points to the heavy view in the first area, then standing still",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 270 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 270 s. Standing mean 16.41 fps (16.63 without the cold first phase of 15.29), p99 72.4 ms, worst frame 131 ms, four frames over 100 ms. A turned, higher camera pose; a cold start.",
+ "written": "2026-11-11"
+}

@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1243-a1-door-swap-auto",
+ "batch": "t130-swap",
+ "kit": "t130-swap",
+ "arm": "A1 (EDEN_GUEST_SWAP_AHEAD_MIB=auto)",
+ "arm_lines": [
+  "EDEN_GUEST_SWAP_AHEAD_MIB=auto",
+  "unset: EDEN_GUEST_SWAP_AHEAD_MIB=12288"
+ ],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 291 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Boot line showed 12288 MiB (auto), the same as the shipped number; env-trim trimmed 0 of 88 lines. Ran to script end with 0 heap failures.",
+ "written": "2026-11-12"
+}

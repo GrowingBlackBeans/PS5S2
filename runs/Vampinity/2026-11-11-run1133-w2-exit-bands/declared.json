@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1133-w2-exit-bands",
+ "batch": "t126-exit",
+ "kit": "t126-exit",
+ "arm": "W2 (write-back bands: EDEN_UP_WRITEBACK_BANDS=1, budget off)",
+ "arm_lines": [
+  "EDEN_UP_WRITEBACK_BANDS=1"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 219 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene. Write-back bands alone; no flash change, not read for memory. Used here as an extra budget-off start: 2,236 MiB deleted, lowest largest free block 94 MiB.",
+ "written": "2026-11-11"
+}

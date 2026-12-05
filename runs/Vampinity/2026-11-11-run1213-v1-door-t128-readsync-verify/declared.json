@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1213-v1-door-t128-readsync-verify",
+ "batch": "t128-readsync",
+ "kit": "t128-readsync",
+ "arm": "V1 (read sync plus check: EDEN_UP_AHEAD_READ_SYNC=1 and EDEN_UP_AHEAD_READ_SYNC_VERIFY=1)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_READ_SYNC=1",
+  "EDEN_UP_AHEAD_READ_SYNC_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "short house-door route: the house, through the door into the town, fly-over, the cut, then a short stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 128 s",
+ "script": "zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Clean cut: 48 against 47. Check mode: of 38,016 synced reads, 1,326 had some byte change in their page and only 3 changed the bytes actually read (two in the house load, one in the window holding the cut).",
+ "written": "2026-11-11"
+}

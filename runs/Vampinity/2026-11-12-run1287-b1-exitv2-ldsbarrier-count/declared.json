@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1287-b1-exitv2-ldsbarrier-count",
+ "batch": "t132-lds",
+ "kit": "t132-lds",
+ "arm": "B1 (shared-memory barrier, count mode: EDEN_UP_LDS_BARRIER_ALL=2), second boot",
+ "arm_lines": [],
+ "counted": true,
+ "route": "minimap-steered exit route v2 from the first area to the next-area scene (talk step made more robust)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 221 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The same 8 programs again (same sizes and addresses), 0 new, so they are probably lowered at every boot. Ran to script end at about 26.9 fps. Not retired: 8 is not 0.",
+ "written": "2026-11-12"
+}

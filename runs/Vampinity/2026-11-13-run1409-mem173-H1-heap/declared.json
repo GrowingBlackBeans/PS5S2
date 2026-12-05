@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1409-mem173-H1-heap",
+ "batch": "mem-at-load",
+ "kit": "mem-at-load",
+ "arm": "H (idle heap arenas adopted wide)",
+ "arm_lines": [
+  "EDEN_UP_HEAP_ADOPT_WIDE=1024",
+  "unset: EDEN_HEAP_KEEP_ARENAS=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 233 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Died at the load (233 s) with a memory fault in a copy on the graphics thread, the group's one crash that was not a failed heap request.",
+ "written": "2026-11-13"
+}

@@ -1,0 +1,58 @@
+# run1238-fs-p1-warm
+Zelda Ocarina of Time, build 01.219.028
+Settings: NX2_TC_LOG=1 HEAP_KEEP_ARENAS=1 NX2_PIPELINE_FAIL_SOFT=1 NX2_OOT_MAX_RESOLUTION=1 NX2_UPSCALE_SAME_SIZE=1 NX2_UPSCALE_SQUARE=1 NX2_TENSOR=compact NX2_TENSOR_ONLY=c00 NX2_TENSOR_BACKGROUND=1 NX2_NET_BARRIER=1 NX2_HANG_WATCH=1 NX2_OOT_DYNAMIC_FPS=1 NX2_TABLE_POOL_MIB=128 NX2_OOT_VISUAL_WORKAROUND=0 NX2_TRANSCODE_KEEP_MIB=32 NX2_TRANSCODE_WAIT=1 NX2_BC_COLLECT_MIB=256 NX2_TC_TEMP_BUFFER_FRAMES=600 PS5_LAZY_PRESENT=1 NX2_UPLOAD_CAP_MIB=256 AREA_CHANGE_SCRATCH_RELEASE=1 RADV_PS5_MEMORY_REPORT=1 NX2_JUNK_TRACE=1 GUEST_SWAP=3 GUEST_SWAP_COLD_S=30 GUEST_SWAP_AHEAD_MIB=12288 NX2_RADV_MESH_COMPUTE=1 NX2_RADV_STALL_DUMP=1 NX2_DOWNLOAD_GUARDS=0 NX2_PAIRED_POINTERS=1 NX2_NATIVE_TABLES=1 NX2_COND_TRACE=1 KERNEL_RESOURCE_MIB=8 GMMU_SPARSE=1 GUEST_RESERVE_FLOOR=32 JIT_RESERVE_LEND=1 GUEST_SWAP_RECLAIM=1 NUP_CACHE_MIB=64 NX2_RADV_MESH_COMPUTE_LONE=1 NX2_TEX_TRIM_MIB=64 NX2_NO_UPLOAD_STORE=1 NX2_RADV_MESH_COMPUTE_LATE_DEREFS=1 NX2_ZPASS_PAUSE=1 MEMORY_REPORT_THREAD=1 JIT_CACHE_MIB=256,192,192 NX2_FETCH_COUNT=1 GBB_FPS_5S=1 JIT_TABLE=1 JIT_FCMP_ADC=1 JIT_CHECKBIT_FLAGS=1 JIT_FREE_MOVES=1 JIT_R13=1 UP_OOT_FRAME_WAIT=1 NX2_AREA_EVICT=40 NX2_CRAM_RESERVE_MIB=256 UP_VDEC_BUSY=1 UP_FS_NO_THROTTLE=1 UP_AM_THREADS=1 UP_MOVIE_PACE=1 UP_MOVIE_CLOCK=1 NX2_DMA_SNAPSHOT=1 JIT_PAGE_REUSE=1 NX2_PIPELINE_WORKERS=8 NX2_TC_EXPECTED_MIB=2560 NX2_TC_CRITICAL_MIB=3328 NX2_QUERY_KEEP_PENDING=0 GBB_PIPELINE_SAVE_20S=1 UP_NUP_LAZY_DECODE=1 UP_BLIT_EDGE_CLAMP=1 PS5_PIN=pairs PS5_PLACE=CPUCore_4=0/CPUCore_0=1/CPUCore_5=2/CPUCore_1=3/CPUCore_3=4/CPUCore_2=5/GPU=6/GPUBack=8/VulkanWorker=10,11 NX2_TC_KEEP_ASYNC=300 UP_WIDE_COMPUTE_SSBOS=1 UP_SHADER_PREP=1 UP_HEAP_WAIT_MS=2000 UP_SKIP_STALE_UPLOADS=1 TEST_DISCARD_SAVE=1 TEST_BOOT=0400486024DEC000 TEST_SCRIPT=auto-run-fs-p1-warm.txt
+
+Duration: 514 s after the app started, 512 s after the game did
+Ended: VK_ERROR_OUT_OF_DEVICE_MEMORY on GPUBack at eboot+0xb8655 after the heap could not give 144.0 MiB
+Last words: allocation failure: operator new: heap exhausted; terminate: VK_ERROR_OUT_OF_DEVICE_MEMORY
+Stack: no symbols found for this build
+
+Timeline (from eden_log; no log names the scene):
+  game session began: 2 s
+  first picture: 23 s
+  movie decoder opened: 32-60 s (2x)
+  save data written: 60-502 s (4x)
+  mip levels trimmed: 219-219 s (2x)
+  image over the memory budget: 507-509 s (32x)
+  collector short of device memory: 507-512 s (18x)
+  image decode dropped: 510 s
+  image left without memory: 512-514 s (6x)
+  render target without memory: 513 s
+Last game event: present #16200 at 483 s; new pipeline at 362 s (400 built); Commit (Service.FS) at 502 s
+
+FPS: median 25.0 whole run (10-90%: 12 to 60), last minute 22.5, last sample 19.7, worst frame 12011 ms
+FPS over the run, each digit x6 fps: 99999999999999999990024444443321132323223343333
+Pool: 12352 MiB, 3 free in 20 blocks, largest 0 (at the last refusal; 7 refusal reports)
+Held: guest 5042, images 2449, buffers 482, vma 3447, jit 480, tables 158 MiB
+Heap: 2528 + 173 MiB, 1006 in use, 1504 given back
+Collector: 9464 images made, 8305 deleted by it (2436 costly, 2373 downloaded), 30211 uploads 40891 MiB
+  counts 2449 MiB against marks 2560/3328; 43 images (23 MiB) unused for 10 frames
+Refused: 7 images, 1 buffers (0 got it on asking again), 0 staging, largest staging 0 MiB
+  sizes: 3072x3072x1 L1 mips12 fmt51 x3, 1280x720x1 L1 mips1 fmt97 x2, 1920x1080x1 L1 mips1 fmt44 x1
+Biggest images held: 12288x12288x1 297 MiB, 1365x1365x1 84 MiB, 4096x4096x1 65 MiB, 512x512x64 64 MiB
+Vulkan failures: vulkan_memory_allocator.cpp:1010 (CreateBuffer) VkResult=-2 x1
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       514      326     +188
+first 3D at, s                  -       90         
+over budget from, s           507      185     +322
+frames shown                16734     8407    +8327
+fps median                   25.0     22.2     +2.8
+fps last minute              22.5     17.5       +5
+pool free MiB                   3        6       -3
+largest free MiB                0        2       -2
+guest MiB                    5042     6158    -1116
+images MiB                   2449     2386      +63
+image count                  1110     1155      -45
+VMA MiB                      3447     3287     +160
+heap pieces MiB              2528     1376    +1152
+heap large MiB                173      335     -162
+jit MiB                       480      464      +16
+tables MiB                    158      114      +44
+collector counts MiB         2449     6139    -3690
+images deleted               8305    53543   -45238
+images downloaded            2373    15417   -13044
+refusal reports                 7       36      -29
+images refused                  7      435     -428
+buffers refused                 1       68      -67

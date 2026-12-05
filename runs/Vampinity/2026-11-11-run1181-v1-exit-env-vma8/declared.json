@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1181-v1-exit-env-vma8",
+ "batch": "exit-vma",
+ "kit": "exit-vma",
+ "arm": "V1 (driver memory blocks of 8 MiB)",
+ "arm_lines": [
+  "EDEN_VMA_BLOCK_MIB=8"
+ ],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 231 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 231 s; crossed. Area-change low 34 MiB (lower than both controls); driver slack median 287 MiB against 404 to 484, yet the largest free block did not grow. Same fps as the controls.",
+ "written": "2026-11-11"
+}

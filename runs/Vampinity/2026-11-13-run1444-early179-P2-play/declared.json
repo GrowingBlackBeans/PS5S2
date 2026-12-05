@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1444-early179-P2-play",
+ "batch": "early179",
+ "kit": "early179",
+ "arm": "P2 (play candidate lines)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T179"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 517 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Through the load; ended at the script end (517 s).",
+ "written": "2026-11-13"
+}

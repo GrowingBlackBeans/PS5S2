@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1300-c2-opening-whiteflash-control",
+ "batch": "t134-flash-skip",
+ "kit": "t134-flash-skip",
+ "arm": "C2 (control, flash fix off, second start)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "new-game route that skips the long opening scene, then the house",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 279 s",
+ "script": "zelda-newgame-full-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end. fps 17.1, 7.2 flashes per minute, largest brightness step 9.5; the wash and the speckle were not in the recording.",
+ "written": "2026-11-12"
+}

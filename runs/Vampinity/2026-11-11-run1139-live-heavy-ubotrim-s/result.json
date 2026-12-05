@@ -1,0 +1,53 @@
+{
+  "number": 1,
+  "name": "live-heavy-ubotrim-s",
+  "folder": "run1139-live-heavy-ubotrim-s",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 382,
+  "game_after": 6,
+  "frames": 86,
+  "notes": [],
+  "live": {
+    "written_after": 114,
+    "seconds": 244.0,
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    17.2325,
+    17.107
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-live-heavy-ubotrim-s.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-live-heavy-ubotrim-s.txt events=7 waits=7",
+    "wait_met line=29 at=46.367 score=96 looks=61",
+    "wait_met line=32 at=48.395 score=99 looks=3",
+    "wait_met line=39 at=53.422 score=0 looks=10",
+    "wait_met line=41 at=72.863 score=89 looks=39",
+    "steer_point line=43 at=73.896 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=75.909 point=2/13 looks=5 seen=5",
+    "steer_point line=43 at=76.897 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=78.401 point=4/13 looks=10 seen=10",
+    "steer_point line=43 at=79.938 point=5/13 looks=13 seen=13",
+    "steer_point line=43 at=81.925 point=6/13 looks=17 seen=17",
+    "steer_point line=43 at=82.891 point=7/13 looks=19 seen=19",
+    "steer_point line=43 at=84.417 point=8/13 looks=22 seen=22",
+    "steer_point line=43 at=85.901 point=9/13 looks=25 seen=25",
+    "steer_point line=43 at=87.410 point=10/13 looks=28 seen=28",
+    "steer_point line=43 at=88.950 point=11/13 looks=31 seen=31",
+    "steer_point line=43 at=90.929 point=12/13 looks=35 seen=34",
+    "steer_point line=43 at=92.908 point=13/13 looks=39 seen=37",
+    "steer_met line=43 at=92.908 point=13/13 looks=39 seen=37",
+    "wait_met line=44 at=93.964 score=14 looks=1",
+    "script_end line=46 at=345.964",
+    "script_done at=345.964"
+  ]
+}

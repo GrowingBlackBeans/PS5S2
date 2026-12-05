@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1244-c1-door-swap-number",
+ "batch": "t130-swap",
+ "kit": "t130-swap",
+ "arm": "C1 (control, EDEN_GUEST_SWAP_AHEAD_MIB set to the shipped number)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 290 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The shipped number resolved to 12288 MiB. Ran to script end with 0 heap failures; the env differs from run1243 only in that line.",
+ "written": "2026-11-12"
+}

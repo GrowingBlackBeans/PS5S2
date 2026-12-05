@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1178-live-heavy-stand-s1",
+ "batch": "heavy-stand",
+ "kit": "heavy-stand",
+ "arm": "S1 (T122, second old leg, an hour after the T126 leg; both live arms identical)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered heavy-view route: 13 steering points to the heavy view in the first area, then standing still",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 274 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 274 s. Standing mean 18.01 fps, p99 65.1 ms, worst frame 82 ms, no frame over 100 ms. The fastest start of the kit; a low close camera pose.",
+ "written": "2026-11-11"
+}

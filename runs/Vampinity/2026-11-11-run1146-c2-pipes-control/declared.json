@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1146-c2-pipes-control",
+ "batch": "pipes-preload",
+ "kit": "pipes-preload",
+ "arm": "C2 (control; boot reference)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the door-wait route: a start in the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 297 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 297 s. 100 pipelines built while playing (309 ms on the GPU thread); the game started at 17.9 s, the boot reference, with all kept translations already prepared. Standing mean 22.35 fps.",
+ "written": "2026-11-11"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1188-c1-door-prep-control",
+ "batch": "t129-prep",
+ "kit": "t129-prep",
+ "arm": "C1 (control, fix off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 296 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the standing view. 6 pipelines refused (texture handle) and built on the GPU thread, 368 ms of pipeline time, 6 builds of 25 to 65 ms, worst frame in the door window 190.5 ms, standing fps 22.35, 1.4 flashes per minute.",
+ "written": "2026-11-11"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1400-drain-ab-C2",
+ "batch": "drain-ab",
+ "kit": "drain-ab",
+ "arm": "C2 (control, drain off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T166"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33661)",
+ "ending": "crash, 219 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Fix off. Died in the load at 219 s with a memory fault on a game CPU thread.",
+ "written": "2026-11-13"
+}

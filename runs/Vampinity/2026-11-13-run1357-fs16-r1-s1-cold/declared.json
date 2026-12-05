@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1357-fs16-r1-s1-cold",
+ "batch": "v16-v17",
+ "kit": "v16-v17",
+ "arm": "cold full first start (EDEN_UP_NEW_WAIT_MS=2000 + EDEN_NX2_RADV_COPY_PROP_FREE=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (13 Nov build a)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 603 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end at 603 s. Largest mesh compile 91 MB, no memory wait and no heap failure; outside, the largest free block fell to 12 MiB and one driver out-of-memory was recovered.",
+ "written": "2026-11-13"
+}

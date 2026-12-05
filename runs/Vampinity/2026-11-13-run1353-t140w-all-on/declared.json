@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1353-t140w-all-on",
+ "batch": "t140-walk",
+ "kit": "t140-walk",
+ "arm": "all-on (all four main T140 switches on)",
+ "arm_lines": [
+  "EDEN_UP_COMPUTE_REJECT_FAST=1",
+  "EDEN_UP_LOOP_SKIP=1",
+  "EDEN_UP_RANGESET_FLAT=1",
+  "EDEN_UP_REG_WRITE_ONE_CALL=1"
+ ],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T140"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 199 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (199 s). Loop skip and range set both showed proof lines. Walking 25.47 fps (0.0 against the control); the range-set cost seen in rs does not show here. The reject-fast counter logged only before the walk, so its share cannot be read.",
+ "written": "2026-11-13"
+}

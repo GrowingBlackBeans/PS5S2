@@ -1,0 +1,28 @@
+{
+  "number": 3,
+  "name": "c2-door-t128-control",
+  "folder": "run1209-c2-door-t128-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 128,
+  "game_after": 7,
+  "frames": 30,
+  "notes": [],
+  "fps": [
+    53.268,
+    30.155
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c2-door-t128-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c2-door-t128-control.txt events=12 waits=7",
+    "wait_met line=18 at=46.526 score=96 looks=61",
+    "wait_met line=21 at=48.546 score=99 looks=3",
+    "wait_met line=28 at=53.575 score=0 looks=10",
+    "wait_met line=30 at=75.591 score=99 looks=44",
+    "wait_met line=33 at=79.634 score=99 looks=5",
+    "wait_met line=37 at=79.674 score=99 looks=1",
+    "script_end line=45 at=99.677",
+    "script_done at=99.677"
+  ]
+}

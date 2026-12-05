@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1257-g1-door-wall-guest-wait-steal",
+ "batch": "t134-doorwall",
+ "kit": "t134-doorwall",
+ "arm": "G1 (guest-write wait 10 s plus heap steal: EDEN_UP_GUEST_WRITE_WAIT_MS=10000 and EDEN_UP_HEAP_STEAL=3)",
+ "arm_lines": [
+  "EDEN_UP_GUEST_WRITE_WAIT_MS=10000",
+  "EDEN_UP_HEAP_STEAL=3"
+ ],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 609 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (609 s) and passed the door with 0 new compiles. The guest-write wait never fired (0 of 0 of 0) and the steal printed a mode line and no count, so neither was tested; the control passes too.",
+ "written": "2026-11-12"
+}

@@ -1,0 +1,30 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1225-f1-exit-allfixes",
+ "batch": "t130-fixes-exit",
+ "kit": "t130-fixes-exit",
+ "arm": "F1 (all crash fixes on)",
+ "arm_lines": [
+  "EDEN_PE_TRANSCODE_BOUND=1",
+  "EDEN_PS5_TRANSCODE_PENDING_MIB=64",
+  "EDEN_UP_ASTC_SCAN_CHUNKS=1",
+  "EDEN_UP_HEAP_STEAL=3",
+  "EDEN_UP_JIT_SITE_SHARDS=1",
+  "EDEN_UP_NEW_WAIT_MS=2000",
+  "EDEN_UP_PREP_UNREAD_HANDLE=1"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 226 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene, no crash. 912 shader pipelines were prepared at boot (the others 0 to 30), so its clock ran about 6 s behind. Town stretch 15 to 18 fps, the way out 30 to 31 fps, 39 ms of pipeline builds on the drawing thread, lowest largest free block 62 MiB, 3 full-screen dark dips. The heap steal and the memory wait printed only start lines.",
+ "written": "2026-11-12"
+}

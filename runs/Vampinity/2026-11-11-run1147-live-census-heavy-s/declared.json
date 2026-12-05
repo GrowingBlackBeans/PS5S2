@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1147-live-census-heavy-s",
+ "batch": "census",
+ "kit": "census",
+ "arm": "A/A live with the draw census on (T127, no census-off phase)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered heavy-view route (draw census start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T127"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 270 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 270 s. Standing at the heavy view, 3,678 to 3,752 draws a frame, 17.53 fps (phases 17.45 to 17.60). 0.1% of draws repeat exactly from the frame before; about 48% keep their shape.",
+ "written": "2026-11-11"
+}

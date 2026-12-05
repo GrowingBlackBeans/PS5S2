@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1390-drain-repro-C1",
+ "batch": "drain-repro",
+ "kit": "drain-repro",
+ "arm": "C1 (control, drain counted only)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the route missed the gate, so the big load was not reached",
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33659)",
+ "ending": "script_stopped, 259 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Route version 1. Stopped at the gate wait (line 59, at about 182 s); the load was not reached. Build T162.",
+ "written": "2026-11-13"
+}

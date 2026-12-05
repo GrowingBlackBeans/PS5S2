@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1208-f1-door-t128-readsync",
+ "batch": "t128-readsync",
+ "kit": "t128-readsync",
+ "arm": "F1 (read sync on, EDEN_UP_AHEAD_READ_SYNC=1)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_READ_SYNC=1"
+ ],
+ "counted": true,
+ "route": "short house-door route: the house, through the door into the town, fly-over, the cut, then a short stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 125 s",
+ "script": "zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Clean cut: 46 against 46, fade-in over about 0.2 s. 37,214 synced reads (1.16 ms on average, 67.9 a frame), 0 timeouts. About 20% slower than the controls after the door.",
+ "written": "2026-11-11"
+}

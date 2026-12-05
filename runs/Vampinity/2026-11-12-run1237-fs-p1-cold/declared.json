@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1237-fs-p1-cold",
+ "batch": "t130-default",
+ "kit": "t130-default",
+ "arm": "D cold (default settings, empty caches, repeat)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game with the whole opening watched, then the house wait",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_stopped, 788 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Repeat first start on the same default settings. Four 4 s waits ran out (225 to 243 s); no garbled commands this time, but several GPU channels waited on semaphores that never moved. Closed from outside at 788 s.",
+ "written": "2026-11-12"
+}

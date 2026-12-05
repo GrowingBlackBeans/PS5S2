@@ -1,0 +1,38 @@
+{
+  "number": 2,
+  "name": "c1-door-swap-number",
+  "folder": "run1244-c1-door-swap-number",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 290,
+  "game_after": 7,
+  "frames": 71,
+  "notes": [],
+  "live": {
+    "written_after": 151,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.342,
+    22.176
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c1-door-swap-number.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c1-door-swap-number.txt events=12 waits=7",
+    "wait_met line=19 at=45.956 score=89 looks=60",
+    "wait_met line=22 at=47.977 score=99 looks=3",
+    "wait_met line=29 at=53.013 score=0 looks=10",
+    "wait_met line=31 at=75.047 score=99 looks=43",
+    "wait_met line=34 at=79.671 score=99 looks=6",
+    "wait_met line=38 at=79.707 score=99 looks=1",
+    "script_end line=46 at=262.710",
+    "script_done at=262.710"
+  ]
+}

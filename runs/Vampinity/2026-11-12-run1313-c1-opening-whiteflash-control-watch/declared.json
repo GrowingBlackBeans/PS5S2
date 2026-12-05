@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1313-c1-opening-whiteflash-control-watch",
+ "batch": "t134-flash-watch",
+ "kit": "t134-flash-watch",
+ "arm": "C1 (control, flash fix off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 606 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end with the opening played out. Brightness at the camera cut 80 to 117 to 86: no wash. No speckle at the fence. fps median 30.3.",
+ "written": "2026-11-12"
+}

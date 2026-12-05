@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1153-warmguard1-stand-guard-cost",
+ "batch": "guard-cost",
+ "kit": "guard-cost",
+ "arm": "W (warm-up start with the copy guard on)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD=3"
+ ],
+ "counted": false,
+ "why_not_counted": "warm-up start of the kit; the plan does not count it",
+ "route": "the door-wait route, standing variant: the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T120"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 308 s",
+ "script": "batch-live-stand-guard-cost-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 308 s. Standing mean 23.41 fps, worst frame 111 ms, one frame over 100 ms; no flash.",
+ "written": "2026-11-11"
+}

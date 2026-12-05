@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1117-c2-forest-exit-control",
+ "batch": "exit-gate",
+ "kit": "exit-gate",
+ "arm": "C2 (control: no gate, burst 100)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 216 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 216 s; crossed (black at 151.8 s). Free block 263 MiB at the black, no memory asks, only 8 pipelines built in play; it differs from the first control by hundreds of MiB, which sets the noise.",
+ "written": "2026-11-11"
+}

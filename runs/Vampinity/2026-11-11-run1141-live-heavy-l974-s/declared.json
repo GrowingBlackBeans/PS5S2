@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1141-live-heavy-l974-s",
+ "batch": "live-heavy",
+ "kit": "live-heavy",
+ "arm": "A/B live: first chain switch off / on (fast-draw stack on at boot)",
+ "arm_lines": [
+  "EDEN_UP_FAST_DRAW=1",
+  "EDEN_UP_FAST_DRAW_OOT_EXEMPT=1",
+  "EDEN_UP_L949_DESC_REPLAY=1",
+  "EDEN_UP_QUERY_LIGHT=1"
+ ],
+ "counted": true,
+ "route": "the steered heavy-view route (first chain switch live A/B start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 393 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 393 s. B minus A -0.03 fps, pairs within +/-0.08; no counter of its own in this start, so only the value change is shown. Called neutral.",
+ "written": "2026-11-11"
+}
