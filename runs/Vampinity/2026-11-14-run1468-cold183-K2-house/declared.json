@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1468-cold183-K2-house",
+ "batch": "cold-house",
+ "kit": "cold-house",
+ "arm": "K (cold: no graphics pipelines built at boot, shader set on, counting only)",
+ "arm_lines": [
+  "EDEN_UP_PIPELINE_COLD=1",
+  "EDEN_UP_SHADER_SET=1",
+  "EDEN_UP_SHADER_SET_WHY=1",
+  "unset: EDEN_NX2_PRELOAD_ALL_PIPELINES=1"
+ ],
+ "counted": true,
+ "route": "the house-door route: continue the save, leave the house, a short walk in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 182 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (182 s). 722 pipelines made in play, all from the store, none translated on the drawing thread, none refused, about 0.6 s in all, worst single build 4.9 ms. Up in 16.6 s. Median 30.7 fps. Worst frames after the door and in the town 180 to 193 ms against 150 ms for the control, with a batch of 30 to 50 pipelines landing in the same seconds. Lowest free memory of the three (274 MiB).",
+ "written": "2026-11-14"
+}

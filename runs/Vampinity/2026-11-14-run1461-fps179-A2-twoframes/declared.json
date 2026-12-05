@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1461-fps179-A2-twoframes",
+ "batch": "fps-ahead",
+ "kit": "fps-ahead",
+ "arm": "A (two frames in flight: EDEN_UP_AHEAD_TWO=1, EDEN_UP_AHEAD_GUARD_SLOTS=2)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD_SLOTS=2",
+  "EDEN_UP_AHEAD_TWO=1"
+ ],
+ "counted": false,
+ "why_not_counted": "the script's wait before the load ran out (25 looks), so the start never reached the measure",
+ "route": "the route from the field to the area past the field, with a stand at the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_stopped, 267 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The script stopped at 267 s: a wait in the field ran out before the load. Whole-run median 55.5 fps is the field, not the area past the field. No measure, not counted.",
+ "written": "2026-11-14"
+}

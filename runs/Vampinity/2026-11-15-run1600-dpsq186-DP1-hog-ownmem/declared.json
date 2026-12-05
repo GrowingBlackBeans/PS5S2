@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1600-dpsq186-DP1-hog-ownmem",
+ "batch": "t186-dp-squeeze",
+ "kit": "t186-dp-squeeze",
+ "arm": "DP1: CH plus DP, loading buffers get memory of their own (EDEN_UP_DRAIN_TO_POOL=1)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_TO_POOL=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 501 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through: 32.9 s under 1 fps in the crawl after the load.",
+ "written": "2026-11-15"
+}

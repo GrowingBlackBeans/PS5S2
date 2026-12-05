@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1568-memroom185-hog-LH2-hold2700",
+ "batch": "t185-memroom",
+ "kit": "t185-memroom",
+ "arm": "LH2: CH plus the longer pack target (EDEN_UP_LOAD_HOLD_FREE_MIB=2700/512)",
+ "arm_lines": [
+  "EDEN_UP_LOAD_HOLD_FREE_MIB=2700/512",
+  "unset: EDEN_UP_LOAD_HOLD_FREE_MIB=2200/512"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "crash, 237 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 52 s after the load, inside the black: one game page wait was lost at 10.06 s and the game's next write to that page faulted.",
+ "written": "2026-11-14"
+}

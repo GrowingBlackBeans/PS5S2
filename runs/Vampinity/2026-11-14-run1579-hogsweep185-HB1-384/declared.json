@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1579-hogsweep185-HB1-384",
+ "batch": "t185-hogsweep",
+ "kit": "t185-hogsweep",
+ "arm": "HB: CB with 384 MiB taken away (EDEN_TEST_POOL_HOG_MIB=384)",
+ "arm_lines": [
+  "EDEN_TEST_POOL_HOG_MIB=384",
+  "unset: EDEN_TEST_POOL_HOG_MIB=256"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 502 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through: black 61.3 s, 61.7 s under 1 fps, fps back about 90 s after the load, 13.2 fps from +70 s, 9.2 s of frozen picture, 2173 swap failures.",
+ "written": "2026-11-14"
+}

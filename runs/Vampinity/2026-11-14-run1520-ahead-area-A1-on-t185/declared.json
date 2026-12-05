@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1520-ahead-area-A1-on-t185",
+ "batch": "ahead-area",
+ "kit": "ahead-area",
+ "arm": "A (play behaviour: frame ahead on)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 522 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through (522 s). About 126 cloth blinks a minute at the gate view. Whole-run median 15.2 fps, last minute 15.2.",
+ "written": "2026-11-14"
+}

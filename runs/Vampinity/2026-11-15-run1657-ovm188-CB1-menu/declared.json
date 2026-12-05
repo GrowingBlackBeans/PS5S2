@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1657-ovm188-CB1-menu",
+ "batch": "hog-menu",
+ "kit": "hog-menu",
+ "arm": "CB1 (control, pause-menu route)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the pause-menu route: six pause-menu cycles, no walking",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 591 s",
+ "script": "route-indoor-crash2-fallback-menu.DRAFT.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Pause-menu route, nothing taken away. Ran to script end (591 s), no crash. Black at the load 36.3 s; 21.3 s under 1 fps after the load mark; longest memory wait 4948 ms (the app's own counter).",
+ "written": "2026-11-15"
+}

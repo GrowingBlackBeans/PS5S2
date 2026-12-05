@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1643-gate190-CB1-unset",
+ "batch": "t190-gate",
+ "kit": "t190-gate",
+ "arm": "CB (control: the owner's play settings plus two test lines, fix switch unset)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T190"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 531 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second gate sitting. Ran to script end (531 s). Black at the load 25.8 s, 0.0 s under 1 fps, 13.6 fps in the stay, longest named wait 3.89 s. Passed the gate's first five reads together with the next start.",
+ "written": "2026-11-15"
+}

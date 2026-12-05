@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1462-fps179-R2-readsync",
+ "batch": "fps-ahead",
+ "kit": "fps-ahead",
+ "arm": "R (A plus read sync: EDEN_UP_AHEAD_READ_SYNC=1)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD_SLOTS=2",
+  "EDEN_UP_AHEAD_READ_SYNC=1",
+  "EDEN_UP_AHEAD_TWO=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, with a stand at the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 549 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (549 s). Whole-run median 12.8 fps, last minute 12.4, worst frame 6.7 s. Again about 3 fps under the control. Its cloth blinks read 0 or 3 a minute on the recordings (see the first read-sync start).",
+ "written": "2026-11-14"
+}

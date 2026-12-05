@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1656-ova188-CB0-prove",
+ "batch": "hog-prove",
+ "kit": "hog-prove",
+ "arm": "CB (control), proving start of the house-door route",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The route stopped at the door, before the indoor part it was meant to test; only the load part is used, as a fourth control.",
+ "route": "the house-door route, first draft: a walk from the load to a town building's door, steered by the minimap",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_stopped, 449 s",
+ "script": "route-indoor-crash2.DRAFT.txt",
+ "available_vram_gib": "6.00",
+ "notes": "A proving start of the house-door route (first draft). The route stopped on the step that aims at the door (19 looks, 12 reads, timed out), the player character ran past the door and the \"Open\" prompt never showed in any picture. The game was slow there, not frozen. Black at the load 32.1 s. Ran 449 s; the read uses it only as a fourth control at the load.",
+ "written": "2026-11-15"
+}

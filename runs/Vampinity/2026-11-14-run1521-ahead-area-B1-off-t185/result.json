@@ -1,0 +1,117 @@
+{
+  "number": 2,
+  "name": "ahead-area-B1-off-t185",
+  "folder": "run1521-ahead-area-B1-off-t185",
+  "ending": "crash",
+  "detail": "SIGSEGV (invalid memory access), code 2, address 0x000000827d81c000 on CPUCore_0 at 0x00000008000a7f00 (outside the app's code: a system library or generated code)",
+  "seconds": 242,
+  "game_after": 7,
+  "frames": 58,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    20.997999999999998,
+    25.295
+  ],
+  "crash": {
+    "time": "2026-11-14 10:00:15, 242 s after the app started",
+    "what": "SIGSEGV (invalid memory access), code 2, address 0x000000827d81c000",
+    "where": "0x00000008000a7f00 (outside the app's code: a system library or generated code)",
+    "thread": "CPUCore_0 (0x880f58240)",
+    "memory": "largest free block 0 MiB of 12352 MiB, heap 1440 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261114-100015.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-ahead-area-B1-off-t185.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-ahead-area-B1-off-t185.txt events=13 waits=10",
+    "wait_met line=32 at=45.322 score=88 looks=60",
+    "wait_met line=35 at=47.839 score=99 looks=4",
+    "wait_met line=42 at=52.887 score=0 looks=10",
+    "wait_met line=46 at=77.828 score=100 looks=50",
+    "steer_point line=57 at=85.878 point=1/11 looks=1 seen=1",
+    "steer_point line=57 at=87.899 point=2/11 looks=5 seen=3",
+    "steer_point line=57 at=91.393 point=3/11 looks=12 seen=10",
+    "steer_point line=57 at=95.928 point=4/11 looks=21 seen=16",
+    "steer_point line=57 at=124.589 point=5/11 looks=78 seen=21",
+    "steer_point line=57 at=128.046 point=6/11 looks=85 seen=28",
+    "steer_point line=57 at=132.599 point=7/11 looks=94 seen=36",
+    "steer_point line=57 at=136.116 point=8/11 looks=101 seen=42",
+    "steer_point line=57 at=140.650 point=9/11 looks=110 seen=51",
+    "steer_point line=57 at=143.629 point=10/11 looks=116 seen=57",
+    "steer_point line=57 at=147.700 point=11/11 looks=124 seen=65",
+    "steer_met line=57 at=147.700 point=11/11 looks=124 seen=65",
+    "steer_point line=70 at=151.262 point=1/3 looks=8 seen=8",
+    "steer_point line=70 at=155.252 point=2/3 looks=16 seen=16",
+    "steer_point line=70 at=157.781 point=3/3 looks=21 seen=21",
+    "steer_met line=70 at=157.781 point=3/3 looks=21 seen=21",
+    "steer_point line=75 at=161.330 point=1/1 looks=8 seen=8",
+    "steer_met line=75 at=161.330 point=1/1 looks=8 seen=8",
+    "wait_met line=92 at=170.379 score=-5 looks=16"
+  ]
+}

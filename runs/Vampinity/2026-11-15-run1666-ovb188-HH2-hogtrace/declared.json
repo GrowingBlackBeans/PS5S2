@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1666-ovb188-HH2-hogtrace",
+ "batch": "hog-trace",
+ "kit": "hog-trace",
+ "arm": "HH (CB + EDEN_UP_HITCH_TRACE=1 + EDEN_TEST_POOL_HOG_MIB=512)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Hitch log on, 512 MiB taken away. Ran to script end (509 s), at the floor in the last minute. Black at the load 202.5 s, 265.2 s under 1 fps, longest memory wait 5714 ms, 4 hang reports.",
+ "written": "2026-11-15"
+}

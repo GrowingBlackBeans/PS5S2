@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1501-memroom184-RH2-heaplarge2",
+ "batch": "mem-room",
+ "kit": "mem-room",
+ "arm": "RH (heap large blocks: EDEN_HEAP_LARGE_MIB=2)",
+ "arm_lines": [
+  "EDEN_HEAP_LARGE_MIB=2"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "crash, 215 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 215 s in, shortly after the load, with the out-of-device-memory stop on the graphics worker. The black screen ran to the end of the app. A result, counted.",
+ "written": "2026-11-14"
+}

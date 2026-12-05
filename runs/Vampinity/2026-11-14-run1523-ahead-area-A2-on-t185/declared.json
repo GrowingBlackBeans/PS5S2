@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1523-ahead-area-A2-on-t185",
+ "batch": "ahead-area",
+ "kit": "ahead-area",
+ "arm": "A (play behaviour: frame ahead on)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "crash, 210 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 210 s in, at the load, with the out-of-device-memory stop on the graphics worker. A result, counted; no cloth number.",
+ "written": "2026-11-14"
+}

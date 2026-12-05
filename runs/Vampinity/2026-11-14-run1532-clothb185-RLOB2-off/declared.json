@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1532-clothb185-RLOB2-off",
+ "batch": "cloth-b",
+ "kit": "cloth-b",
+ "arm": "RLOB off (the same with the three frame-ahead lines removed)",
+ "arm_lines": [
+  "unset: EDEN_GBB_GUARD_EARLY=2",
+  "unset: EDEN_NX2_FRAMES_AHEAD=1",
+  "unset: EDEN_UP_AHEAD_GUARD=3"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 510 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through (510 s). 0 cloth blinks a minute and 0 whole-scene flashes at the gate view. Whole-run median 14.2 fps, last minute 11.8 (one slow stretch, worst frame 4.1 s).",
+ "written": "2026-11-14"
+}

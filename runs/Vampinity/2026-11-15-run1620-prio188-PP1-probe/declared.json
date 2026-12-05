@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1620-prio188-PP1-probe",
+ "batch": "t188-prio-probe",
+ "kit": "t188-prio-probe",
+ "arm": "PP: CB plus the thread-priority log and the PS5 priority switch (repeat of run1619)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 529 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end. The system accepted the new thread priority (asked 636, got 636). Black 25.3 s, longest wait 2.31 s, 14.0 fps in the stay, no hang-watch line.",
+ "written": "2026-11-15"
+}

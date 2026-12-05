@@ -1,0 +1,36 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1622-all188-AN1-allnew",
+ "batch": "t188-allnew",
+ "kit": "t188-allnew",
+ "arm": "AN1: CB plus HT plus 13 new switches (priority, staging cap, collector fixes, write filter, park wait, swizzle chunks and others)",
+ "arm_lines": [
+  "EDEN_GBB_PS5_PRIO=1",
+  "EDEN_GBB_THREAD_PRIO_LOG=1",
+  "EDEN_GBB_TRANSCODE_LOW=1",
+  "EDEN_NX2_GRAPHICS_PIPELINE_LOW_MEMORY_GUARD=1",
+  "EDEN_UP_BC_DELETE_FRAMES=2",
+  "EDEN_UP_L1639_PARK_WAIT=1",
+  "EDEN_UP_L1783_SPAN=1",
+  "EDEN_UP_L1789_WRITE_FILTER=1",
+  "EDEN_UP_L1816_RELEASE=1",
+  "EDEN_UP_STAGING_CAP_MIB=64",
+  "EDEN_UP_SWIZZLE_CHUNKS=1",
+  "EDEN_UP_TC_COLLECT_FIXES=1",
+  "EDEN_UP_TC_KEEP_GPU_FRAMES=300"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 222 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed about 31 s into the big load, in the black. The pool was full (largest free block 0 MiB); a game thread waited the full 10 s for a page, got none and crashed. The same kind of crash as the owner's earlier hand crashes on the previous build, so the class is older than this build.",
+ "written": "2026-11-15"
+}

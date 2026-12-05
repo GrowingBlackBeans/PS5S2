@@ -1,0 +1,94 @@
+{
+  "number": 3,
+  "name": "cold183-K2-house",
+  "folder": "run1468-cold183-K2-house",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 182,
+  "game_after": 6,
+  "frames": 42,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    30.7255,
+    30.771
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-cold183-K2-house.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-cold183-K2-house.txt events=14 waits=8",
+    "wait_met line=25 at=46.243 score=97 looks=61",
+    "wait_met line=28 at=48.264 score=99 looks=3",
+    "wait_met line=35 at=53.303 score=0 looks=10",
+    "wait_met line=37 at=74.564 score=99 looks=42",
+    "wait_met line=40 at=78.585 score=99 looks=5",
+    "wait_met line=44 at=78.625 score=98 looks=1",
+    "wait_met line=54 at=126.172 score=98 looks=6",
+    "script_end line=60 at=153.172",
+    "script_done at=153.172"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1605-dpnh186-DPU1-nohog-ownmem",
+ "batch": "t186-dp-nohog",
+ "kit": "t186-dp-nohog",
+ "arm": "DPU1: CB plus DP (EDEN_UP_DRAIN_TO_POOL=1), no squeeze",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 501 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 16.6 s (the CB starts of the batch: 18.8 and 18.4 s). 24 steady-play frames over 100 ms against 12 and 11 for CB, and a flash meter of 54.0 a minute (CB starts 25.1 to 52.1). A 0.08 s black event 1.0 to 1.6 s after the black, seen by the recording check only.",
+ "written": "2026-11-15"
+}

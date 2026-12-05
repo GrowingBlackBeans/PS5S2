@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1632-tipb188-ST1-stand",
+ "batch": "t188-tips",
+ "kit": "t188-tips",
+ "arm": "ST1: stand after the load, under the same squeeze (hitch trace on)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 256 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 55 s after the load (SIGSEGV on a game core). Four game-thread memory waits were still open, the oldest 10.7 s; the largest free block was 0 to 4 MiB from about +20 s.",
+ "written": "2026-11-15"
+}
