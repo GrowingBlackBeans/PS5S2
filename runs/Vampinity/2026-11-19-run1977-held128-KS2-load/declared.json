@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1977-held128-KS2-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "KS (control + EDEN_UP_TC_OOM_SPARE_FRAMES=150 (keep recent images 150 frames instead of 60; a memory arm)) (start KS2)",
+ "arm_lines": [
+  "EDEN_UP_TC_OOM_SPARE_FRAMES=150",
+  "unset: EDEN_UP_TC_OOM_SPARE_FRAMES=60"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 408 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (408 s). Handheld, T197M. Walk speed 19.52 new pictures a second, against a control band of 19.17 to 19.82.",
+ "written": "2026-11-19"
+}

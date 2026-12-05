@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1962-dkf3-KSB-load",
+ "batch": "pair-cycles",
+ "kit": "pair-cycles",
+ "arm": "both halves together (park wait + keep-pass), first or second start of the cycle (cycle 3, start B)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard field route: the save loads in the field, the script walks to the gate, the big load starts, then a screenshot look and a stick push in the area past the field, ending about 300 s after the load mark",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 342 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 342 s into the run: the app stopped itself after a graphics buffer was refused (out of device memory) on the GPU back thread, inside the test script's own screenshot look. Docked, T196. Read as the test-side crash kind: the pool was dry, but the look is not part of play.",
+ "written": "2026-11-19"
+}
