@@ -1,0 +1,22 @@
+{
+  "run_id": "runM1DG-06-C5",
+  "control": true,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 1 line(s) added on both sides",
+  "intent": "Phase 4 M1B-F batch DG: control, interleaved, whole cache restored first.",
+  "batch": "M1 batch DG",
+  "batch_position": 6,
+  "rules_sha1_12": "e77a8ba06aab",
+  "cache_copy": "cs1 (the clean seed, BATCH-DG-RULES.md)",
+  "lines_added_both_sides": [
+    "EDEN_UP_FAULT_LOG=1"
+  ]
+}
