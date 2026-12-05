@@ -2103,7 +2103,7 @@ def _(root, out, folder):
         p.append(f"an aside folder is left: {warm_asides(root)}")
     return p
 
-@case("52 the FAST check skips a shader set start (it ends at the title) and still reads every other start")
+@case("52 the FAST check skips a shader set start (it ends at the title), reads every other start that asks, and no other")
 def _(root, out, folder):
     p = []
     run_folder = folder / "run"
@@ -2121,16 +2121,47 @@ def _(root, out, folder):
     saved = list(tool._EGLOG)
     tool._EGLOG[:] = [Eglog]
     try:
-        for env, fast in ((["EDEN_UP_SHADER_SET=1", "EDEN_UP_SHADER_SET_PREPASS=1"], False),
-                          (["EDEN_UP_SHADER_SET_PREPASS=0"], True), ([], True)):
+        for env, asked, fast in ((["EDEN_UP_SHADER_SET=1", "EDEN_UP_SHADER_SET_PREPASS=1"], True, False),
+                                 (["EDEN_UP_SHADER_SET_PREPASS=0"], True, True), ([], True, True), ([], False, False)):
             run = type("Run", (), {})()
             run.folder = run_folder
-            run.test = type("Test", (), {"env_text": "\n".join(env)})()
+            run.test = type("Test", (), {"env_text": "\n".join(env), "fast_check": asked})()
             said = tool.Batch.fast_state(run)
             if bool(said) != fast:
                 p.append(f"env {env}: {'FAST' if said else 'not FAST'} ({said})")
     finally:
         tool._EGLOG[:] = saved
+    return p
+
+
+@case("53 fast_check is opt-in: a plan that asks with no eglog.py is refused before anything moves; one that doesn't ask runs")
+def _(root, out, folder):
+    p = []
+    new_fake(root)
+    saved_finder, saved_eglog = tool.eglog_folder, list(tool._EGLOG)
+    tool.eglog_folder = lambda: None
+    tool._EGLOG[:] = []
+    try:
+        asks = folder / "asks.json"
+        asks.write_text(json.dumps([{"name": "a1", "title": TITLE, "seconds": 60, "env": [], "fast_check": True}]))
+        code, text = run_main(asks, out)
+        if code == 0 or "ask for the FAST state check" not in str(code) + text or SCENARIO.get("started"):
+            p.append(f"a plan asking with no eglog.py: exit {code}, started {SCENARIO.get('started')}, {text[-300:]!r}")
+        bad = folder / "bad.json"
+        bad.write_text(json.dumps([{"name": "c1", "title": TITLE, "seconds": 60, "env": [], "fast_check": "yes"}]))
+        code, text = run_main(bad, out)
+        if code == 0 or "fast_check must be true or false" not in str(code) + text or SCENARIO.get("started"):
+            p.append(f"fast_check \"yes\": exit {code}, started {SCENARIO.get('started')}, {text[-300:]!r}")
+        plain = folder / "plain.json"
+        plain.write_text(json.dumps([{"name": "b1", "title": TITLE, "seconds": 60, "env": []}]))
+        code, text = run_main(plain, out)
+        if code != 0 or SCENARIO.get("started") != ["b1"]:
+            p.append(f"a plan not asking, no eglog.py: exit {code}, started {SCENARIO.get('started')}, {text[-400:]!r}")
+        if tool._EGLOG:
+            p.append("eglog was loaded for a plan that didn't ask")
+    finally:
+        tool.eglog_folder = saved_finder
+        tool._EGLOG[:] = saved_eglog
     return p
 
 

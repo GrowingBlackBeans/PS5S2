@@ -177,7 +177,10 @@ NETWORK_ERROR = re.compile(r"No route to host|Network is unreachable|Host is dow
                            r"Connection reset")
 
 PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy",
-             "freeze_wait", "save_copy"}
+             "freeze_wait", "save_copy", "fast_check"}
+# fast_check (5 Dec, GrowingBlackBeans, after Vampinity's review of #86): the FAST state check (FAST_STATE_K) reads a
+# start only when its plan entry asks for it ("fast_check": true). Its 110k line fits the warm field route, not every
+# test. eglog.py is needed only when a test asks; then a missing eglog.py refuses the plan before anything is sent.
 # save_copy (5 Dec, GrowingBlackBeans): after this test, with the app closed, the console's two live cache folders are
 # copied whole into a new copy of that name beside --warm-copy's (warm_cache.make_copy, with its SHA-256 list), before
 # anything else moves. A later test of the same plan may restore from it (warm_copy). Lane 5 builds a shader store per
@@ -255,19 +258,26 @@ FAST_STATE_K = 110  # 27 Nov: the line state-check.py uses (REDO-SPLIT-FINDING.m
 _EGLOG = []
 
 
+def eglog_folder():
+    """Where eglog.py is: beside this file (copied there, like state-check.py), else its place in the GreenHatBoy tree
+    (tools/GrowingBlackBeans/eglog, 5 Dec). None if neither has it."""
+    own = pathlib.Path(__file__).resolve().parent
+    return next((folder for folder in (own, own.parent.parent / "GrowingBlackBeans" / "eglog")
+                 if (folder / "eglog.py").is_file()), None)
+
+
 def fast_state_eglog():
-    """eglog.py from this file's folder (copied beside it, like state-check.py), else from its place in the
-    GreenHatBoy tree (tools/GrowingBlackBeans/eglog, 5 Dec). Without it no start begins."""
+    """eglog.py for the FAST state check, needed only by a test that asks for the check (fast_check)."""
     if not _EGLOG:
         own = pathlib.Path(__file__).resolve().parent
-        here = [str(folder) for folder in (own, own.parent.parent / "GrowingBlackBeans" / "eglog")
-                if (folder / "eglog.py").is_file()][:1]
+        folder = eglog_folder()
+        here = [str(folder)] if folder else []
         sys.path[:0] = here
         try:
             import eglog
         except ImportError as error:
-            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({own}) nor in the GreenHatBoy tree: the FAST "
-                                     f"state check can't run, so no start begins. Copy it there ({error})") from None
+            raise Stop("tool_error", f"eglog.py is not beside auto-run.py ({own}) nor in the GreenHatBoy tree: a test "
+                                     f"asks for the FAST state check, which can't run. Copy it there ({error})") from None
         finally:
             for folder in here:
                 sys.path.remove(folder)
@@ -310,6 +320,7 @@ class Test:
     cold_set: bool = False  # EDEN_TEST_COLD_SET=1: the shader set (recipe and index) aside too
     warm_copy: str | None = None  # this test's own whole-cache copy: a folder beside --warm-copy's
     save_copy: str | None = None  # after this test: the live caches copied into a new copy of this name
+    fast_check: bool = False  # the FAST state check reads this start (opt-in, "fast_check": true)
     freeze_wait: float | None = None  # this test's own freeze limit (s), in place of --freeze-wait's
 
     @property
@@ -721,6 +732,10 @@ def load_plan(path):
         if save_copy is not None and (not isinstance(save_copy, str) or not WARM_NAME.fullmatch(save_copy)):
             bad("save_copy must be a new copy's folder name (letters, digits, . _ -), made beside --warm-copy's")
             save_copy = None
+        fast = entry.get("fast_check", False)  # absent: the FAST check doesn't read this start
+        if not isinstance(fast, bool):
+            bad("fast_check must be true or false")
+            fast = False
         own_wait = entry.get("freeze_wait")  # absent or null: the batch's --freeze-wait
         if own_wait is not None and (isinstance(own_wait, bool) or not isinstance(own_wait, (int, float))
                                      or not 30 <= own_wait <= 600):
@@ -729,7 +744,8 @@ def load_plan(path):
         tests.append(Test(number, name, title, seconds, env, script, flags["may_hang"], flags["record"],
                           str(entry.get("note", "")), config, live, cold=cold_lines == ["1"],
                           cold_set=set_lines == ["1"], warm_copy=own_copy,
-                          freeze_wait=None if own_wait is None else float(own_wait), save_copy=save_copy))
+                          freeze_wait=None if own_wait is None else float(own_wait), save_copy=save_copy,
+                          fast_check=fast))
     slugs = [test.slug for test in tests]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
         problems.append(f"two tests share the name {slug}")
@@ -888,6 +904,10 @@ def print_plan(tests, args, blocks):
               f"{getattr(args, 'freeze_wait', 30):g} s:")
         for test in own_waits:
             print(f"   {test.number}. {test.name}: {test.freeze_wait:g} s")
+    asking = [test for test in tests if test.fast_check]
+    print(f"\nFAST STATE CHECK: {len(asking)} of {len(tests)} test(s) ask for it (fast_check)"
+          + (": a start under 110k ring words a frame in the field (90-140 s) stops the batch." if asking else
+             ": no start is read for it." + ("" if eglog_folder() else " eglog.py isn't found, and no test needs it.")))
     if getattr(args, "freeze_wait", 30) != 30:
         print(f"\nFREEZE RULE: a guest thread waiting {args.freeze_wait:g} s for the GPU thread stops the batch "
               "(the default is 30 s).")
@@ -2135,7 +2155,8 @@ class Batch:
                 late = self.args.save_late or self.closed_at is None
                 since = 0.0 if late else time.monotonic() - self.closed_at
                 time.sleep(max(0.0, self.args.settle - since))
-            fast_state_eglog()  # refuses before anything moves if eglog.py isn't beside this file
+            if test.fast_check:
+                fast_state_eglog()  # refuses before anything moves if eglog.py can't be found
             early = self.wait_save_job()  # first: no write and no start goes to the console meanwhile
             opened = self.check_closed()
             self.restore_save(early, again=opened)
@@ -3159,7 +3180,7 @@ class Batch:
         """The field's work a frame (median ring k words of the 5 s windows from 90 to 140 s): under 110k is the
         FAST state of 27 Nov (76-94k; every other start 124-154k). A text if so, else None (no field windows too)."""
         folder = run.folder
-        if not (folder / "eden_log.txt").exists():
+        if not getattr(run.test, "fast_check", False) or not (folder / "eden_log.txt").exists():
             return None
         # 5 Dec (GrowingBlackBeans): a shader set start (EDEN_UP_SHADER_SET_PREPASS=1, lane 5's store builds) runs its
         # pass before the game and ends at the title: it never reaches the field, so its windows are the title's. When
@@ -3563,6 +3584,11 @@ def main():
                 warm_cache.check_copy(folder, DATA)
             except warm_cache.WarmRefused as error:
                 sys.exit(f"The whole-cache copy {folder.name} is not good: {error}. Nothing was sent to the console.")
+    asking = [test.name for test in tests if test.fast_check]
+    if asking and eglog_folder() is None:
+        sys.exit(f"{len(asking)} test(s) ask for the FAST state check ({asking[0]} first), but eglog.py is neither beside "
+                 "auto-run.py nor in the GreenHatBoy tree (tools/GrowingBlackBeans/eglog). Copy it there, or take "
+                 "fast_check out of the plan. Nothing was done.")
     lone = [test.name for test in tests if test.cold_set and not test.cold]
     if lone:
         sys.exit(f"{cold_caches.SET_LINE}=1 needs a cold start ({cold_caches.COLD_LINE}=1 or --cold): " +
