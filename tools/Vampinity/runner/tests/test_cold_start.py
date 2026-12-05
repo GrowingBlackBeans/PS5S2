@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests of the runner's cold-start option (EDEN_TEST_COLD=1 / --cold), of its caches line, and of the
-whole-cache restore (--warm-copy, --make-warm-copy, --check-warm-copy; cases 29 and up; a test's own copy, 45-46).
+whole-cache restore (--warm-copy, --make-warm-copy, --check-warm-copy; cases 29 and up; a test's own copy, 45-46;
+save_copy, a copy saved after a test, 49-51).
 They never talk to a console: offline_guard.py makes any network use or child process fail, and every case
 checks that none was even tried.
 
@@ -1989,6 +1990,118 @@ def _(root, out, folder):
         p.append("a 30 s wait: the own 90 s limit stopped, or the default 30 s didn't")
     return p
 
+
+
+@case("49 save_copy: a store built, saved, built on and saved again, then a proof start on it; the owner's back")
+def _(root, out, folder):
+    fake = new_fake(root, recipe=True)
+    control, seed, p = two_copies(folder, out)
+    path = folder / "build.json"
+    path.write_text(json.dumps([
+        {"name": "s1", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "arm-copy", "save_copy": "store-m-1"},
+        {"name": "s2", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "store-m-1", "save_copy": "store-m"},
+        {"name": "p1", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "store-m"}]))
+    code, text = run_main(path, out, ("--warm-copy", str(control)))
+    if code != 0:
+        p.append(f"exit {code}: {text[-600:]}")
+    first, done = control.parent / "store-m-1", control.parent / "store-m"
+    for copy in (first, done):
+        try:
+            warm_cache.check_copy(copy, DATA)
+        except Exception as error:  # noqa: BLE001
+            p.append(f"{copy.name} is not a good copy: {error}")
+            return p
+    built = f"{SHADER}/up_v1_2/prep_built.bin"
+    if built not in copy_on_console(first):
+        p.append("store-m-1 doesn't hold what s1 built")
+    found = SCENARIO.get("warm_at_start", [])
+    want = [copy_on_console(seed), copy_on_console(first), copy_on_console(done)]
+    if found != want:
+        p.append(f"the starts did not each find their copy: matches {[f == w for f, w in zip(found, want)]}")
+    info = json.loads((first / "copy.json").read_text())
+    if info.get("test") != "s1" or "after s1" not in info.get("from", ""):
+        p.append(f"store-m-1's copy.json doesn't name its test: {info}")
+    batch = batch_named(out, "build")
+    saved = [json.loads((run / "result.json").read_text()).get("save_copy", {}) for run in sorted(batch.glob("run*"))]
+    if [s.get("copy") for s in saved] != ["store-m-1", "store-m", None] or not all(s.get("ok") for s in saved[:2]):
+        p.append(f"result.json save_copy: {saved}")
+    if "Saved after s1: the live caches as the copy store-m-1" not in (batch / warm_cache.LOG_NAME).read_text():
+        p.append("warm.log doesn't show the save")
+    p += owner_back(FAKE["before"], root)
+    if warm_asides(root):
+        p.append(f"an aside folder is left: {warm_asides(root)}")
+    return p
+
+
+@case("50 save_copy refusals: no --warm-copy, a bad name, used before it's saved, saved twice, saved over its own "
+      "restore, a copy already there; the plan print lists each save")
+def _(root, out, folder):
+    fake = new_fake(root)
+    copy, code, text = make_warm_copy(folder, out)
+    fake.calls.clear()
+    p = [] if code == 0 else [f"--make-warm-copy exit {code}"]
+    def plan_of(name, entries):
+        path = folder / f"{name}.json"
+        path.write_text(json.dumps([dict({"name": f"{name}-{k}", "title": TITLE, "seconds": 60, "env": []}, **e)
+                                    for k, e in enumerate(entries, 1)]))
+        return path
+    code, text = run_main(plan_of("nowarm", [{"save_copy": "x"}]), out)
+    if "give --warm-copy too" not in str(code) or fake.calls:
+        p.append(f"save_copy without --warm-copy: exit {code}, calls {fake.calls[:3]}")
+    for bad in ("../escape", "a/b", "", ".hidden", 7):
+        code, text = run_main(plan_of("badname", [{"save_copy": bad}]), out, ("--warm-copy", str(copy)))
+        if "save_copy must be a new copy's folder name" not in str(code) or fake.calls:
+            p.append(f"save_copy {bad!r}: exit {code}, calls {fake.calls[:3]}")
+    for name, entries, want in (
+            ("early", [{"warm_copy": "late"}, {"save_copy": "late"}], "restores from late before the test that saves it"),
+            ("twice", [{"save_copy": "same"}, {"save_copy": "same"}], "two tests save the copy same"),
+            ("over", [{"warm_copy": "o", "save_copy": "o"}], "saves over the copy it restores from")):
+        code, text = run_main(plan_of(name, entries), out, ("--warm-copy", str(copy)))
+        if want not in str(code) or fake.calls:
+            p.append(f"{name}: exit {code}, calls {fake.calls[:3]}")
+    (copy.parent / "taken").mkdir()
+    (copy.parent / "taken" / "f").write_text("x")
+    code, text = run_main(plan_of("there", [{"save_copy": "taken"}]), out, ("--warm-copy", str(copy)))
+    if "is there already" not in str(code) or fake.calls or (copy.parent / "taken" / "f").read_text() != "x":
+        p.append(f"a copy already there: exit {code}, calls {fake.calls[:3]}")
+    fake.calls.clear()
+    made = []
+    tool.Console = lambda args: made.append(args) or FAKE["console"]
+    try:
+        code, text = run_argv([str(plan_of("print", [{"save_copy": "new-store"}])), "--warm-copy", str(copy),
+                               "--out-root", str(out)])
+    finally:
+        tool.Console = lambda args: FAKE["console"]
+    if code != 0 or "1. print-1 -> new-store" not in text or made or fake.calls:
+        p.append(f"plan print: exit {code}, made {len(made)}, {text[-300:]!r}")
+    return p
+
+
+@case("51 save_copy fails (the folder appears meanwhile): the batch stops before the next start; the owner's back")
+def _(root, out, folder):
+    fake = new_fake(root, recipe=True)
+    control, seed, p = two_copies(folder, out)
+    def block(fake_console):  # during the start, something else fills the copy's folder
+        (control.parent / "store-x").mkdir(exist_ok=True)
+        (control.parent / "store-x" / "intruder").write_text("not a copy")
+    SCENARIO["after_start"] = block
+    path = folder / "fail.json"
+    path.write_text(json.dumps([
+        {"name": "f1", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "arm-copy", "save_copy": "store-x"},
+        {"name": "f2", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "store-x"}]))
+    code, text = run_main(path, out, ("--warm-copy", str(control)))
+    if SCENARIO.get("started") != ["f1"]:
+        p.append(f"started: {SCENARIO.get('started')} (f2 must not start)")
+    batch = batch_named(out, "fail")
+    result = json.loads(next(iter(sorted(batch.glob("run*")))).joinpath("result.json").read_text())
+    if result.get("save_copy", {}).get("ok") is not False or result.get("ending") != "save_copy_failed":
+        p.append(f"f1's result: ending {result.get('ending')}, save_copy {result.get('save_copy')}")
+    if (control.parent / "store-x" / "intruder").read_text() != "not a copy":
+        p.append("the folder that was there got written over")
+    p += owner_back(FAKE["before"], root)
+    if warm_asides(root):
+        p.append(f"an aside folder is left: {warm_asides(root)}")
+    return p
 
 def _as_test(name, run):
     def test(self):

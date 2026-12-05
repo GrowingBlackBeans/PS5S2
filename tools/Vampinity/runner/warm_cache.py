@@ -685,10 +685,12 @@ class WarmCache:
 
 # ---- making a copy (reads only)
 
-def make_copy(cache, folder, extra=None):
+def make_copy(cache, folder, extra=None, test_cache=False):
     """Both live cache folders downloaded whole into folder/<key>, with manifest.json, SHA256SUMS and copy.json.
     A listing before and one after each must be the same (else the app ran meanwhile). Refuses a folder that is
-    there and not empty, and too little room on this computer. cache: a WarmCache (its console needs download)."""
+    there and not empty, and too little room on this computer. cache: a WarmCache (its console needs download).
+    test_cache (save_copy, 5 Dec): inside a whole-cache batch the owner's folders are aside on purpose, and the live
+    folders are the test's; without it, folders left aside mean the live ones aren't the owner's, and it refuses."""
     folder = Path(folder)
     if folder.exists() and any(folder.iterdir()):
         raise WarmRefused(f"{folder.name} is there and not empty: never written over")
@@ -698,7 +700,7 @@ def make_copy(cache, folder, extra=None):
     plans = []
     try:
         left = cache.leftovers()
-        if left:
+        if left and not test_cache:
             raise WarmRefused(", ".join(left) + " is on the console: the live folders are a test cache, not the "
                               "owner's. Put the owner's back first (--restore-env --go)")
         for key, path in cache.trees:

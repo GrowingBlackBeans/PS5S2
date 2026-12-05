@@ -177,7 +177,12 @@ NETWORK_ERROR = re.compile(r"No route to host|Network is unreachable|Host is dow
                            r"Connection reset")
 
 PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy",
-             "freeze_wait"}
+             "freeze_wait", "save_copy"}
+# save_copy (5 Dec, GrowingBlackBeans): after this test, with the app closed, the console's two live cache folders are
+# copied whole into a new copy of that name beside --warm-copy's (warm_cache.make_copy, with its SHA-256 list), before
+# anything else moves. A later test of the same plan may restore from it (warm_copy). Lane 5 builds a shader store per
+# arm this way with nobody at the console: a set start from a recipe seed, saved; a second set start from that copy,
+# saved; a proof start on the finished copy. Without it the batch end puts the owner's caches back over the new store.
 # freeze_wait (4 Dec, GrowingBlackBeans): a test's own freeze limit in s (30 or more), in place of --freeze-wait's. DG's
 # clean-seed controls (90 s) and I1's warm starts (30 s) share one sitting.
 # warm_copy (3 Dec, GrowingBlackBeans): a test's own whole-cache copy, by folder name, beside --warm-copy's. A lane 5
@@ -216,6 +221,7 @@ ENDINGS = {
     "cold_not_back": "COLD START: CACHES NOT BACK",
     "warm_failed": "WHOLE-CACHE RESTORE STOPPED HALF WAY",
     "warm_not_back": "WHOLE-CACHE RESTORE: THE OWNER'S CACHES NOT BACK",
+    "save_copy_failed": "THE LIVE CACHES COULD NOT BE SAVED AS A COPY",
     "env_not_taken": "THE APP DID NOT TAKE THIS env.txt",
     "fast_state": "THE GAME RAN IN THE FAST STATE",
     "app_elsewhere": "THE APP IS MOUNTED FROM ANOTHER FOLDER",
@@ -299,6 +305,7 @@ class Test:
     cold: bool = False  # EDEN_TEST_COLD=1 or --cold: shader store and driver cache aside for this start
     cold_set: bool = False  # EDEN_TEST_COLD_SET=1: the shader set (recipe and index) aside too
     warm_copy: str | None = None  # this test's own whole-cache copy: a folder beside --warm-copy's
+    save_copy: str | None = None  # after this test: the live caches copied into a new copy of this name
     freeze_wait: float | None = None  # this test's own freeze limit (s), in place of --freeze-wait's
 
     @property
@@ -706,6 +713,10 @@ def load_plan(path):
         if own_copy is not None and (not isinstance(own_copy, str) or not WARM_NAME.fullmatch(own_copy)):
             bad("warm_copy must be a copy's folder name (letters, digits, . _ -), found beside --warm-copy's")
             own_copy = None
+        save_copy = entry.get("save_copy")  # absent or null: nothing saved after this test
+        if save_copy is not None and (not isinstance(save_copy, str) or not WARM_NAME.fullmatch(save_copy)):
+            bad("save_copy must be a new copy's folder name (letters, digits, . _ -), made beside --warm-copy's")
+            save_copy = None
         own_wait = entry.get("freeze_wait")  # absent or null: the batch's --freeze-wait
         if own_wait is not None and (isinstance(own_wait, bool) or not isinstance(own_wait, (int, float))
                                      or not 30 <= own_wait <= 600):
@@ -714,12 +725,23 @@ def load_plan(path):
         tests.append(Test(number, name, title, seconds, env, script, flags["may_hang"], flags["record"],
                           str(entry.get("note", "")), config, live, cold=cold_lines == ["1"],
                           cold_set=set_lines == ["1"], warm_copy=own_copy,
-                          freeze_wait=None if own_wait is None else float(own_wait)))
+                          freeze_wait=None if own_wait is None else float(own_wait), save_copy=save_copy))
     slugs = [test.slug for test in tests]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
         problems.append(f"two tests share the name {slug}")
     if sum(test.may_hang for test in tests) > 1:
         problems.append("more than one may_hang test: at most one per console boot")
+    saves = [test.save_copy for test in tests if test.save_copy]
+    for name in sorted({n for n in saves if saves.count(n) > 1}):
+        problems.append(f"two tests save the copy {name}: each save_copy makes a new copy")
+    made = set()
+    for test in tests:
+        if test.warm_copy in saves and test.warm_copy not in made:
+            problems.append(f"{test.name} restores from {test.warm_copy} before the test that saves it")
+        if test.save_copy and test.save_copy == test.warm_copy:
+            problems.append(f"{test.name} saves over the copy it restores from ({test.save_copy})")
+        if test.save_copy:
+            made.add(test.save_copy)
     if problems:
         sys.exit("The plan has problems, nothing was done:\n  " + "\n  ".join(problems))
     return tests
@@ -733,10 +755,11 @@ def copy_for(test, args):
 
 
 def copies_of(tests, args):
-    """Every copy the batch restores from, the default first, each once."""
-    out = []
+    """Every copy the batch restores from that must be there before it starts, the default first, each once. A copy an
+    earlier test of the plan saves (save_copy) is checked when a test restores from it, not before."""
+    out, saved = [], {test.save_copy for test in tests if test.save_copy}
     for folder in [args.warm_copy, *(copy_for(test, args) for test in tests)]:
-        if folder is not None and folder not in out:
+        if folder is not None and folder not in out and not (folder != args.warm_copy and folder.name in saved):
             out.append(folder)
     return out
 
@@ -849,6 +872,12 @@ def print_plan(tests, args, blocks):
             print(f"{len(own)} test(s) restore from their own copy instead, beside {args.warm_copy.name}:")
             for test in own:
                 print(f"   {test.number}. {test.name}: {test.warm_copy}")
+        saving = [test for test in tests if test.save_copy is not None]
+        if saving:
+            print(f"{len(saving)} test(s) save the live caches as a new copy beside {args.warm_copy.name} once the app "
+                  "has closed after them (save_copy):")
+            for test in saving:
+                print(f"   {test.number}. {test.name} -> {test.save_copy}")
     own_waits = [test for test in tests if test.freeze_wait is not None]
     if own_waits:
         print(f"\nOWN FREEZE RULES: {len(own_waits)} test(s) stop the batch at their own wait instead of "
@@ -2130,6 +2159,7 @@ class Batch:
                 self.save_clean = self.discard_save_confirmed(run)
             if not self.cold_back(run):  # before save_ahead: no rename while the save goes back
                 return
+            self.warm_save(run)  # save_copy only: the live caches into a new copy, the app closed, nothing moved yet
             self.save_ahead(test)
         except (Stop, NoAnswer) as caught:
             stop = caught if isinstance(caught, Stop) else Stop("no_answer", str(caught))
@@ -2403,6 +2433,29 @@ class Batch:
             self.warm.say = self.say
         run.result["warm_restore"] = record
         self.warm_say(f"Whole-cache restore before {run.test.name}: done ({run.folder.name})")
+
+    def warm_save(self, run):
+        """save_copy: once the app has closed after this test, both live cache folders copied whole into a new copy
+        beside --warm-copy's (warm_cache.make_copy: listed before and after, SHA-256 list). The batch stops if it
+        can't: a later test may restore from it."""
+        name = run.test.save_copy
+        if not name or self.args.warm_copy is None:
+            return
+        folder = self.args.warm_copy.parent / name
+        self.warm.say = self.warm_say
+        try:
+            info = warm_cache.make_copy(self.warm, folder, {"from": f"the live caches after {run.test.name}",
+                                                            "batch": self.folder.name, "test": run.test.name,
+                                                            "ending": run.result.get("ending")}, test_cache=True)
+        except warm_cache.WarmRefused as error:
+            run.result["save_copy"] = {"ok": False, "copy": name, "why": str(error)}
+            raise Stop("save_copy_failed", f"the live caches could not be saved as {name}: {error}") from error
+        finally:
+            self.warm.say = self.say
+        run.result["save_copy"] = {"ok": True, "copy": name, "files": info["files"], "bytes": info["bytes"],
+                                   "seconds": info["seconds"], "digest": info["digest"]}
+        self.warm_say(f"Saved after {run.test.name}: the live caches as the copy {name}, {info['files']} files, "
+                      f"{warm_cache.human(info['bytes'])} in {info['seconds']:.0f} s")
 
     def warm_back(self):
         """At the batch end: the test caches renamed aside to .old-<time> and the owner's caches renamed back, once
@@ -3484,10 +3537,16 @@ def main():
     if args.warm_copy is not None and any(test.cold for test in tests):
         sys.exit("--warm-copy and a cold start in one batch: the whole-cache restore would put the caches back "
                  "under the cold start. Run them as two batches. Nothing was done.")
-    own = [test.name for test in tests if test.warm_copy is not None]
+    own = [test.name for test in tests if test.warm_copy is not None or test.save_copy is not None]
     if own and args.warm_copy is None:
         sys.exit("warm_copy names a test's own copy, found beside --warm-copy's: give --warm-copy too (" +
                  ", ".join(own) + "). Nothing was done.")
+    if args.warm_copy is not None:
+        for test in tests:
+            target = args.warm_copy.parent / test.save_copy if test.save_copy else None
+            if target is not None and (target == args.warm_copy or (target.exists() and any(target.iterdir()))):
+                sys.exit(f"save_copy {test.save_copy} ({test.name}) is there already: a copy is never written over. "
+                         "Nothing was done.")
     if args.warm_copy is not None and args.go:
         for folder in copies_of(tests, args):
             try:
