@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2214-cf5-K5-load",
+ "batch": "cf",
+ "kit": "cf",
+ "arm": "K (batch C control, plain: v4.0 + the two test lines) (chunk cf5, start K5)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 430 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (430 s). Handheld, T197M, short stand route. Video: black with stale patches and a white blotch for about 0.15 s about 46 s after the load, and the picture frozen 1.85 s mid walk in the town about 168 s after the load.",
+ "written": "2026-11-20"
+}

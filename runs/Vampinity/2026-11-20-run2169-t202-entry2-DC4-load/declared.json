@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2169-t202-entry2-DC4-load",
+ "batch": "t202",
+ "kit": "t202",
+ "arm": "DC (plain docked control, play settings v4.0b + the kit's two test lines)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T202"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 519 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Ended at the script end (519 s). Back to 12 fps in 86 s, field 18.9 fps, load black 34.6 s, worst frame 8,045 ms. One Hang watch report (11 lines) inside the load stall (a 5,310 ms frame 61 s after the load): the GPU back held the texture cache lock, the GPU was idle and caught up, the start went on.",
+ "written": "2026-11-20"
+}

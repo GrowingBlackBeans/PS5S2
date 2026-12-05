@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2037-t200-entry-DC2-load",
+ "batch": "t200",
+ "kit": "t200",
+ "arm": "DC (plain docked control, play settings v4.0)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T200"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 517 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Ended at the script end (517 s), no lost wait. Broken pictures were seen on screen in the stall after the load.",
+ "written": "2026-11-19"
+}

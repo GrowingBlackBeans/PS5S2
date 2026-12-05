@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2257-t205-entry-C0-load",
+ "batch": "t205",
+ "kit": "t205",
+ "arm": "C0 (entry: one plain control start)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T205"
+ },
+ "store_at_boot": "prep_c7869791 reused (3781)",
+ "ending": "script_end, 528 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The run ended at the script end after 528 s. Plain start on T205; it plays like T204.",
+ "written": "2026-11-21"
+}

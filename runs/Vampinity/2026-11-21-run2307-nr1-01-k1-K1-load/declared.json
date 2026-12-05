@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2307-nr1-01-k1-K1-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "K1 (control: play settings v4.0b + EDEN_TEST_DISCARD_SAVE=1 + EDEN_UP_FAULT_LOG=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 509 s. First control of the never-run kit: field 18.88 fps, after the load 13.51; flashes by the detector 13.42 a minute (0 big). It is the control for A1a.",
+ "written": "2026-11-21"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2061-t199-dock-i1-IC3-load",
+ "batch": "t199",
+ "kit": "t199",
+ "arm": "IC (docked control, plain play settings v4.0 + EDEN_UP_SUBMIT_STATS=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 517 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Ended at the script end (517 s), no lost wait, no Hang watch line. Came back from the load in 111 to 146 s.",
+ "written": "2026-11-19"
+}

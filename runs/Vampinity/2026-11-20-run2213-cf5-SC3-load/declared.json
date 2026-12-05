@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2213-cf5-SC3-load",
+ "batch": "cf",
+ "kit": "cf",
+ "arm": "SC (control + EDEN_UP_STAGING_CAP_MIB=64) (chunk cf5, start SC3)",
+ "arm_lines": [
+  "EDEN_UP_STAGING_CAP_MIB=64"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 414 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (414 s). Handheld, T197M, short stand route.",
+ "written": "2026-11-20"
+}

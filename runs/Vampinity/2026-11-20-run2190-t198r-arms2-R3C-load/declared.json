@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2190-t198r-arms2-R3C-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "R3C (read skip =2 with the check: EDEN_UP_L1479_READ_SKIP=2 + EDEN_UP_L1479_READ_SKIP_CHECK=1)",
+ "arm_lines": [
+  "EDEN_UP_L1479_READ_SKIP=2",
+  "EDEN_UP_L1479_READ_SKIP_CHECK=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 407 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (407 s). Texture half 273,615 reads compared, 0 not clean; every read is still answered under the locks here, so it checks what =2 would answer. Back to 12 fps in 64 s, load black 32.6 s.",
+ "written": "2026-11-20"
+}

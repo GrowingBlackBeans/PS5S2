@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2118-g13-CB13-load",
+ "batch": "batch-c",
+ "kit": "batch-c",
+ "arm": "CB13 (control, no test switch), chunk g13",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 410 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Place 3 in its chunk. Field 18.70 fps, back to 12 fps in 40 s, 3082 frames in 190 s, 6.9 s under 1 fps, longest memory wait 2130 ms. Ran to script end; no crash, no lost memory wait.",
+ "written": "2026-11-20"
+}

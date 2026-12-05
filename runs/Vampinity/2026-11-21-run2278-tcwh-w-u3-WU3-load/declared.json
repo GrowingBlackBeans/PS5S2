@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2278-tcwh-w-u3-WU3-load",
+ "batch": "tcwh",
+ "kit": "tcwh",
+ "arm": "WU3 (WU arm, as WU1)",
+ "arm_lines": [
+  "EDEN_UP_WAIT_RECLAIM_URGENT_MS=300 (against the part's own WC controls, in another PR)"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 518 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The run ended at the script end after 518 s. See the kit result: the arm failed the rule over four starts.",
+ "written": "2026-11-21"
+}

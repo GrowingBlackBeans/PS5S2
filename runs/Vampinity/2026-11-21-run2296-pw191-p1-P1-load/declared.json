@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2296-pw191-p1-P1-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "P1 (round 1 arm: control + EDEN_UP_L1639_PARK_WAIT=1, park wait; standard route)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 516 s. Field 21.68 fps, after the load 14.27 fps, black at the load 36.5 s, longest memory wait 2410 ms (summed 42.8 s). Park wait acted: 3,421 waits parked.",
+ "written": "2026-11-21"
+}

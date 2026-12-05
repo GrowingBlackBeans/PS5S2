@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2194-t198r-arms2-X1a-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "X1 (own line for the exclusive monitor: EDEN_UP_L1331_OWN_LINE=1)",
+ "arm_lines": [
+  "EDEN_UP_L1331_OWN_LINE=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 411 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "X1 was on (the exclusive monitor got its own line); it writes no count line, so only timing could show it. Ended at the script end (411 s). Back to 12 fps in 75 s, load black 44.5 s, above all controls (one start).",
+ "written": "2026-11-20"
+}

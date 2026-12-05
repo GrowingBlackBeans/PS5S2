@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2121-g14-M3b-load",
+ "batch": "batch-c",
+ "kit": "batch-c",
+ "arm": "M3b (mix M3: WA+GW+XO, page walk ahead, write-back skip, JIT x64 options), chunk g14",
+ "arm_lines": [
+  "EDEN_NX2_PAGE_RANGE_WALK_AHEAD=1",
+  "EDEN_UP_GC_WRITEBACK_SKIP=1",
+  "EDEN_UP_JIT_X64_OPT=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 411 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "A Hang watch event of the same kind and place as control CB11 (load+32.7 s). Place 3 in its chunk. Field 18.55 fps, back to 12 fps in 63 s, 2921 frames in 190 s, 9.8 s under 1 fps, longest memory wait 3723 ms. Ran to script end; no crash, no lost memory wait.",
+ "written": "2026-11-20"
+}

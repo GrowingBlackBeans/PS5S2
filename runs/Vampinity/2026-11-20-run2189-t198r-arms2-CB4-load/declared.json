@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2189-t198r-arms2-CB4-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "CE/CR/CB control (plain handheld, play settings v4.0 + the kit's two test lines)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 411 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Ended at the script end (411 s). No wait of 1 s or more. Back to 12 fps in 47 s, load black 27.6 s. A dark picture with repeated sky pieces for 0.9 s about 29 s after the load. Quit code and PANIC logged.",
+ "written": "2026-11-20"
+}

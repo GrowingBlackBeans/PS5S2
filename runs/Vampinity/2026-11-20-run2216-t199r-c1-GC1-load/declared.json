@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2216-t199r-c1-GC1-load",
+ "batch": "t199r",
+ "kit": "t199r",
+ "arm": "GC (control + EDEN_UP_TC_GC_ITERATIONS=20, a collector pass lever for after the load) (part c1, start GC1)",
+ "arm_lines": [
+  "EDEN_UP_TC_GC_ITERATIONS=20"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 511 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (511 s). Docked, T199, v4.0b. Video: 0.3 s black at the end of the load.",
+ "written": "2026-11-20"
+}
