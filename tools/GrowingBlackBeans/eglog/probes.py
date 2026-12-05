@@ -1,19 +1,22 @@
 """eglog probes.py (moved into the STK 4 Dec 2026 from batch I1's own reader, unchanged in logic): readers
 for three log-only instruments of the alpha (1 Dec 2026). Formats from the alpha T186 source (rebuilt tree).
 
-    python3 -I instruments.py pairs RUN      EDEN_UP_CPU_PAIR_PROBE=1: the CPU round-trip table (heap.log, the app's stdout)
-    python3 -I instruments.py listwait RUN   EDEN_UP_LISTWAIT_STATS=1: the front ("reader") by state, on the field walk
-    python3 -I instruments.py shape RUN      EDEN_UP_GPU_PASS_TIME=1: game speed, frame bins, load census
-    python3 -I instruments.py --test         each reader on lines built from the source's own format strings
+    python3 -I probes.py pairs RUN       EDEN_UP_CPU_PAIR_PROBE=1: the CPU round-trip table (heap.log, the app's stdout)
+    python3 -I probes.py listwait RUN    EDEN_UP_LISTWAIT_STATS=1: the front ("reader") by state, on the field walk
+    python3 -I probes.py shape RUN       EDEN_UP_GPU_PASS_TIME=1: game speed, frame bins, load census
+    python3 -I probes.py passes RUN      EDEN_UP_GPU_PASS_TIME=1: GPU time a frame, by pass bucket
+    python3 -I probes.py --test          each reader on lines built from the source's own format strings
+    Add --assume-field to read a folder without script.txt as the field route (without it, no places).
 
 Windows (TECHNICAL.md, the field route): the field walk is from `wait_met line=46` + 8 s to `wait_met line=92`; "after
 the black" is the scorer's (below), ending where the scorer's play ends. stderr's `at=` marks are on the script's clock;
 like stk_score.py, they are moved to the app clock (eden_log's [t] stamps) by adding eden_log's `EDEN_GUEST_START`
-stamp (review of #66: it was looked for in stderr, so the offset was always 0 and the windows sat 4-23 s early). A line is in a window when its stamp is; the 10 s and 600-present lines describe the time before them.
+stamp (review of #66: it was looked for in stderr, so the offset was always 0 and the windows sat early by the guest start's stamp, which depends on the run). A line is in a window when its stamp is; the 10 s and 600-present lines describe the time before them.
 Prints facts only; the calls are BATCH-I1-RULES.md's.
 """
 import bisect, gzip, hashlib, json, pathlib, re, statistics as st, sys
 
+ASSUME_FIELD = False   # --assume-field: read a folder without script.txt as the field route
 FIELD_ROUTE = {'fe9a3ed5049b', 'c4fada64155f'}   # sha1[:12] of the field route's script (the scorer's windows.json)
 
 
@@ -28,19 +31,21 @@ STAMP = re.compile(r'^\[\s*([\d.]+)\]')
 GUEST_START = re.compile(r'^\[\s*([\d.]+)\].*EDEN_GUEST_START')   # stk_score.py's GUEST_START_RE
 
 
-def marks(d):
+def marks(d, assume_field=None):
     """The field route's places on the app clock (review of #66):
     - the route is checked first: script.txt's fingerprint must be the field route's, else no places (route=other);
-      a folder without script.txt is read but marked route=unchecked;
+      a folder without script.txt is marked route=unchecked and gets no places unless assume_field (--assume-field);
     - walk: 8 s after the route's line 46 to line 92;
     - after: the scorer's after-the-black window, from 70 s after the load's lowest 5 s line (looked for within 45 s
-      of the last 55+ fps line after line 92) to the scorer's play end: script_done + 10 s (stk_score.py), else
-      script_end + 10 s. It used to start at line 92 and so took in the load;
+      of the last 55+ fps line after line 92, among the lines up to play end, as the scorer cuts first) to the
+      scorer's play end: script_done + 10 s (stk_score.py), else the log's end, as the scorer. It used to start at
+      line 92 and so took in the load;
     - black: line 92 to the same end, the load and what follows, for the load census.
     - All on the app clock: `at=` + eden_log's EDEN_GUEST_START stamp, as the scorer does."""
     script = _read(d, 'script.txt')
     route = 'unchecked' if not script else ('field' if hashlib.sha1(script.encode()).hexdigest()[:12] in FIELD_ROUTE else 'other')
-    if route == 'other':
+    if assume_field is None: assume_field = ASSUME_FIELD
+    if route == 'other' or (route == 'unchecked' and not assume_field):
         return dict(walk=None, after=None, black=None, route=route)
     L = _read(d, 'stderr.log').split('\n')
     EL = _read(d, 'eden_log.txt').split('\n')
@@ -49,11 +54,11 @@ def marks(d):
     mark = lambda key: next((float(m.group(1)) + gs for l in L if key in l + ' ' and (m := re.search(r'at=([\d.]+)', l))), None)
     a46, a92 = mark('wait_met line=46 '), mark('wait_met line=92 ')
     done = mark('EDEN_TEST script_done ')
-    end = done if done is not None else mark('EDEN_TEST script_end ')
-    end = end + 10.0 if end is not None else None   # the scorer's play_end: where test-quit ends a run
+    # the scorer's play_end: script_done + 10 s, where test-quit ends a run; without script_done, the log's end
+    end = done + 10.0 if done is not None else next((float(m.group(1)) for l in reversed(EL) if (m := STAMP.match(l))), None)
     after = None
     if a92 is not None and end is not None:
-        E = [(float(m.group(1)), float(m.group(2))) for l in EL if (m := APP5.match(l))]
+        E = [(float(m.group(1)), float(m.group(2))) for l in EL if (m := APP5.match(l)) and float(m.group(1)) <= end]
         fast = [e for e in E if e[0] > a92 and e[1] >= 55]
         if fast:
             cand = [e for e in E if fast[-1][0] < e[0] <= fast[-1][0] + 45]
@@ -128,7 +133,7 @@ def shape(d):
     M = marks(d); out = dict(ok=True, route=M['route'])
     sp = [(t, SPEED.search(l)) for t, l in stamped(d, 'presents game speed')]
     none = [l for _, l in stamped(d, 'presents game speed: ')]
-    if none and not any(m for _, m in sp): return dict(ok=False, why=none[0].split('game speed: ', 1)[1][:90])
+    if none and not any(m for _, m in sp): return dict(ok=False, why=none[0].split('game speed: ', 1)[1][:90], route=M['route'])
     for name, w in (('walk', M['walk']), ('after_black', M['after'])):
         S = [m for t, m in inside(sp, w) if m]
         if S: out[f'game_speed_{name}'] = round(sum(float(m.group(2)) for m in S) / sum(float(m.group(3)) for m in S), 3)
@@ -186,11 +191,11 @@ def heap_clock(d):
 
 def passes(d):
     fit, times = heap_clock(d)
-    H = _read(d, 'heap.log').split('\n')
+    H = _read(d, 'heap.log').split('\n'); route = marks(d)['route']
     if not any(l.startswith('EDEN_GPU_PASS ') for l in H):
         fail = next((l for l in H if l.startswith('EDEN_GPU_PASS failed=')), None)
-        return dict(ok=False, why=fail or 'no EDEN_GPU_PASS line in heap.log')
-    if fit is None: return dict(ok=False, why='heap.log could not be placed on the app clock')
+        return dict(ok=False, why=fail or 'no EDEN_GPU_PASS line in heap.log', route=route)
+    if fit is None: return dict(ok=False, why='heap.log could not be placed on the app clock', route=route)
     M = marks(d); out = dict(ok=True, route=M['route'], clock_fit=dict(offset_s=fit[0], mean_fps_error=fit[1], windows=fit[2]))
     for name, w in (('walk', M['walk']), ('after_black', M['after'])):
         frames = gpu = 0.0; by = {}; cur = False
@@ -241,6 +246,8 @@ def test():
                                     # the load after line 92: a fast stretch, then its low point; "after" starts 70 s later (240 s)
                                     + '[  160.000000] Service <Info> x: nx2:vi2 5 s: 300 frames, 60.0 fps, mean 16 ms\n'
                                     + '[  170.000000] Service <Info> x: nx2:vi2 5 s: 5 frames, 1.0 fps, mean 999 ms\n')
+    assert marks(d) == dict(walk=None, after=None, black=None, route='unchecked')   # no script.txt: no places by default
+    global ASSUME_FIELD; ASSUME_FIELD = True
     M = marks(d)   # walk: 80+4+8 to 150+4; after: the low point (170) + 70 to script_done + 4 + 10
     assert M['walk'] == (92.0, 154.0) and M['after'] == (240.0, 464.0) and M['black'] == (154.0, 464.0) and M['route'] == 'unchecked', M
     p = pairs(d); assert p['ok'] and p['front_back'] == dict(front=6, back=8, rt_ns=330, kind='across CCXs'), p
@@ -251,6 +258,18 @@ def test():
     assert s['frame_bins_walk'] == [0, 10, 200, 300, 80, 8, 2] and s['loads_after_black']['file reads'] == dict(events=80, MiB=24, again=20), s
     (d / 'script.txt').write_text('not the field route\n'); assert marks(d)['route'] == 'other' and marks(d)['walk'] is None
     (d / 'script.txt').unlink()
+    # without script_done the play end is the log's end, as the scorer's; a 1 fps line past play end isn't the load's low point
+    st_ = (d / 'stderr.log').read_text(); (d / 'stderr.log').write_text(st_.replace('[EglantinePS5] test: EDEN_TEST script_done at=450.0\n', ''))
+    el = (d / 'eden_log.txt').read_text()
+    (d / 'eden_log.txt').write_text(el + '[  500.000000] Service <Info> x: nx2:vi2 5 s: 150 frames, 30.0 fps, mean 33 ms\n')
+    assert marks(d)['after'] == (240.0, 500.0), marks(d)
+    (d / 'stderr.log').write_text(st_)
+    (d / 'eden_log.txt').write_text(el + '[  176.000000] Service <Info> x: nx2:vi2 5 s: 2 frames, 0.5 fps, mean 999 ms\n')
+    assert marks(d)['after'] == (246.0, 464.0)   # inside play end, the lower line wins
+    (d / 'eden_log.txt').write_text(el.replace('[  170.000000]', '[  470.000000]').replace('[  160.000000]', '[  465.000000]'))
+    assert marks(d)['after'] is None, marks(d)   # the fast stretch and its low point lie past play end (464): cut first
+    (d / 'eden_log.txt').write_text(el)
+    (d / 'eden_log.txt').write_text(''); assert shape(d)['route'] == 'unchecked'; (d / 'eden_log.txt').write_text(el)
     (d / 'heap.log').write_text(''); assert not pairs(d)['ok']
     # passes: app 5 s lines every 5 s from 20 s; heap.log frame lines whose first window ends at 25 s (offset 20)
     app = ''.join(f'[{20 + 5 * k:12.6f}] Service <Info> nx2_gsv.h:2426:PresentClientBuffer: nx2:vi2 5 s: 90 frames, {15 + (k * 7919 % 97) / 20:.2f} fps, mean 55 ms\n'
@@ -265,9 +284,11 @@ def test():
     (d / 'heap.log').write_text('\n'.join(heap) + '\n')
     g = passes(d); assert g['ok'] and g['clock_fit']['offset_s'] == 20.0 and g['clock_fit']['mean_fps_error'] == 0, g['clock_fit']
     assert g['walk']['gpu_ms_per_frame'] == 40.0 and g['walk']['buckets'][0][:3] == ['rt_1920x1080_B8G8R8A8_s1', 30.0, 75.0], g['walk']
-    print('instruments: pairs, listwait, shape and passes pass on lines built from the source formats')
+    print('probes: pairs, listwait, shape and passes pass on lines built from the source formats')
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--test']: test()
-    else: print(json.dumps({'pairs': pairs, 'listwait': listwait, 'shape': shape, 'passes': passes}[sys.argv[1]](pathlib.Path(sys.argv[2])), indent=1))
+    a = sys.argv[1:]
+    if '--assume-field' in a: ASSUME_FIELD = True; a.remove('--assume-field')
+    if a == ['--test']: test()
+    else: print(json.dumps({'pairs': pairs, 'listwait': listwait, 'shape': shape, 'passes': passes}[a[0]](pathlib.Path(a[1])), indent=1))

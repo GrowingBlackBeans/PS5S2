@@ -50,7 +50,7 @@ def main():
             ("back busy per frame", any(abs((w.back_busy_ms_per_frame or 0) - 770 / w.fps) < 0.05 for w in r.windows)),
             ("pipelines counted", s["pipelines_in_play"] == 3),
             ("hitches attributed", all("shaders" in h["cause"] for h in s["hitches"] if h["kind"] == "play")),
-            # 4 Dec: a window with a frame >= 500 ms and >= 40 frames (here the door) is reported, not dropped
+            # 4 Dec: a window with a frame >= 500 ms and >= 20 frames (here the door) is reported, not dropped
             ("stall or short load reported", any(h["t"] == door and h["cause"].startswith("stall or short load") for h in s["hitches"])),
             ("summary is JSON-able", bool(json.dumps(s))),
         ]

@@ -13,7 +13,7 @@ Standard-library Python. Works on packed runs (`runs/<author>/<date>-<id>/`) and
 | `index-gbb.py REPO` | `index-regimes.csv`: per run era, standing/walking fps, fps per regime, back and host GPU per heavy frame, shaders, texture churn, memory events, live-switch labels. Joins `index.csv` on `path`. |
 | `abcompare.py --live RUNS` | Compares the labelled phases of in-run live-switch runs: the most precise A/B (A/A noise about ±0.5 fps). |
 | `timeline.py FILE.bin [--perfetto out.json] [--frames out.csv]` | Reads an `EDEN_GBB_TIMELINE` capture: per frame, the interval, present wait, back busy, front waits (and top site), shaders, and when the frame's fence was signalled; plus a Perfetto trace. |
-| `probes.py pairs\|listwait\|shape\|passes RUN` | (4 Dec 2026, from batch I1) The alpha's log-only probes: CPU pair round trips, the front by state, frame shape and game speed, GPU time per pass. `--test` checks each reader on lines built from the source's format strings. |
+| `probes.py pairs\|listwait\|shape\|passes RUN` | (4 Dec 2026, from batch I1) The alpha's log-only probes: CPU pair round trips, the front by state, frame shape and game speed, GPU time per pass. `--test` checks each reader on lines built from the source's format strings. A folder without script.txt gets no places unless `--assume-field`. |
 | `tests/` | Parser and timeline tests on synthetic data; run after changing either. |
 
 **Hitches (changed 4 Dec 2026, revised after review; `tests/test_hitch_rule.py`).**
