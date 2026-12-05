@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2291-tcwh-t-b4-TB4-load",
+ "batch": "tcwh",
+ "kit": "tcwh",
+ "arm": "TB4 (arm B: control + EDEN_UP_FRITCHII_UNBACKED=1, EDEN_UP_RT_OOM_SKIP=1)",
+ "arm_lines": [
+  "EDEN_UP_FRITCHII_UNBACKED=1",
+  "EDEN_UP_RT_OOM_SKIP=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T205"
+ },
+ "store_at_boot": "prep_c7869791 reused (3784)",
+ "ending": "script_end, 515 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The run ended at the script end after 515 s. Kit level: arm B showed a clean title card in every start that reached it.",
+ "written": "2026-11-21"
+}

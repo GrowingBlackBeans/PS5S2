@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2225-t199r-c4-JO2-load",
+ "batch": "t199r",
+ "kit": "t199r",
+ "arm": "JO (control + EDEN_UP_JIT_GROUP_STATS=1 + EDEN_UP_JIT_ONE_COMPILE=5, single-compile JIT) (part c4, start JO2)",
+ "arm_lines": [
+  "EDEN_UP_JIT_GROUP_STATS=1",
+  "EDEN_UP_JIT_ONE_COMPILE=5"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 522 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (522 s). Docked, T199, v4.0b. Video: about 1 s of black bands, then black, after the load.",
+ "written": "2026-11-20"
+}

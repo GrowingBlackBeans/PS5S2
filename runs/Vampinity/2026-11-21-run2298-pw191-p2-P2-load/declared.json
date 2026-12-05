@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2298-pw191-p2-P2-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "P2 (round 2 arm: control + EDEN_UP_L1639_PARK_WAIT=1, park wait; long stand in the town)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "a long stand in the town (about 10.5 minutes)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 944 s",
+ "script": "route-pw191-town-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 944 s. Field 22.15 fps, after the load 15.92 fps, black at the load 32.1 s, longest memory wait 3460 ms (summed 31.4 s). Park wait acted: 6,491 waits parked. Long stand route: it stood in the town for the long stand (the route's first console runs).",
+ "written": "2026-11-21"
+}

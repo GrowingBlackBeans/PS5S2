@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2305-pw191-c6-C6-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "C6 (round 6 control; standard route)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 513 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 513 s. Field 19.12 fps, after the load 13.07 fps, black at the load 36.1 s, longest memory wait 3768 ms (summed 38.9 s). Its pair (P6) crashed, so round 6 is left out of the speed comparison.",
+ "written": "2026-11-21"
+}

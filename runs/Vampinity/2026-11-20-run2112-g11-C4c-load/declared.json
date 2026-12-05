@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2112-g11-C4c-load",
+ "batch": "batch-c",
+ "kit": "batch-c",
+ "arm": "C4c (mix C4: L1055+L1218, two numbered patch switches (L1055, L1218)), chunk g11",
+ "arm_lines": [
+  "EDEN_UP_L1055_LIST_FETCH=1",
+  "EDEN_UP_L1218=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 405 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Shortest wait of the batch (1307 ms) and back to 12 fps in 40 s, but its partner starts were ordinary. One good start, no pattern. Place 2 in its chunk. Field 18.70 fps, back to 12 fps in 40 s, 3111 frames in 190 s, 8.2 s under 1 fps, longest memory wait 1307 ms. Ran to script end; no crash, no lost memory wait.",
+ "written": "2026-11-20"
+}

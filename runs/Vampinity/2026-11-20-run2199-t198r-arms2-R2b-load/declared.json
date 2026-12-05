@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2199-t198r-arms2-R2b-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "R2 (read skip =1 alone: EDEN_UP_L1479_READ_SKIP=1)",
+ "arm_lines": [
+  "EDEN_UP_L1479_READ_SKIP=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 409 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "R2 skipped nothing: 264,833 reads all took both locks. Ended at the script end (409 s). Back to 12 fps in 73 s, load black 32.9 s. Stand-in lines about 165 s after the load with nothing seen on screen. Quit code and PANIC logged.",
+ "written": "2026-11-20"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2172-t202-reach-d-RD1-load",
+ "batch": "t202",
+ "kit": "t202",
+ "arm": "RD1 (docked control + EDEN_UP_REACH_COUNT=1, the reach counter)",
+ "arm_lines": [
+  "EDEN_UP_REACH_COUNT=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T202"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 515 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Counter start, docked. Ended at the script end (515 s). 19 of 29 places counted (dma_ahead 2 hits), no counter stop line. Back to 12 fps in 90 s, field 18.6 fps, 3,401 frames in 250 s after the load, load black 35.2 s, picture fine.",
+ "written": "2026-11-20"
+}

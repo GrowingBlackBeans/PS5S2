@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2300-pw191-p3-P3-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "P3 (round 3 arm: control + EDEN_UP_L1639_PARK_WAIT=1, park wait; standard route)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 507 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 507 s. Field 21.38 fps, after the load 14.71 fps, black at the load 31.5 s, longest memory wait 8831 ms (summed 33.4 s). Park wait acted: 3,339 waits parked. This start had a memory wait of 8.8 s at load +17 s and a second of 5.0 s at +21 s, with the kit's one Hang watch event inside the 8.8 s wait; both fail the wait rule. The worst frame in its load (10.96 s) is inside the controls' range. Nothing after load +150 s.",
+ "written": "2026-11-21"
+}

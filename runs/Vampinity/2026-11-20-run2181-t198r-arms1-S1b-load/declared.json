@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2181-t198r-arms1-S1b-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "S1 (exact empty submits on: EDEN_UP_EXACT_EMPTY_SUBMITS=1)",
+ "arm_lines": [
+  "EDEN_UP_EXACT_EMPTY_SUBMITS=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 412 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "S1 acted: 1 flush skipped at 123 s, climbing to 16,384 by 292 s. Ended at the script end (412 s). Back to 12 fps in 68 s, load black 33.8 s. A white picture for 0.1 s about 165 s after the load, just after a stand-in line.",
+ "written": "2026-11-20"
+}

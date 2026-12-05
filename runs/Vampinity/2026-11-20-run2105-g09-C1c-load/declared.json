@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2105-g09-C1c-load",
+ "batch": "batch-c",
+ "kit": "batch-c",
+ "arm": "C1c (mix C1: WA+CE+LP, page walk ahead, cheap evict test, list park), chunk g09",
+ "arm_lines": [
+  "EDEN_NX2_PAGE_RANGE_WALK_AHEAD=1",
+  "EDEN_UP_L1731_CAN_EVICT=1",
+  "EDEN_UP_LIST_PARK=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 410 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Longest memory wait 9436 ms (waits of 8.3 to 9.4 s on five threads ending at load+27 s), then a Hang watch event at load+35.9 s waiting for a cache lock, a kind no other start had. Place 1 in its chunk. Field 18.40 fps, back to 12 fps in 61 s, 2738 frames in 190 s, 17.1 s under 1 fps, longest memory wait 9436 ms. Ran to script end; no crash, no lost memory wait.",
+ "written": "2026-11-20"
+}

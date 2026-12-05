@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2055-t199-entry-CB2-load",
+ "batch": "t199",
+ "kit": "t199",
+ "arm": "CB (handheld control, the short stand route, nothing new set)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 419 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Handheld control. Ended at the script end (419 s). No lost wait, no Hang watch line and no heap trouble. In the three entry starts the load black lasted 30 to 33 s and the game was back at 12 fps 44 to 59 s after the load on screen.",
+ "written": "2026-11-19"
+}

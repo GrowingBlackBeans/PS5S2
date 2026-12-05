@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2052-t200-dock-3-FC4-load",
+ "batch": "t200",
+ "kit": "t200",
+ "arm": "FC (control + heap fix only: EDEN_UP_W_HEAP_RESERVE_FIX=1; the control for KS)",
+ "arm_lines": [
+  "EDEN_UP_W_HEAP_RESERVE_FIX=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T200"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 319 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Heap-fix control, no keep. One game thread lost its wait at 305.7 s and its last try at 315.8 s; the game crashed at 319 s on that thread (about 3 s later). No broken picture before the crash.",
+ "written": "2026-11-19"
+}

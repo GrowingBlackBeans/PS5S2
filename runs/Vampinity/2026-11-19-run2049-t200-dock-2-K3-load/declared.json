@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2049-t200-dock-2-K3-load",
+ "batch": "t200",
+ "kit": "t200",
+ "arm": "K (control + crash-file switches + keep block: EDEN_UP_SIGNAL_STACK=1, EDEN_UP_LOST_STOP=1, EDEN_UP_LOST_KEEP=6)",
+ "arm_lines": [
+  "EDEN_UP_LOST_KEEP=6",
+  "EDEN_UP_LOST_STOP=1",
+  "EDEN_UP_SIGNAL_STACK=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T200"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Keep start. Ended at the script end (509 s), no lost wait. Back to 12 fps 157 s after the load.",
+ "written": "2026-11-19"
+}

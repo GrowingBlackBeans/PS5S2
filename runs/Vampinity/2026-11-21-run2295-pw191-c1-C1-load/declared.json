@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2295-pw191-c1-C1-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "C1 (round 1 control; standard route)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 513 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 513 s. Field 18.87 fps, after the load 13.05 fps, black at the load 34.4 s, longest memory wait 3341 ms (summed 37.7 s). First start after the previous kit's T191 install; it counts and read normal.",
+ "written": "2026-11-21"
+}

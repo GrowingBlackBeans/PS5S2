@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2134-t201-ct-1-T1-load",
+ "batch": "t201",
+ "kit": "t201",
+ "arm": "T (control + the buffer back-trims port: less work per draw on the binding thread)",
+ "arm_lines": [
+  "EDEN_UP_L2215_BACK_TRIMS=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T201"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 523 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended script_end, no crash, no hang, store reused. Field 18.9 fps, black at the load 25.4 s, 72 s from the load to 12 fps, after the load 13.61 fps and a 5 s median fence of 57.0 ms, worst frame at the short walk 129 ms. The buffer trims acted (all three counts above 0). After fence 57.0 ms, below every control.",
+ "written": "2026-11-20"
+}
