@@ -85,6 +85,37 @@ def main():
             f.writelines("EDEN_GPU_TIME wall_ms=5000.0 busy_ms=2000.0 submissions=10 max_ms=1.00\n" for _ in range(8))
         r3 = eglog.load(sfold)
         checks.append(("stderr with nothing to fit stays end-aligned", "no fit" in (r3.gpu_align or "") and abs(r3.gpu_offset - (r3.windows[-1].t - 40.0)) < 0.01))
+        # review of #65 (approval nits): a heap.log run with under 6 frame blocks is labelled as such, not "stderr"
+        hfold = os.path.join(d, "runs", "Tester", "2026-12-04-GA3"); os.makedirs(hfold)
+        with gzip.open(os.path.join(hfold, "eden_log.txt.gz"), "wt") as f:
+            f.writelines(vi(12.0 + 5 * k, 100) for k in range(1, 9))
+        with open(os.path.join(hfold, "heap.log"), "w") as f:
+            for k in range(3):
+                f.write("EDEN_VULKAN_FRAME frames=100 seconds=5.000000 fps=20.000 worst_ms=1 total=1 not_shown=0 clock_hz=60.0\n")
+                f.write("EDEN_GPU_TIME wall_ms=5000.0 busy_ms=2000.0 submissions=10 max_ms=1.00 cumulative_ns=1\n")
+        r4 = eglog.load(hfold)
+        checks.append(("heap.log with under 6 blocks says so", (r4.gpu_align or "").startswith("heap.log (under 6")))
+        # a heap fit with no shift within 5 fps is rejected and says so (the report must not read "no GPU time lines")
+        rfold = os.path.join(d, "runs", "Tester", "2026-12-04-GA4"); os.makedirs(rfold)
+        with gzip.open(os.path.join(rfold, "eden_log.txt.gz"), "wt") as f:
+            f.writelines(vi(12.0 + 5 * k, 300) for k in range(1, 13))
+        with open(os.path.join(rfold, "heap.log"), "w") as f:
+            for k in range(12):
+                f.write("EDEN_VULKAN_FRAME frames=25 seconds=5.000000 fps=5.000 worst_ms=1 total=1 not_shown=0 clock_hz=60.0\n")
+                f.write("EDEN_GPU_TIME wall_ms=5000.0 busy_ms=2000.0 submissions=10 max_ms=1.00 cumulative_ns=1\n")
+        r5 = eglog.load(rfold)
+        checks.append(("a rejected heap fit says so", (r5.gpu_align or "").startswith("heap fit rejected")
+                       and all(w.gpu_ms_per_frame is None for w in r5.windows)))
+        # stderr where every shift's correlation is positive or zero stays at the end (shift 0)
+        pfold = os.path.join(d, "runs", "Tester", "2026-12-04-GA5"); os.makedirs(pfold)
+        fr = [60, 70, 80, 90, 100, 110, 120, 130]   # rising: busy follows frames at every shift
+        with gzip.open(os.path.join(pfold, "eden_log.txt.gz"), "wt") as f:
+            f.writelines(vi(12.0 + 5 * (k + 1), n) for k, n in enumerate(fr))
+        with open(os.path.join(pfold, "stderr.log"), "w") as f:
+            f.writelines(f"EDEN_GPU_TIME wall_ms=5000.0 busy_ms={20.0 * n:.1f} submissions=10 max_ms=1.00\n" for n in fr)
+        r6 = eglog.load(pfold)
+        checks.append(("stderr with no negative correlation stays end-aligned",
+                       "end-aligned" in (r6.gpu_align or "") and abs(r6.gpu_offset - (r6.windows[-1].t - 40.0)) < 0.01))
         bad = [n for n, ok in checks if not ok]
         for n, ok in checks: print(("ok  " if ok else "FAIL"), n)
         if bad:
