@@ -1,0 +1,15 @@
+# run1311-fs9-r2-s2-warm
+
+One start from the first-start rounds: cold means empty caches, warm means the caches the earlier start of the batch left, on the settings named in the arm.
+
+- **Kit:** t134-v8-v9
+- **Arm:** r2 of the confirmation round (r2 settings), warm
+- **Build:** T132/T134
+- **store_at_boot:** no store line in the log
+- **ending:** script_end, 535 s
+- **script:** zelda-first-start-watch-wait-30s.v6.txt
+- **available_vram_gib:** 6.00
+- **Route:** New Game, the whole opening watched, out of the house door, then a stand outside
+- **Date:** 2026-11-12
+- **Result:** Warm start, script end. Not read in detail beyond its ending.
+- **Counted:** yes

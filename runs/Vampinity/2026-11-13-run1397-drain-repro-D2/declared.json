@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1397-drain-repro-D2",
+ "batch": "drain-repro",
+ "kit": "drain-repro",
+ "arm": "D2 (drain on)",
+ "arm_lines": [
+  "EDEN_UP_PRESSURE_DRAIN=1",
+  "EDEN_UP_PRESSURE_DRAIN_PENDING_MIB=256"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T166"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33661)",
+ "ending": "script_end, 524 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Route version 4, the one later frozen. The load began at 173 s; the drains freed about 1,536 MiB in four passes, and the start stood 300 s in the area past the field and finished at 524 s. The first start through the load. Build T166.",
+ "written": "2026-11-13"
+}

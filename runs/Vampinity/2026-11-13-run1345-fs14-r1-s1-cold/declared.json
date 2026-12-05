@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1345-fs14-r1-s1-cold",
+ "batch": "t137-v13-v14",
+ "kit": "t137-v13-v14",
+ "arm": "cold with EDEN_UP_NEW_WAIT_MS=15000 (the v13 settings otherwise)",
+ "arm_lines": [
+  "EDEN_UP_NEW_WAIT_MS=15000",
+  "unset: EDEN_UP_NEW_WAIT_MS=2000"
+ ],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T137"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 557 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The 15 s wait was served once (about 6 to 8 s), but the same thread asked again straight away and had only the rest of the 15 s; std::bad_alloc about 24 s after the door press, at 557 s. A mesh build held 806 to 873 MB and never finished.",
+ "written": "2026-11-13"
+}

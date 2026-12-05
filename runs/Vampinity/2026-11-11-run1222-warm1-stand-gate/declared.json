@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1222-warm1-stand-gate",
+ "batch": "gate-t130",
+ "kit": "gate-t130",
+ "arm": "W (warm-up start; both live arms identical)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "warm-up start of the gate (a new build's prepared shader stores are cold); the gate does not count it",
+ "route": "the door-wait route: a start in the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 304 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 304 s. Standing mean 22.18 fps (automatic run index; this batch has no written read).",
+ "written": "2026-11-11"
+}

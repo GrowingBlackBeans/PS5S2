@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1170-b1-door-budget",
+ "batch": "t126-door6",
+ "kit": "t126-door6",
+ "arm": "B1 (budget on, EDEN_UP_AREA_BUDGET=1)",
+ "arm_lines": [
+  "EDEN_UP_AREA_BUDGET=1"
+ ],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 305 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "First start of its batch, booted 9 s slower and needed the save put back. 10 bursts vetoed, 2,243 MiB deleted, lowest largest free block at the load 60 MiB, at the change 17 MiB (low 4), standing block 63 MiB, standing fps 22.24, worst frame at the door press 268 ms.",
+ "written": "2026-11-11"
+}

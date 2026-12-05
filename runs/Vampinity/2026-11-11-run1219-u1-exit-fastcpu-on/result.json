@@ -1,0 +1,84 @@
+{
+  "number": 1,
+  "name": "u1-exit-fastcpu-on",
+  "folder": "run1219-u1-exit-fastcpu-on",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 216,
+  "game_after": 6,
+  "frames": 50,
+  "notes": [
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "unsafe_cpu": true
+    },
+    "games": {
+      "0400486024DEC000": {
+        "performance": {
+          "unsafe_cpu": true
+        }
+      }
+    }
+  },
+  "fps": [
+    34.943,
+    41.57
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-u1-exit-fastcpu-on.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-u1-exit-fastcpu-on.txt events=103 waits=11",
+    "wait_met line=31 at=46.596 score=96 looks=61",
+    "wait_met line=34 at=48.622 score=99 looks=3",
+    "wait_met line=41 at=53.656 score=0 looks=10",
+    "wait_met line=44 at=73.652 score=89 looks=40",
+    "steer_point line=47 at=74.686 point=1/32 looks=1 seen=1",
+    "steer_point line=47 at=76.198 point=2/32 looks=4 seen=4",
+    "steer_point line=47 at=77.665 point=3/32 looks=7 seen=7",
+    "steer_point line=47 at=79.199 point=4/32 looks=10 seen=10",
+    "steer_point line=47 at=81.182 point=5/32 looks=14 seen=12",
+    "steer_point line=47 at=83.195 point=6/32 looks=18 seen=16",
+    "steer_point line=47 at=84.187 point=7/32 looks=20 seen=18",
+    "steer_point line=47 at=85.699 point=8/32 looks=23 seen=21",
+    "steer_point line=47 at=87.188 point=9/32 looks=26 seen=24",
+    "steer_point line=47 at=88.700 point=10/32 looks=29 seen=27",
+    "steer_point line=47 at=90.217 point=11/32 looks=32 seen=30",
+    "steer_point line=47 at=92.737 point=12/32 looks=37 seen=34",
+    "steer_point line=47 at=93.188 point=13/32 looks=38 seen=35",
+    "steer_point line=47 at=95.192 point=14/32 looks=42 seen=38",
+    "steer_point line=47 at=96.205 point=15/32 looks=44 seen=39",
+    "steer_point line=47 at=99.720 point=16/32 looks=51 seen=46",
+    "steer_point line=47 at=102.687 point=17/32 looks=57 seen=52",
+    "steer_point line=47 at=105.714 point=18/32 looks=63 seen=58",
+    "steer_point line=47 at=107.220 point=19/32 looks=66 seen=61",
+    "steer_point line=47 at=109.229 point=20/32 looks=70 seen=64",
+    "steer_point line=47 at=110.747 point=21/32 looks=73 seen=67",
+    "steer_point line=47 at=112.203 point=22/32 looks=76 seen=70",
+    "steer_point line=47 at=114.729 point=23/32 looks=81 seen=74",
+    "steer_point line=47 at=118.217 point=24/32 looks=88 seen=81",
+    "steer_point line=47 at=119.242 point=25/32 looks=90 seen=83",
+    "steer_point line=47 at=121.738 point=26/32 looks=95 seen=87",
+    "steer_point line=47 at=122.242 point=27/32 looks=96 seen=88",
+    "steer_point line=47 at=123.706 point=28/32 looks=99 seen=91",
+    "steer_point line=47 at=125.211 point=29/32 looks=102 seen=94",
+    "steer_point line=47 at=126.729 point=30/32 looks=105 seen=97",
+    "steer_point line=47 at=127.726 point=31/32 looks=107 seen=99",
+    "steer_point line=47 at=129.227 point=32/32 looks=110 seen=102",
+    "steer_met line=47 at=129.227 point=32/32 looks=110 seen=102",
+    "steer_point line=49 at=131.056 point=1/1 looks=4 seen=4",
+    "steer_met line=49 at=131.056 point=1/1 looks=4 seen=4",
+    "wait_met line=58 at=132.098 score=25 looks=2",
+    "wait_met line=150 at=143.673 score=99 looks=22",
+    "steer_point line=153 at=144.022 point=1/5 looks=1 seen=1",
+    "steer_point line=153 at=144.994 point=2/5 looks=3 seen=3",
+    "steer_point line=153 at=146.002 point=3/5 looks=5 seen=5",
+    "steer_point line=153 at=147.008 point=4/5 looks=7 seen=7",
+    "steer_point line=153 at=148.491 point=5/5 looks=10 seen=10",
+    "steer_met line=153 at=148.491 point=5/5 looks=10 seen=10",
+    "wait_met line=156 at=153.055 score=-28 looks=9",
+    "script_end line=158 at=188.055",
+    "script_done at=188.055"
+  ]
+}

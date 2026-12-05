@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1144-p1-pipes-preload-all",
+ "batch": "pipes-preload",
+ "kit": "pipes-preload",
+ "arm": "P1 (preload all pipelines at boot)",
+ "arm_lines": [
+  "EDEN_NX2_PRELOAD_ALL_PIPELINES=1"
+ ],
+ "counted": true,
+ "route": "the door-wait route: a start in the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 300 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 300 s. no pipeline build logged while playing; the game started 8.0 s later than the second control and the heap held 96 to 128 MiB more. At the scene start it logged 25 driver out-of-memory requests, one refused image, 2 MiB available and a 520 ms frame. Standing mean 22.10 fps.",
+ "written": "2026-11-11"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1116-b1-forest-exit-burst300",
+ "batch": "exit-gate",
+ "kit": "exit-gate",
+ "arm": "B1 (area clean-up burst 300 instead of 100)",
+ "arm_lines": [
+  "EDEN_NX2_AREA_EVICT_BURST=300"
+ ],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 229 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 229 s; crossed (black at 155.7 s). The clean-up at the area change deleted 20 MiB (37 images) against 100 to 108 MiB in the controls and 1,241 MiB over the run against 2,149 to 2,401; free block 467 MiB 20 s later against 691 to 825.",
+ "written": "2026-11-11"
+}

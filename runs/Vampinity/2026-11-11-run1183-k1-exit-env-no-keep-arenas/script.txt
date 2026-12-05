@@ -1,0 +1,158 @@
+# To the forest's west passage and through the area change behind it, by the minimap (11 Nov 2026). From REDACT's save
+# REDACT-play-before-session1-20261111-0533 (the hill): down the ravine, through the tunnel, west across the village to
+# the dark passage with the signpost, talk to the one standing in it, walk on into the passage until the screen goes
+# black (the area change), then stand 35 s while the next area loads and its scenes play. Closed loop: every STEER point
+# is on a path REDACT walked himself (steer-route.py on run-logs/hand-20261111-0537/video.mov: 88.5-133.5 s for the walk,
+# the first 13 points are zelda-steer-tunnel-mouth.txt's proven ones; 294-301 s for the passage, his second start).
+# Replaces zelda-REDACT-forest-exit-crash1.txt (open loop). Frame check showed that replay never reached the village:
+# in batch-t125-exit the control (run1100) went down the ravine, turned back and stood at 901,844 on the minimap
+# facing the hill; the preset runs drifted elsewhere. The save menu in REDACT's walk was his own save (left out here).
+# Notes: console/notes/steer-forest-exit-2026-11-11.md. Plan seconds: 320 (about 270 s of guest time at 25 fps, plus the boot).
+# Buttons are the PS5 names REDACT's recording used: CIRCLE starts the talk, CROSS moves the talk on (both his starts).
+# Zelda Continue, then stand still: the WAIT form of zelda-continue-stand-fast.txt. Sections count from the moment the
+# WAIT before them was met, see test_harness.h with sprint/waitfor/front.diff. No A once the game shows its hearts, where
+# the old script kept pressing A every 4 s until 96 s (j1: Link was in control at about 70 s, so about six of them landed in play).
+# Ends 60 s after the hearts, about what j1-j5 stood (control at ~73 s, time limit at ~137 s of guest time).
+# Needs a build with the WAIT patch and auto-run-wait.py (which ends the test 10 s after script_done).
+# LOOK grids (make-look.py, cut from REDACT's 8 Nov 02:18 recording and auto-run frames; scores checked on both,
+# see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+
+# Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# Load screen: A on the newest save, A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading (17-28 s on the house save). No input.
+# Loading (17-28 s on the house save). No input. GAMEPLAY: the hearts, so the game is being played.
+0 WAIT 60 LOOK 44 56 63 26 9x3:removed 80  # GAMEPLAY
+# Walk REDACT's path: hill, ravine, tunnel (13 points, 9 of 9 in zelda-steer-tunnel-mouth.txt), then west across
+# the village to just east of the passage (806,824). He took 45 s; 120 s leaves room for a slow game and detours.
+1 STEER 120 920,839 915,841 911,840 906,842 902,843 899,848 901,855 900,864 900,873 897,879 893,880 888,878 884,876 880,875 878,873 873,869 869,866 866,862 862,859 858,856 854,852 850,847 846,844 841,842 837,840 832,840 828,841 823,840 817,837 814,833 810,829 806,824 r=4
+# Close up to the one in the passage, where REDACT stood when the Talk prompt showed (801,821).
+0.3 STEER 15 802,821 r=3
+# Talk: a short push toward the passage (the camera is behind Link after walking west), then CIRCLE every 1.5 s
+# until the hearts go (the talk hides the HUD). Presses not yet made when the talk starts are dropped.
+0 LSTICK 128 0 600
+0.8 CIRCLE 120
+2.3 CIRCLE 120
+3.8 CIRCLE 120
+5.3 CIRCLE 120
+6.8 CIRCLE 120
+0.5 WAIT 10 GONE 44 56 63 26 9x3:removed 80
+# The talk runs: CROSS every 0.6 s moves it on, as REDACT did. Met when the hearts are back: the talk is over and
+# Link can go on. The remaining CROSS presses are dropped then (after the talk CROSS would only make Link act).
+0.6 CROSS 100
+1.2 CROSS 100
+1.8 CROSS 100
+2.4 CROSS 100
+3.0 CROSS 100
+3.6 CROSS 100
+4.2 CROSS 100
+4.8 CROSS 100
+5.4 CROSS 100
+6.0 CROSS 100
+6.6 CROSS 100
+7.2 CROSS 100
+7.8 CROSS 100
+8.4 CROSS 100
+9.0 CROSS 100
+9.6 CROSS 100
+10.2 CROSS 100
+10.8 CROSS 100
+11.4 CROSS 100
+12.0 CROSS 100
+12.6 CROSS 100
+13.2 CROSS 100
+13.8 CROSS 100
+14.4 CROSS 100
+15.0 CROSS 100
+15.6 CROSS 100
+16.2 CROSS 100
+16.8 CROSS 100
+17.4 CROSS 100
+18.0 CROSS 100
+18.6 CROSS 100
+19.2 CROSS 100
+19.8 CROSS 100
+20.4 CROSS 100
+21.0 CROSS 100
+21.6 CROSS 100
+22.2 CROSS 100
+22.8 CROSS 100
+23.4 CROSS 100
+24.0 CROSS 100
+24.6 CROSS 100
+25.2 CROSS 100
+25.8 CROSS 100
+26.4 CROSS 100
+27.0 CROSS 100
+27.6 CROSS 100
+28.2 CROSS 100
+28.8 CROSS 100
+29.4 CROSS 100
+30.0 CROSS 100
+30.6 CROSS 100
+31.2 CROSS 100
+31.8 CROSS 100
+32.4 CROSS 100
+33.0 CROSS 100
+33.6 CROSS 100
+34.2 CROSS 100
+34.8 CROSS 100
+35.4 CROSS 100
+36.0 CROSS 100
+36.6 CROSS 100
+37.2 CROSS 100
+37.8 CROSS 100
+38.4 CROSS 100
+39.0 CROSS 100
+39.6 CROSS 100
+40.2 CROSS 100
+40.8 CROSS 100
+41.4 CROSS 100
+42.0 CROSS 100
+42.6 CROSS 100
+43.2 CROSS 100
+43.8 CROSS 100
+44.4 CROSS 100
+45.0 CROSS 100
+45.6 CROSS 100
+46.2 CROSS 100
+46.8 CROSS 100
+47.4 CROSS 100
+48.0 CROSS 100
+48.6 CROSS 100
+49.2 CROSS 100
+49.8 CROSS 100
+50.4 CROSS 100
+51.0 CROSS 100
+51.6 CROSS 100
+52.2 CROSS 100
+52.8 CROSS 100
+53.4 CROSS 100
+1 WAIT 55 LOOK 44 56 63 26 9x3:removed 80
+# Into the passage: REDACT's own line west (his second start, 801,822 to 784,818). The last point is about 3 s short
+# of where the screen went black for him (775,819), so no look is asked for during the load.
+0.3 STEER 20 801,822 797,820 793,818 789,817 784,818 r=4
+# The last metres: hold the stick forward (the camera is behind Link in the passage) until the screen goes black.
+0 LSTICK 128 0 8000
+0.5 WAIT 20 GONE 44 56 63 26 9x3:removed 80
+# The area change has started: the next area loads and its scenes play. No input, stand 35 s for the memory low.
+35 END

@@ -1,0 +1,38 @@
+{
+  "number": 1,
+  "name": "warm1-stand-gate",
+  "folder": "run1107-warm1-stand-gate",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 305,
+  "game_after": 6,
+  "frames": 70,
+  "notes": [],
+  "live": {
+    "written_after": 168,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.6345,
+    22.55
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-warm1-stand-gate.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-warm1-stand-gate.txt events=12 waits=7",
+    "wait_met line=19 at=48.565 score=86 looks=64",
+    "wait_met line=22 at=50.585 score=99 looks=3",
+    "wait_met line=29 at=55.607 score=0 looks=10",
+    "wait_met line=31 at=77.605 score=99 looks=43",
+    "wait_met line=34 at=82.221 score=99 looks=6",
+    "wait_met line=38 at=82.254 score=99 looks=1",
+    "script_end line=46 at=265.256",
+    "script_done at=265.256"
+  ]
+}

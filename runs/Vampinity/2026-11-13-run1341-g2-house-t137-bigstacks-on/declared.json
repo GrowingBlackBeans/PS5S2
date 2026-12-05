@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1341-g2-house-t137-bigstacks-on",
+ "batch": "t137-gate",
+ "kit": "t137-gate",
+ "arm": "g2 (tracing on)",
+ "arm_lines": [
+  "EDEN_UP_BIG_STACKS=1",
+  "EDEN_UP_BUILD_BURST_LOG=1"
+ ],
+ "counted": true,
+ "route": "the house stand route: Continue into the house and stand about 60 s",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T137"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 163 s",
+ "script": "zelda-continue-stand-fast-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (163 s). The burst-on line appeared once, with about 40 stack lines and 54 table lines; builder bounds ok, no rows full, nothing untracked. Index frame rate 32.5. The gate passed.",
+ "written": "2026-11-13"
+}

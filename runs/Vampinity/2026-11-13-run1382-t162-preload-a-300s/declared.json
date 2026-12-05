@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1382-t162-preload-a-300s",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "a (first start of T162, pass held to 300 s)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e new (0)",
+ "ending": "script_end, 1213 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (1,213 s) with a new kept store. The pass was held to 300 s. The pass slowed as in the kit's summary.",
+ "written": "2026-11-13"
+}

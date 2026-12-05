@@ -1,0 +1,26 @@
+{
+  "number": 2,
+  "name": "g2-house-t137-bigstacks-on",
+  "folder": "run1341-g2-house-t137-bigstacks-on",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 163,
+  "game_after": 6,
+  "frames": 39,
+  "notes": [],
+  "fps": [
+    33.0995,
+    32.255
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-g2-house-t137-bigstacks-on.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-g2-house-t137-bigstacks-on.txt events=7 waits=5",
+    "wait_met line=19 at=46.069 score=91 looks=60",
+    "wait_met line=22 at=48.088 score=99 looks=3",
+    "wait_met line=29 at=53.127 score=0 looks=10",
+    "wait_met line=31 at=75.246 score=96 looks=44",
+    "script_end line=33 at=135.246",
+    "script_done at=135.246"
+  ]
+}

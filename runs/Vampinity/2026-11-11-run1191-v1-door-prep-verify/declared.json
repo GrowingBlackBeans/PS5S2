@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1191-v1-door-prep-verify",
+ "batch": "t129-prep",
+ "kit": "t129-prep",
+ "arm": "V1 (fix on plus check: EDEN_UP_PREP_UNREAD_HANDLE=1 and EDEN_UP_PREP_UNREAD_HANDLE_VERIFY=1)",
+ "arm_lines": [
+  "EDEN_UP_PREP_UNREAD_HANDLE=1",
+  "EDEN_UP_PREP_UNREAD_HANDLE_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 293 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the standing view. Check passed on the 4 pipelines it drew: 4 the same, 0 differ, 0 fresh read of a skipped word. It draws with the fresh translation, so its timing is like a control: 335 ms of pipeline time, door window 208.7 ms, standing fps 22.13.",
+ "written": "2026-11-11"
+}

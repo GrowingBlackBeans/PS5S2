@@ -1,0 +1,38 @@
+{
+  "number": 1,
+  "name": "c1-door-prep-control",
+  "folder": "run1188-c1-door-prep-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 296,
+  "game_after": 6,
+  "frames": 69,
+  "notes": [],
+  "live": {
+    "written_after": 154,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.608,
+    21.494
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c1-door-prep-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c1-door-prep-control.txt events=12 waits=7",
+    "wait_met line=19 at=45.963 score=93 looks=60",
+    "wait_met line=22 at=47.988 score=99 looks=3",
+    "wait_met line=29 at=53.017 score=0 looks=10",
+    "wait_met line=31 at=75.311 score=99 looks=44",
+    "wait_met line=34 at=79.360 score=99 looks=5",
+    "wait_met line=38 at=79.409 score=99 looks=1",
+    "script_end line=46 at=262.411",
+    "script_done at=262.411"
+  ]
+}

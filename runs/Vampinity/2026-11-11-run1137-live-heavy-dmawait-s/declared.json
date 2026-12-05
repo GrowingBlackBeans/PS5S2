@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1137-live-heavy-dmawait-s",
+ "batch": "live-heavy",
+ "kit": "live-heavy",
+ "arm": "A/B live: DMA miss wait off / on (ABBA, 12 phases)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered heavy-view route (DMA miss wait live A/B start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 381 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 381 s. Clean B minus A +0.09 fps (4 of 4 clean pairs positive); the wait per miss fell from 108.4 to 106.1 microseconds and every miss was counted. Two dip phases at 15.50 fps (phases 6 and 12) are left out of the clean figure.",
+ "written": "2026-11-11"
+}

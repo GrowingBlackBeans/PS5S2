@@ -1,0 +1,47 @@
+# run1299-f2-opening-stale-backing-fix
+Zelda Ocarina of Time, build ?
+Settings: NX2_TC_LOG=1 HEAP_KEEP_ARENAS=1 NX2_PIPELINE_FAIL_SOFT=1 NX2_OOT_MAX_RESOLUTION=1 NX2_UPSCALE_SAME_SIZE=1 NX2_UPSCALE_SQUARE=1 NX2_TENSOR=compact NX2_TENSOR_ONLY=c00 NX2_TENSOR_BACKGROUND=1 NX2_NET_BARRIER=1 NX2_HANG_WATCH=1 NX2_OOT_DYNAMIC_FPS=1 NX2_TABLE_POOL_MIB=128 NX2_OOT_VISUAL_WORKAROUND=0 NX2_TRANSCODE_KEEP_MIB=32 NX2_TRANSCODE_WAIT=1 NX2_BC_COLLECT_MIB=256 NX2_TC_TEMP_BUFFER_FRAMES=600 PS5_LAZY_PRESENT=1 NX2_UPLOAD_CAP_MIB=256 AREA_CHANGE_SCRATCH_RELEASE=1 RADV_PS5_MEMORY_REPORT=1 NX2_JUNK_TRACE=1 GUEST_SWAP=3 GUEST_SWAP_COLD_S=30 GUEST_SWAP_AHEAD_MIB=12288 NX2_RADV_MESH_COMPUTE=1 NX2_RADV_STALL_DUMP=1 NX2_DOWNLOAD_GUARDS=0 NX2_PAIRED_POINTERS=1 NX2_NATIVE_TABLES=1 NX2_COND_TRACE=1 KERNEL_RESOURCE_MIB=8 GMMU_SPARSE=1 GUEST_RESERVE_FLOOR=32 JIT_RESERVE_LEND=1 GUEST_SWAP_RECLAIM=1 NUP_CACHE_MIB=64 NX2_RADV_MESH_COMPUTE_LONE=1 NX2_TEX_TRIM_MIB=64 NX2_NO_UPLOAD_STORE=1 NX2_RADV_MESH_COMPUTE_LATE_DEREFS=1 NX2_ZPASS_PAUSE=1 MEMORY_REPORT_THREAD=1 JIT_CACHE_MIB=256,192,192 NX2_FETCH_COUNT=1 GBB_FPS_5S=1 JIT_TABLE=1 JIT_FCMP_ADC=1 JIT_CHECKBIT_FLAGS=1 JIT_FREE_MOVES=1 JIT_R13=1 UP_OOT_FRAME_WAIT=1 NX2_AREA_EVICT=40 NX2_CRAM_RESERVE_MIB=256 UP_VDEC_BUSY=1 UP_FS_NO_THROTTLE=1 UP_AM_THREADS=1 UP_MOVIE_PACE=1 UP_MOVIE_CLOCK=1 NX2_DMA_SNAPSHOT=1 JIT_PAGE_REUSE=1 NX2_PIPELINE_WORKERS=8 NX2_TC_EXPECTED_MIB=2560 NX2_TC_CRITICAL_MIB=3328 NX2_QUERY_KEEP_PENDING=0 GBB_PIPELINE_SAVE_20S=1 UP_NUP_LAZY_DECODE=1 UP_BLIT_EDGE_CLAMP=1 PS5_PIN=pairs PS5_PLACE=CPUCore_4=0/CPUCore_0=1/CPUCore_5=2/CPUCore_1=3/CPUCore_3=4/CPUCore_2=5/GPU=6/GPUBack=8/VulkanWorker=10,11 NX2_TC_KEEP_ASYNC=300 UP_WIDE_COMPUTE_SSBOS=1 UP_SHADER_PREP=1 GBB_TRUST_COPY=1 NX2_RESNAPSHOT=0 NX2_FRAMES_AHEAD=1 RADV_PS5_SUBMIT_THREAD=1 NX2_GPU_TRANSCODE_MIB=256 UP_PIPELINE_LIST_KEEP=1 UP_HEAP_WAIT_MS=2000 GPU_TIME=1 UP_FRITCHII_USAGE_TRACKER=1 UP_PREP_UNREAD_HANDLE=1 UP_AREA_BUDGET=1 UP_AHEAD_GUARD=3 UP_STALE_BACKING_FIX=1 UP_STALE_BACKING_FIX_VERIFY=1 TEST_DISCARD_SAVE=1 TEST_BOOT=0400486024DEC000 TEST_SCRIPT=auto-run-f2-opening-stale-backing-fix.txt
+
+Duration: 285 s after the app started, 283 s after the game did
+Ended: no crash report; auto-run says script_end
+
+Timeline (from eden_log; no log names the scene):
+  game session began: 2 s
+  first picture: 31 s
+  movie decoder opened: 40-69 s (2x)
+  save data written: 68-240 s (4x)
+  mip levels trimmed: 227-228 s (2x)
+  image over the memory budget: 260 s
+  collector short of device memory: 260 s
+Last game event: present #12600 at 277 s; new pipeline at 278 s (65 built); GetVibrationMasterVolume (Service.SET) at 284 s
+
+FPS: median 59.9 whole run (10-90%: 22 to 60), last minute 23.3, last sample 32.7, worst frame 1703 ms
+FPS over the run, each digit x6 fps: 9999999999999999999443234
+Held: jit 448, tables 160 MiB
+Heap: 1248 + 125 MiB, 970 in use, 0 given back
+Collector: 9272 images made, 7096 deleted by it (874 costly, 781 downloaded), 29065 uploads 45302 MiB
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       285      326      -41
+first 3D at, s                  -       90         
+over budget from, s           260      185      +75
+frames shown                12813     8407    +4406
+fps median                   59.9     22.2    +37.7
+fps last minute              23.3     17.5     +5.8
+pool free MiB                   -        6         
+largest free MiB                -        2         
+guest MiB                    5777     6158     -381
+images MiB                      -     2386         
+image count                     -     1155         
+VMA MiB                         -     3287         
+heap pieces MiB              1248     1376     -128
+heap large MiB                125      335     -210
+jit MiB                       448      464      -16
+tables MiB                    160      114      +46
+collector counts MiB            -     6139         
+images deleted               7096    53543   -46447
+images downloaded             781    15417   -14636
+refusal reports                 0       36      -36
+images refused                  0      435     -435
+buffers refused                 0       68      -68

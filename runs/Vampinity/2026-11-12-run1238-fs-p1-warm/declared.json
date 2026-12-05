@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1238-fs-p1-warm",
+ "batch": "t130-default",
+ "kit": "t130-default",
+ "arm": "D warm (default settings, caches from the first start)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game with the whole opening watched, then the house wait",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 514 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second start on the caches run1237 left. Ran out of graphics memory (VK_ERROR_OUT_OF_DEVICE_MEMORY on the graphics back thread) at the house door, at 514 s.",
+ "written": "2026-11-12"
+}

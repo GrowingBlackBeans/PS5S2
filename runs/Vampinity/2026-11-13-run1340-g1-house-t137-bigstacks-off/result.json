@@ -1,0 +1,26 @@
+{
+  "number": 1,
+  "name": "g1-house-t137-bigstacks-off",
+  "folder": "run1340-g1-house-t137-bigstacks-off",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 182,
+  "game_after": 7,
+  "frames": 43,
+  "notes": [],
+  "fps": [
+    33.759,
+    31.851
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-g1-house-t137-bigstacks-off.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-g1-house-t137-bigstacks-off.txt events=7 waits=5",
+    "wait_met line=19 at=48.353 score=97 looks=66",
+    "wait_met line=22 at=50.367 score=99 looks=3",
+    "wait_met line=29 at=55.406 score=0 looks=10",
+    "wait_met line=31 at=78.057 score=96 looks=45",
+    "script_end line=33 at=138.057",
+    "script_done at=138.057"
+  ]
+}

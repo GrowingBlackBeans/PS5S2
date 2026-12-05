@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1324-fs11-r1-s2-warm",
+ "batch": "t134-v10-v11",
+ "kit": "t134-v10-v11",
+ "arm": "r1 of the confirmation round (r1 settings), warm",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 528 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Warm start, script end. Not read in detail beyond its ending.",
+ "written": "2026-11-12"
+}

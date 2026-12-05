@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1352-t140w-rs-rangeset",
+ "batch": "t140-walk",
+ "kit": "t140-walk",
+ "arm": "rs (flat range set on)",
+ "arm_lines": [
+  "EDEN_UP_RANGESET_FLAT=1"
+ ],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T140"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 210 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (210 s). Proof line present. Walking 23.42 fps (-2.0; loops 2 and 3 -2.7), the one gap outside the walk's noise. Two heavy windows (150 and 221 ms) and one two-frame white patch (59% of the picture) that needs a clip. One start, so a bad start is not ruled out.",
+ "written": "2026-11-13"
+}

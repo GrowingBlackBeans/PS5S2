@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1338-fs12-r2-s2-warm",
+ "batch": "untagged-v12",
+ "kit": "untagged-v12",
+ "arm": "s2 'driver only' (warm caches + EDEN_UP_PIPELINE_COLD=1 + RADV_DEBUG=nocache)",
+ "arm_lines": [
+  "EDEN_UP_DRIVER_BUILD_LOG=1",
+  "EDEN_UP_IR_FREE_LOG=1",
+  "EDEN_UP_PIPELINE_COLD=1",
+  "RADV_DEBUG=nocache"
+ ],
+ "counted": false,
+ "why_not_counted": "never reached the house or the door; the kit's own read calls it invalid for the test and says to rerun it",
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (12 Nov build)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_stopped, 315 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Meant to show the wave with real driver compiles and no translation. The boot took 92 s, the game then ran at about 1 fps on a black screen and the script stopped at its first wait. No door, no measure.",
+ "written": "2026-11-12"
+}

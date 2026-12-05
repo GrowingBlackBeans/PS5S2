@@ -1,0 +1,55 @@
+# run1278-l2-door-hog896-jit-lend
+Zelda Ocarina of Time, build ?
+Settings: NX2_TC_LOG=1 HEAP_KEEP_ARENAS=1 NX2_PIPELINE_FAIL_SOFT=1 NX2_OOT_MAX_RESOLUTION=1 NX2_UPSCALE_SAME_SIZE=1 NX2_UPSCALE_SQUARE=1 NX2_TENSOR=compact NX2_TENSOR_ONLY=c00 NX2_TENSOR_BACKGROUND=1 NX2_NET_BARRIER=1 NX2_HANG_WATCH=1 NX2_OOT_DYNAMIC_FPS=1 NX2_TABLE_POOL_MIB=128 NX2_OOT_VISUAL_WORKAROUND=0 NX2_TRANSCODE_KEEP_MIB=32 NX2_TRANSCODE_WAIT=1 NX2_BC_COLLECT_MIB=256 NX2_TC_TEMP_BUFFER_FRAMES=600 PS5_LAZY_PRESENT=1 NX2_UPLOAD_CAP_MIB=256 AREA_CHANGE_SCRATCH_RELEASE=1 RADV_PS5_MEMORY_REPORT=1 NX2_JUNK_TRACE=1 GUEST_SWAP=3 GUEST_SWAP_COLD_S=30 GUEST_SWAP_AHEAD_MIB=12288 NX2_RADV_MESH_COMPUTE=1 NX2_RADV_STALL_DUMP=1 NX2_DOWNLOAD_GUARDS=0 NX2_PAIRED_POINTERS=1 NX2_NATIVE_TABLES=1 NX2_COND_TRACE=1 KERNEL_RESOURCE_MIB=8 GMMU_SPARSE=1 GUEST_RESERVE_FLOOR=32 JIT_RESERVE_LEND=1 GUEST_SWAP_RECLAIM=1 NUP_CACHE_MIB=64 NX2_RADV_MESH_COMPUTE_LONE=1 NX2_TEX_TRIM_MIB=64 NX2_NO_UPLOAD_STORE=1 NX2_RADV_MESH_COMPUTE_LATE_DEREFS=1 NX2_ZPASS_PAUSE=1 MEMORY_REPORT_THREAD=1 JIT_CACHE_MIB=256,192,192 NX2_FETCH_COUNT=1 GBB_FPS_5S=1 JIT_TABLE=1 JIT_FCMP_ADC=1 JIT_CHECKBIT_FLAGS=1 JIT_FREE_MOVES=1 JIT_R13=1 UP_OOT_FRAME_WAIT=1 NX2_AREA_EVICT=40 NX2_CRAM_RESERVE_MIB=64 UP_VDEC_BUSY=1 UP_FS_NO_THROTTLE=1 UP_AM_THREADS=1 UP_MOVIE_PACE=1 UP_MOVIE_CLOCK=1 NX2_DMA_SNAPSHOT=1 JIT_PAGE_REUSE=1 NX2_PIPELINE_WORKERS=8 NX2_TC_EXPECTED_MIB=2560 NX2_TC_CRITICAL_MIB=3328 NX2_QUERY_KEEP_PENDING=0 GBB_PIPELINE_SAVE_20S=1 UP_NUP_LAZY_DECODE=1 UP_BLIT_EDGE_CLAMP=1 PS5_PIN=pairs PS5_PLACE=CPUCore_4=0/CPUCore_0=1/CPUCore_5=2/CPUCore_1=3/CPUCore_3=4/CPUCore_2=5/GPU=6/GPUBack=8/VulkanWorker=10,11 NX2_TC_KEEP_ASYNC=300 UP_WIDE_COMPUTE_SSBOS=1 UP_SHADER_PREP=1 GBB_TRUST_COPY=1 NX2_RESNAPSHOT=0 NX2_FRAMES_AHEAD=1 RADV_PS5_SUBMIT_THREAD=1 NX2_GPU_TRANSCODE_MIB=256 UP_HEAP_WAIT_MS=2000 UP_FRITCHII_USAGE_TRACKER=1 TEST_DISCARD_SAVE=1 UP_MEM_CENSUS=1 UP_PIPELINE_LIST_KEEP=1 UP_PREP_UNREAD_HANDLE=1 UP_AREA_BUDGET=1 UP_AHEAD_GUARD=3 TEST_POOL_HOG_MIB=896 TEST_JIT_COMMIT_REFUSE=3000,20,29 UP_JIT_LEND_UNDER_FLOOR=2 TEST_BOOT=0400486024DEC000 TEST_SCRIPT=auto-run-l2-door-hog896-jit-lend.txt
+
+Duration: 129 s after the app started, 128 s after the game did
+Ended: no crash report; auto-run says script_end
+Last words: allocation failure: operator new: heap exhausted
+
+Timeline (from eden_log; no log names the scene):
+  game session began: 2 s
+  first picture: 31 s
+  movie decoder opened: 40 s
+  save data written: 67 s
+  mip levels trimmed: 86-86 s (2x)
+  image over the memory budget: 87-122 s (32x)
+  collector short of device memory: 87-125 s (22x)
+  image left without memory: 127-127 s (2x)
+  render target without memory: 127 s
+Last game event: present #3600 at 116 s; new pipeline at 124 s (57 built); GetVibrationMasterVolume (Service.SET) at 128 s
+
+FPS: median 55.5 whole run (10-90%: 17 to 60), last minute 21.0, last sample 17.7, worst frame 1455 ms
+FPS over the run, each digit x6 fps: 989999999943221332
+Pool: 12352 MiB, 3 free in 124 blocks, largest 0 (at the last refusal; 2 refusal reports)
+Held: guest 5558, images 2205, buffers 418, vma 3408, jit 464, tables 166 MiB
+Heap: 1152 + 120 MiB, 959 in use, 32 given back
+Collector: 6950 images made, 5213 deleted by it (535 costly, 641 downloaded), 8656 uploads 11602 MiB
+  counts 2205 MiB against marks 2560/3328; 35 images (68 MiB) unused for 10 frames
+Refused: 5 images, 0 buffers (0 got it on asking again), 0 staging, largest staging 0 MiB
+  sizes: 1280x720x1 L1 mips1 fmt97 x2
+Biggest images held: 12288x12288x1 297 MiB, 1365x1365x1 84 MiB, 4096x4096x1 65 MiB, 512x512x64 64 MiB
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       129      326     -197
+first 3D at, s                  -       90         
+over budget from, s            87      185      -98
+frames shown                 3731     8407    -4676
+fps median                   55.5     22.2    +33.3
+fps last minute              21.0     17.5     +3.5
+pool free MiB                   3        6       -3
+largest free MiB                0        2       -2
+guest MiB                    5558     6158     -600
+images MiB                   2205     2386     -181
+image count                   782     1155     -373
+VMA MiB                      3408     3287     +121
+heap pieces MiB              1152     1376     -224
+heap large MiB                120      335     -215
+jit MiB                       464      464        =
+tables MiB                    166      114      +52
+collector counts MiB         2205     6139    -3934
+images deleted               5213    53543   -48330
+images downloaded             641    15417   -14776
+refusal reports                 2       36      -34
+images refused                  5      435     -430
+buffers refused                 0       68      -68

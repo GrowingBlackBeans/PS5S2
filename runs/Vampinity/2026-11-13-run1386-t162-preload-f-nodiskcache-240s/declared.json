@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1386-t162-preload-f-nodiskcache-240s",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "f (driver disk cache off, pass 240 s)",
+ "arm_lines": [
+  "EDEN_UP_SHADER_SET_PREPASS_MAX_S=240",
+  "MESA_SHADER_CACHE_DISABLE=true",
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (11069)",
+ "ending": "script_end, 441 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (441 s). With the cache off the pass held about 27.5 keys a second. Diagnostic only, never for play.",
+ "written": "2026-11-13"
+}

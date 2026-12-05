@@ -1,0 +1,28 @@
+{
+  "number": 3,
+  "name": "a1-door-hog896-jit-lend-ahead",
+  "folder": "run1279-a1-door-hog896-jit-lend-ahead",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 123,
+  "game_after": 6,
+  "frames": 29,
+  "notes": [],
+  "fps": [
+    55.907,
+    20.718
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-a1-door-hog896-jit-lend-ahead.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-a1-door-hog896-jit-lend-ahead.txt events=12 waits=7",
+    "wait_met line=18 at=45.940 score=89 looks=60",
+    "wait_met line=21 at=47.961 score=99 looks=3",
+    "wait_met line=28 at=52.991 score=0 looks=10",
+    "wait_met line=30 at=74.561 score=99 looks=43",
+    "wait_met line=33 at=78.577 score=99 looks=5",
+    "wait_met line=37 at=78.630 score=99 looks=1",
+    "script_end line=45 at=98.631",
+    "script_done at=98.631"
+  ]
+}

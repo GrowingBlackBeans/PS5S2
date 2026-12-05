@@ -1,0 +1,46 @@
+# live-plan.py: copy of zelda-newgame-door-wait.txt for batch-live-stand-tracker-control.json, standing 183 s (was 20) for the live schedule.
+# Standard house-to-village benchmark (since t71): Continue -> house -> door -> village fly-over with the "Kokiri Forest" card -> start of Saria's cutscene. No walking (renamed 9 Nov; it used to be called "the Kokiri walk").
+# Needs a save that loads INSIDE the house (REDACT's New Game file, newest "Kokiri Forest" autosave, house thumbnail).
+# Sections count from the moment the WAIT before them was met (test_harness.h with sprint/waitfor/front.diff).
+# House at spawn: Link FACING the camera, the door behind the camera to the left. Stick y=255 is down, x=0 left [G].
+# LOOK grids (make-look.py, cut from REDACT's 8 Nov 02:18 recording and auto-run frames; scores checked on both,
+# see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+# Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# Load screen: A on the newest save, A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading the house (17-28 s after the Load confirm). No input.
+0 WAIT 60 LOOK 390 917 215 35 24x3:removed
+# Control. Run down-left toward the door until "A Open" shows (the run is cut off there), at most 4 s.
+2.0 LSTICK 60 255 4000
+2.0 MAYBE 5 LOOK 568 782 75 48 12x3:removed
+# Fallback if he stopped short: a short push forward in the new camera view. Dropped if A Open is already up
+# (looked for at 0 and 0.5 s, the push starts at 0.8 s).
+0.8 LSTICK 128 0 1500
+0 WAIT 3 LOOK 568 782 75 48 12x3:removed  # LIVE: the test spot for the live schedule
+# A Open is up: the stick is let go. A three times without looking: no picture readbacks in the 1 s where the
+# crash came (4 of 4 door openings). If the first A opened the door, the others land in its animation.
+0.4 A 150
+1.4 A 150
+2.4 A 150
+# Stand still 20 s (REDACT's run 1 hung on the "Kokiri Forest" card 13 s after A), then the script is done.
+# auto-run-wait.py ends the test 10 s later, or holds on while a GPU wait is being logged.
+183 END

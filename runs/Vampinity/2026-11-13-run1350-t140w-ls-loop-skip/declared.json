@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1350-t140w-ls-loop-skip",
+ "batch": "t140-walk",
+ "kit": "t140-walk",
+ "arm": "ls (loop skip on)",
+ "arm_lines": [
+  "EDEN_UP_LOOP_SKIP=1"
+ ],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T140"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 205 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (205 s). Proof and rate lines present; roughly 550,000 to 580,000 writes a second were not sent. Walking 25.61 fps (+0.1 against the control), inside noise. The shorter walk time (98.1 s) comes from the steering path, not the port.",
+ "written": "2026-11-13"
+}

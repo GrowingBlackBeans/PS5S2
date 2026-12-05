@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1291-fs7-g2-s1-cold",
+ "batch": "t134-v7",
+ "kit": "t134-v7",
+ "arm": "g2 cold (g1 + EDEN_STREAM_RING_MIB=64 + EDEN_VMA_BLOCK_MIB=8, keep-arenas line removed; empty caches)",
+ "arm_lines": [
+  "EDEN_STREAM_RING_MIB=64",
+  "EDEN_VMA_BLOCK_MIB=8",
+  "unset: EDEN_HEAP_KEEP_ARENAS=1"
+ ],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 629 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The first true first start to reach the script's end. A near miss: two door surges (+608 and +576 MiB, handed back), pool at 0 MiB for about 6 s, 64 driver refusals, 22 images refused, the longest first-scene black yet (85 s), and a 12 s near-freeze on arrival. The pool never recovered above 46 MiB outside. The card marks it not valid for fps and flashes.",
+ "written": "2026-11-12"
+}

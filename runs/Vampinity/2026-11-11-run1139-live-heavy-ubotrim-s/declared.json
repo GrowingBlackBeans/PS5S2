@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1139-live-heavy-ubotrim-s",
+ "batch": "live-heavy",
+ "kit": "live-heavy",
+ "arm": "A/B live: UBO bind trim off / on (ABBA, 12 phases)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered heavy-view route (UBO bind trim live A/B start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 382 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 382 s. Clean B minus A +0.10 fps (-0.03 with the dip phase; +0.05 without one low A phase). About 5.5 tracker walks saved per draw at 4,017 to 4,026 draws a frame, 0 differences. Called neutral.",
+ "written": "2026-11-11"
+}

@@ -1,0 +1,30 @@
+{
+  "number": 4,
+  "name": "f4-opening-whiteflash-watch-fix",
+  "folder": "run1332-f4-opening-whiteflash-watch-fix",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 604,
+  "game_after": 7,
+  "frames": 133,
+  "notes": [],
+  "fps": [
+    30.246000000000002,
+    23.637
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f4-opening-whiteflash-watch-fix.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f4-opening-whiteflash-watch-fix.txt events=76 waits=9",
+    "wait_met line=27 at=45.696 score=87 looks=60",
+    "wait_met line=31 at=47.825 score=96 looks=2",
+    "wait_met line=34 at=49.370 score=99 looks=4",
+    "wait_met line=38 at=50.997 score=97 looks=3",
+    "wait_met line=42 at=53.513 score=0 looks=6",
+    "wait_met line=105 at=433.539 score=100 looks=1",
+    "wait_met line=111 at=444.604 score=99 looks=4",
+    "wait_met line=114 at=444.667 score=99 looks=1",
+    "script_end line=123 at=579.667",
+    "script_done at=579.667"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1388-t162-preload-h-db-full",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "h full (database, no limit)",
+ "arm_lines": [
+  "MESA_DISK_CACHE_DATABASE=1",
+  "MESA_SHADER_CACHE_MAX_SIZE=4G",
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": false,
+ "why_not_counted": "never reached the game: an early wait timed out",
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (24531)",
+ "ending": "script_stopped, 975 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Stopped at 975 s when an early script wait timed out, so there was no gameplay.",
+ "written": "2026-11-13"
+}

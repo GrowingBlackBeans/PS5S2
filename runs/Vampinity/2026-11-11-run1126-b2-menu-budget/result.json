@@ -1,0 +1,26 @@
+{
+  "number": 4,
+  "name": "b2-menu-budget",
+  "folder": "run1126-b2-menu-budget",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 278,
+  "game_after": 6,
+  "frames": 65,
+  "notes": [],
+  "fps": [
+    17.435000000000002,
+    15.154
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-b2-menu-budget.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-b2-menu-budget.txt events=37 waits=5",
+    "wait_met line=28 at=45.484 score=94 looks=60",
+    "wait_met line=31 at=47.513 score=99 looks=3",
+    "wait_met line=38 at=52.547 score=0 looks=10",
+    "wait_met line=40 at=76.248 score=90 looks=48",
+    "script_end line=72 at=238.250",
+    "script_done at=238.250"
+  ]
+}

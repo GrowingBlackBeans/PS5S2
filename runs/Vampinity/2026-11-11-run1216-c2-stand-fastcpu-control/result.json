@@ -1,0 +1,38 @@
+{
+  "number": 3,
+  "name": "c2-stand-fastcpu-control",
+  "folder": "run1216-c2-stand-fastcpu-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 290,
+  "game_after": 6,
+  "frames": 65,
+  "notes": [],
+  "live": {
+    "written_after": 155,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    24.649,
+    24.069
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c2-stand-fastcpu-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c2-stand-fastcpu-control.txt events=12 waits=7",
+    "wait_met line=19 at=46.010 score=91 looks=60",
+    "wait_met line=22 at=48.034 score=99 looks=3",
+    "wait_met line=29 at=53.060 score=0 looks=10",
+    "wait_met line=31 at=74.982 score=99 looks=44",
+    "wait_met line=34 at=79.011 score=99 looks=5",
+    "wait_met line=38 at=79.048 score=99 looks=1",
+    "script_end line=46 at=262.049",
+    "script_done at=262.049"
+  ]
+}

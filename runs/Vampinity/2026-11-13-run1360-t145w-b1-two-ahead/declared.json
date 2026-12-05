@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1360-t145w-b1-two-ahead",
+ "batch": "t145-ahead",
+ "kit": "t145-ahead",
+ "arm": "B1 (two frames ahead, load wait, two guard slots)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD_SLOTS=2",
+  "EDEN_UP_AHEAD_LOAD_WAIT=1",
+  "EDEN_UP_AHEAD_TWO=1"
+ ],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T145"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 202 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (203 s). Proof lines present. Walking 24.46 fps, GPU wait 1.1%, a second frame armed in 11.6% of presents, two heavy windows (152 and 155 ms), 10 flashes.",
+ "written": "2026-11-13"
+}

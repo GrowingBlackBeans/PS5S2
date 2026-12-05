@@ -1,0 +1,30 @@
+{
+  "number": 5,
+  "name": "c5-opening-whiteflash-watch-control",
+  "folder": "run1333-c5-opening-whiteflash-watch-control",
+  "ending": "no_answer",
+  "detail": "no reply for 67 s: <urlopen error [Errno 64] Host is down>; network drop not resumed: the app is gone after the drop and there is no crash file: look for a CE error first",
+  "seconds": 1046,
+  "game_after": 7,
+  "frames": 230,
+  "notes": [],
+  "fps": [
+    23.928,
+    23.596
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c5-opening-whiteflash-watch-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c5-opening-whiteflash-watch-control.txt events=76 waits=9",
+    "wait_met line=27 at=45.806 score=96 looks=60",
+    "wait_met line=31 at=47.446 score=96 looks=1",
+    "wait_met line=34 at=48.977 score=98 looks=4",
+    "wait_met line=38 at=50.601 score=96 looks=3",
+    "wait_met line=42 at=53.177 score=0 looks=6",
+    "wait_met line=105 at=447.773 score=100 looks=30",
+    "wait_met line=111 at=458.858 score=99 looks=4",
+    "wait_met line=114 at=458.915 score=99 looks=1",
+    "script_end line=123 at=593.918",
+    "script_done at=593.918"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1395-drain-repro-D1",
+ "batch": "drain-repro",
+ "kit": "drain-repro",
+ "arm": "D1 (drain on)",
+ "arm_lines": [
+  "EDEN_UP_PRESSURE_DRAIN=1",
+  "EDEN_UP_PRESSURE_DRAIN_PENDING_MIB=256"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T166"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33659)",
+ "ending": "crash, 207 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Route version 3. Reached the load; the drain freed 1,268 MiB once, and about 7 s later the app stopped on a failed memory request (std::bad_alloc) on the graphics thread at 207 s. Build T166.",
+ "written": "2026-11-13"
+}

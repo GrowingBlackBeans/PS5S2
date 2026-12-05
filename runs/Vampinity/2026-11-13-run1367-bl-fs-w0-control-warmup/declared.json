@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1367-bl-fs-w0-control-warmup",
+ "batch": "boot-fs",
+ "kit": "boot-fs",
+ "arm": "w0 control warm-up (play settings v3.1, docked)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "warm-up start, not counted by the kit's own plan",
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (13 Nov build c)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 547 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Fills the store for the play settings; the plan reads it but does not count it. Script end at 547 s.",
+ "written": "2026-11-13"
+}

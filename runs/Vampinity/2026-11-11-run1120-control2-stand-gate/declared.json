@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1120-control2-stand-gate",
+ "batch": "gate-t126",
+ "kit": "gate-t126",
+ "arm": "C2 (control: counted start 2; both live arms identical)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the door-wait route: a start in the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 289 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 289 s. Standing mean 22.06 fps; one phase fell to 21.25 fps (worst frame 102 ms, two frames over 100 ms), which makes the 0.77 fps gap to the first counted start. Cause of the dip not known.",
+ "written": "2026-11-11"
+}

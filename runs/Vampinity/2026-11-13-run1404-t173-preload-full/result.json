@@ -1,0 +1,103 @@
+{
+  "number": 1,
+  "name": "t173-preload-full",
+  "folder": "run1404-t173-preload-full",
+  "ending": "crash",
+  "detail": "SIGSEGV (invalid memory access), code 2, address 0x00000082a9ee6000 on CPUCore_2 at 0x00000008000a7f00 (outside the app's code: a system library or generated code)",
+  "seconds": 2007,
+  "game_after": 7,
+  "frames": 438,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "handheld",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    21.248,
+    0.226
+  ],
+  "crash": {
+    "time": "2026-11-13 15:39:35, 2007 s after the app started",
+    "what": "SIGSEGV (invalid memory access), code 2, address 0x00000082a9ee6000",
+    "where": "0x00000008000a7f00 (outside the app's code: a system library or generated code)",
+    "thread": "CPUCore_2 (0x880f586c0)",
+    "memory": "largest free block 0 MiB of 12352 MiB, heap 2624 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261113-153935.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-t173-preload-full.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-t173-preload-full.txt events=14 waits=8",
+    "wait_met line=25 at=258.623 score=95 looks=288",
+    "wait_met line=28 at=260.639 score=99 looks=3",
+    "wait_met line=35 at=265.694 score=0 looks=10",
+    "wait_met line=37 at=286.967 score=98 looks=43",
+    "wait_met line=40 at=291.026 score=98 looks=5",
+    "wait_met line=44 at=291.062 score=98 looks=1",
+    "wait_met line=54 at=349.964 score=99 looks=23",
+    "script_end line=60 at=376.966",
+    "script_done at=376.966"
+  ]
+}

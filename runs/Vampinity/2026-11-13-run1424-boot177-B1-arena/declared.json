@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1424-boot177-B1-arena",
+ "batch": "boot177",
+ "kit": "boot177",
+ "arm": "B1 (shared arenas for the driver's long-lived objects)",
+ "arm_lines": [
+  "RADV_PS5_LONGLIVED_ARENA=1",
+  "unset: RADV_PS5_LONGLIVED_ARENA=0"
+ ],
+ "counted": true,
+ "route": "the house-door route (warm start, no big load)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 199 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "No big load. Ended at the script end (199 s). Index fps 29.2. Held 64 MiB or more less heap after boot, as in the kit's summary.",
+ "written": "2026-11-13"
+}

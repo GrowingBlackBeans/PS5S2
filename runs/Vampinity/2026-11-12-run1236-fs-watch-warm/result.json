@@ -1,0 +1,103 @@
+{
+  "number": 2,
+  "name": "fs-watch-warm",
+  "folder": "run1236-fs-watch-warm",
+  "ending": "crash",
+  "detail": "std::bad_alloc on FS at eboot+0xb8655",
+  "seconds": 498,
+  "game_after": 6,
+  "frames": 113,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    25.107,
+    19.083
+  ],
+  "crash": {
+    "time": "2026-11-12 01:29:54, 498 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "std::bad_alloc",
+    "where": "eboot+0xb8655",
+    "thread": "FS (0x880f57040)",
+    "memory": "largest free block 3 MiB of 12352 MiB, heap 2240 MiB and 125 MiB in 2 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261112-012954.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-fs-watch-warm.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-fs-watch-warm.txt events=76 waits=9",
+    "wait_met line=27 at=45.261 score=86 looks=60",
+    "wait_met line=31 at=46.880 score=86 looks=1",
+    "wait_met line=34 at=48.395 score=99 looks=4",
+    "wait_met line=38 at=50.014 score=97 looks=3",
+    "wait_met line=42 at=52.582 score=0 looks=6",
+    "wait_met line=105 at=477.246 score=100 looks=90",
+    "wait_met line=111 at=488.866 score=100 looks=5",
+    "wait_met line=114 at=488.937 score=99 looks=1"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "number": 1,
+  "name": "s1-door-counts",
+  "folder": "run1194-s1-door-counts",
+  "ending": "script_stopped",
+  "detail": "EDEN_TEST wait_timeout line=31 at=113.453 best=25 looks=120 seen=24x3:removed",
+  "seconds": 175,
+  "game_after": 7,
+  "frames": 42,
+  "notes": [
+    "live: the schedule was never written (the test spot was not reached)"
+  ],
+  "fps": [
+    31.093,
+    31.197
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-s1-door-counts.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-s1-door-counts.txt events=12 waits=7",
+    "wait_met line=19 at=46.410 score=96 looks=61",
+    "wait_met line=22 at=48.431 score=99 looks=3",
+    "wait_met line=29 at=53.451 score=0 looks=10",
+    "wait_timeout line=31 at=113.453 best=25 looks=120 seen=24x3:removed",
+    "script_stopped at=113.453"
+  ]
+}

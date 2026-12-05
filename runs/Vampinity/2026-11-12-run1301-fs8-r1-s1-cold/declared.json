@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1301-fs8-r1-s1-cold",
+ "batch": "t134-v8-v9",
+ "kit": "t134-v8-v9",
+ "arm": "r1 (v7 g2 settings: two builders, memory gate, ring 64, VMA 8), cold",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 545 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Cold start. First-scene black 69 s; std::bad_alloc in the file-service thread (902,912 bytes, largest free block 3 MiB) about 2 s after the door press, at 545 s.",
+ "written": "2026-11-12"
+}

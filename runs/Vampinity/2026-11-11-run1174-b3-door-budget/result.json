@@ -1,0 +1,38 @@
+{
+  "number": 5,
+  "name": "b3-door-budget",
+  "folder": "run1174-b3-door-budget",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 294,
+  "game_after": 6,
+  "frames": 67,
+  "notes": [],
+  "live": {
+    "written_after": 151,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.278,
+    20.493
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-b3-door-budget.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-b3-door-budget.txt events=12 waits=7",
+    "wait_met line=19 at=45.728 score=91 looks=60",
+    "wait_met line=22 at=47.753 score=99 looks=3",
+    "wait_met line=29 at=52.776 score=0 looks=10",
+    "wait_met line=31 at=75.228 score=99 looks=45",
+    "wait_met line=34 at=79.264 score=99 looks=5",
+    "wait_met line=38 at=79.317 score=99 looks=1",
+    "script_end line=46 at=262.319",
+    "script_done at=262.319"
+  ]
+}

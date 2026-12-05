@@ -1,0 +1,30 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1410-mem173-E1-all",
+ "batch": "mem-at-load",
+ "kit": "mem-at-load",
+ "arm": "E (all levers together, conservative graphics-memory mode)",
+ "arm_lines": [
+  "EDEN_UP_HEAP_ADOPT_WIDE=1024",
+  "EDEN_UP_PRESSURE_DRAIN=1",
+  "EDEN_UP_PRESSURE_DRAIN_PENDING_MIB=256",
+  "EDEN_UP_TC_AREA_STALE=1024",
+  "EDEN_UP_VMA_SLACK_MAP=256",
+  "EDEN_UP_VRAM_MODE=conservative",
+  "unset: EDEN_HEAP_KEEP_ARENAS=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 200 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "4.00",
+ "notes": "All levers together. Died at the load (200 s) on a failed heap request (std::bad_alloc) on the graphics thread, though it was the arm expected to survive.",
+ "written": "2026-11-13"
+}

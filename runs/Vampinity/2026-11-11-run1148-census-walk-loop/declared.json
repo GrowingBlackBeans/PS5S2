@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1148-census-walk-loop",
+ "batch": "census",
+ "kit": "census",
+ "arm": "walking loop with the draw census on (T127)",
+ "arm_lines": [
+  "unset: EDEN_UP_LIVE_SWITCHES=1"
+ ],
+ "counted": true,
+ "route": "a walking loop route in the first area (three laps of 25 steering points)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T127"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 212 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 212 s. Three laps of 25 steering points all met; draws a frame from 879 to 2,651 (mean 1,394), shape repeat 40.5 to 50.1%, 25.0 fps. A window with a load in it was left out of the read.",
+ "written": "2026-11-11"
+}

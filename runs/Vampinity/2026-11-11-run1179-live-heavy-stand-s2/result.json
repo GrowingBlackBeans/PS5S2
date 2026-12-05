@@ -1,0 +1,51 @@
+{
+  "number": 2,
+  "name": "live-heavy-stand-s2",
+  "folder": "run1179-live-heavy-stand-s2",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 262,
+  "game_after": 6,
+  "frames": 60,
+  "notes": [],
+  "live": {
+    "written_after": 115,
+    "seconds": 124.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    17.7155,
+    17.749
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-live-heavy-stand-s2.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-live-heavy-stand-s2.txt events=7 waits=7",
+    "wait_met line=29 at=45.760 score=88 looks=60",
+    "wait_met line=32 at=47.792 score=99 looks=3",
+    "wait_met line=39 at=52.824 score=0 looks=10",
+    "wait_met line=41 at=72.494 score=81 looks=40",
+    "steer_point line=43 at=73.532 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=75.011 point=2/13 looks=4 seen=4",
+    "steer_point line=43 at=76.529 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=78.042 point=4/13 looks=10 seen=10",
+    "steer_point line=43 at=79.534 point=5/13 looks=13 seen=13",
+    "steer_point line=43 at=81.067 point=6/13 looks=16 seen=16",
+    "steer_point line=43 at=82.530 point=7/13 looks=19 seen=19",
+    "steer_point line=43 at=84.018 point=8/13 looks=22 seen=22",
+    "steer_point line=43 at=85.514 point=9/13 looks=25 seen=25",
+    "steer_point line=43 at=86.519 point=10/13 looks=27 seen=27",
+    "steer_point line=43 at=88.024 point=11/13 looks=30 seen=30",
+    "steer_point line=43 at=90.561 point=12/13 looks=35 seen=34",
+    "steer_point line=43 at=92.062 point=13/13 looks=38 seen=36",
+    "steer_met line=43 at=92.062 point=13/13 looks=38 seen=36",
+    "wait_met line=44 at=93.072 score=3 looks=1",
+    "script_end line=46 at=225.075",
+    "script_done at=225.075"
+  ]
+}

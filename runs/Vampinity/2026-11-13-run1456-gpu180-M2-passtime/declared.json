@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1456-gpu180-M2-passtime",
+ "batch": "gpu180",
+ "kit": "gpu180",
+ "arm": "M2 (pack-sooner base plus GPU timing and host zstd stream)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the console went off the network and the runner got no result",
+ "route": "the route from the field to the area past the field with a 33 s stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "no_answer, 1062 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The console stopped answering about 90 s into the start (no reply for 73 s, still down after 15 min); the capture shows the game kept playing a long time before the picture went black. The cause was not found and there is no result.",
+ "written": "2026-11-13"
+}

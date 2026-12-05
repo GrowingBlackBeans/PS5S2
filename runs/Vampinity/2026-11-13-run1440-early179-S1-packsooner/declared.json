@@ -1,0 +1,29 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1440-early179-S1-packsooner",
+ "batch": "early179",
+ "kit": "early179",
+ "arm": "S1 (pack idle memory sooner)",
+ "arm_lines": [
+  "EDEN_GUEST_SWAP_COLD_S=15",
+  "EDEN_UP_PACK_ON_REFUSAL=1",
+  "EDEN_UP_PACK_PRESSURE_COLD_S=4",
+  "EDEN_UP_PACK_PRESSURE_MIB=2560",
+  "EDEN_UP_PACK_PRESSURE_MS=250",
+  "unset: EDEN_GUEST_SWAP_COLD_S=30"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T179"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 504 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Through the load; ended at the script end (504 s).",
+ "written": "2026-11-13"
+}

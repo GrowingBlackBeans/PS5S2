@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1430-fps177-P1-play",
+ "batch": "fps177",
+ "kit": "fps177",
+ "arm": "P1 (play candidate lines)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field with a 33 s stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 257 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Stand route. Died at the load (257 s) on a graphics out-of-device-memory error on the Vulkan worker, a different way to die at this load.",
+ "written": "2026-11-13"
+}

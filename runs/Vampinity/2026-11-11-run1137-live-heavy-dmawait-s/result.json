@@ -1,0 +1,53 @@
+{
+  "number": 1,
+  "name": "live-heavy-dmawait-s",
+  "folder": "run1137-live-heavy-dmawait-s",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 381,
+  "game_after": 6,
+  "frames": 86,
+  "notes": [],
+  "live": {
+    "written_after": 117,
+    "seconds": 244.0,
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    16.711,
+    16.701
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-live-heavy-dmawait-s.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-live-heavy-dmawait-s.txt events=7 waits=7",
+    "wait_met line=29 at=46.328 score=95 looks=61",
+    "wait_met line=32 at=48.356 score=99 looks=3",
+    "wait_met line=39 at=53.384 score=0 looks=10",
+    "wait_met line=41 at=73.406 score=88 looks=40",
+    "steer_point line=43 at=74.444 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=75.930 point=2/13 looks=4 seen=4",
+    "steer_point line=43 at=77.442 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=78.965 point=4/13 looks=10 seen=10",
+    "steer_point line=43 at=80.464 point=5/13 looks=13 seen=13",
+    "steer_point line=43 at=82.452 point=6/13 looks=17 seen=17",
+    "steer_point line=43 at=83.447 point=7/13 looks=19 seen=19",
+    "steer_point line=43 at=85.454 point=8/13 looks=23 seen=23",
+    "steer_point line=43 at=86.458 point=9/13 looks=25 seen=25",
+    "steer_point line=43 at=87.973 point=10/13 looks=28 seen=28",
+    "steer_point line=43 at=88.982 point=11/13 looks=30 seen=30",
+    "steer_point line=43 at=90.991 point=12/13 looks=34 seen=34",
+    "steer_point line=43 at=92.523 point=13/13 looks=37 seen=36",
+    "steer_met line=43 at=92.523 point=13/13 looks=37 seen=36",
+    "wait_met line=44 at=93.583 score=16 looks=1",
+    "script_end line=46 at=345.584",
+    "script_done at=345.584"
+  ]
+}

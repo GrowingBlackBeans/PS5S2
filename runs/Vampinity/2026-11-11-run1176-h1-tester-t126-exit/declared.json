@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1176-h1-tester-t126-exit",
+ "batch": "tester-rescue",
+ "kit": "tester-rescue",
+ "arm": "H1 on T126 (the tester's settings, control for the rescue arm)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 232 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 232 s; reached the next area. Free memory fell to 16 MiB and the census low to 0 MiB, no heap failure, seven driver out-of-memory lines; walk 21.2 fps, 38.8 after. The first boot of T126 did all the shader preparation, so this start is not order-fair.",
+ "written": "2026-11-11"
+}

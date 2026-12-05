@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1419-mode177-C1-control",
+ "batch": "mode177",
+ "kit": "mode177",
+ "arm": "C1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 495 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. The load began at 145.8 s, the earliest arrival of the day, and the start stood 300 s in the area past the field at about 15.5 fps (ended 495 s).",
+ "written": "2026-11-13"
+}
