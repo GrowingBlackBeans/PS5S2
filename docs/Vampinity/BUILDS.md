@@ -6,14 +6,14 @@ The rows T135 to T183 were added on 14 Nov 2026, shortened, from the same list a
 test counts are scripted starts unless a row says the build was played by hand. The rows T184 to T187 were
 added on 15 Nov 2026 the same way, and the rows T188 to T190 later that day; their counts are scripted starts
 in handheld at 1x, except where the T186 row says played by hand.
-T191 to T225 (15 Nov to 5 Dec 2026) are in the next section, in their own format; the table below covers T190 and earlier.
+T191 to T226 (15 Nov to 5 Dec 2026) are in the next section, in their own format; the table below covers T190 and earlier.
 
 Names are `T<number>-<main change>`; the number kept counting from the old `ocarina-next` builds. Patch numbers
 (four digits, for example `0586`) and switch names (`EDEN_...`) are written in full, so a search finds them.
 Switches are listed one row each in [SWITCHES.md](SWITCHES.md). "Built on" is the base the build list names
 ("T133 + ...", "T19 plus ..."); `-` where it names none. Findings behind the newest verdicts are in [findings/](findings/).
 
-## Builds T191 to T225 (Vampinity's test builds, 15 Nov to 5 Dec 2026)
+## Builds T191 to T226 (Vampinity's test builds, 15 Nov to 5 Dec 2026)
 
 This section uses its own format: one short entry per build, oldest first within each line. The table further down
 (newest first) covers T190 and earlier.
@@ -27,8 +27,8 @@ or a switch is on by default, its line says so. "Keeps the store" means a player
 "Moves the store" means the store has to be rebuilt on the console, which takes hours.
 
 Two lines branch from T191:
-- **T192 to T223** carry ports and our own changes forward. None of them became a play build. T194, T203, T221 and
-  T221p move the store.
+- **T192 to T226** carry ports and our own changes forward. None of them became a play build. T194, T203, T221,
+  T221p and T226 move the store.
 - **The T191b line** (T191b-credit, T191-hs, T191bW, T191bt, T191bsq, T191bsqW) keeps T191's store. Only changes
   proven in copy boots reach the play build. Vampinity's play build has been on this line since 1 Dec.
 
@@ -36,7 +36,7 @@ No build on this page has a public release; the public build is still alpha-t186
 offered to waveydude as a test build on 2 Dec (draft release with install steps). No result came back. No other build
 here went to testers.
 
-### T191 and the T192-T225 line
+### T191 and the T192-T226 line
 
 #### T191 (15 Nov, on T190)
 - Lichii #1218 (Nanoc6, with PantACRO4life and zortos293) is now off unless `EDEN_UP_L1218=1`. It was on by default
@@ -381,11 +381,31 @@ Each off unless set:
 #### T224 (paused)
 Planned as T223 plus T221p's store guard plus waveydude's heap fix. Paused on 1 Dec; nothing was built.
 
-#### T225 (desk only, 1 Dec, on T221p)
+#### T225 (1 Dec, on T221p; built 5 Dec)
 - `EDEN_UP_TSC_CLOCK=1`: after heydemoura/PS5_Longshot PR #101. Keeps the store.
-- `EDEN_UP_PRECHII_BG_TRANSLATE=1`: Prechii's background translation. Moves the store.
-- Both written and reviewed, not built.
-- The first rides a later build on T221p's store. The second waits for the next store-moving round.
+- `EDEN_UP_PRECHII_BG_TRANSLATE=1`: Prechii's background translation (BenjiLangQc). Moves the store when set.
+- Both off unless set.
+- 5 Dec: first built with the release source checks on. That build found and fixed some host-build drift and eight
+  stale checks. Not installed on its own; T226 is built on it.
+
+#### T226 (5 Dec, on T225)
+Built with the source checks on. Three changes, each after someone else's work:
+- Lichii d4acca9200 (zortos293): a dynarmic race fix. A thread that clears the CPU's code cache could leave a CPU core
+  running a code page it had already changed. Now the clear bumps a counter, and the core reloads the page when the
+  counter moves. No switch, always on.
+- `EDEN_UP_L2797_LIST_COPY_BATCH=1`: Lichii #2797 (zortos293). A batch of command-list page copies takes one barrier
+  pair instead of one per 4 KiB page. With `EDEN_UP_REACH_COUNT=1`, the count `list_copy_batch` shows how many pairs
+  it saves on a route.
+- `EDEN_UP_L1639_PARK_WAIT=2`: after an Eglantine commit by kraibse (its guest fence wait). On top of `=1` (Lichii
+  #1639 by DuskDarf1, already in the line), the frames-ahead probe parks too, and one fence action is armed per fence. `=1` and
+  unset work as before.
+- Both switches are off unless set. None of the three changes moves the store, but T226's translation differs from
+  T191's and T221p's, so it needs a store of its own (about four hours on the console).
+- Checked upstream but not taken: Lichii #1265 (no perf-map work per JIT block). The PS5 build already leaves that
+  call out.
+- Verdict: built and checked on 5 Dec, not run on the console yet. First comes a night that builds its store on a test
+  copy, then a night with all new switches unset as a control, `PARK_WAIT` unset against `=1` against `=2`, and
+  `LIST_COPY_BATCH`.
 
 ### The T191b line (keeps T191's store)
 
