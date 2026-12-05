@@ -176,7 +176,10 @@ def stop_rules_module():
 NETWORK_ERROR = re.compile(r"No route to host|Network is unreachable|Host is down|timed out|Connection refused|"
                            r"Connection reset")
 
-PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy"}
+PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy",
+             "freeze_wait"}
+# freeze_wait (4 Dec, GrowingBlackBeans): a test's own freeze limit in s (30 or more), in place of --freeze-wait's. DG's
+# clean-seed controls (90 s) and I1's warm starts (30 s) share one sitting.
 # warm_copy (3 Dec, GrowingBlackBeans): a test's own whole-cache copy, by folder name, beside --warm-copy's. A lane 5
 # arm runs on a shader store of its own while the controls of the same sitting run on the default copy.
 WARM_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}")
@@ -296,6 +299,7 @@ class Test:
     cold: bool = False  # EDEN_TEST_COLD=1 or --cold: shader store and driver cache aside for this start
     cold_set: bool = False  # EDEN_TEST_COLD_SET=1: the shader set (recipe and index) aside too
     warm_copy: str | None = None  # this test's own whole-cache copy: a folder beside --warm-copy's
+    freeze_wait: float | None = None  # this test's own freeze limit (s), in place of --freeze-wait's
 
     @property
     def slug(self):
@@ -702,9 +706,15 @@ def load_plan(path):
         if own_copy is not None and (not isinstance(own_copy, str) or not WARM_NAME.fullmatch(own_copy)):
             bad("warm_copy must be a copy's folder name (letters, digits, . _ -), found beside --warm-copy's")
             own_copy = None
+        own_wait = entry.get("freeze_wait")  # absent or null: the batch's --freeze-wait
+        if own_wait is not None and (isinstance(own_wait, bool) or not isinstance(own_wait, (int, float))
+                                     or not 30 <= own_wait <= 600):
+            bad("freeze_wait must be a number of seconds from 30 to 600: under 30 would stop starts the old rule let run")
+            own_wait = None
         tests.append(Test(number, name, title, seconds, env, script, flags["may_hang"], flags["record"],
                           str(entry.get("note", "")), config, live, cold=cold_lines == ["1"],
-                          cold_set=set_lines == ["1"], warm_copy=own_copy))
+                          cold_set=set_lines == ["1"], warm_copy=own_copy,
+                          freeze_wait=None if own_wait is None else float(own_wait)))
     slugs = [test.slug for test in tests]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
         problems.append(f"two tests share the name {slug}")
@@ -839,6 +849,12 @@ def print_plan(tests, args, blocks):
             print(f"{len(own)} test(s) restore from their own copy instead, beside {args.warm_copy.name}:")
             for test in own:
                 print(f"   {test.number}. {test.name}: {test.warm_copy}")
+    own_waits = [test for test in tests if test.freeze_wait is not None]
+    if own_waits:
+        print(f"\nOWN FREEZE RULES: {len(own_waits)} test(s) stop the batch at their own wait instead of "
+              f"{getattr(args, 'freeze_wait', 30):g} s:")
+        for test in own_waits:
+            print(f"   {test.number}. {test.name}: {test.freeze_wait:g} s")
     if getattr(args, "freeze_wait", 30) != 30:
         print(f"\nFREEZE RULE: a guest thread waiting {args.freeze_wait:g} s for the GPU thread stops the batch "
               "(the default is 30 s).")
@@ -2696,6 +2712,11 @@ class Batch:
             raise Stop("system_error", f"{what}, and there is no crash file. "
                                        "Look for a CE error on screen, it needs someone to press OK")
 
+    def freeze_wait_for(self, run):
+        """The freeze limit for this start: the test's own (freeze_wait in the plan), else --freeze-wait."""
+        own = getattr(run.test, "freeze_wait", None)
+        return self.args.freeze_wait if own is None else own
+
     def follow(self, run, logs):
         """Bring the local logs up to date and look for a freeze. Returns the eden log's size."""
         console = self.console
@@ -2703,7 +2724,7 @@ class Batch:
         found = None
         for follower in run.others:
             entry = logs.get(posixpath.basename(follower.remote)) or {}
-            found = found or find_stop(follower.update(console, entry.get("size")), self.args.freeze_wait)
+            found = found or find_stop(follower.update(console, entry.get("size")), self.freeze_wait_for(run))
         folder = console.list(EDEN_DIR) or {}
         size = (folder.get("eden_log.txt") or {}).get("size")
         if not run.eden_fresh:
@@ -2717,7 +2738,7 @@ class Batch:
                 self.game_seen(run)
             if WAITED.search(new):
                 run.last_wait = time.monotonic()
-            found = found or find_stop(new, self.args.freeze_wait)
+            found = found or find_stop(new, self.freeze_wait_for(run))
         if found:
             raise Stop(*found)
         return size
@@ -2812,14 +2833,14 @@ class Batch:
             entry = (eden if folder == EDEN_DIR else logs).get(name)
             if entry:
                 follower.remote = f"{folder}/{name}"
-                found = found or find_stop(follower.update(console, entry.get("size")), self.args.freeze_wait)
+                found = found or find_stop(follower.update(console, entry.get("size")), self.freeze_wait_for(run))
         if found:
             raise Stop(*found)
 
     def check_crash_files(self, run):
         """A device-lost can end in a normal crash report. It stops the batch all the same."""
         for path in sorted(run.folder.glob("crash-*")):
-            found = find_stop(path.read_bytes(), self.args.freeze_wait)
+            found = find_stop(path.read_bytes(), self.freeze_wait_for(run))
             if found:
                 raise Stop(*found)
 

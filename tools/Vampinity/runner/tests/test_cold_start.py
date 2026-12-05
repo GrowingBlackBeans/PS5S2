@@ -1953,6 +1953,43 @@ def _(root, out, folder):
     return p
 
 
+@case("48 freeze_wait per test: 30-600 s or refused; the start uses its own limit, else --freeze-wait; the print lists it")
+def _(root, out, folder):
+    p = []
+    fake = new_fake(root)
+    fake.calls.clear()
+    def plan_with(name, own):
+        path = folder / f"{name}.json"
+        path.write_text(json.dumps([{"name": f"{name}-1", "title": TITLE, "seconds": 60, "env": []},
+                                    {"name": f"{name}-2", "title": TITLE, "seconds": 60, "env": [], "freeze_wait": own}]))
+        return path
+    for bad in (20, 29.9, 601, "90", True, [90]):
+        code, text = run_main(plan_with("badwait", bad), out)
+        if "freeze_wait must be a number of seconds from 30 to 600" not in str(code) or fake.calls:
+            p.append(f"freeze_wait {bad!r}: exit {code}, calls {fake.calls[:3]}")
+    made = []
+    tool.Console = lambda args: made.append(args) or FAKE["console"]
+    try:
+        code, text = run_argv([str(plan_with("print", 90)), "--out-root", str(out)])
+    finally:
+        tool.Console = lambda args: FAKE["console"]
+    if code != 0 or "OWN FREEZE RULES" not in text or "2. print-2: 90 s" not in text or made:
+        p.append(f"plan print: exit {code}, {text[-300:]!r}")
+    class R:  # what freeze_wait_for reads: run.test.freeze_wait, self.args.freeze_wait
+        pass
+    batch = tool.Batch.__new__(tool.Batch)
+    batch.args = type("A", (), {"freeze_wait": 30})()
+    own, default = R(), R()
+    own.test = type("T", (), {"freeze_wait": 90.0})()
+    default.test = type("T", (), {"freeze_wait": None})()
+    if batch.freeze_wait_for(own) != 90.0 or batch.freeze_wait_for(default) != 30:
+        p.append(f"freeze_wait_for: own {batch.freeze_wait_for(own)}, default {batch.freeze_wait_for(default)}")
+    log = b"[  374.7] HW.GPU <Warning> A guest thread has waited 30 s for the GPU thread: operation 6015 of 6018\n"
+    if tool.find_stop(log, batch.freeze_wait_for(own)) is not None or tool.find_stop(log, batch.freeze_wait_for(default)) is None:
+        p.append("a 30 s wait: the own 90 s limit stopped, or the default 30 s didn't")
+    return p
+
+
 def _as_test(name, run):
     def test(self):
         problems = run()
