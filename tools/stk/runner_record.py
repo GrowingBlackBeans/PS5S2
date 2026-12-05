@@ -14,16 +14,21 @@ LINE = re.compile(r'(wait_timeout|steer_timeout) line=(\d+)')
 
 
 def outcome(folder):
+    bad = None
     for n in ('runner-result.json', 'result.json'):
         f = pathlib.Path(folder) / n
         if f.exists():
+            # review of #66: an unreadable runner-result.json falls through to result.json before giving up
             try: j = json.loads(f.read_text(errors='replace'))
-            except ValueError: return dict(ending='unreadable', kind='other', detail='', seconds=None, thread=None, miss=None)
+            except ValueError:
+                bad = dict(ending='unreadable', kind='other', detail=n, seconds=None, thread=None, miss=None); continue
+            if not isinstance(j, dict):
+                bad = dict(ending='unreadable', kind='other', detail=n, seconds=None, thread=None, miss=None); continue
             e = str(j.get('ending')); d = str(j.get('detail') or '')
             t = THREAD.search(d); m = LINE.search(d)
             return dict(ending=e, kind=KIND.get(e, 'other'), detail=d[:160], seconds=j.get('seconds'),
                         thread=t.group(1) if t and e == 'crash' else None, miss=f'{m.group(1)} line {m.group(2)}' if m else None)
-    return None
+    return bad
 
 
 def trusted(o):
@@ -44,9 +49,11 @@ def test():
     (d / 'result.json').write_text(json.dumps(dict(ending='env_not_taken'))); assert outcome(d)['kind'] == 'void'
     (d / 'result.json').write_text(json.dumps(dict(ending='script_end'))); assert outcome(d)['kind'] == 'completed'
     (d / 'runner-result.json').write_text(json.dumps(dict(ending='crash', detail='x'))); assert outcome(d)['kind'] == 'crashed'   # runner-result.json first
-    (d / 'runner-result.json').write_text('{broken'); assert outcome(d)['kind'] == 'other'
+    (d / 'runner-result.json').write_text('{broken'); assert outcome(d)['kind'] == 'completed'   # broken: falls back to result.json
+    (d / 'result.json').write_text('[1, 2]'); assert outcome(d)['kind'] == 'other'                 # both unusable: other
+    (d / 'result.json').unlink(); assert outcome(d)['kind'] == 'other' and outcome(d)['detail'] == 'runner-result.json'
     assert trusted(dict(kind='crashed')) and not trusted(dict(kind='other')) and not trusted(None)
-    print('runner_record.py: 8 cases pass')
+    print('runner_record.py: 10 cases pass')
 
 
 if __name__ == '__main__':

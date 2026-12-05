@@ -7,8 +7,9 @@ for three log-only instruments of the alpha (1 Dec 2026). Formats from the alpha
     python3 -I instruments.py --test         each reader on lines built from the source's own format strings
 
 Windows (TECHNICAL.md, the field route): the field walk is from `wait_met line=46` + 8 s to `wait_met line=92`; "after
-the black" is from line 92 to script_end. The marks are stderr's `at=` and eden_log's [t] stamps, both the app's clock
-(stk_score.py). A line is in a window when its stamp is; the 10 s and 600-present lines describe the time before them.
+the black" is the scorer's (below), ending where the scorer's play ends. stderr's `at=` marks are on the script's clock;
+like stk_score.py, they are moved to the app clock (eden_log's [t] stamps) by adding eden_log's `EDEN_GUEST_START`
+stamp (review of #66: it was looked for in stderr, so the offset was always 0 and the windows sat 4-23 s early). A line is in a window when its stamp is; the 10 s and 600-present lines describe the time before them.
 Prints facts only; the calls are BATCH-I1-RULES.md's.
 """
 import bisect, gzip, hashlib, json, pathlib, re, statistics as st, sys
@@ -24,6 +25,7 @@ def _read(d, name):
     return ''
 
 STAMP = re.compile(r'^\[\s*([\d.]+)\]')
+GUEST_START = re.compile(r'^\[\s*([\d.]+)\].*EDEN_GUEST_START')   # stk_score.py's GUEST_START_RE
 
 
 def marks(d):
@@ -32,20 +34,26 @@ def marks(d):
       a folder without script.txt is read but marked route=unchecked;
     - walk: 8 s after the route's line 46 to line 92;
     - after: the scorer's after-the-black window, from 70 s after the load's lowest 5 s line (looked for within 45 s
-      of the last 55+ fps line after line 92) to script_end. It used to start at line 92 and so took in the load;
-    - black: line 92 to script_end, the load and what follows, for the load census."""
+      of the last 55+ fps line after line 92) to the scorer's play end: script_done + 10 s (stk_score.py), else
+      script_end + 10 s. It used to start at line 92 and so took in the load;
+    - black: line 92 to the same end, the load and what follows, for the load census.
+    - All on the app clock: `at=` + eden_log's EDEN_GUEST_START stamp, as the scorer does."""
     script = _read(d, 'script.txt')
     route = 'unchecked' if not script else ('field' if hashlib.sha1(script.encode()).hexdigest()[:12] in FIELD_ROUTE else 'other')
     if route == 'other':
         return dict(walk=None, after=None, black=None, route=route)
     L = _read(d, 'stderr.log').split('\n')
-    gs = next((float(m.group(1)) for l in L if (m := re.search(r'EDEN_GUEST_START[^\d]*([\d.]+)', l))), 0.0)
-    at = lambda ln: next((float(m.group(1)) + gs for l in L if f'wait_met line={ln} ' in l + ' ' and (m := re.search(r'at=([\d.]+)', l))), None)
-    end = next((float(m.group(1)) + gs for l in L if 'script_end' in l and (m := re.search(r'at=([\d.]+)', l))), None)
-    a46, a92 = at(46), at(92)
+    EL = _read(d, 'eden_log.txt').split('\n')
+    # review of #66: the guest start is in eden_log ("[   3.975193] ... EDEN_GUEST_START"), read as the scorer reads it
+    gs = next((float(m.group(1)) for l in EL[:3000] if (m := GUEST_START.match(l))), 0.0)
+    mark = lambda key: next((float(m.group(1)) + gs for l in L if key in l + ' ' and (m := re.search(r'at=([\d.]+)', l))), None)
+    a46, a92 = mark('wait_met line=46 '), mark('wait_met line=92 ')
+    done = mark('EDEN_TEST script_done ')
+    end = done if done is not None else mark('EDEN_TEST script_end ')
+    end = end + 10.0 if end is not None else None   # the scorer's play_end: where test-quit ends a run
     after = None
     if a92 is not None and end is not None:
-        E = [(float(m.group(1)), float(m.group(2))) for l in _read(d, 'eden_log.txt').split('\n') if (m := APP5.match(l))]
+        E = [(float(m.group(1)), float(m.group(2))) for l in EL if (m := APP5.match(l))]
         fast = [e for e in E if e[0] > a92 and e[1] >= 55]
         if fast:
             cand = [e for e in E if fast[-1][0] < e[0] <= fast[-1][0] + 45]
@@ -99,11 +107,11 @@ def listwait(d):
     M = marks(d); R = inside([(t, READER.search(l)) for t, l in stamped(d, 'EDEN_UP_LISTWAIT_STATS reader in')], M['walk'])
     E = inside([(t, ENTRIES.search(l)) for t, l in stamped(d, 'EDEN_UP_LISTWAIT_STATS in ')], M['walk'])
     R = [(t, m) for t, m in R if m]; E = [(t, m) for t, m in E if m]
-    if not R: return dict(ok=False, why='no reader lines in the field walk')
+    if not R: return dict(ok=False, why='no reader lines in the field walk', route=M['route'])
     secs = sum(float(m.group(1)) for _, m in R)
     per_s = lambda g: round(sum(float(m.group(g)) for _, m in R) / secs, 1)
     pres = sum(int(m.group(2)) for _, m in E)
-    out = dict(ok=True, lines=len(R), seconds=round(secs, 1), ms_per_s=dict(working=per_s(2), stopped_for_recorder=per_s(3),
+    out = dict(ok=True, route=M['route'], lines=len(R), seconds=round(secs, 1), ms_per_s=dict(working=per_s(2), stopped_for_recorder=per_s(3),
                blocked_on_chip=per_s(7), idle=per_s(8)), recorder_waits=sum(int(m.group(4)) for _, m in R))
     if pres: out['blocked_on_chip_ms_per_present'] = round(sum(float(m.group(7)) for _, m in R) / pres, 2)
     if E: out['entries'] = dict(through_copy=sum(int(m.group(3)) for _, m in E), waited=sum(int(m.group(4)) for _, m in E),
@@ -117,7 +125,7 @@ LOADS = re.compile(r'EDEN_UP_LOAD_CENSUS ([\d.]+) s: ([^:]+): (\d+) \(([\d.]+)/s
 
 
 def shape(d):
-    M = marks(d); out = dict(ok=True)
+    M = marks(d); out = dict(ok=True, route=M['route'])
     sp = [(t, SPEED.search(l)) for t, l in stamped(d, 'presents game speed')]
     none = [l for _, l in stamped(d, 'presents game speed: ')]
     if none and not any(m for _, m in sp): return dict(ok=False, why=none[0].split('game speed: ', 1)[1][:90])
@@ -183,7 +191,7 @@ def passes(d):
         fail = next((l for l in H if l.startswith('EDEN_GPU_PASS failed=')), None)
         return dict(ok=False, why=fail or 'no EDEN_GPU_PASS line in heap.log')
     if fit is None: return dict(ok=False, why='heap.log could not be placed on the app clock')
-    M = marks(d); out = dict(ok=True, clock_fit=dict(offset_s=fit[0], mean_fps_error=fit[1], windows=fit[2]))
+    M = marks(d); out = dict(ok=True, route=M['route'], clock_fit=dict(offset_s=fit[0], mean_fps_error=fit[1], windows=fit[2]))
     for name, w in (('walk', M['walk']), ('after_black', M['after'])):
         frames = gpu = 0.0; by = {}; cur = False
         for t, l in zip(times, H):
@@ -206,7 +214,8 @@ def test():
     d = pathlib.Path(tempfile.mkdtemp())
     (d / 'stderr.log').write_text('[EglantinePS5] test: EDEN_TEST wait_met line=46 at=80.0 score=100\n'
                                   '[EglantinePS5] test: EDEN_TEST wait_met line=92 at=150.0 score=-1\n'
-                                  '[EglantinePS5] test: EDEN_TEST script_end at=450.0\n')
+                                  '[EglantinePS5] test: EDEN_TEST script_end line=102 at=450.0\n'
+                                  '[EglantinePS5] test: EDEN_TEST script_done at=450.0\n')
     (d / 'env.txt').write_text('EDEN_PS5_PLACE=CPUCore_4=0/CPUCore_0=1/GPU=6/GPUBack=8/VulkanWorker=10,11\n')
     (d / 'heap.log').write_text('EDEN_UP_CPU_PAIR_PROBE cpus=0,1,6,7,8 aborted=0\n'
                                 'EDEN_UP_CPU_PAIRS cpu=0 rt_ns=-,30,110,105,320\nEDEN_UP_CPU_PAIRS cpu=1 rt_ns=30,-,108,104,318\n'
@@ -225,16 +234,20 @@ def test():
                           'look like more than one call), 590 on the smoothed step, 0 gaps capped at 50 ms, smoothed step mean 55.0 ms (own step taken as 33.3 ms)\n')
     ld = lambda t: (f'[{t:12.6f}] Kernel.SVC <Info> common/nx2_load_census.h:127:Report: EDEN_UP_LOAD_CENSUS 10.0 s: file reads: 40 (4.0/s), 12 MiB, '
                     '30 distinct, 10 seen again within 60 s (5 distinct), 0 untracked; top: a x2 (+1 again)\n')
-    (d / 'eden_log.txt').write_text(lw(100, 300.0, 100.0, 120.0, 480.0) + lw(110, 320.0, 90.0, 130.0, 460.0) + lw(200, 1.0, 1.0, 1.0, 997.0)
+    # the guest starts at 4 s on the app clock: every stderr mark moves 4 s later (review of #66)
+    (d / 'eden_log.txt').write_text('[    4.000000] Frontend <Info> headless/main.cpp:2394:main: EDEN_GUEST_START the test script\'s clock starts here\n'
+                                    + lw(100, 300.0, 100.0, 120.0, 480.0) + lw(110, 320.0, 90.0, 130.0, 460.0) + lw(200, 1.0, 1.0, 1.0, 997.0)
                                     + sp(120, 30.0, 33.0) + sp(300, 35.0, 36.0) + ld(200) + ld(210)
                                     # the load after line 92: a fast stretch, then its low point; "after" starts 70 s later (240 s)
                                     + '[  160.000000] Service <Info> x: nx2:vi2 5 s: 300 frames, 60.0 fps, mean 16 ms\n'
                                     + '[  170.000000] Service <Info> x: nx2:vi2 5 s: 5 frames, 1.0 fps, mean 999 ms\n')
+    M = marks(d)   # walk: 80+4+8 to 150+4; after: the low point (170) + 70 to script_done + 4 + 10
+    assert M['walk'] == (92.0, 154.0) and M['after'] == (240.0, 464.0) and M['black'] == (154.0, 464.0) and M['route'] == 'unchecked', M
     p = pairs(d); assert p['ok'] and p['front_back'] == dict(front=6, back=8, rt_ns=330, kind='across CCXs'), p
     assert p['groups'] == [[0, 1, 6, 7], [8]], p['groups']
     l = listwait(d); assert l['lines'] == 2 and l['ms_per_s'] == dict(working=31.0, stopped_for_recorder=9.5, blocked_on_chip=12.5, idle=47.0), l
     assert l['blocked_on_chip_ms_per_present'] == 0.83 and l['entries']['blocking'] == 280, l
-    s = shape(d); assert s['game_speed_walk'] == round(30 / 33, 3) and s['game_speed_after_black'] == round(35 / 36, 3), s
+    s = shape(d); assert s['route'] == 'unchecked' and s['game_speed_walk'] == round(30 / 33, 3) and s['game_speed_after_black'] == round(35 / 36, 3), s
     assert s['frame_bins_walk'] == [0, 10, 200, 300, 80, 8, 2] and s['loads_after_black']['file reads'] == dict(events=80, MiB=24, again=20), s
     (d / 'script.txt').write_text('not the field route\n'); assert marks(d)['route'] == 'other' and marks(d)['walk'] is None
     (d / 'script.txt').unlink()
