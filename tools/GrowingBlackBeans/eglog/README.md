@@ -13,7 +13,17 @@ Standard-library Python. Works on packed runs (`runs/<author>/<date>-<id>/`) and
 | `index-gbb.py REPO` | `index-regimes.csv`: per run era, standing/walking fps, fps per regime, back and host GPU per heavy frame, shaders, texture churn, memory events, live-switch labels. Joins `index.csv` on `path`. |
 | `abcompare.py --live RUNS` | Compares the labelled phases of in-run live-switch runs: the most precise A/B (A/A noise about ±0.5 fps). |
 | `timeline.py FILE.bin [--perfetto out.json] [--frames out.csv]` | Reads an `EDEN_GBB_TIMELINE` capture: per frame, the interval, present wait, back busy, front waits (and top site), shaders, and when the frame's fence was signalled; plus a Perfetto trace. |
+| `probes.py pairs\|listwait\|shape\|passes RUN` | (4 Dec 2026, from batch I1) The alpha's log-only probes: CPU pair round trips, the front by state, frame shape and game speed, GPU time per pass. `--test` checks each reader on lines built from the source's format strings. A folder without script.txt gets no places unless `--assume-field`. |
 | `tests/` | Parser and timeline tests on synthetic data; run after changing either. |
+
+**Hitches (changed 4 Dec 2026, revised after review; `tests/test_hitch_rule.py`).**
+- `Run.hitches()` counts a frame of at least 100 ms **and** at least 2× its window's mean frame without that worst
+  frame. `relative=False` is the old rule exactly.
+- Windows labelled "load" with a frame of 500 ms or more and 20 or more frames are reported as "stall or short load".
+- "GPU thread behind" needs a wait of 100 ms or more, or 20 ms and 1.5× the usual wait (the median of the play windows
+  within 60 s). Under full wait every window waits ~40 ms, so a fixed 20 ms named no cause.
+- **What moves:** `summary()["hitches"]` and runreport's hitch section change for every run. No published batch read
+  uses `hitches()`: their numbers come from the scorer and batch_kit.
 
 Regimes (all tools; details in LOGS.md):
 - **light:** no present wait and the back idle; the game's CPU sets the pace.

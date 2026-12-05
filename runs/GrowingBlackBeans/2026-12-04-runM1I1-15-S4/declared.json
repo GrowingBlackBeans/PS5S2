@@ -1,0 +1,26 @@
+{
+  "run_id": "runM1I1-15-S4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 1 line(s) added",
+  "intent": "Phase 4 M1B-F batch I1: frame shape and game speed on (log only), against this batch's own controls.",
+  "batch": "M1 batch I1",
+  "batch_position": 15,
+  "rules_sha1_12": "b850d5cfb460",
+  "arm": {
+    "name": "M1I1-s",
+    "unit": "frame shape and game speed",
+    "lines_removed": [],
+    "lines_added": [
+      "EDEN_UP_GPU_PASS_TIME=1"
+    ]
+  }
+}
