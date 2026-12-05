@@ -31,10 +31,11 @@ fixes on — the settings the owner plays). Walks: **short** = the gate walk, **
 - **T191bsqW, fresh boot — 1 of 8.** Only run2582 flashed (tiled garbage, long walk); the other seven were clean
   (run2570, 2571, 2574, 2575, 2578, 2579, 2583). The one flash was the 15th game start on that boot, so "fresh" here
   means few starts, not zero uptime.
-- **T191bsqW, after a long session, short walk — 5 of 9.** Made up of 4 of 6 on the test settings
-  (run2557, 2559, 2560, 2561 flashed; run2558, 2562 clean) and 1 of 3 on the owner's live settings (below).
+- **T191bsqW, after a long session, short walk — 4 of 9, plus 1 flagged.** Made up of 3 of 6 on the test settings
+  (run2559, 2560, 2561 flashed; run2557 flagged, see below; run2558, 2562 clean) and 1 of 3 on the owner's live settings (below).
 - **T191bsqW, after a long session, long walk — 0 of 2** (run2555, 2556).
-- **MAX_RESOLUTION split (long session, short walk):** off = 3 of 3 flashed (run2557, 2559, 2561); on = 1 of 3
+- **MAX_RESOLUTION split (long session, short walk):** off = 2 of 3 flashed (run2559, 2561), plus run2557 flagged: on a second look (5 Dec) its one pale grey frame
+  as the picture returns is not clearly garbage, so it is not counted; on = 1 of 3
   (run2560 flashed; run2558, 2562 clean).
 - **Live settings (v4.0d) — 1 of 3** (run2565 flashed; run2566, 2567 clean).
 
@@ -70,7 +71,7 @@ least once early in a session too. Eleven starts is not yet proof that T191bsq i
 
 | | |
 |---|---|
-| Pale wash (run2557) | ![](img/mx-t1-transition-wash-185.png) |
+| Pale wash (run2557, flagged, not counted) | ![](img/mx-t1-transition-wash-185.png) |
 | Black with scattered bits (run2559) | ![](img/mx-t2-junk-blackpatches-196.png) |
 | Coloured blocks in town (run2561) | ![](img/mx-t3-cleanfade-intown-blocknoise.png) |
 | Black bits + wash (run2560) | ![](img/c-t5-CONTROL-junk-blackpatches-wash-187-190.png) |
@@ -79,3 +80,5 @@ least once early in a session too. Eleven starts is not yet proof that T191bsq i
 Free graphics memory at the load against boot age (app PID): no line separates flash from clean.
 
 ![](img/census-scatter.png)
+
+See also [town-fade-junk-in-controls.md](town-fade-junk-in-controls.md) (5 Dec): the same junk in control starts.
