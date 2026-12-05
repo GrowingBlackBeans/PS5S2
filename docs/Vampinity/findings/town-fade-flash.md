@@ -4,7 +4,7 @@
 staged runs; nothing here is a new claim, and there is no judgement on play settings or on any rollback — those are the
 project owner's calls.*
 
-On the walk into Hyrule Castle Town, some starts show a broken picture for a fraction of a second, right as the town
+On the walk into the town, some starts show a broken picture for a fraction of a second, right as the town
 loads or at the gate. It clears on its own and play continues.
 
 ## What it looks like
