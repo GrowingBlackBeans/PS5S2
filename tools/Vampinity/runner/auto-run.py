@@ -212,7 +212,31 @@ ENDINGS = {
     "warm_not_back": "WHOLE-CACHE RESTORE: THE OWNER'S CACHES NOT BACK",
     "env_not_taken": "THE APP DID NOT TAKE THIS env.txt",
     "fast_state": "THE GAME RAN IN THE FAST STATE",
+    "app_elsewhere": "THE APP IS MOUNTED FROM ANOTHER FOLDER",
 }
+
+
+# 2 Dec (GrowingBlackBeans): ShadowMount mounts a copy of the app folder found on a USB drive in place of the one in
+# app.env_folders ("Duplicate PPSA98515 ignored: /data/homebrew/PPSA98515, existing: /mnt/usb1/PPSA98515"). The app
+# then reads that copy's env.txt from /app0, never the one this tool writes (L4P start 1, and the play sessions of
+# 30 Nov and 2 Dec, whose saves went to the discard copy). Its newest mount line for the app says where /app0 is from.
+APP_MOUNT = re.compile(rb"nullfs mounted: (\S+) -> /system_ex/app/" + re.escape(APP.encode()) + rb"[ \t]*\r?$", re.M)
+
+
+def app_mount_source(log):
+    """The folder ShadowMount's newest mount of the app came from, None if its log has no such line."""
+    found = APP_MOUNT.findall(log or b"")
+    return found[-1].decode(errors="replace") if found else None
+
+
+def app_mount_problem(log, folders):
+    """None when the app is mounted from one of folders (or no mount is logged yet), else why not."""
+    source = app_mount_source(log)
+    if source is None or source.rstrip("/") in {f.rstrip("/") for f in folders}:
+        return None
+    return (f"ShadowMount mounts the app from {source}, not {', '.join(folders)}, so the app would read that "
+            f"folder's env.txt and not this start's. Take out the drive that holds it (or move its {APP} folder "
+            "off the drive), reboot the console, then --new-boot")
 
 
 FAST_STATE_K = 110  # 27 Nov: the line state-check.py uses (REDO-SPLIT-FINDING.md)
@@ -1782,6 +1806,7 @@ class Batch:
             for folder in ENV_FOLDERS:
                 if console.list(folder) is None:
                     raise Stop("not_started", f"{folder} is not there")
+            self.check_app_mount("Start-up check")
             if self.args.confirmed_closed:
                 self.forget_sandboxes()
             else:
@@ -2107,6 +2132,18 @@ class Batch:
         self.say(f"Network drop resumed ({how}): {run.test.name} runs again")
         return True
 
+    def check_app_mount(self, when):
+        """Stops (app_elsewhere) when ShadowMount has the app mounted from a folder this tool doesn't write."""
+        log = self.console.read(SHADOWMOUNT_LOG)
+        if log is None:
+            self.say(f"{when}: WARNING: no ShadowMount log at {SHADOWMOUNT_LOG}, so where the app is mounted from "
+                     "can't be checked")
+            return
+        problem = app_mount_problem(log, ENV_FOLDERS)
+        if problem:
+            raise Stop("app_elsewhere", problem)
+        self.say(f"{when}: the app is mounted from {app_mount_source(log) or 'nowhere yet (no mount logged)'}")
+
     def latch(self, stop, name):
         """From here the next --go refuses until the owner says they looked."""
         self.state["stopped"] = {"kind": stop.kind, "test": name, "when": time.strftime("%Y-%m-%d %H:%M"),
@@ -2376,6 +2413,8 @@ class Batch:
             self.save_state()
             notify(self.args, "EglantinePS5 test", f"'{test.name}' may hang the GPU and is starting now")
 
+        # A drive plugged in during the batch is mounted at once (L4P, 2 Dec: 09:01, during start 1's restore).
+        self.check_app_mount("Before /launch")
         # The app boots the title only if this file is there, and takes it away: this start, no other.
         console.touch(BOOT_ONCE)
         self.say("Starting the app through " + ("ProsperoMgr's launch call" if self.launcher is not None else "/launch"))
