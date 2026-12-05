@@ -60,4 +60,6 @@ Run at the end of a phase, or when a delta changes a claim in (a). It costs abou
 Each person who runs a cycle makes their own key; the key is never shared. Once, in a terminal:
 `python3 -I tools/GrowingBlackBeans/evaluation/seal.py make-key`. It asks for a passphrase, which only you know. The
 private key goes to `GHB_SEAL_DIR` (default `~/.ghb-seal/`, never into the evaluation folder or GHB); the public half
-to `sealed/seal-public.pem`. Without the passphrase no one, Claude included, can open a sealed read.
+to `sealed/seal-public.pem`. Without the passphrase no one, Claude included, can open a sealed read. Record the
+fingerprint `make-key` prints in `CYCLES.md`: the sealer passes it to `seal --key-fp`, and `unseal`/`verify` check the
+opened read against it and the hash the sealer reported (`--expect`), both kept outside `EVAL_DIR`.

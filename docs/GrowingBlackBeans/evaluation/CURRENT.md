@@ -74,4 +74,5 @@ run medians.
 4. ~~After the black: 41 against 35 ms~~ **Closed after review of #64:** both timers give ~42 ms on the scorer's window; the 35 was the reader's window, which took in the load.
 5. **Seam A, and the back's five steps:** silent on the alpha.
 6. **Flashes and game speed across the corpus.**
-7. **What frame-ahead costs in correctness on the alpha.** The 5 Dec play env is its first log.
+7. **What frame-ahead costs in correctness on the alpha.** Its first log is our (GrowingBlackBeans's) 5 Dec hand-played test env with frame-ahead on: a test env, not the
+   play settings (the play env, v4.0, has frame-ahead off).

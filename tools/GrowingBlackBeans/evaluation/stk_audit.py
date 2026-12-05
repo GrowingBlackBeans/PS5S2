@@ -114,7 +114,8 @@ def main():
     # 5. eglog's window-level smoothness, coverage
     w_ok = sum(1 for r in runs if int(r.get('windows') or 0) > 0)
     L += ['', f'**Window-level smoothness (eglog):** {w_ok} distinct runs carry 5 s lines with a 1% low and a worst frame. '
-          '`Run.hitches()` counts play windows whose worst frame is 100 ms or more: windows, not frames.']
+          '`Run.hitches()` (since #66) names a window when a frame is 100 ms or more and 2x the window\'s mean without '
+          'that frame, and reports stall windows (a frame of 500 ms or more, 20+ frames): windows, not frames.']
     out.write_text('\n'.join(L) + '\n'); print('\n'.join(L))
 
 

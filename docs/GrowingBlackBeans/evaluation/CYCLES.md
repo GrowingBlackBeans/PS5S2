@@ -29,7 +29,9 @@ Append only. Each entry:
   (2,014 distinct, keyed by path; 232 content copies).
 - **Briefs:** COMMON-v1, holistic-sealed-v1 (approved by the key holder), domain-speed/smooth/stable-v1, join-v1.
 - **Analysts:**
-  - Fable A, sealed at 16:37, plaintext sha256 4d3dee137a301672;
+  - Fable A, sealed at 16:37, plaintext sha256 4d3dee137a301672 (reported in its final reply), to the key holder's
+    key with fingerprint f376f70f17ada237 (`seal.py fingerprint`). `seal.py verify cycle-1 --expect 4d3dee137a301672
+    --key-fp f376f70f17ada237` passes on the opened archive;
   - Claude, three domains;
   - Fable B, three domains.
   Nothing passed between them.
@@ -74,9 +76,8 @@ Append only. Each entry:
 These change what the next cycle reads. Snapshot **2026-12-04-4** is the first made with all of them.
 
 **STK:**
-- eglog `Run.hitches()` uses a relative rule (≥ 100 ms and ≥ 2.5× the window's mean). Windows with a frame of 500 ms
-  or more are reported as "stall or short load", not dropped. "GPU thread behind" needs the wait at 1.5× the run's
-  usual. Test: `tests/test_hitch_rule.py`; `test_eglog` updated.
+- eglog `Run.hitches()` uses a relative rule, as revised in #66: a frame ≥ 100 ms and ≥ 2× the window's mean without that frame; stall windows (a frame of 500 ms or more, 20+ frames) reported as "stall or short load"; "GPU thread behind" when the wait is ≥ 100 ms, or ≥ 20 ms and 1.5× the usual wait nearby (the play windows within 60 s). (A first draft, 2.5× the mean with the worst
+  frame, was replaced in review before cycle 2.) Test: `tests/test_hitch_rule.py`; `test_eglog` updated.
 - The scorer reads `crash-summary*.txt`: 5 crashed GHB runs that were scored "unknown" (test
   `test_crash_summary.py`; 156/156 suite tests pass).
 - **New readers:** `eglog/probes.py` (from I1) and `stk/runner_record.py` (from Fable B's cycle-1 read).
@@ -86,7 +87,7 @@ These change what the next cycle reads. Snapshot **2026-12-04-4** is the first m
   recognised.
 - **Cache split:** "warm store, driver cold", 20 alpha field-route runs that walk at 13.1 fps.
 - **Instrument flags:** from env switches and proof lines.
-- **The groups' hitch share** follows eglog's v2 rule.
+- **The groups' hitch share** reads eglog's own hitch flag per window (`corpus_read.py`), so it follows eglog's rule.
 - **Path keys** (already in 2026-12-04-3).
 
 **Briefs and maps:**

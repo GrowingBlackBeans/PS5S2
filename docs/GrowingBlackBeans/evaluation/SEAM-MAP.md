@@ -24,7 +24,7 @@ earlier claim meant.
 | GPU pass buckets (I1 `instruments.py passes`) | speed | uploads, ASTC, copies, downloads = seam B; render targets, compute = job 2 | 4 runs | batch-local reader; thin |
 | regime (eglog) | speed | who paces: light = job 1, queued/heavy = job 2 | 1,611 | every alpha window is "heavy" |
 | 1% low, worst frame (eglog windows `low1_ms`, `worst_ms`) | smooth | all parts | 1,611 | per window; a 5 s line can hide when in the window |
-| hitch window share (analyze.py: play windows with worst ≥ 100 ms) | smooth | cause from eglog's rule: shader builds = job 2 (pipelines), fence ≥ 20 ms = seam C/job 2, else unattributed | 1,611 | counts windows, not frames |
+| hitch window share (analyze.py: windows eglog's `Run.hitches()` names, rule as of #66) | smooth | cause from eglog's rule: shader builds = job 2 (pipelines), stall or short load, GPU thread behind = seam C/job 2, else unattributed | 1,611 | counts windows, not frames |
 | worst frame after the black (scorer) | smooth | the load: job 3 (files, zstd), the pool, job 2 (shaders) | 553 runs | checked 59/59 against eglog |
 | flashes a minute (scorer) | smooth | seam B (frame-ahead collisions) | 4 runs | uncalibrated, log only |
 | game speed (scorer column; I1 shape lines) | speed/smooth | job 1 pacing under ~20 fps | scorer 0; I1 4 runs | scorer never fills it |
@@ -41,9 +41,9 @@ back's five steps, input lag and frame pacing within a window have none either. 
 "quiet".
 
 ## Changes in v2 (after cycle 1)
-- **The hitch window share** now uses eglog's v2 rule (≥ 100 ms and ≥ 2.5× the window's mean). Windows with a frame of
-  500 ms or more are reported as "stall or short load", not dropped. "GPU thread behind" needs the wait at 1.5× the
-  run's usual.
+- **The hitch window share** is the share of windows eglog's `Run.hitches()` names, read from eglog's own output (the
+  rule lives in eglog only). The rule as revised in #66: a frame ≥ 100 ms and ≥ 2× the window's mean without that frame; stall windows (a frame of 500 ms or more, 20+ frames) reported as "stall or short load"; "GPU thread behind" when the wait is ≥ 100 ms, or ≥ 20 ms and 1.5× the usual wait nearby (the play windows within 60 s). The first v2 draft (2.5× the mean with the worst
+  frame) is retired.
 - **The GPU pass buckets, the front's states and game speed** now have an STK reader: `eglog/probes.py`. They are still
   in 4 runs only.
 - **Survival:** `stk/runner_record.py` reads the runner's own record, which outranks the scorer's where it exists. The

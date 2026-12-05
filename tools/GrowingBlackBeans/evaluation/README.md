@@ -27,7 +27,7 @@ writes one snapshot that analysts read. The method, the briefs and our current r
 | `EVAL_EGLOG_DIR` | folder with `eglog.py` (and `memfree.py`, if you have it) | `$GHB/tools/GrowingBlackBeans/eglog` |
 | `EVAL_STK_DIR` | folder with `stk_score.py`, `stk_index.py` | `$GHB/tools/stk` |
 | `EVAL_PKG` | your own local run folders, read besides GHB's | unset: GHB's runs only |
-| `EVAL_DIR` | where `snapshots/`, `cycles/`, `sealed/` go | `$EVAL_PKG/EVALUATION`, else `./evaluation` |
+| `EVAL_DIR` | where `snapshots/`, `cycles/`, `sealed/` go; refused inside the clone | `$EVAL_PKG/EVALUATION`, else `~/ghb-evaluation` |
 | `GHB_SEAL_DIR` | your private seal key | `~/.ghb-seal` |
 | `STK_ALPHA_ENV` | the control build's `env.txt`, for the scorer | none: required by `snapshot.py` |
 
@@ -35,7 +35,8 @@ From a fresh clone, nothing else is needed:
 
     STK_ALPHA_ENV=envs/Vampinity/play-v40.env.txt EVAL_DIR=../my-evaluation python3 -I tools/GrowingBlackBeans/evaluation/snapshot.py
 
-Keep `EVAL_DIR` outside the clone. Snapshots are large and stay local.
+Paths may be relative; they are resolved where you set them. `EVAL_DIR` must be outside the clone (the tools refuse
+otherwise, and `.gitignore` covers `evaluation/`): snapshots carry local paths and are large, so they stay local.
 
 ## The seal key is your own
 The sealed read is encrypted to a key only its holder can open. **Each person makes their own key; the key is
@@ -45,14 +46,21 @@ never shared, sent or committed.** Once, in a terminal:
 
 It asks for a passphrase. The private half goes to `GHB_SEAL_DIR` (default `~/.ghb-seal/`), the public half
 to `$EVAL_DIR/sealed/seal-public.pem`. Without your passphrase, no one (no assistant either) can open what was
-sealed to your key.
+sealed to your key. It prints the public key's fingerprint: record it in `CYCLES.md`.
+
+What shows the sealed read wasn't changed is kept outside `EVAL_DIR`: the fingerprint (in `CYCLES.md`, given to the
+sealer, who passes `seal --key-fp`) and the plaintext hash the sealer reports in its final reply. Open and check with
+both:
+
+    python3 -I tools/GrowingBlackBeans/evaluation/seal.py unseal <cycle> --expect <reported hash> --key-fp <fingerprint>
+
+`seal` only takes `$EVAL_DIR/sealed/<cycle>/staging` (it deletes what it seals), and cycle names can't leave `sealed/`.
 
 ## Notes
 - `memfree.py` isn't in GHB yet. Without it, `stk_audit.py` skips the largest-free-block cross-check and
   says so.
-- Our snapshots since 4 Dec use the STK as on the branch `growingblackbeans/stk-cycle1-fixes`
-  (eglog's GPU-time placement and hitch rule, `probes.py`, `runner_record.py`). On `main` without it the
-  scripts run, but eglog places GPU time and names hitches the older way, so numbers can differ.
+- The pipeline needs the STK as on `main` since #66 (eglog's GPU-time placement and hitch rule, `probes.py`,
+  `runner_record.py`). The hitch share is eglog's own flag, so a toolkit without #66 gives the older rule's numbers.
 - Standard library only; needs `openssl` for `seal.py`.
 
 ## Tests

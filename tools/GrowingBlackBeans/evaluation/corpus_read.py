@@ -4,7 +4,8 @@
 
 For every run in runs-found.tsv without a dup_of: eglog.load(run).summary() and .windows, plus which instrument
 families the run carries (eglog's `families`). Writes OUTDIR/corpus.csv (one row a run) and OUTDIR/windows.csv.gz
-(one row a 5 s window, with the run's id). Reads only; the parsing is eglog's own (the STK's eglog/eglog.py;
+(one row a 5 s window, with the run's id, and `hitch`: 1 when eglog's `Run.hitches()` names the window, with its
+`hitch_cause`; the rule is eglog's own, not repeated here). Reads only; the parsing is eglog's own (the STK's eglog/eglog.py;
 where it is: evalconfig.py).
 """
 import csv, gzip, json, sys, pathlib, traceback
@@ -52,9 +53,12 @@ def one(row):
         for reg, v in s['regimes'].items():
             for m in ('fps', 'windows', 'back_busy_ms', 'gpu_ms', 'fence_ms'):
                 if m in v: out[f'{reg}_{m}'] = v[m]
+        hits = {round(h['t'], 3): h['cause'] for h in s['hitches']}   # eglog's rule (review of #67: not a copy of it)
         wins = []
         for w in r.windows:
-            d = asdict(w); d.pop('drains', None); d['id'] = rid; d['source'] = src; d['path'] = path; wins.append(d)
+            d = asdict(w); d.pop('drains', None); d['id'] = rid; d['source'] = src; d['path'] = path
+            c = hits.get(round(w.t, 3)); d['hitch'] = int(c is not None); d['hitch_cause'] = c or ''
+            wins.append(d)
         return out, wins, None
     except Exception:
         out['error'] = traceback.format_exc().strip().split('\n')[-1][:200]

@@ -14,7 +14,7 @@ if '--pkg' in sys.argv:
     os.environ['EVAL_PKG'] = sys.argv[sys.argv.index('--pkg') + 1]
 sys.path.insert(0, str(HERE))
 import evalconfig as C  # noqa: E402
-PKG, GHB, EGLOG, STKD, EV = C.PKG, C.GHB, C.EGLOG_DIR, C.STK_DIR, C.EVAL_DIR
+PKG, GHB, EGLOG, STKD, EV = C.PKG, C.GHB, C.EGLOG_DIR, C.STK_DIR, C.eval_dir()
 ALPHA = C.ALPHA_ENV
 if not ALPHA or not ALPHA.exists():
     sys.exit('set STK_ALPHA_ENV to the control build\'s env.txt (the scorer needs it)')

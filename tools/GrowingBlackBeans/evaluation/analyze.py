@@ -7,6 +7,9 @@ elsewhere eglog's play windows by its phase (standing / walking, hand-played rou
 Era: the build key from the scorer (alpha T186 = 01.219.028 built Nov 14 23:24:15), else eglog's build.
 Instruments from each run's env.txt: EDEN_NX2_GPU_PROFILE (~20-25% cost: kept apart), frames ahead.
 Per run: the median of each number over its windows in a place. Per group: the median over runs, and the quartiles.
+Hitch window share: the share of a place's windows that eglog's `Run.hitches()` names (corpus_read.py's `hitch`
+column): a frame >= 100 ms and >= 2x the window's mean without that frame, plus stall windows (a frame >= 500 ms,
+20+ frames). Since #66; the rule lives in eglog only.
 """
 import csv, gzip, pathlib, re, statistics as st, sys, collections, json
 from multiprocessing import Pool
@@ -69,8 +72,9 @@ def main():
         if 'gpu_ms_per_frame' in d: d['gpu_share'] = d['gpu_ms_per_frame'] / d['frame_ms']
         if 'front_waited_ms_per_frame' in d: d['front_wait_share'] = d['front_waited_ms_per_frame'] / d['frame_ms']
         for f, v in d.items(): per[(k, place)][f].append(v)
-        # v2: eglog's relative hitch rule (a frame >= 100 ms and >= 2.5x the window's mean)
-        hit[(k, place)][0] += 1; hit[(k, place)][1] += d.get('worst_ms', 0) >= max(100.0, 2.5 * d['frame_ms'])
+        # eglog's hitch rule as of #66, read from its own output (corpus_read.py), not re-implemented here
+        if 'hitch' not in w: sys.exit('windows.csv.gz has no hitch column: re-run corpus_read.py (#67 review)')
+        hit[(k, place)][0] += 1; hit[(k, place)][1] += w['hitch'] == '1'
         regimes[(k, place)][w['regime'] or 'none'] += 1
     rows = []
     for (k, place), d in per.items():
@@ -87,7 +91,7 @@ def main():
     keys = list(rows[0].keys()); keys += sorted({k for r in rows for k in r} - set(keys))
     with open('places.csv', 'w', newline='') as f:
         wr = csv.DictWriter(f, fieldnames=keys); wr.writeheader(); wr.writerows(rows)
-    # smooth: share of a place's windows with a hitch by eglog's v2 rule (windows, not frames)
+    # smooth: share of a place's windows that eglog's Run.hitches() names (windows, not frames)
     groups = collections.defaultdict(list)
     for r in rows:
         groups[(r['era_group'], r['route'] if r['route'] in ('field-to-past-field', 'hand-played') else 'other scripted',
