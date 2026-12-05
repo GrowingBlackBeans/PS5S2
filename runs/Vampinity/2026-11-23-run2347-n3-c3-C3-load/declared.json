@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2347-n3-c3-C3-load",
+ "batch": "n3",
+ "kit": "n3",
+ "arm": "C3 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route (N3): field, big load, town, a door, inside, the walk up and the talk presses",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78757)",
+ "ending": "script_end, 893 s",
+ "script": "route-n3-talk.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. The reader's inside mark was false: the video shows Link against the closed door for the whole stand. Field 18.98 fps.",
+ "written": "2026-11-23"
+}

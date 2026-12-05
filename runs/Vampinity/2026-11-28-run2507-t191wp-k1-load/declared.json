@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2507-t191wp-k1-load",
+ "batch": "t191wp",
+ "kit": "t191wp",
+ "arm": "store probe: T191W on a test copy of the caches (v4.0b + EDEN_UP_W_HEAP_RESERVE_FIX=1)",
+ "arm_lines": [
+  "EDEN_UP_W_HEAP_RESERVE_FIX=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191W"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "time_limit, 304 s",
+ "script": "route-lk-crawl.txt",
+ "available_vram_gib": "6.00",
+ "notes": "verdict DAMAGE: 'store prep_5093ab9e reused (78758)', then 1 of 671 records translated differently and everything was prepared again (on the test copy). Ran to the 300 s limit.",
+ "written": "2026-11-28"
+}

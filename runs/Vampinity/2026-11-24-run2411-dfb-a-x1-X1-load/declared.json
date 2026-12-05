@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2411-dfb-a-x1-X1-load",
+ "batch": "dfb",
+ "kit": "dfb",
+ "arm": "X1 (+ both)",
+ "arm_lines": [
+  "EDEN_UP_DEPTH_FEEDBACK_RECHECK=1",
+  "EDEN_UP_FLASH_COUNT=1",
+  "EDEN_UP_L2357_FEEDBACK_VIEWS=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T211"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_end, 513 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, no crash. Town 18.39 fps (the kit's window).",
+ "written": "2026-11-24"
+}

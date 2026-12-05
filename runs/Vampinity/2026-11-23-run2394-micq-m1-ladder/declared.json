@@ -1,0 +1,29 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2394-micq-m1-ladder",
+ "batch": "micq",
+ "kit": "micq",
+ "arm": "M1 (mic ladder: EDEN_UP_MIC=1 + _TRY=3, _INIT=1, _WHY=1, _LOG=2)",
+ "arm_lines": [
+  "EDEN_UP_MIC=1",
+  "EDEN_UP_MIC_INIT=1",
+  "EDEN_UP_MIC_LOG=2",
+  "EDEN_UP_MIC_TRY=3",
+  "EDEN_UP_MIC_WHY=1"
+ ],
+ "counted": false,
+ "why_not_counted": "title-screen mic test: the route waits at the title screen and ends there by design, so it never reaches gameplay",
+ "route": "title screen only, 150 s, no button press",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T212b"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_end, 260 s",
+ "script": "route-micq-m1.txt",
+ "available_vram_gib": "6.00",
+ "notes": "the ladder ran all 14 steps: 8 gave exact zeros, 5 failed to open, 1 (foreground type 1, param 2) gave real samples. The silent state read 0x2 (another port has the device first) in every second of the 70 s hold. Nobody was at the pad.",
+ "written": "2026-11-23"
+}

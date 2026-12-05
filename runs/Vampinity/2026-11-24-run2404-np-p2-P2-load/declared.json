@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2404-np-p2-P2-load",
+ "batch": "np",
+ "kit": "np",
+ "arm": "P2 (EDEN_UP_L1868_PADDED_SQUARE=1)",
+ "arm_lines": [
+  "EDEN_UP_L1868_PADDED_SQUARE=1"
+ ],
+ "counted": false,
+ "why_not_counted": "door miss: never went through the door, so the kit's rule could not count it",
+ "route": "indoor talk route with the door re-look (N2's T route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_stopped, 494 s",
+ "script": "route-np-t.txt",
+ "available_vram_gib": "6.00",
+ "notes": "the door re-look (line 154) lost the Open label and the script stopped outside the door. No crash.",
+ "written": "2026-11-24"
+}

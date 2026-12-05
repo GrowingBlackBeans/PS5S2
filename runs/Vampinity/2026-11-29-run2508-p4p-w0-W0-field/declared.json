@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2508-p4p-w0-W0-field",
+ "batch": "p4p",
+ "kit": "p4p",
+ "arm": "W0 (warm-up, GBB's control env + EDEN_UP_W_HEAP_RESERVE_FIX=1, T186W)",
+ "arm_lines": [
+  "EDEN_UP_W_HEAP_RESERVE_FIX=1"
+ ],
+ "counted": false,
+ "why_not_counted": "W0 is batch D's warm-up start: by the kit's design it is never a counted start",
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186W"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "script_end, 578 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "W0 passed: store kept (78,758 known, 0 left), no crash; area load 158.9 s, worst frame 28.1 s, field 12.9 fps.",
+ "written": "2026-11-29"
+}

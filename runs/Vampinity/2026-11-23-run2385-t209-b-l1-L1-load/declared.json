@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2385-t209-b-l1-L1-load",
+ "batch": "t209",
+ "kit": "t209",
+ "arm": "L1 (EDEN_UP_LAZY_FONTS=1)",
+ "arm_lines": [
+  "EDEN_UP_FLASH_COUNT=1",
+  "EDEN_UP_LAZY_FONTS=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 523 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. The fonts were never loaded on this route (17 MiB stayed free).",
+ "written": "2026-11-23"
+}

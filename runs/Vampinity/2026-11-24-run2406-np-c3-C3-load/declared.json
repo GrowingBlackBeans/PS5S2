@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2406-np-c3-C3-load",
+ "batch": "np",
+ "kit": "np",
+ "arm": "C3 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route with the door re-look (N2's T route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "crash, 516 s",
+ "script": "route-np-t.txt",
+ "available_vram_gib": "6.00",
+ "notes": "slow inside (first window under 5 fps at door +33, slowest 0.26 fps), then a crash at app 516 s (door +81): SIGSEGV on CPUCore_5 (class G).",
+ "written": "2026-11-24"
+}

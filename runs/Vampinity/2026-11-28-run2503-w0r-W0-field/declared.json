@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2503-w0r-W0-field",
+ "batch": "w0r",
+ "kit": "w0r",
+ "arm": "W0 without EDEN_UP_HEAP_HOLD_REFILL_MIB=96 (the refill off)",
+ "arm_lines": [
+  "unset: EDEN_UP_HEAP_HOLD_REFILL_MIB=96"
+ ],
+ "counted": true,
+ "route": "GBB's field script (field-to-past-field)",
+ "intended_cache": "a test copy of the caches, restored before the start",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "freeze, 374 s",
+ "script": "field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "no crash: the spare was taken whole, so the heap fault could not happen. One graphics pipeline build on the GPU thread took 35.4 s while memory was full; the runner stops a start whose game waits 30 s, so it ended as a freeze at 374 s (the game came back at 378.7 s). The kit's rule: TRADE.",
+ "written": "2026-11-28"
+}

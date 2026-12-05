@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2360-t208-d-j1-J1-load",
+ "batch": "t208",
+ "kit": "t208",
+ "arm": "J1 (control, part D)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T208"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. After-load fps 11.86.",
+ "written": "2026-11-23"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2349-t208-entry-E0-load",
+ "batch": "t208",
+ "kit": "t208",
+ "arm": "E0 (entry, plain)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T208"
+ },
+ "store_at_boot": "prep_c7869791 reused (73744)",
+ "ending": "script_end, 533 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "entry start: ran to the script end, clean; store prep_c7869791 reused (73,744 pipelines); no new error kind against T206's plain starts.",
+ "written": "2026-11-23"
+}

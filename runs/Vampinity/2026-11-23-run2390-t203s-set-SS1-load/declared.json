@@ -1,0 +1,33 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2390-t203s-set-SS1-load",
+ "batch": "t203s",
+ "kit": "t203s",
+ "arm": "SS1 (set start: whole-game shader set, second pass)",
+ "arm_lines": [
+  "EDEN_UP_PREPASS_ALL_CORES=1",
+  "EDEN_UP_PREPASS_BACKGROUND_AFTER_S=600",
+  "EDEN_UP_PREPASS_CACHE_WAIT_S=120",
+  "EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1",
+  "EDEN_UP_SHADER_SET=1",
+  "EDEN_UP_SHADER_SET_PREPASS=1",
+  "EDEN_UP_SHADER_SET_PREPASS_MAX_S=8400",
+  "EDEN_UP_SHADER_SET_PREPASS_WORKERS=12",
+  "RADV_PS5_DISK_CACHE_STATS=1",
+  "unset: EDEN_UP_SHADER_SET_PREPASS_WORKERS=8"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T206"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 573 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. The set pass took 4,995 of 4,995 keys in 35 s (4,994 kept, 1 failed): store prep_c7869791 COMPLETE at 78,757 records. One Hang watch event later in the start; it went on.",
+ "written": "2026-11-23"
+}

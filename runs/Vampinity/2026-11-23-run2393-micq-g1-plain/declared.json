@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2393-micq-g1-plain",
+ "batch": "micq",
+ "kit": "micq",
+ "arm": "G1 (plain, the import gate)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "title-screen mic test: the route waits at the title screen and ends there by design, so it never reaches gameplay",
+ "route": "title screen only, 20 s, no button press",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T212b"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_end, 134 s",
+ "script": "route-micq-g1.txt",
+ "available_vram_gib": "6.00",
+ "notes": "the app started and reached the title screen with no crash, so the build's new mic imports resolved (the kit's import gate passed).",
+ "written": "2026-11-23"
+}
