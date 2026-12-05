@@ -839,6 +839,9 @@ def print_plan(tests, args, blocks):
             print(f"{len(own)} test(s) restore from their own copy instead, beside {args.warm_copy.name}:")
             for test in own:
                 print(f"   {test.number}. {test.name}: {test.warm_copy}")
+    if getattr(args, "freeze_wait", 30) != 30:
+        print(f"\nFREEZE RULE: a guest thread waiting {args.freeze_wait:g} s for the GPU thread stops the batch "
+              "(the default is 30 s).")
     if getattr(args, "launcher", "websrv") != "websrv":
         print(f"\nLAUNCHER: {launchers.describe(args)}. Files, logs and listings are still read through websrv's /fs.")
     hang = [test for test in tests if test.may_hang]
@@ -1326,8 +1329,10 @@ def differs(one, other):
     return shortest > 0 and one[:shortest] != other[:shortest]
 
 
-def find_stop(data):
-    """(kind, the log line) if these log bytes hold a freeze or a device-lost."""
+def find_stop(data, freeze_wait=30):
+    """(kind, the log line) if these log bytes hold a freeze or a device-lost. A freeze is a guest thread that has
+    waited freeze_wait s or more for the GPU thread (--freeze-wait; 30 unless a plan's load is known to stall longer:
+    DG's clean-seed load, 3 Dec, waited 20-30 s in starts that went on to finish)."""
     def line_at(position):
         start = data.rfind(b"\n", 0, position) + 1
         end = data.find(b"\n", position)
@@ -1337,7 +1342,7 @@ def find_stop(data):
     if position >= 0:
         return "device_lost", line_at(position)
     for match in WAITED.finditer(data):
-        if int(match[1]) >= 30:
+        if int(match[1]) >= freeze_wait:
             return "freeze", line_at(match.start())
     return None
 
@@ -2698,7 +2703,7 @@ class Batch:
         found = None
         for follower in run.others:
             entry = logs.get(posixpath.basename(follower.remote)) or {}
-            found = found or find_stop(follower.update(console, entry.get("size")))
+            found = found or find_stop(follower.update(console, entry.get("size")), self.args.freeze_wait)
         folder = console.list(EDEN_DIR) or {}
         size = (folder.get("eden_log.txt") or {}).get("size")
         if not run.eden_fresh:
@@ -2712,7 +2717,7 @@ class Batch:
                 self.game_seen(run)
             if WAITED.search(new):
                 run.last_wait = time.monotonic()
-            found = found or find_stop(new)
+            found = found or find_stop(new, self.args.freeze_wait)
         if found:
             raise Stop(*found)
         return size
@@ -2807,14 +2812,14 @@ class Batch:
             entry = (eden if folder == EDEN_DIR else logs).get(name)
             if entry:
                 follower.remote = f"{folder}/{name}"
-                found = found or find_stop(follower.update(console, entry.get("size")))
+                found = found or find_stop(follower.update(console, entry.get("size")), self.args.freeze_wait)
         if found:
             raise Stop(*found)
 
     def check_crash_files(self, run):
         """A device-lost can end in a normal crash report. It stops the batch all the same."""
         for path in sorted(run.folder.glob("crash-*")):
-            found = find_stop(path.read_bytes())
+            found = find_stop(path.read_bytes(), self.args.freeze_wait)
             if found:
                 raise Stop(*found)
 
@@ -3402,6 +3407,10 @@ def parse_args():
                         help="put the save back right before each start, after the whole --settle pause, as "
                              "before, not while this Mac finishes the test before")
     parser.add_argument("--settle", type=float, default=4, help="seconds for files to finish after an ending")
+    # added 3 Dec 2026 (GrowingBlackBeans): DG's clean-seed load stalls 20-30 s and is not a freeze
+    parser.add_argument("--freeze-wait", type=float, default=30,
+                        help="a guest thread waiting this many seconds for the GPU thread stops the batch as a freeze "
+                             "(default 30; at least 30)")
     parser.add_argument("--max-log-mib", type=float, default=256, help="most of one log to copy while a test runs")
     parser.add_argument("--out-root", type=Path, default=OUT_ROOT)
     parser.add_argument("--tools", type=Path, default=TOOLS, help="where run-report.py and fog-score.py are")
@@ -3422,6 +3431,8 @@ def parse_args():
                              "the moment the old full pause would have ended (default off; saves no game time)")
     parser.add_argument("--launch-check-every", type=float, default=0.5)
     args = parser.parse_args()
+    if args.freeze_wait < 30:
+        parser.error("--freeze-wait can't be under 30 s: that would stop starts the old rule let run")
     if not args.host:
         parser.error("no console address: give --host or set console.host in runner-config.json")
     if args.launcher not in launchers.KINDS:

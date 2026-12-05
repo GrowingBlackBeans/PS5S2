@@ -1921,6 +1921,38 @@ def _(root, out, folder):
     return p
 
 
+@case("47 --freeze-wait: 30 s by default; at 90 a 30 s wait (DG's clean-seed load) runs on; under 30 is refused")
+def _(root, out, folder):
+    p = []
+    log = b"[ 374.7] HW.GPU <Warning> gpu.cpp:663:WaitForSyncOperation: A guest thread has waited 30 s for the GPU thread\n"
+    if (tool.find_stop(log) or (None,))[0] != "freeze":
+        p.append(f"default: a 30 s wait is not a freeze: {tool.find_stop(log)}")
+    if tool.find_stop(log, 90) is not None:
+        p.append(f"--freeze-wait 90: a 30 s wait stopped the batch: {tool.find_stop(log, 90)}")
+    long = log.replace(b"30 s", b"90 s")
+    if (tool.find_stop(long, 90) or (None,))[0] != "freeze":
+        p.append("--freeze-wait 90: a 90 s wait is not a freeze")
+    if (tool.find_stop(b"VK_ERROR_DEVICE_LOST\n", 90) or (None,))[0] != "device_lost":
+        p.append("a device-lost no longer stops the batch with --freeze-wait")
+    fake = new_fake(root)
+    fake.calls.clear()
+    code, text = run_main(plan(folder, "low", []), out, ("--freeze-wait", "20"))
+    if code != 2 or fake.calls:  # argparse's error: exit 2, its message on stderr
+        p.append(f"--freeze-wait 20: exit {code}, calls {fake.calls[:3]}")
+    made = []
+    tool.Console = lambda args: made.append(args) or FAKE["console"]
+    try:
+        code, text = run_argv([str(plan(folder, "print", [])), "--freeze-wait", "90", "--out-root", str(out)])
+        code2, text2 = run_argv([str(plan(folder, "print30", [])), "--out-root", str(out)])
+    finally:
+        tool.Console = lambda args: FAKE["console"]
+    if code != 0 or "waiting 90 s for the GPU thread stops the batch" not in text or made:
+        p.append(f"plan print with 90: exit {code}, {text[-300:]!r}")
+    if "FREEZE RULE" in text2:
+        p.append("the default plan print names a freeze rule")
+    return p
+
+
 def _as_test(name, run):
     def test(self):
         problems = run()
