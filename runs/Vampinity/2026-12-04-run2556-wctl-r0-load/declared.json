@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2556-wctl-r0-load",
+ "batch": "long-walk reference",
+ "arm": "r0-ctl",
+ "arm_lines": [],
+ "control": false,
+ "counted": true,
+ "route": "long shop walk (sr)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "new build (W off): clean.",
+ "written": "2026-12-04"
+}
