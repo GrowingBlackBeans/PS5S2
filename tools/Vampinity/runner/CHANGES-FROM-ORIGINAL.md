@@ -205,3 +205,10 @@ clean-seed controls (90 s) and I1's warm starts (30 s) shared one sitting. Offli
 ## 5 Dec 2026 (GrowingBlackBeans): where eglog.py is found
 `auto-run.py`. The FAST check's `eglog.py` is taken from beside `auto-run.py` as before, else from its place in the
 GreenHatBoy tree (`tools/GrowingBlackBeans/eglog/eglog.py`), so a checkout of the repository runs without a copy.
+
+## 5 Dec 2026 (GrowingBlackBeans): the FAST check is opt-in (review of #86)
+`auto-run.py`. The FAST state check reads a start only when its plan entry asks for it (`"fast_check": true`): its
+110k line fits the warm field route, not every test. `eglog.py` is needed only then. A plan in which some test asks
+and no `eglog.py` is found (beside `auto-run.py` or in the GreenHatBoy tree) is refused before anything is sent. A plan
+that doesn't ask runs without it, and the plan print says how many tests ask. `fast_check` must be true or false.
+A shader set start is still skipped even when it asks. Offline case 53 (and 52, updated); 53 of 53 pass.
