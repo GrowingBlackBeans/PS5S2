@@ -419,9 +419,12 @@ class Run:
             lo_d = self.windows[0].t - blocks[-1][1] - 30; hi_d = self.windows[-1].t - blocks[0][1] + 30
             grid = [lo_d + 0.5 * i for i in range(int((hi_d - lo_d) / 0.5) + 1)]
             scored = [(cost(d), d) for d in grid]
-            if not scored: return []
-            best_cost = min(x[0][0] for x in scored)
-            if best_cost > 5.0: return []
+            best_cost = min(x[0][0] for x in scored) if scored else 1e9
+            if best_cost > 5.0:
+                # review of #65: say the fit was rejected, so the report doesn't read "no GPU time lines"
+                self.gpu_align = ("heap fit rejected (no shift matched 6 blocks)" if best_cost >= 1e9 else
+                                  f"heap fit rejected (mean fps diff {best_cost:.2f} > 5); GPU time not placed")
+                return []
             # of the shifts as good as the best, keep those that match the most blocks (a wrong shift parks blocks in
             # gaps with no windows, where they can't disagree), then take the middle of what's left
             near = [(cv, d) for (cv, d) in scored if cv[0] <= best_cost + 1e-6]
@@ -453,9 +456,15 @@ class Run:
         low = min(cs.values())
         if max(cs.values()) - low < 1e-9:
             s, how = 0.0, "no fit, end-aligned"
+        elif low >= 0:
+            # review of #65: no shift gives a negative correlation (an edge shift with too few pairs reads 0.0, which
+            # would otherwise win against positive ones): stay at the end
+            s, how = 0.0, "no negative correlation, end-aligned"
         else:
             s = min((x for x in shifts if cs[x] <= low + 1e-9), key=abs); how = f"corr {low:.2f}"
-        self.gpu_offset, self.gpu_align = round(base + s, 1), f"stderr, end-anchored ({how})"
+        # review of #65: name where the lines came from; a heap.log run with too few frame blocks to fit lands here too
+        src = "stderr" if self.gpu_source != "heap.log" else "heap.log (under 6 frame blocks, no fit)"
+        self.gpu_offset, self.gpu_align = round(base + s, 1), f"{src}, end-anchored ({how})"
         return [(e - g[0] / 1000.0 + base + s, e + base + s, g) for e, g in zip(ends, self.gpu)]
 
     # ---- views ---------------------------------------------------------------------------------------------

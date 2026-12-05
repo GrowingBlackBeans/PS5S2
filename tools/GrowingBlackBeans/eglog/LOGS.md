@@ -100,7 +100,7 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
 
 ## Host GPU
 
-**`EDEN_GPU_TIME wall_ms busy_ms submissions max_ms ...`** (in stderr; eglog aligns at the session end, or one window earlier when GPU busy against fps fits better)
+**`EDEN_GPU_TIME wall_ms busy_ms submissions max_ms ...`** (in heap.log on the alpha, else in stderr; the lines carry no timestamps, so eglog places each one in time: below)
 - Switch: `EDEN_GPU_TIME=1`.
 - What: host GPU busy time per ~5 s, covering upload and graphics submissions.
 - Pitfalls: the lines have **no timestamps**. Treat a single window as approximate and a regime average as reliable.
@@ -112,8 +112,10 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
     is skipped), and a fit of those blocks to eden's 5 s lines. The fit compares each block's fps with the
     overlap-weighted fps of the windows it covers; of equally good shifts it keeps those that match the most blocks,
     then takes the middle.
-  - In stderr only, the GPU clock's end is anchored at the last window, then shifted up to ±7.5 s by the busy/fps
-    correlation. With nothing to fit it stays at the end.
+  - In stderr only (or a heap.log with under 6 frame blocks), the GPU clock's end is anchored at the last window,
+    then shifted up to ±7.5 s to the most negative busy/fps correlation. With nothing to fit, or no negative
+    correlation, it stays at the end.
+  - If the heap fit is rejected (no shift within 5 fps), the GPU time isn't placed and `gpu_align` says so.
   - Each window gets the GPU busy time that overlaps it.
   - `Run.gpu_align` (and `summary()["gpu_align"]`) says which way a run was placed and how well, with a warning when
     few blocks matched or the line order is inconsistent. `gpu_offset_s` is the shift in seconds.
