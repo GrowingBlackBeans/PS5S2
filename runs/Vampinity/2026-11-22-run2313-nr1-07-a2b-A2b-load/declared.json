@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2313-nr1-07-a2b-A2b-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "A2b (control + EDEN_UP_TEX_SHARE=1, EDEN_UP_TEX_SHARE_MIB=2560, EDEN_UP_INSTANCE_RUNS=1, EDEN_UP_LOOP_SKIP=1, EDEN_UP_BOOT_ALL_STATES=1)",
+ "arm_lines": [
+  "EDEN_UP_BOOT_ALL_STATES=1",
+  "EDEN_UP_INSTANCE_RUNS=1",
+  "EDEN_UP_LOOP_SKIP=1",
+  "EDEN_UP_TEX_SHARE=1",
+  "EDEN_UP_TEX_SHARE_MIB=2560"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 545 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Field 18.53 fps, after the load 12.59 (-0.21 / -0.62 against K3). Two late stand-in groups with a render target (load +233, +244) and one 1,322 ms frame at +245; K3 and K5 had the same kind.",
+ "written": "2026-11-22"
+}

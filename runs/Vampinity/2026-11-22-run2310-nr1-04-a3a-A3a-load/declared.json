@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2310-nr1-04-a3a-A3a-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "A3a (control + EDEN_NX2_VSYNC_HZ=120)",
+ "arm_lines": [
+  "EDEN_NX2_VSYNC_HZ=120"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Field 18.80 fps, after the load 13.35 (+0.03 / -0.15 against K2). The switch has no own line, so taking is not shown.",
+ "written": "2026-11-22"
+}

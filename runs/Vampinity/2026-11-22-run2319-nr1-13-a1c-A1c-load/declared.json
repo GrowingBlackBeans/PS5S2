@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2319-nr1-13-a1c-A1c-load",
+ "batch": "nr1",
+ "kit": "nr1",
+ "arm": "A1c (control + EDEN_GPU_FENCE=balanced, EDEN_NX2_MME_NATIVE=1, EDEN_GUEST_SWAP_ALL_POOLS=1, EDEN_UP_L1016_TIMING_SLEEP=1, EDEN_UP_L1016_STATS=1)",
+ "arm_lines": [
+  "EDEN_GPU_FENCE=balanced",
+  "EDEN_GUEST_SWAP_ALL_POOLS=1",
+  "EDEN_NX2_MME_NATIVE=1",
+  "EDEN_UP_L1016_STATS=1",
+  "EDEN_UP_L1016_TIMING_SLEEP=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 530 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Field 16.44 fps, after the load 11.93 (-2.25 / -1.37 against K5): below every control.",
+ "written": "2026-11-22"
+}

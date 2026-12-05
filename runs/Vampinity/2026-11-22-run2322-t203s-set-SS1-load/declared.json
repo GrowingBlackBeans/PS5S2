@@ -1,0 +1,34 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2322-t203s-set-SS1-load",
+ "batch": "t203s",
+ "kit": "t203s",
+ "arm": "SS1 (set start: the whole-game shader set pass, T206)",
+ "arm_lines": [
+  "EDEN_UP_PREPASS_ALL_CORES=1",
+  "EDEN_UP_PREPASS_BACKGROUND_AFTER_S=600",
+  "EDEN_UP_PREPASS_CACHE_WAIT_S=120",
+  "EDEN_UP_SHADER_PREP_SKIP_RUNTIME=1",
+  "EDEN_UP_SHADER_SET=1",
+  "EDEN_UP_SHADER_SET_PREPASS=1",
+  "EDEN_UP_SHADER_SET_PREPASS_MAX_S=8400",
+  "EDEN_UP_SHADER_SET_PREPASS_WORKERS=12",
+  "RADV_PS5_DISK_CACHE_STATS=1",
+  "unset: EDEN_UP_SHADER_SET_PREPASS_WORKERS=8"
+ ],
+ "counted": false,
+ "why_not_counted": "never reached gameplay: the title wait ran out after the long pass, so the route never ran; its measure, the set pass, was read in full",
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T206"
+ },
+ "store_at_boot": "prep_c7869791 reused (3784)",
+ "ending": "script_stopped, 8783 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "the pass took 69,960 of 74,956 keys (69,956 kept, 4 failed) in 8,317 s and stopped itself at its 8,400 s limit with 4,996 left: store prep_c7869791 went from 3,784 to 73,744 records (677 MiB), PARTIAL. Lowest free memory in the pass 8,818 MB, no heap give-up, no Hang watch, no crash. The game then opened very slowly (60 fps at +183 s) and the 180 s title wait ran out, so the route never ran; the cause is not in the logs.",
+ "written": "2026-11-22"
+}
