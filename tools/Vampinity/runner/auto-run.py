@@ -176,7 +176,10 @@ def stop_rules_module():
 NETWORK_ERROR = re.compile(r"No route to host|Network is unreachable|Host is down|timed out|Connection refused|"
                            r"Connection reset")
 
-PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live"}
+PLAN_KEYS = {"name", "title", "env", "seconds", "script", "may_hang", "record", "note", "config", "live", "warm_copy"}
+# warm_copy (3 Dec, GrowingBlackBeans): a test's own whole-cache copy, by folder name, beside --warm-copy's. A lane 5
+# arm runs on a shader store of its own while the controls of the same sitting run on the default copy.
+WARM_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}")
 LIVE_KEYS = {"phases", "order", "period", "rounds", "settle", "start"}
 LIVE_NAME = re.compile(r"[A-Za-z0-9_.-]{1,24}")
 TITLE = re.compile(r"[0-9a-fA-F]{16}")
@@ -292,6 +295,7 @@ class Test:
     live: dict | None = None  # switches changed while the game runs (live_problems made it whole)
     cold: bool = False  # EDEN_TEST_COLD=1 or --cold: shader store and driver cache aside for this start
     cold_set: bool = False  # EDEN_TEST_COLD_SET=1: the shader set (recipe and index) aside too
+    warm_copy: str | None = None  # this test's own whole-cache copy: a folder beside --warm-copy's
 
     @property
     def slug(self):
@@ -694,9 +698,13 @@ def load_plan(path):
                 bad(problem)
             if flags["record"]:
                 bad("live and record together: a recorded route is not a fixed spot")
+        own_copy = entry.get("warm_copy")  # absent or null: the batch's --warm-copy
+        if own_copy is not None and (not isinstance(own_copy, str) or not WARM_NAME.fullmatch(own_copy)):
+            bad("warm_copy must be a copy's folder name (letters, digits, . _ -), found beside --warm-copy's")
+            own_copy = None
         tests.append(Test(number, name, title, seconds, env, script, flags["may_hang"], flags["record"],
                           str(entry.get("note", "")), config, live, cold=cold_lines == ["1"],
-                          cold_set=set_lines == ["1"]))
+                          cold_set=set_lines == ["1"], warm_copy=own_copy))
     slugs = [test.slug for test in tests]
     for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
         problems.append(f"two tests share the name {slug}")
@@ -705,6 +713,22 @@ def load_plan(path):
     if problems:
         sys.exit("The plan has problems, nothing was done:\n  " + "\n  ".join(problems))
     return tests
+
+
+def copy_for(test, args):
+    """The whole-cache copy a test is restored from: its own (warm_copy, beside --warm-copy's) or --warm-copy."""
+    if args.warm_copy is None or test.warm_copy is None:
+        return args.warm_copy
+    return args.warm_copy.parent / test.warm_copy
+
+
+def copies_of(tests, args):
+    """Every copy the batch restores from, the default first, each once."""
+    out = []
+    for folder in [args.warm_copy, *(copy_for(test, args) for test in tests)]:
+        if folder is not None and folder not in out:
+            out.append(folder)
+    return out
 
 
 def newest_config_copy(root):
@@ -810,6 +834,11 @@ def print_plan(tests, args, blocks):
               f"before the next start, or at the end): {len(tests)} set(s) for this plan, each about as big as the copy"
               + warm_copy_size(args.warm_copy) + ". The runner never deletes them: remove them by hand when you "
               "no longer need them (summary.md lists them).")
+        own = [test for test in tests if test.warm_copy is not None]
+        if own:
+            print(f"{len(own)} test(s) restore from their own copy instead, beside {args.warm_copy.name}:")
+            for test in own:
+                print(f"   {test.number}. {test.name}: {test.warm_copy}")
     if getattr(args, "launcher", "websrv") != "websrv":
         print(f"\nLAUNCHER: {launchers.describe(args)}. Files, logs and listings are still read through websrv's /fs.")
     hang = [test for test in tests if test.may_hang]
@@ -2318,9 +2347,10 @@ class Batch:
         self.warm.say = self.warm_say
         self.warm.last_note = None
         try:
-            _, info, total = warm_cache.check_copy(self.args.warm_copy, DATA)
-            self.warm_say(f"Whole-cache restore: copy {self.args.warm_copy.name}, {total['files']} files, "
-                          f"{warm_cache.human(total['bytes'])}, made {info.get('made')}: matches its SHA-256 list")
+            for folder in copies_of(self.tests, self.args):  # every copy, before anything moves
+                _, info, total = warm_cache.check_copy(folder, DATA)
+                self.warm_say(f"Whole-cache restore: copy {folder.name}, {total['files']} files, "
+                              f"{warm_cache.human(total['bytes'])}, made {info.get('made')}: matches its SHA-256 list")
             self.warm_note = self.warm.set_aside(self.args.warm_copy.name, self.warm_keep())
         except warm_cache.WarmRefused as error:
             raise Stop("not_started", f"whole-cache restore refused, nothing was moved: {error}") from error
@@ -2340,7 +2370,7 @@ class Batch:
             return
         self.warm.say = self.warm_say
         try:
-            record = self.warm.restore(self.args.warm_copy, self.warm_note, self.warm_keep())
+            record = self.warm.restore(copy_for(run.test, self.args), self.warm_note, self.warm_keep())
         except warm_cache.WarmRefused as error:
             run.result["warm_restore"] = {"ok": False, "why": str(error)}
             raise Stop("not_started", f"whole-cache restore refused, nothing written: {error}") from error
@@ -3217,7 +3247,10 @@ class Batch:
             if self.warm_recovered:
                 lines.append(f"- start-up check, before the first test: {self.warm_recovered}")
             if warm_note:
-                lines.append(f"- copy: {warm_note.get('copy')}, checked against its SHA-256 list before every start")
+                others = sorted({test.warm_copy for test in self.tests if test.warm_copy is not None} -
+                                {warm_note.get('copy')})
+                lines.append(f"- copy: {warm_note.get('copy')}" + (f" (and {', '.join(others)} for the tests that name "
+                             "their own)" if others else "") + ", checked against its SHA-256 list before every start")
                 owner = [f"{t['path']} ({t['before']['files']} files, {cold_caches.human(t['before']['bytes'])})"
                          for t in warm_note["trees"].values() if t.get("before")]
                 lines.append("- the owner's caches set aside for the batch: " + (", ".join(owner) or "none there") +
@@ -3419,11 +3452,16 @@ def main():
     if args.warm_copy is not None and any(test.cold for test in tests):
         sys.exit("--warm-copy and a cold start in one batch: the whole-cache restore would put the caches back "
                  "under the cold start. Run them as two batches. Nothing was done.")
+    own = [test.name for test in tests if test.warm_copy is not None]
+    if own and args.warm_copy is None:
+        sys.exit("warm_copy names a test's own copy, found beside --warm-copy's: give --warm-copy too (" +
+                 ", ".join(own) + "). Nothing was done.")
     if args.warm_copy is not None and args.go:
-        try:
-            warm_cache.check_copy(args.warm_copy, DATA)
-        except warm_cache.WarmRefused as error:
-            sys.exit(f"The whole-cache copy is not good: {error}. Nothing was sent to the console.")
+        for folder in copies_of(tests, args):
+            try:
+                warm_cache.check_copy(folder, DATA)
+            except warm_cache.WarmRefused as error:
+                sys.exit(f"The whole-cache copy {folder.name} is not good: {error}. Nothing was sent to the console.")
     lone = [test.name for test in tests if test.cold_set and not test.cold]
     if lone:
         sys.exit(f"{cold_caches.SET_LINE}=1 needs a cold start ({cold_caches.COLD_LINE}=1 or --cold): " +

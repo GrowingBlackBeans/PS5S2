@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests of the runner's cold-start option (EDEN_TEST_COLD=1 / --cold), of its caches line, and of the
-whole-cache restore (--warm-copy, --make-warm-copy, --check-warm-copy; cases 29 and up).
+whole-cache restore (--warm-copy, --make-warm-copy, --check-warm-copy; cases 29 and up; a test's own copy, 45-46).
 They never talk to a console: offline_guard.py makes any network use or child process fail, and every case
 checks that none was even tried.
 
@@ -1839,6 +1839,86 @@ def clean_up():
 class ColdStart(unittest.TestCase):
     """One unittest test per case above. A case passes when it returns no problem."""
     maxDiff = None
+
+
+def two_copies(folder, out):
+    """Two different copies side by side (two stand-in store builds): (control copy, arm copy)."""
+    first, code1, text1 = make_warm_copy(folder, out)
+    control = first.parent / "ctl-copy"
+    first.rename(control)
+    (folder / "two").mkdir()
+    second, code2, text2 = make_warm_copy(folder / "two", out)
+    arm = second.parent / "arm-copy"
+    second.rename(arm)
+    problems = [f"--make-warm-copy exit {c}: {t[-300:]}" for c, t in ((code1, text1), (code2, text2)) if c != 0]
+    return control, arm, problems
+
+
+@case("45 a test's own copy (warm_copy): control, arm, control each find their own copy; the owner's back")
+def _(root, out, folder):
+    fake = new_fake(root, recipe=True)
+    control, arm, p = two_copies(folder, out)
+    path = folder / "lane5.json"
+    path.write_text(json.dumps([{"name": "c1", "title": TITLE, "seconds": 60, "env": []},
+                                {"name": "a1", "title": TITLE, "seconds": 60, "env": [], "warm_copy": "arm-copy"},
+                                {"name": "c2", "title": TITLE, "seconds": 60, "env": []}]))
+    code, text = run_main(path, out, ("--warm-copy", str(control)))
+    if code != 0:
+        p.append(f"exit {code}: {text[-600:]}")
+    want = [copy_on_console(control), copy_on_console(arm), copy_on_console(control)]
+    found = SCENARIO.get("warm_at_start", [])
+    if want[0] == want[1]:
+        p.append("the two test copies are the same: the case can't tell them apart")
+    if found != want:
+        p.append(f"the starts did not each find their own copy: {[len(f) for f in found]} files, "
+                 f"matches {[f == w for f, w in zip(found, want)]}")
+    batch = batch_named(out, "lane5")
+    names = [json.loads((run / "result.json").read_text()).get("warm_restore", {}).get("copy")
+             for run in sorted(batch.glob("run*"))]
+    if names != ["ctl-copy", "arm-copy", "ctl-copy"]:
+        p.append(f"result.json copies: {names}")
+    log = (batch / warm_cache.LOG_NAME).read_text()
+    for name in ("ctl-copy", "arm-copy"):
+        if f"copy {name}," not in log:
+            p.append(f"warm.log doesn't show {name} checked before the batch")
+    if "arm-copy for the tests that name their own" not in (batch / "summary.md").read_text():
+        p.append("summary.md doesn't name the arm's copy")
+    p += owner_back(FAKE["before"], root)
+    if warm_asides(root):
+        p.append(f"an aside folder is left: {warm_asides(root)}")
+    return p
+
+
+@case("46 warm_copy refusals: no --warm-copy, a bad name, a missing copy; the plan print lists each test's copy")
+def _(root, out, folder):
+    fake = new_fake(root)
+    copy, code, text = make_warm_copy(folder, out)
+    fake.calls.clear()
+    p = [] if code == 0 else [f"--make-warm-copy exit {code}"]
+    def plan_with(name, own):
+        path = folder / f"{name}.json"
+        path.write_text(json.dumps([{"name": f"{name}-1", "title": TITLE, "seconds": 60, "env": []},
+                                    {"name": f"{name}-2", "title": TITLE, "seconds": 60, "env": [], "warm_copy": own}]))
+        return path
+    code, text = run_main(plan_with("nocopy", "arm-copy"), out)
+    if "give --warm-copy too" not in str(code) or fake.calls:
+        p.append(f"warm_copy without --warm-copy: exit {code}, calls {fake.calls[:3]}")
+    for bad in ("../escape", "a/b", "", ".hidden", 7):
+        code, text = run_main(plan_with("badname", bad), out, ("--warm-copy", str(copy)))
+        if "warm_copy must be a copy's folder name" not in str(code) or fake.calls:
+            p.append(f"warm_copy {bad!r}: exit {code}, calls {fake.calls[:3]}")
+    code, text = run_main(plan_with("missing", "no-such-copy"), out, ("--warm-copy", str(copy)))
+    if "no-such-copy is not good" not in str(code) or fake.calls:
+        p.append(f"a missing copy: exit {code}, calls {fake.calls[:3]}")
+    made = []
+    tool.Console = lambda args: made.append(args) or FAKE["console"]
+    try:
+        code, text = run_argv([str(plan_with("print", "arm-copy")), "--warm-copy", str(copy), "--out-root", str(out)])
+    finally:
+        tool.Console = lambda args: FAKE["console"]
+    if code != 0 or "2. print-2: arm-copy" not in text or made or fake.calls:
+        p.append(f"plan print: exit {code}, made {len(made)}, {text[-300:]!r}")
+    return p
 
 
 def _as_test(name, run):
