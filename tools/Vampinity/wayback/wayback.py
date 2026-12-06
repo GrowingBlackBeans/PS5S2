@@ -1,34 +1,39 @@
 #!/usr/bin/env python3
-"""wayback.py (PS5 tools chat, 3 Dec 2026; reviewed + hardened after wayback-REVIEW-20261203.md). A reusable,
-desk-tested way-back helper for kits, from the 3 Dec 05:30 network drop (notes/ps5-network-drop-20261203.md): when a
-run ends `no_answer`, the console is off the network and the kit's env/config put-back can't run. This module waits for
-the console to come back (stably), confirms the app is really closed by the runner's OWN tests, finishes a pending env
-restore through the sanctioned path, and checks the config is as it was at begin.
+"""wayback.py (PS5 tools chat, 3 Dec 2026; reviewed and hardened the same day). A reusable, desk-tested way-back
+helper for kits, written after a network drop on 3 Dec 05:30: when a run ends `no_answer`, the console is off the
+network and the kit's env/config put-back can't run. This module waits for the console to come back (stably), confirms
+the app is really closed by the runner's OWN tests, finishes any pending restore (env/config, and caches set aside by a
+cold start or a whole-cache restore) through the sanctioned path, and checks the config is as it was at begin.
 
 A kit IMPORTS it (no edits to Ocarina's kits):
     import wayback
     r = wayback.wayback(wayback.Plan(host=HOST, out_root=DIR, runner="auto-run.py", begin_config_sha=SHA))
     if not r["ok"]: ...   # r["result"] says why; r["latch_set"] is always present
 Or run it: `python3 -I wayback.py --host H --out-root DIR [--runner auto-run.py] [--begin-config-sha HEX]
-[--timeout 600] [--dry]`. A relative `runner` resolves beside wayback.py (eglantine-tools/); pass an absolute path to
-run a runner elsewhere.
+[--timeout 600] [--ports 8080,2121,...] [--dry]`. A relative `runner` resolves to the in-repo runner folder
+(../runner/ next to this tool's folder) when it is there, else beside wayback.py; pass an absolute path to run a
+runner elsewhere.
 
 What it does, in order (local checks FIRST so latch/pending are always reported, even with the console down):
   1. Read the runner state file `auto-run-state.json`. Missing (wrong --out-root: a real batch always saves it),
      out_root not a directory, unreadable, not JSON, or not a dict => STOP ("needs a look"). Report the stop latch
-     (`stopped`) and any pending_restore.
-     A pending_restore for a DIFFERENT host => STOP (never probe/write against the wrong console).
+     (`stopped`) and anything pending: `pending_restore` (env/config), `warm_pending` (the owner's caches set aside by
+     a whole-cache restore) and `cold_pending` (caches set aside by a cold start). The runner's
+     `--restore-env --go` puts all three back.
+     Any pending entry for a DIFFERENT host => STOP (never probe/write against the wrong console).
   2. Refuse while the runner holds `.auto-run.lock` (a non-blocking flock probe; the file is not created/truncated).
   3. Wait (up to --timeout) for the console to be STABLY up: ping AND all side-effect-free payload ports answer for
-     `stable_samples` consecutive probes (websrv 8080, FTP 2121, Payload Manager 8084, nowplaying 8765, Garlic 8082).
+     `stable_samples` consecutive probes (websrv 8080, FTP 2121, Payload Manager 8084, nowplaying 8765, Garlic 8082;
+     --ports sets another list, e.g. --ports 8080,2121 for a console with only websrv and ftpsrv). Step 4 still
+     needs websrv and nowplaying to answer.
   4. Confirm the app is CLOSED using the runner's/kits' own checks, not nowplaying alone (app_closed.py, auto-run.py
      mounted_sandboxes/other_games): eden_log.txt steady over `settle` s, NO PPSA98515 sandbox with a `data` mount
      (minus the state's stale_sandboxes), NO other-game sandbox, and nowplaying `running` not True. ANY unknown => NOT
      closed, STOP (never restore under a possibly-live app).
-  5. If a pending_restore for THIS host exists and not --dry, re-check the lock, then run
+  5. If anything is pending for THIS host and not --dry, re-check the lock, then run
      `auto-run.py --restore-env --host H --out-root DIR --go` (the sanctioned path; it takes only_one_run and checks
      the put-back itself). Catch every subprocess error/timeout. Afterwards re-read the state to confirm
-     pending_restore is gone and the latch did not change.
+     pending_restore, warm_pending AND cold_pending are all gone and the latch did not change.
   6. Check the live config/eglantineps5.json sha256 against --begin-config-sha, read-only. None = not asked (OK);
      given-but-not-64-hex = 'bad-begin'; given-and-valid but the read failed = 'unread'; else match/differ. Only
      'match' and 'no-begin' are OK.
@@ -42,10 +47,12 @@ except through `auto-run.py --restore-env`, and never clears HOLD-PS5 (it reads 
 Desk: pass a fake backend (Plan.backend) for behaviour; desk/wayback-desk.py also drives RealBackend's file reader,
 lock probe, restore subprocess and /fs fetch against scratch files + a loopback server, and asserts the state filename
 and CONFIG path match auto-run.py. No console, no network in the test."""
-import argparse, contextlib, fcntl, hashlib, json, math, os, re, socket, subprocess, sys, time
+import argparse, contextlib, fcntl, hashlib, json, math, os, platform, re, socket, subprocess, sys, time
 import urllib.parse, urllib.request
 
 PAYLOAD_PORTS = {"websrv": 8080, "ftp": 2121, "pldmgr": 8084, "nowplaying": 8765, "garlic": 8082}
+RUNNER = "auto-run.py"                                   # the runner's file name (in-repo: ../runner/)
+PENDING_KEYS = ("pending_restore", "warm_pending", "cold_pending")   # auto-run.py restore_command puts all three back
 STATE_FILE = "auto-run-state.json"                       # auto-run.py load_state/save_state
 LOCK_FILE = ".auto-run.lock"                             # auto-run.py only_one_run
 CONFIG_PATH = "/data/eglantineps5/config/eglantineps5.json"   # auto-run.py CONFIG (DATA + "/config/...")
@@ -67,8 +74,50 @@ def _finite(name, value):
     return v
 
 
+def resolve_runner(runner, here=None):
+    """Absolute runner path. An absolute `runner` is used as is. A relative one is looked for in the in-repo runner
+    folder (<here>/../runner/<runner>) first, then beside wayback.py (<here>/<runner>); if neither exists, the in-repo
+    path is returned (the restore then fails with a non-zero rc, safely)."""
+    if os.path.isabs(runner):
+        return runner
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    in_repo = os.path.normpath(os.path.join(here, "..", "runner", runner))
+    beside = os.path.join(here, runner)
+    if os.path.exists(in_repo):
+        return in_repo
+    if os.path.exists(beside):
+        return beside
+    return in_repo
+
+
+def ping_argv(host, system=None):
+    """ping one packet with a 2 s wait. The wait flag differs: on Linux -t is the TTL, so the timeout is -W; on macOS
+    (and the BSDs) -t is the timeout in seconds. The count flag (-c 1) is the same on both."""
+    wait = ["-W", "2"] if (system or platform.system()) == "Linux" else ["-t", "2"]
+    return ["ping", "-c", "1", *wait, host]
+
+
+def parse_ports(text):
+    """--ports '8080,2121' -> {'websrv': 8080, 'ftp': 2121}. Known ports keep their PAYLOAD_PORTS name (app_state and
+    the config check look up websrv/nowplaying by name); any other port is named 'port<N>'."""
+    names = {p: n for n, p in PAYLOAD_PORTS.items()}
+    out = {}
+    for part in text.split(","):
+        part = part.strip()
+        try:
+            port = int(part)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"--ports wants comma-separated port numbers, got {part!r}")
+        if not 1 <= port <= 65535:
+            raise argparse.ArgumentTypeError(f"--ports: {port} is not a port number")
+        out[names.get(port, f"port{port}")] = port
+    if not out:
+        raise argparse.ArgumentTypeError("--ports is empty")
+    return out
+
+
 class Plan:
-    def __init__(self, host, out_root, runner="auto-run.py", begin_config_sha=None, timeout=600, step=5,
+    def __init__(self, host, out_root, runner=RUNNER, begin_config_sha=None, timeout=600, step=5,
                  stable_samples=2, settle=20.0, ports=None, backend=None, go=True):
         self.host = host
         self.out_root = out_root
@@ -93,8 +142,7 @@ class RealBackend:
     # --- network, read-only -------------------------------------------------
     def ping(self, host):
         try:
-            return subprocess.run(["ping", "-c", "1", "-t", "2", host],
-                                  capture_output=True, timeout=10).returncode == 0
+            return subprocess.run(ping_argv(host), capture_output=True, timeout=10).returncode == 0
         except Exception:
             return False
 
@@ -226,8 +274,7 @@ class RealBackend:
 
     # --- the one write, through the sanctioned tool -------------------------
     def run_restore_env(self, runner, host, out_root, go):
-        here = os.path.dirname(os.path.abspath(__file__))
-        prog = runner if os.path.isabs(runner) else os.path.join(here, runner)
+        prog = resolve_runner(runner)
         argv = [sys.executable, "-I", prog, "--restore-env", "--host", host, "--out-root", out_root]
         if go:
             argv.append("--go")
@@ -276,15 +323,29 @@ def wait_ready(plan):
 
 
 def read_state(plan):
-    """(state, pending, error). error is a message when the state cannot be trusted."""
+    """(state, pending, error). pending is {key: entry} for every set key of PENDING_KEYS ({} when nothing is
+    pending). error is a message when the state cannot be trusted."""
     try:
         state = plan.backend.read_state(plan.out_root)
     except StateError as e:
         return None, None, str(e)
-    pend = state.get("pending_restore")
-    if pend is not None and not isinstance(pend, dict):
-        return None, None, "pending_restore is not an object"
+    pend = {}
+    for key in PENDING_KEYS:
+        entry = state.get(key)
+        if entry is not None and not isinstance(entry, dict):
+            return None, None, f"{key} is not an object"
+        if entry:
+            pend[key] = entry
     return state, pend, None
+
+
+def wrong_host(pend, host):
+    """The first pending entry that belongs to another console, as (key, its host), or None. auto-run.py's
+    restore_command refuses each of the three for another --host, so the way back must not go on either."""
+    for key, entry in pend.items():
+        if entry.get("host") != host:
+            return key, entry.get("host")
+    return None
 
 
 def latch_set(state):
@@ -316,7 +377,14 @@ def wayback(plan):
         out["latch_set"] = None if state is None else latch_set(state)
         out["hold_ps5"] = plan.backend.hold_set(plan.out_root) if hasattr(plan.backend, "hold_set") else None
         out["steps"][key] = {"ok": state is not None, "pending_restore": bool(state and state.get("pending_restore")),
+                             "pending": [k for k in PENDING_KEYS if state and state.get(k)],
                              "latch_set": out["latch_set"], "hold_ps5": out["hold_ps5"]}
+
+    def other_host(pend):
+        wrong = wrong_host(pend, plan.host)
+        if wrong:
+            out["result"] = f"needs a look: {wrong[0]} belongs to {wrong[1]}, not {plan.host}"
+        return wrong
 
     # 1. preliminary local state read (no network), so latch/pending are reported even if the console is down.
     state, pend, err = read_state(plan)
@@ -325,8 +393,7 @@ def wayback(plan):
         out["result"] = f"needs a look: {err} (nothing done)"
         return out
     report_state(state, "state")
-    if pend and pend.get("host") != plan.host:
-        out["result"] = f"needs a look: pending restore belongs to {pend.get('host')}, not {plan.host}"
+    if other_host(pend):
         return out
 
     # 2. lock probe (local): never write while the runner is running.
@@ -356,8 +423,7 @@ def wayback(plan):
         out["result"] = f"needs a look: {err} (nothing done)"
         return out
     report_state(state, "state_after_wait")
-    if pend and pend.get("host") != plan.host:
-        out["result"] = f"needs a look: pending restore belongs to {pend.get('host')}, not {plan.host}"
+    if other_host(pend):
         return out
     if plan.backend.lock_held(plan.out_root):
         out["steps"]["lock_after_wait"] = {"held": True}
@@ -382,7 +448,7 @@ def wayback(plan):
     restore_ok = True
     if pend:
         if not plan.go:
-            out["steps"]["restore_env"] = {"ran": False, "pending": pend.get("batch"),
+            out["steps"]["restore_env"] = {"ran": False, "pending": {k: e.get("batch") for k, e in pend.items()},
                                            "note": "--dry: a restore is still pending (would run --restore-env --go)"}
             restore_ok = False     # a pending restore left undone is NOT a clean way back
         elif plan.backend.lock_held(plan.out_root):
@@ -397,7 +463,7 @@ def wayback(plan):
                 out["steps"]["restore_env"] = {"ran": True, "rc": None, "ok": False, "error": repr(e)}
                 out["result"] = "needs a look: restore did not finish (" + type(e).__name__ + ")"
                 return out
-            # confirm the state really changed and the latch did not.
+            # confirm the state really changed (ALL THREE pending keys gone) and the latch did not.
             state2, pend2, err2 = read_state(plan)
             cleared = (err2 is None) and not pend2
             latch_after = latch_set(state2) if err2 is None else latch_before
@@ -405,9 +471,10 @@ def wayback(plan):
             restore_ok = (rc == 0) and cleared and (latch_after == latch_before)
             out["steps"]["restore_env"] = {"ran": True, "rc": rc, "ok": restore_ok, "pending_cleared": cleared,
                                            "latch_unchanged": latch_after == latch_before,
-                                           "state_reread_error": err2, "tail": log[-400:]}
+                                           "still_pending": sorted(pend2 or {}), "state_reread_error": err2,
+                                           "tail": log[-400:]}
     else:
-        out["steps"]["restore_env"] = {"ran": False, "note": "no pending_restore"}
+        out["steps"]["restore_env"] = {"ran": False, "note": "nothing pending (" + ", ".join(PENDING_KEYS) + ")"}
 
     # 7. config check (read-only).
     status, got = config_sha_check(plan)
@@ -449,14 +516,18 @@ def main(argv):
     ap = argparse.ArgumentParser(description="way-back helper after a no_answer")
     ap.add_argument("--host", required=True)
     ap.add_argument("--out-root", required=True)
-    ap.add_argument("--runner", default="auto-run.py")
+    ap.add_argument("--runner", default=RUNNER,
+                    help="the runner; a relative name is looked for in ../runner/ first, then beside wayback.py")
     ap.add_argument("--begin-config-sha", default=None)
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--step", type=float, default=5)
+    ap.add_argument("--ports", type=parse_ports, default=None,
+                    help="comma-separated payload ports that must answer (default: "
+                         + ",".join(str(p) for p in PAYLOAD_PORTS.values()) + ")")
     ap.add_argument("--dry", action="store_true", help="probe + decide, but don't run --restore-env")
     a = ap.parse_args(argv)
     plan = Plan(host=a.host, out_root=a.out_root, runner=a.runner, begin_config_sha=a.begin_config_sha,
-                timeout=a.timeout, step=a.step, go=not a.dry)
+                timeout=a.timeout, step=a.step, ports=a.ports, go=not a.dry)
     r = wayback(plan)
     print(json.dumps(r, indent=1))
     return 0 if r["ok"] else 1

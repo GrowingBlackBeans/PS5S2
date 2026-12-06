@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Desk test for wayback.py (PS5 tools chat, 3 Dec 2026; rewritten after wayback-REVIEW-20261203.md).
+"""Desk test for wayback.py (PS5 tools chat, 3 Dec 2026; rewritten after a review the same day).
 
 Two parts:
   A. FAKE-backend behaviour cases: every decision branch of wayback().
@@ -30,7 +30,9 @@ class Fake:
     """A stand-in console + state. Flags drive each branch."""
     def __init__(self, up=True, up_after=0, drop_port=None, closed=True, state=None, raise_state=False,
                  sha=None, restore_rc=0, restore_raises=None, restore_clears=True, restore_sets_latch=False,
-                 lock=False, latch_after=False, lock_after=False, lock_from=None, app_raises=False):
+                 lock=False, latch_after=False, lock_after=False, lock_from=None, app_raises=False,
+                 restore_leaves=None):
+        self.restore_leaves = restore_leaves   # a pending key the fake restore leaves behind
         self.up, self.up_after, self.drop_port, self.closed = up, up_after, drop_port, closed
         self.state = copy.deepcopy(state) if state else {}
         self.raise_state, self.sha = raise_state, sha
@@ -84,7 +86,9 @@ class Fake:
         if self.restore_raises:
             raise self.restore_raises
         if self.restore_rc == 0 and self.restore_clears:
-            self.state.pop("pending_restore", None)
+            for key in wayback.PENDING_KEYS:                 # like the runner: --restore-env --go puts all three back
+                if key != self.restore_leaves:
+                    self.state.pop(key, None)
         if self.restore_sets_latch:
             self.state["stopped"] = {"kind": "x", "test": "t", "when": "now"}
         return self.restore_rc, "stub restore log"
@@ -263,6 +267,106 @@ for bad in (float("nan"), float("inf"), -1):
         ok2 = True
     check(f"29 timeout {bad} refused", ok2)
 
+# 30-35 warm_pending / cold_pending count as pending too (the runner's --restore-env --go puts them back as well)
+WARM = {"warm_pending": {"batch": "w1", "host": "127.0.0.1", "note": {"trees": {}}}}
+COLD = {"cold_pending": {"batch": "c1", "run": "r1", "host": "127.0.0.1", "note": {"items": []}}}
+f = Fake(state=dict(WARM))
+r = wb(f)
+check("30 warm_pending only -> restore runs, cleared -> OK", r["ok"] and f.restore_called
+      and r["steps"]["restore_env"]["pending_cleared"] is True and r["steps"]["state"]["pending"] == ["warm_pending"],
+      json.dumps(r))
+f = Fake(state=dict(WARM), restore_leaves="warm_pending")
+r = wb(f)
+check("31 warm_pending left after the restore -> not OK", (not r["ok"]) and f.restore_called
+      and r["steps"]["restore_env"]["pending_cleared"] is False
+      and r["steps"]["restore_env"]["still_pending"] == ["warm_pending"], json.dumps(r))
+f = Fake(state=dict(COLD))
+r = wb(f)
+check("32 cold_pending only -> restore runs, cleared -> OK", r["ok"] and f.restore_called, json.dumps(r))
+f = Fake(state=dict(COLD), restore_leaves="cold_pending")
+r = wb(f)
+check("32b cold_pending left after the restore -> not OK", (not r["ok"]) and f.restore_called
+      and "restore pending/failed" in r["result"])
+f = Fake(state={**PEND, **WARM, **COLD}, restore_leaves="cold_pending")
+r = wb(f)
+check("33 all three pending, one left behind -> not OK (all three must go)", (not r["ok"]) and f.restore_called
+      and r["steps"]["restore_env"]["still_pending"] == ["cold_pending"])
+f = Fake(state={**PEND, **WARM, **COLD})
+r = wb(f)
+check("33b all three pending, all gone after the restore -> OK", r["ok"] and f.restore_called and not f.state)
+for key, entry in (("warm_pending", WARM["warm_pending"]), ("cold_pending", COLD["cold_pending"])):
+    f = Fake(state={key: {**entry, "host": "127.0.0.9"}})
+    r = wb(f)
+    check(f"34 {key} for another host -> needs a look, no probe/restore",
+          (not r["ok"]) and f"{key} belongs to 127.0.0.9" in r["result"] and not f.restore_called
+          and "wait_ready" not in r["steps"], r["result"])
+    r = wb(Fake(state={key: ["not", "a", "dict"]}))
+    check(f"34b {key} not a dict -> needs a look", (not r["ok"]) and "needs a look" in r["result"])
+f = Fake(state=dict(WARM))
+r = wb(f, go=False)
+check("35 dry + warm_pending -> not OK, no restore", (not r["ok"]) and not f.restore_called
+      and r["steps"]["restore_env"]["pending"] == {"warm_pending": "w1"})
+
+# 36 --ports: comma-separated ints -> Plan.ports, names kept for known ports; default unchanged
+check("36a --ports 8080,2121 -> websrv+ftp", wayback.parse_ports("8080, 2121") == {"websrv": 8080, "ftp": 2121})
+check("36b --ports unknown port named port<N>", wayback.parse_ports("8080,9090") == {"websrv": 8080, "port9090": 9090})
+for bad in ("", "80a", "0", "70000"):
+    try:
+        wayback.parse_ports(bad); ok2 = False
+    except Exception:
+        ok2 = True
+    check(f"36c --ports {bad!r} refused", ok2)
+seen = {}
+_orig_plan = wayback.Plan
+class SpyPlan(_orig_plan):
+    def __init__(self, *a, **kw):
+        seen["ports"] = kw.get("ports")
+        super().__init__(*a, **kw)
+wayback.Plan = SpyPlan
+try:
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, wayback.STATE_FILE).write_text("{}")
+        _origrb = wayback.RealBackend
+        wayback.RealBackend = lambda: Fake(state={})
+        try:
+            rc = wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0", "--ports", "8080,2121"])
+            check("36d main --ports reaches Plan.ports and passes with only those ports",
+                  rc == 0 and seen["ports"] == {"websrv": 8080, "ftp": 2121})
+            wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0"])
+            check("36e no --ports -> Plan default (all five)", seen["ports"] is None)
+        finally:
+            wayback.RealBackend = _origrb
+finally:
+    wayback.Plan = _orig_plan
+r = wb(Fake(drop_port=8084), ports={"websrv": 8080, "ftp": 2121})
+check("36f Payload Manager down but not in ports -> wait passes", r["steps"]["wait_ready"]["ok"] is True)
+
+# 37 ping wait flag: -W on Linux (-t is TTL there), -t on macOS; count flag the same
+check("37a ping on Linux uses -W 2", wayback.ping_argv("h", "Linux") == ["ping", "-c", "1", "-W", "2", "h"])
+check("37b ping on Darwin uses -t 2", wayback.ping_argv("h", "Darwin") == ["ping", "-c", "1", "-t", "2", "h"])
+_orig_sys = wayback.platform.system
+try:
+    wayback.platform.system = lambda: "Linux"
+    lin = wayback.ping_argv("h")
+    wayback.platform.system = lambda: "Darwin"
+    mac = wayback.ping_argv("h")
+finally:
+    wayback.platform.system = _orig_sys
+check("37c ping flag follows platform.system()", "-W" in lin and "-t" not in lin and "-t" in mac and "-W" not in mac)
+
+# 38 runner default: in-repo ../runner/<name> first, then beside wayback.py, absolute kept
+with tempfile.TemporaryDirectory() as d:
+    here = Path(d, "wayback"); here.mkdir()
+    name = "runner-stub.py"
+    check("38a nothing there -> the in-repo path", wayback.resolve_runner(name, str(here))
+          == str(Path(d, "runner", name)))
+    Path(here, name).write_text("")
+    check("38b only beside -> beside", wayback.resolve_runner(name, str(here)) == str(Path(here, name)))
+    Path(d, "runner").mkdir(); Path(d, "runner", name).write_text("")
+    check("38c in-repo present -> in-repo wins", wayback.resolve_runner(name, str(here))
+          == str(Path(d, "runner", name)))
+    check("38d absolute kept", wayback.resolve_runner("/abs/x.py", str(here)) == "/abs/x.py")
+
 
 # --------------------------------------------------------------------------- B. real backend, scratch only
 rb = wayback.RealBackend()
@@ -404,9 +508,9 @@ for label, now, want_closed in [("404", {"code": 404, "body": {}}, False),
     check(f"R7f nowplaying {label} -> closed={want_closed}", closed is want_closed, json.dumps(det))
 srv.shutdown()
 
-# R8 the filenames/paths wayback uses must match the runner's (the two blockers). Needs the runner present next to
-# this tool (not shipped here), so skip cleanly when it is absent.
-_runner = TOOLS / "auto-run.py"
+# R8 the filenames/paths wayback uses must match the runner's (the two blockers). Needs the runner present (the
+# in-repo ../runner/ folder, or beside this tool), so skip cleanly when it is absent.
+_runner = Path(wayback.resolve_runner(wayback.RUNNER))
 if _runner.exists():
     src = _runner.read_text()
     check("R8a STATE_FILE matches runner load_state", f'"{wayback.STATE_FILE}"' in src and "load_state" in src)
