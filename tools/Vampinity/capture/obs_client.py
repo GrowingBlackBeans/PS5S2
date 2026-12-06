@@ -11,6 +11,10 @@ import socket
 import struct
 
 
+class ObsError(RuntimeError):
+    """OBS answered a request with requestStatus.result false (the message carries its code and comment)."""
+
+
 class Obs:
     def __init__(self, host, port):
         self.socket = socket.create_connection((host, port), timeout=5)
@@ -65,6 +69,10 @@ class Obs:
     def still_png(self, scene=None):
         """Full-size PNG bytes of the scene (native canvas: no imageWidth cap)."""
         answer = self.request("GetSourceScreenshot", {"sourceName": scene or self.scene, "imageFormat": "png"})
+        status = answer.get("requestStatus") or {}
+        if status.get("result") is not True:
+            raise ObsError(f"OBS screenshot of {scene or self.scene!r} failed: code {status.get('code')}"
+                           + (f", {status['comment']}" if status.get("comment") else ""))
         return base64.b64decode(answer["responseData"]["imageData"].split(",", 1)[1])
 
     def close(self):

@@ -60,7 +60,14 @@ python3 junk_detect.py run2601.mov --window 180:50     # scan the load window (f
 **Calibration:** on my own clips the garbage spiked at ~16–20 (clear) and ~10–14 (a subtle one on black), while a clean
 load peaked at ~7.9. Default `--threshold 9.0` sits between and got all three right. A raw recording (no overlay, no
 name-card) gives a wider margin; re-confirm the threshold on your own clean loads, and run it over every load, counting
-the rate.
+the rate. The threshold is per capture source: it was calibrated on those three clips only, and the scene score depends on
+the capture's frame rate (the PS5 recordings are 59.94 fps; an OBS capture at 20 fps, as before 18 Nov, scores differently).
+
+**Not the flash counter.** `junk_detect.py` looks for garbage frames at a load (a scene-score spike in and out).
+`../flash-counter/` (`count_flashes.py`, `bright_scan.py`, thresholds in `rule.py`) counts short dark/bright flashes in
+lit gameplay: grid cells that dip or rise against their own before/after medians and come back. They measure different
+things; a load-garbage event is not what the flash rule targets (in whole-video mode `count_flashes.py` even leaves
+black/loading stretches out), so don't read one tool's count as the other's.
 
 ## far-detail streak check
 Some builds render far detail (distant trees, a far wall) as blocky coloured streaks. Pull stills at marks where the far

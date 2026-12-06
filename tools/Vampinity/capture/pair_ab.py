@@ -87,7 +87,7 @@ ROW = """<tr class="{cls}">
   <td class="mark">{mark}<br><span class="verdict">{verdict}</span></td>
   <td><a href="{ctrl}"><img src="{ctrl}" loading="lazy"></a><div class="cap">control</div></td>
   <td><a href="{arm}"><img src="{arm}" loading="lazy"></a><div class="cap">arm</div></td>
-  <td><a href="{diff}"><img src="{diff}" loading="lazy"></a><div class="cap">diff x3</div></td>
+  <td><a href="{diff}"><img src="{diff}" loading="lazy"></a><div class="cap">diff x8</div></td>
   <td class="num">SSIM {ssim}<br>PSNR {psnr}</td>
 </tr>"""
 
@@ -107,7 +107,7 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>A/B pairing: {name}</title
  Thresholds are a hint, not a verdict &mdash; judge the full-size stills by eye (click an image).
  "same" = SSIM &ge; {thr}. {n} marks.</div>
 <table>
-<tr><th>mark</th><th>control</th><th>arm</th><th>diff (x3)</th><th>numbers</th></tr>
+<tr><th>mark</th><th>control</th><th>arm</th><th>diff (x8)</th><th>numbers</th></tr>
 {rows}
 </table>
 """

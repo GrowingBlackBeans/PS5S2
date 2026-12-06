@@ -11,6 +11,9 @@ averages out to ordinary numbers). What stands out is the TEMPORAL jump, so this
 transition. Calibrated on the 2 Dec flad/fldt clips (notes/fix-clips/2026-12-02-evening):
   junk spikes  s2 ~16-20, s1 (subtle, on black) ~10-14;  clean load (s3, no junk) max ~7.9.
 Default threshold 9.0 sits between; raw recordings (no overlay/name-card) should give an even cleaner margin.
+The threshold is per capture SOURCE: it was calibrated on those three clips only, and the scene score depends on the
+capture's frame rate (the PS5 recordings are 59.94 fps; an OBS capture at 20 fps, as before 18 Nov, scores
+differently). Re-calibrate on clean loads from a new source before trusting 9.0 there.
 
   junk_detect.py VIDEO [--window START:DUR] [--threshold 9.0] [--pair-gap 0.9] [--dump]
       Scans the window (default: whole file) frame by frame, reports garbage EVENTS (a spike, plus any further
@@ -32,8 +35,9 @@ def scene_scores(video, start=None, dur=None):
         cmd += ["-t", f"{dur}"]
     cmd += ["-i", str(video), "-vf", "scdet=threshold=0,metadata=print", "-f", "null", "-"]
     out = subprocess.run(cmd, capture_output=True, text=True)
-    if out.returncode != 0 and not out.stderr:
-        sys.exit(f"ffmpeg failed on {video}")
+    if out.returncode != 0:      # ffmpeg always writes stderr, so a failed run is told by the exit code alone
+        lines = out.stderr.strip().splitlines()
+        sys.exit(f"ffmpeg failed on {video} (exit {out.returncode}): {lines[-1] if lines else 'no message'}")
     base = start or 0.0
     rows, t = [], None
     for line in out.stderr.splitlines():

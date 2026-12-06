@@ -30,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # so `from marks import` / `from obs_client import` work however the script is invoked
 from marks import load_marks, MarksError  # noqa: E402
+from obs_client import ObsError  # noqa: E402
 
 
 def still_name(run, arm, mark):
@@ -84,10 +85,15 @@ def cmd_route(a):
             wait = anchor + secs - time.time()
             if wait > 0:
                 time.sleep(wait)
+            asked = time.time()
             raw = obs.still_png(a.scene)
+            took = time.time() - asked
             path = save_png(raw, a.outdir, a.run, a.arm, name)
             w, h = png_size(path)
             print(f"mark {name} @ {secs}s -> {path} ({w}x{h})")
+            # a slow OBS screenshot, or marks not in time order, makes a grab late: say by how much
+            print(f"  lag {name}: wanted {secs:.3f}s, grabbed {asked - anchor:.3f}s, late {asked - anchor - secs:+.3f}s, "
+                  f"screenshot took {took:.3f}s")
     finally:
         obs.close()
 
@@ -140,6 +146,8 @@ def main(argv=None):
         a.func(a)
     except MarksError as e:
         sys.exit(f"marks error: {e}")
+    except ObsError as e:
+        sys.exit(str(e))
 
 
 if __name__ == "__main__":

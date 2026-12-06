@@ -6,6 +6,8 @@ WebSocket server on loopback (exercises the obs_client Obs client end to end); p
 different stills -> SSIM, diff image, HTML). Needs ffmpeg/ffprobe. Run: python3 desk/desk-test.py
 """
 import base64
+import contextlib
+import io
 import hashlib
 import json
 import os
@@ -121,7 +123,7 @@ def _send_frame(conn, obj):
     conn.sendall(head + payload)
 
 
-def fake_obs(sock, png_b64, errbox, reqbox):
+def fake_obs(sock, png_b64, errbox, reqbox, fail_shot=None):
     try:
         conn, _ = sock.accept()
         req = b""
@@ -151,8 +153,11 @@ def fake_obs(sock, png_b64, errbox, reqbox):
                 rd = {"imageData": "data:image/png;base64," + png_b64}
             else:
                 rd = {}
+            status = {"result": True, "code": 100}
+            if fail_shot and kind == "GetSourceScreenshot":
+                status, rd = fail_shot, {}                     # OBS v5: a failed request has no imageData
             _send_frame(conn, {"op": 7, "d": {"requestType": kind, "requestId": rid,
-                                              "requestStatus": {"result": True, "code": 100}, "responseData": rd}})
+                                              "requestStatus": status, "responseData": rd}})
         conn.close()
     except Exception as e:  # noqa: BLE001
         errbox.append(repr(e))
@@ -208,8 +213,10 @@ def test_route_live(tmp):
     outdir = tmp / "route"
     ns = type("ns", (), dict(obs=f"127.0.0.1:{port}", route=str(route), run="run7", arm="C",
                              scene=None, outdir=str(outdir), anchor=0.0))
+    buf = io.StringIO()
     try:
-        grab_stills.cmd_route(ns)
+        with contextlib.redirect_stdout(buf):
+            grab_stills.cmd_route(ns)
         ok = True
     except SystemExit as e:
         ok = False; print("  cmd_route exited:", e)
@@ -217,6 +224,39 @@ def test_route_live(tmp):
     check("route(live OBS): grabbed both marks",
           ok and (outdir / "run7-C-mA.png").is_file() and (outdir / "run7-C-mB.png").is_file(),
           "server err: " + ";".join(errbox) if errbox else "missing")
+    # anchor 0.0 = long ago, so each grab is very late: one lag line per mark, wanted vs grabbed seconds
+    lags = [ln for ln in buf.getvalue().splitlines() if ln.strip().startswith("lag ")]
+    check("route(live OBS): one lag line per mark (wanted vs grabbed, late +s)",
+          len(lags) == 2 and "lag mA: wanted 0.000s, grabbed " in lags[0] and "late +" in lags[0] and "screenshot took " in lags[0]
+          and lags[1].strip().startswith("lag mB:"), repr(buf.getvalue()))
+
+
+def test_shot_failed_status(tmp):
+    png = tmp / "src3.png"
+    make_png(png)
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 0)); srv.listen(1)
+    port = srv.getsockname()[1]
+    errbox, reqbox = [], []
+    fail = {"result": False, "code": 600, "comment": "No source was found by the name of `Scene`."}
+    t = threading.Thread(target=fake_obs, args=(srv, base64.b64encode(png.read_bytes()).decode(), errbox, reqbox,
+                                                fail), daemon=True)
+    t.start()
+    from obs_client import Obs, ObsError
+    obs = Obs("127.0.0.1", port)
+    try:
+        obs.still_png()
+        got = "no error"
+    except ObsError as e:
+        got = str(e)
+    except Exception as e:  # noqa: BLE001
+        got = "wrong error: " + repr(e)
+    finally:
+        obs.close()
+    t.join(timeout=5); srv.close()
+    check("obs_client: failed requestStatus -> ObsError with code + comment",
+          "code 600" in got and "No source was found" in got, got)
 
 
 def test_cli_help():
@@ -243,6 +283,8 @@ def test_pair_ab(tmp):
     if html.is_file():
         txt = html.read_text()
         check("pair_ab: HTML has both marks", "same" in txt and "diff" in txt)
+        check("pair_ab: diff labelled x8 (matches the x8 lutrgb gain)",
+              "diff x8" in txt and "diff (x8)" in txt and "diff x3" not in txt and "(x3)" not in txt and "val*8" in (CAP / "pair_ab.py").read_text())
     check("pair_ab: diff images created", (out / "diff-same.png").is_file() and (out / "diff-diff.png").is_file())
     s_same = pair_ab.ffmpeg_metric(ctrl / "run8-C-same.png", arm / "run9-P-same.png", "ssim")
     s_diff = pair_ab.ffmpeg_metric(ctrl / "run8-C-diff.png", arm / "run9-P-diff.png", "ssim")
@@ -284,6 +326,25 @@ def test_junk_detect(tmp):
     ev2 = junk_detect.find_events(junk_detect.scene_scores(cleanv), 9.0, 0.9)
     check("junk_detect: clean video -> 0 events", len(ev2) == 0, f"events={ev2}")
 
+    # a failed ffmpeg run (non-zero exit) is an error even though ffmpeg wrote stderr -- not "no frames scored"
+    try:
+        junk_detect.scene_scores(tmp / "no-such-video.mp4")
+        got = "no exit"
+    except SystemExit as e:
+        got = str(e.code)
+    check("junk_detect: ffmpeg non-zero exit (real, missing file) -> error", "ffmpeg failed" in got and "exit" in got, got)
+    _run = junk_detect.subprocess.run
+    junk_detect.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 1, "", "banner\nframe=1\nbad thing\n")
+    try:
+        junk_detect.scene_scores(tmp / "x.mp4")
+        got = "no exit"
+    except SystemExit as e:
+        got = str(e.code)
+    finally:
+        junk_detect.subprocess.run = _run
+    check("junk_detect: non-zero exit with stderr text -> error with the last stderr line",
+          "exit 1" in got and got.endswith("bad thing"), got)
+
     # --- luma gate (classify): deterministic, one event at a time with its own injected luma. Mirrors the real cases.
     def one(peak, spikes, luma):
         c, r, l = junk_detect.classify([{"start": 1.0, "end": 1.3 if spikes >= 2 else 1.0, "peak": peak, "spikes": spikes}],
@@ -321,6 +382,7 @@ def main():
         test_from_video(tmp)
         test_shot_live(tmp)
         test_route_live(tmp)
+        test_shot_failed_status(tmp)
         test_pair_ab(tmp)
         test_junk_detect(tmp)
         test_cli_help()
