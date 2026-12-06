@@ -38,8 +38,8 @@ Reported, not tested:
 
 ## An oddity, not a finding
 Two z starts loaded in 9.5 and 9.7 s with 0 refusals: about half every control's load (18.0-24.5 s). The other two z
-starts were slow (24.7 s, and 31.6 s with 36 refusals). Load isn't moved (p 0.79), but loads that short are rare on this
-route. Worth a look across the corpus, nothing more yet.
+starts were slow (24.7 s, and 31.6 s with 36 refusals). Load isn't moved (p 0.79). Loads under 11 s are uncommon on this route: 41 of
+1,324 warm alpha field-route runs in the corpus (about 3%; snapshot 2026-12-05-2). Nothing more yet.
 
 ## Sitting 1, not counted
 A first sitting earlier the same day loaded the wrong save in all 12 starts: the load screen passed, the field never
