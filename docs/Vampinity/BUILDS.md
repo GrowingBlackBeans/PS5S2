@@ -357,7 +357,8 @@ The store-rebuild series, each off unless set:
 - `EDEN_UP_PREP_DROP_MISMATCH=1`: a store survives one record that translates differently.
 - **Moves the store again** (a store of its own, built on the console 1-2 Dec).
 - Verdicts:
-  - Town shop stall with Lichii #1868 padded square: 0 of 3 against 3 of 3 without (3 Dec; the route differed).
+  - Town shop stall with Lichii #1868 padded square: 0 of 3 against 3 of 3 without (3 Dec; same inputs up to the stall's
+    start, see shop-stall-2026-12-03.md). Live in Vampinity's play since v4.0c (T191bsq), still in v4.0d (T191bsqW).
   - Fixed-view A/B (3 Dec): inconclusive, 0 of 3 against 0 of 3.
   - Far trees were drawn properly in 2 of 2 starts, where the T191 line shows flat pale silhouettes. Different settings
     files were used.
