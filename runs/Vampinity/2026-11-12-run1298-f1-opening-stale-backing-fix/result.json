@@ -1,0 +1,31 @@
+{
+  "number": 2,
+  "name": "f1-opening-stale-backing-fix",
+  "folder": "run1298-f1-opening-stale-backing-fix",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 280,
+  "game_after": 6,
+  "frames": 63,
+  "notes": [],
+  "fps": [
+    59.936499999999995,
+    31.307
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f1-opening-stale-backing-fix.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f1-opening-stale-backing-fix.txt events=57 waits=10",
+    "wait_met line=21 at=46.425 score=95 looks=61",
+    "wait_met line=25 at=48.040 score=89 looks=1",
+    "wait_met line=28 at=49.559 score=98 looks=4",
+    "wait_met line=33 at=51.182 score=96 looks=3",
+    "wait_met line=37 at=53.706 score=0 looks=6",
+    "wait_met line=81 at=219.224 score=100 looks=2",
+    "wait_met line=85 at=224.284 score=100 looks=11",
+    "wait_met line=93 at=235.319 score=99 looks=4",
+    "wait_met line=96 at=235.377 score=99 looks=1",
+    "script_end line=104 at=255.377",
+    "script_done at=255.377"
+  ]
+}

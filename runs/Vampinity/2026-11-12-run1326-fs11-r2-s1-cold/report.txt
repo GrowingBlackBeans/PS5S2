@@ -1,0 +1,50 @@
+# run1326-fs11-r2-s1-cold
+Zelda Ocarina of Time, build 01.219.028
+Settings: NX2_TC_LOG=1 NX2_PIPELINE_FAIL_SOFT=1 NX2_OOT_MAX_RESOLUTION=1 NX2_UPSCALE_SAME_SIZE=1 NX2_UPSCALE_SQUARE=1 NX2_TENSOR=compact NX2_TENSOR_ONLY=c00 NX2_TENSOR_BACKGROUND=1 NX2_NET_BARRIER=1 NX2_HANG_WATCH=1 NX2_OOT_DYNAMIC_FPS=1 NX2_TABLE_POOL_MIB=128 NX2_OOT_VISUAL_WORKAROUND=0 NX2_TRANSCODE_KEEP_MIB=32 NX2_TRANSCODE_WAIT=1 NX2_BC_COLLECT_MIB=256 NX2_TC_TEMP_BUFFER_FRAMES=600 PS5_LAZY_PRESENT=1 NX2_UPLOAD_CAP_MIB=256 AREA_CHANGE_SCRATCH_RELEASE=1 RADV_PS5_MEMORY_REPORT=1 NX2_JUNK_TRACE=1 GUEST_SWAP=3 GUEST_SWAP_COLD_S=30 GUEST_SWAP_AHEAD_MIB=12288 NX2_RADV_MESH_COMPUTE=1 NX2_RADV_STALL_DUMP=1 NX2_DOWNLOAD_GUARDS=0 NX2_PAIRED_POINTERS=1 NX2_NATIVE_TABLES=1 NX2_COND_TRACE=1 KERNEL_RESOURCE_MIB=8 GMMU_SPARSE=1 GUEST_RESERVE_FLOOR=32 JIT_RESERVE_LEND=1 GUEST_SWAP_RECLAIM=1 NUP_CACHE_MIB=64 NX2_RADV_MESH_COMPUTE_LONE=1 NX2_TEX_TRIM_MIB=64 NX2_NO_UPLOAD_STORE=1 NX2_RADV_MESH_COMPUTE_LATE_DEREFS=1 NX2_ZPASS_PAUSE=1 MEMORY_REPORT_THREAD=1 JIT_CACHE_MIB=256,192,192 NX2_FETCH_COUNT=1 GBB_FPS_5S=1 JIT_TABLE=1 JIT_FCMP_ADC=1 JIT_CHECKBIT_FLAGS=1 JIT_FREE_MOVES=1 JIT_R13=1 UP_OOT_FRAME_WAIT=1 NX2_AREA_EVICT=40 NX2_CRAM_RESERVE_MIB=256 UP_VDEC_BUSY=1 UP_FS_NO_THROTTLE=1 UP_AM_THREADS=1 UP_MOVIE_PACE=1 UP_MOVIE_CLOCK=1 NX2_DMA_SNAPSHOT=1 JIT_PAGE_REUSE=1 NX2_PIPELINE_WORKERS=2 NX2_TC_EXPECTED_MIB=2560 NX2_TC_CRITICAL_MIB=3328 NX2_QUERY_KEEP_PENDING=0 GBB_PIPELINE_SAVE_20S=1 UP_NUP_LAZY_DECODE=1 UP_BLIT_EDGE_CLAMP=1 PS5_PIN=pairs PS5_PLACE=CPUCore_4=0/CPUCore_0=1/CPUCore_5=2/CPUCore_1=3/CPUCore_3=4/CPUCore_2=5/GPU=6/GPUBack=8/VulkanWorker=10,11 NX2_TC_KEEP_ASYNC=300 UP_WIDE_COMPUTE_SSBOS=1 UP_SHADER_PREP=1 UP_HEAP_WAIT_MS=2000 UP_SKIP_STALE_UPLOADS=1 GBB_TRUST_COPY=1 NX2_RESNAPSHOT=0 PIPELINE_MEMORY_GATE_MIB=256 PIPELINE_MEMORY_GATE_WORKERS=1 STREAM_RING_MIB=64 VMA_BLOCK_MIB=8 UP_MEM_CENSUS=1 TEST_DISCARD_SAVE=1 UP_NEW_WAIT_MS=2000 UP_HEAP_RESCUE=1 UP_IR_FREE=1 UP_IR_FREE_RUNTIME=1 TEST_BOOT=0400486024DEC000 TEST_SCRIPT=auto-run-fs11-r2-s1-cold.txt
+
+Duration: 535 s after the app started, 533 s after the game did
+Ended: std::bad_alloc on FS at eboot+0xb86d5 after the heap could not give 4.1 MiB
+Last words: allocation failure: operator new: heap exhausted; terminate: std::bad_alloc
+Stack: no symbols found for this build
+
+Timeline (from eden_log; no log names the scene):
+  game session began: 2 s
+  first picture: 26 s
+  movie decoder opened: 35-63 s (2x)
+  save data written: 62-520 s (4x)
+  mip levels trimmed: 222-222 s (2x)
+  image over the memory budget: 527-530 s (3x)
+  collector short of device memory: 527-530 s (3x)
+Last game event: present #16800 at 530 s; new pipeline at 371 s (400 built); Commit (Service.FS) at 520 s
+
+FPS: median 25.2 whole run (10-90%: 12 to 60), last minute 23.6, last sample 18.4, worst frame 25166 ms
+FPS over the run, each digit x6 fps: 99999999999999999990134444443401133323134343323
+Pool: 12352 MiB, largest free 3 (no refusal report)
+Held: jit 448, tables 152 MiB
+Heap: 2112 + 125 MiB, 929 in use, 1952 given back
+Collector: 7034 images made, 3701 deleted by it (411 costly, 757 downloaded), 27216 uploads 40125 MiB
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       535      326     +209
+first 3D at, s                  -       90         
+over budget from, s           527      185     +342
+frames shown                16752     8407    +8345
+fps median                   25.2     22.2       +3
+fps last minute              23.6     17.5     +6.1
+pool free MiB                   -        6         
+largest free MiB                3        2       +1
+guest MiB                    4412     6158    -1746
+images MiB                      -     2386         
+image count                     -     1155         
+VMA MiB                         -     3287         
+heap pieces MiB              2112     1376     +736
+heap large MiB                125      335     -210
+jit MiB                       448      464      -16
+tables MiB                    152      114      +38
+collector counts MiB            -     6139         
+images deleted               3701    53543   -49842
+images downloaded             757    15417   -14660
+refusal reports                 0       36      -36
+images refused                  0      435     -435
+buffers refused                 0       68      -68

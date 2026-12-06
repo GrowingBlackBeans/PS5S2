@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1478-wave184-P2-probes",
+ "batch": "ahead-probes",
+ "kit": "ahead-probes",
+ "arm": "P (Q plus two guard probes, log only)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD_ORDER_PROBE=1",
+  "EDEN_UP_AHEAD_GUARD_RESUME_PROBE=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, with a stand at the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 248 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 248 s in with an out-of-device-memory stop on the graphics worker, just after the load. Whole-run median 29.0 fps before it. A result, counted.",
+ "written": "2026-11-14"
+}

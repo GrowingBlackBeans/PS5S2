@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1630-plant188-C2-control",
+ "batch": "t188-plant",
+ "kit": "t188-plant",
+ "arm": "C2 (control): the control again",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the plant route: the field opening, standing still, a sword swing every 2 s, then standing again",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 472 s",
+ "script": "plant-stand-swing.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end (472 s). Bare hills in every frame checked, as in C1. The swing part is void.",
+ "written": "2026-11-15"
+}

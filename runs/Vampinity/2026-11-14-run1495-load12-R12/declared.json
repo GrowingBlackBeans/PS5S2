@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1495-load12-R12",
+ "batch": "load12",
+ "kit": "load12",
+ "arm": "R (reclaim base, the play candidate v3.9 plus wait reclaim)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the short route from the field to the area past the field (about 170 s after the load)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 379 s",
+ "script": "route-field-to-past-field.load12.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through, the worst start of the 12: black screen 44.3 s, 20.1 s under 1 fps with one 15.6 s frame, graphics thread waited 22 times with a 7.4 s wait on the block where earlier crashes at this load were waiting, 14.3 fps afterwards.",
+ "written": "2026-11-14"
+}

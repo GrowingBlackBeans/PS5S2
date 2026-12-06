@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1278-l2-door-hog896-jit-lend",
+ "batch": "t132-jit",
+ "kit": "t132-jit",
+ "arm": "L2 (lend from reserve: EDEN_UP_JIT_LEND_UNDER_FLOOR=2, second start)",
+ "arm_lines": [
+  "EDEN_UP_JIT_LEND_UNDER_FLOOR=2"
+ ],
+ "counted": true,
+ "route": "short house-door route: the house, through the door into the town, then a stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 123 s",
+ "script": "zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The hook refused 8 blocks at the 48 MiB step; 8 asked, 8 lent (16 MiB), reserve fewest 24 blocks, no wait, no abort, ran to script end. 13.4 fps, 5 refused images (the hog).",
+ "written": "2026-11-12"
+}

@@ -1,0 +1,46 @@
+# live-plan.py: copy of zelda-steer-tunnel-mouth.txt for batch-live-census-heavy-s.json, standing 132 s (was 60) for the live schedule.
+# To the HEAVY spot by the minimap (11 Nov 2026): from REDACT's save REDACT-play-before-session1-20261111-0533 (the hill,
+# 'Kokiri Forest') down the ravine and through the tunnel to its mouth, village and water in view. Closed loop: STEER
+# walks the path REDACT walked (steer-route.py on run-logs/hand-20261111-0537/video.mov, 88.5-108 s; marker read in 90%
+# of the frames). Made because the blind replay of the same walk (zelda-REDACT-spot-tunnel-mouth.txt) missed the spot in
+# 2 of 3 runs today: a start that runs a little slower or faster ends against the ravine wall.
+# The last WAIT is met at once (the title menu is long gone): it only gives live plans a WAIT to count from (--spot last).
+# First try (5 points, 12 per mille apart, run1073 at 09:00) cut the corner between points 2 and 3 and ran into a tree: the
+# line below has 13 points 4 per mille apart (steer-route.py --step 4 --radius 4), which follow his curve round it.
+# CHECK A FRAME: the spot counts only when the standing picture shows the village and the water (about 17-19 fps in fast mode).
+# Zelda Continue, then stand still: the WAIT form of zelda-continue-stand-fast.txt. Sections count from the moment the
+# WAIT before them was met, see test_harness.h with sprint/waitfor/front.diff. No A once the game shows its hearts, where
+# the old script kept pressing A every 4 s until 96 s (j1: Link was in control at about 70 s, so about six of them landed in play).
+# Ends 60 s after the hearts, about what j1-j5 stood (control at ~73 s, time limit at ~137 s of guest time).
+# Needs a build with the WAIT patch and auto-run-wait.py (which ends the test 10 s after script_done).
+# LOOK grids (make-look.py, cut from REDACT's 8 Nov 02:18 recording and auto-run frames; scores checked on both,
+# see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+# Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# Load screen: A on the newest save, A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading (17-28 s on the house save). No input.
+0 WAIT 60 LOOK 44 56 63 26 9x3:removed 80
+# In the game: walk REDACT's path on the minimap.
+1 STEER 45 920,839 915,841 911,840 906,842 902,843 899,848 901,855 900,864 900,873 897,879 893,880 888,878 884,876 r=4
+1.0 WAIT 30 GONE 403 848 194 42 24x3:removed  # LIVE: the test spot for the live schedule
+# At the spot: stand still.
+132 END

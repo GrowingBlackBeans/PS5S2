@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1372-mode-D1",
+ "batch": "mode-walk",
+ "kit": "mode-walk",
+ "arm": "D (docked 1x)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (13 Nov build c)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 214 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (214 s). Cold boot (guest start 25 s). Index walking fps 25.1; 13 pipelines built in play (6 new).",
+ "written": "2026-11-13"
+}

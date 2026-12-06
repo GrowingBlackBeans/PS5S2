@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1248-w1b-exit-wd-on",
+ "batch": "t130-ported",
+ "kit": "t130-ported",
+ "arm": "W1b (three ported fixes on, second start)",
+ "arm_lines": [
+  "EDEN_UP_ASTC_SCAN_CHUNKS=1",
+  "EDEN_UP_JIT_SITE_SHARDS=1",
+  "EDEN_UP_NEW_WAIT_MS=2000"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 215 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene, no crash. Ran without the flicker guard like the rest of the batch, so its flash counts do not describe normal play.",
+ "written": "2026-11-12"
+}

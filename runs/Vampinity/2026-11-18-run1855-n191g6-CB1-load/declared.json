@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1855-n191g6-CB1-load",
+ "batch": "g6-pair",
+ "kit": "g6-pair",
+ "arm": "CB1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 511 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Opening control of the G6 pair: freeze in the walk after the load 260 ms, no hang report.",
+ "written": "2026-11-18"
+}

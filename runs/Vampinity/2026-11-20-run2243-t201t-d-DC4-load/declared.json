@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2243-t201t-d-DC4-load",
+ "batch": "t201t",
+ "kit": "t201t",
+ "arm": "DC4 (plain docked control, play settings v4.0b + the two test lines), pair 4",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T201"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (509 s). Docked, T201, v4.0b. Video: a dark torn picture for 2.2 s after the load, and green and white frames late in the town stand.",
+ "written": "2026-11-20"
+}

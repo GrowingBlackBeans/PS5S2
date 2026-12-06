@@ -1,0 +1,33 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1556-loadwinb2185-CB3-close10",
+ "batch": "t185-loadwin-b2",
+ "kit": "t185-loadwin-b2",
+ "arm": "CB3: the load-window settings",
+ "arm_lines": [
+  "EDEN_UP_FAULT_LAST_TRY=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS=1",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_CLOSE_S=10",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_HOLD_MIB=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_MIB=256",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_WAIT_MS=250",
+  "EDEN_UP_VK_OOM_RETRY=5",
+  "RADV_PS5_INTERNAL_RESERVE_MIB=64"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 500 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 27.0 s, longest wait 0.68 s. A partly drawn frame (large black blocks) was held for 2.2 s at the end of the black. fps +45..+70 14.1.",
+ "written": "2026-11-14"
+}

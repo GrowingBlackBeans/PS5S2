@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1269-b2-title-movie-av1-threads8",
+ "batch": "title-av1",
+ "kit": "title-av1",
+ "arm": "B (control + EDEN_NX2_AV1_THREADS=8), warm shader store",
+ "arm_lines": [
+  "EDEN_NX2_AV1_THREADS=8"
+ ],
+ "counted": true,
+ "route": "the title left alone with no button until the title movie ends",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 175 s",
+ "script": "zelda-title-movie-to-end.txt",
+ "available_vram_gib": "6.00",
+ "notes": "132 frames dropped over the movie; 27 (4.3%) from 10.4 to 20.9 s, then about 3.2%. No freeze longer than 7 frames on the video.",
+ "written": "2026-11-12"
+}

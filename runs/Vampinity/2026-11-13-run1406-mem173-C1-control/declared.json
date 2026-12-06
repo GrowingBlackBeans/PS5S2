@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1406-mem173-C1-control",
+ "batch": "mem-at-load",
+ "kit": "mem-at-load",
+ "arm": "C (control, no new switch)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field (early versions that missed the gate, then the fourth)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 220 s",
+ "script": "route-field-to-past-field.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Died at the load (220 s) on a failed heap request (std::bad_alloc) on the graphics thread.",
+ "written": "2026-11-13"
+}

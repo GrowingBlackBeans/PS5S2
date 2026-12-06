@@ -1,5 +1,12 @@
 # Batch C: four more memory parts, and the waits probe (GrowingBlackBeans, 25 Nov 2026)
 
+> **Corrected 4 Dec 2026 (batch 9B):** z, report thread out, is **not** "no harm seen". In all four z starts every 5 s
+> window after the black has one frame of about 216-220 ms (controls about 94 ms), and play there runs about 13.5 fps
+> against 14.0. With the line out, the low-memory burst report and the heap trim run on the GPU thread, and after the
+> black memory is at the wall, so it fires every window. The six numbers miss it: the load sets the worst frame after
+> the black, and field-walk fps is read before it. Batch 9B's n (all 38 quiet lines out) shows the same thing, and only
+> this line does. Details: `batch-9b-read-2026-12-04.md`. The calls below for w, x and y stand.
+
 **Table reserve out moved: more room at the black (p 0.0011). Scratch release, keep arenas and report thread out: quiet,
 no harm seen. The waits probe makes batch D three arms.**
 

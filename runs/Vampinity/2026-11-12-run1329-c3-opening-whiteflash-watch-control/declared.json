@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1329-c3-opening-whiteflash-watch-control",
+ "batch": "t134-flash-watch2",
+ "kit": "t134-flash-watch2",
+ "arm": "C3 (control, flash fix off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 629 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (629 s) with the opening played out; reached gameplay at 468 s. The read notes for this round were lost, so nothing more than the ending and the automatic index is known.",
+ "written": "2026-11-12"
+}

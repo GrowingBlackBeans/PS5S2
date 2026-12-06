@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1193-u1b-door-prep-on",
+ "batch": "t129-prep",
+ "kit": "t129-prep",
+ "arm": "U1b (fix on, EDEN_UP_PREP_UNREAD_HANDLE=1, second start)",
+ "arm_lines": [
+  "EDEN_UP_PREP_UNREAD_HANDLE=1"
+ ],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T128/T129"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 297 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the standing view. 0 refused, 6 of 6 rescued, no pipeline build of 10 ms or more, 145 ms of pipeline time, worst frame in the door window 154.9 ms, standing fps 22.31, 1.4 flashes per minute. Agrees with run1190.",
+ "written": "2026-11-11"
+}

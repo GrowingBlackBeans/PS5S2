@@ -1,0 +1,30 @@
+{
+  "number": 3,
+  "name": "f2-opening-stale-backing-fix-watch",
+  "folder": "run1315-f2-opening-stale-backing-fix-watch",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 607,
+  "game_after": 7,
+  "frames": 136,
+  "notes": [],
+  "fps": [
+    30.7,
+    23.692
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f2-opening-stale-backing-fix-watch.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f2-opening-stale-backing-fix-watch.txt events=76 waits=9",
+    "wait_met line=27 at=46.267 score=97 looks=61",
+    "wait_met line=31 at=47.891 score=89 looks=1",
+    "wait_met line=34 at=49.409 score=99 looks=4",
+    "wait_met line=38 at=51.034 score=97 looks=3",
+    "wait_met line=42 at=53.603 score=0 looks=6",
+    "wait_met line=105 at=433.634 score=100 looks=1",
+    "wait_met line=111 at=445.226 score=99 looks=5",
+    "wait_met line=114 at=445.280 score=99 looks=1",
+    "script_end line=123 at=580.280",
+    "script_done at=580.280"
+  ]
+}

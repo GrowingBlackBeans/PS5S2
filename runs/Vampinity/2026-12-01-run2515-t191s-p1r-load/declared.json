@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2515-t191s-p1r-load",
+ "batch": "t191s",
+ "kit": "t191s",
+ "arm": "P1R (proof start, re-run)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "notes": "store KEPT: T191 reused the store its own pass built (78,695 pipelines), compared 1,138 of its own records at boot, no reset line. Ran the 300 s window to the time limit, no crash.",
+ "written": "2026-12-01"
+}

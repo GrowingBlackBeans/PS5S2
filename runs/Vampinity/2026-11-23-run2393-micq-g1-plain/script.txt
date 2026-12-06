@@ -1,0 +1,11 @@
+# ghb.micq route G1 (23 Nov 2026, made by drafts-2026-11-23/mic-quick-t212b/make-micq-plans.py; NEVER RUN on a console).
+# T212b's import gate: the app's normal start to the title, 20 s, END.
+# No button press at all. The title WAIT is route-t204-field-stand.txt's, byte for byte (proven on the console).
+# If the title grid does not match within 180 s the script ends there (nothing is pressed). Seconds count from
+# the WAIT before them (test_harness.h). Save: the runner's discarded copy (--save, EDEN_TEST_DISCARD_SAVE=1),
+# never loaded here: the owner's save is never written.
+
+# --- Title: wait for the title screen (Continue lit).
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+# --- [title] 20 s at the title, END.
+20 END

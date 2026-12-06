@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1860-n191g6-G63-load",
+ "batch": "g6-pair",
+ "kit": "g6-pair",
+ "arm": "G63 (EDEN_UP_L1515_QUERY_CHEAP=1 + EDEN_UP_BACKX_DRAW=1)",
+ "arm_lines": [
+  "EDEN_UP_BACKX_DRAW=1",
+  "EDEN_UP_L1515_QUERY_CHEAP=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 522 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Freeze in the walk 472 ms, 11.8 s lost in hitches, the worst start of the six. It was the closing start. A short black moment at the area title was the scene going black while the title card stayed drawn.",
+ "written": "2026-11-18"
+}

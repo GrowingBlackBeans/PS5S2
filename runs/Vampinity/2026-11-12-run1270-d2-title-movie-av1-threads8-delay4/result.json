@@ -1,0 +1,23 @@
+{
+  "number": 6,
+  "name": "d2-title-movie-av1-threads8-delay4",
+  "folder": "run1270-d2-title-movie-av1-threads8-delay4",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 175,
+  "game_after": 7,
+  "frames": 40,
+  "notes": [],
+  "fps": [
+    59.94,
+    59.939
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-d2-title-movie-av1-threads8-delay4.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-d2-title-movie-av1-threads8-delay4.txt events=0 waits=2",
+    "wait_met line=12 at=45.402 score=95 looks=60",
+    "script_end line=13 at=150.405",
+    "script_done at=150.405"
+  ]
+}

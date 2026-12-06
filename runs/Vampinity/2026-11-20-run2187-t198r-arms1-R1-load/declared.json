@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2187-t198r-arms1-R1-load",
+ "batch": "t198r",
+ "kit": "t198r",
+ "arm": "R1 (read skip =1 with the check: EDEN_UP_L1479_READ_SKIP=1 + EDEN_UP_L1479_READ_SKIP_CHECK=1)",
+ "arm_lines": [
+  "EDEN_UP_L1479_READ_SKIP=1",
+  "EDEN_UP_L1479_READ_SKIP_CHECK=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T198"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 434 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (434 s). Texture half 321,966 reads compared, 0 not clean, buffer half 0 compared. Back to 12 fps in 49 s, load black 26.3 s, inside chance by the controls' spread.",
+ "written": "2026-11-20"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2471-kw-w2-W2-load",
+ "batch": "kw",
+ "kit": "kw",
+ "arm": "W2 (+ EDEN_UP_DEPTH_FEEDBACK_RECHECK=1)",
+ "arm_lines": [
+  "EDEN_UP_DEPTH_FEEDBACK_RECHECK=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T211"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ending": "script_end, 531 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, no crash. Town 17.66 fps (the kit's window); one Hang watch event (5 lines) at load +34.9 s, then went on; a 414 ms GPU submission.",
+ "written": "2026-11-25"
+}

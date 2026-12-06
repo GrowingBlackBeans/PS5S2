@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1498-memroom184-RH1-heaplarge2",
+ "batch": "mem-room",
+ "kit": "mem-room",
+ "arm": "RH (heap large blocks: EDEN_HEAP_LARGE_MIB=2)",
+ "arm_lines": [
+  "EDEN_HEAP_LARGE_MIB=2"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 495 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through. Graphics thread waited twice (longest 2.05 s), black screen 23.8 s, 11.2 s under 1 fps, 14.5 fps afterwards. A 2.3 s frame just after the picture came back; 32 images refused, the most of the batch.",
+ "written": "2026-11-14"
+}

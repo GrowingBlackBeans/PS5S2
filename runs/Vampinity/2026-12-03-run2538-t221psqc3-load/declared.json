@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2538-t221psqc3-load",
+ "batch": "t221psq",
+ "kit": "t221psq",
+ "arm": "C (control) c3",
+ "arm_lines": [],
+ "counted": true,
+ "route": "route-sr-crawl.r0c.txt (sr with the door ladder)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78821)",
+ "notes": "stall then went on: shop stall app ~457-507 (35 s under 5 fps); 162 refused images; peak render-target 2,028 MiB; worst frame 8,292 ms; ran to the end.",
+ "written": "2026-12-03"
+}

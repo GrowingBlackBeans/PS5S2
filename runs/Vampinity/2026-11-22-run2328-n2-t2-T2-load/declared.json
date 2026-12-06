@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2328-n2-t2-T2-load",
+ "batch": "n2",
+ "kit": "n2",
+ "arm": "T2 (talk presses)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route, T variant: field, big load, town, a door, inside, the walk up to a person, the talk presses, a 300 s stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "crash, 504 s",
+ "script": "route-n2-t.txt",
+ "available_vram_gib": "6.00",
+ "notes": "indoors; free memory in one piece ran out 25 s before the Talk mark; under 1 fps after it, then a crash at app 504 s: VK_ERROR_OUT_OF_DEVICE_MEMORY on GPUBack, the test script's 8,294,400 byte picture buffer named (class B, the test tool's end).",
+ "written": "2026-11-22"
+}

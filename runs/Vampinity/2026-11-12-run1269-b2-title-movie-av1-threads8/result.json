@@ -1,0 +1,23 @@
+{
+  "number": 5,
+  "name": "b2-title-movie-av1-threads8",
+  "folder": "run1269-b2-title-movie-av1-threads8",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 175,
+  "game_after": 7,
+  "frames": 40,
+  "notes": [],
+  "fps": [
+    59.94,
+    59.939
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-b2-title-movie-av1-threads8.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-b2-title-movie-av1-threads8.txt events=0 waits=2",
+    "wait_met line=12 at=45.378 score=96 looks=60",
+    "script_end line=13 at=150.378",
+    "script_done at=150.378"
+  ]
+}

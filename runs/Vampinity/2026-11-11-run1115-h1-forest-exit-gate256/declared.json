@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1115-h1-forest-exit-gate256",
+ "batch": "exit-gate",
+ "kit": "exit-gate",
+ "arm": "H1 (pipeline memory gate at 256 MiB free)",
+ "arm_lines": [
+  "EDEN_PIPELINE_MEMORY_GATE_MIB=256",
+  "EDEN_PIPELINE_MEMORY_GATE_WORKERS=1"
+ ],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 214 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 214 s; crossed (black at 151.7 s). Gate armed, no waits logged; free block 298 MiB at the black. Only 9 pipelines built in play.",
+ "written": "2026-11-11"
+}

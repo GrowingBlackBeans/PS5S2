@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2326-n2-t1-T1-load",
+ "batch": "n2",
+ "kit": "n2",
+ "arm": "T1 (talk presses)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route, T variant: field, big load, town, a door, inside, the walk up to a person, the talk presses, a 300 s stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "crash, 527 s",
+ "script": "route-n2-t.txt",
+ "available_vram_gib": "6.00",
+ "notes": "indoors, all 5 presses made; under 1 fps after the presses, never came back in 46 s, then a crash at app 527 s: SIGSEGV on CPUCore_2 in generated code (a read of a swapped-out guest page), about a second after five game threads lost their memory waits, 2 MiB free (class G, the game).",
+ "written": "2026-11-22"
+}

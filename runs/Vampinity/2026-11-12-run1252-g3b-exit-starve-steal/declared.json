@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1252-g3b-exit-starve-steal",
+ "batch": "t130-starve",
+ "kit": "t130-starve",
+ "arm": "G3b (EDEN_UP_HEAP_STEAL=3, second start)",
+ "arm_lines": [
+  "EDEN_UP_HEAP_STEAL=3"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 83 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crash 83 s in at the same step, same pattern as run1251 (first refusal 402,440 bytes, fatal second one 1,207,304 bytes).",
+ "written": "2026-11-12"
+}

@@ -17,6 +17,7 @@ Base PS5, firmware 13.60, one standard route: Continue, through Link's house, ou
 - **13 Nov, three review cycles:** `review-2026-11-13.md` (morning), `-evening.md`, `-night.md`. The night one carries the frame-anatomy plan and an addendum where an independent review rejected most of it.
 - **13 Nov builds:** `build-t134-gbb5-escape-dial.md`, `build-t134-gbb6-region-list.md`, `build-t134-gbb8-gpfifo.md`.
 - **Tools:** `tools/GrowingBlackBeans/eglog/` gains `anatomy.py` (demand against supply, per-method cost, the fit, a 30 fps budget), `guard.py` (the copy guard's own counters, unread in 77 runs until 13 Nov) and `flashdet.py` (**superseded** by Vampinity's flash-counter).
+- **4 Dec, the evaluation pipeline:** every run read through the STK into one snapshot, then sealed and open reads compared; method, briefs and our current results in `evaluation/`, tools in `tools/GrowingBlackBeans/evaluation/`.
 
 ## Where we are (13 Nov)
 

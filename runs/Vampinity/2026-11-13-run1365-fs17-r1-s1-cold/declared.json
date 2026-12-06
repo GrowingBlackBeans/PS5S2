@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1365-fs17-r1-s1-cold",
+ "batch": "v16-v17",
+ "kit": "v16-v17",
+ "arm": "cold full first start (same settings + EDEN_UP_DRIVER_CACHE_EVERY=128, which times every driver cache write)",
+ "arm_lines": [
+  "EDEN_UP_DRIVER_CACHE_EVERY=128"
+ ],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (13 Nov build b)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 596 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end at 596 s. Not read in detail beyond its ending; the ledger lists it as a survived first start.",
+ "written": "2026-11-13"
+}

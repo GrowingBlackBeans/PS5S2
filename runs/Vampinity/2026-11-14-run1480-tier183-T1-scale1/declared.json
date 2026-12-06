@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1480-tier183-T1-scale1",
+ "batch": "scale-tier",
+ "kit": "scale-tier",
+ "arm": "T (reclaim base plus graphics scale tier answered 1)",
+ "arm_lines": [
+  "EDEN_UP_GFX_SCALE_TIER=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, with a stand at the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 546 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (546 s). Whole-run median 15.6 fps, last minute 15.4, worst frame 962 ms (the control starts 3.9 and 4.6 s).",
+ "written": "2026-11-14"
+}

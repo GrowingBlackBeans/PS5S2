@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1506-guard-early-G2b-rbase-t184",
+ "batch": "guard-early",
+ "kit": "guard-early",
+ "arm": "G2 (control: early guard setting 2, as in the reclaim base)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the long field route on a worn save",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 668 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (668 s). Flashes in the first 150 s: 213. Whole-run median 22.4 fps, last minute 16.2. Two identical control starts differ by 12 flashes.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,26 @@
+{
+  "number": 5,
+  "name": "r1-door-hog896-jit-reclaim2",
+  "folder": "run1281-r1-door-hog896-jit-reclaim2",
+  "ending": "crash",
+  "detail": "SIGABRT (abort) on CPUCore_0 at 0x00000008000ba420 (outside the app's code: a system library or generated code)",
+  "seconds": 23,
+  "game_after": 6,
+  "frames": 10,
+  "notes": [],
+  "fps": null,
+  "crash": {
+    "time": "2026-11-12 08:45:59, 23 s after the app started",
+    "what": "SIGABRT (abort)",
+    "where": "0x00000008000ba420 (outside the app's code: a system library or generated code)",
+    "thread": "CPUCore_0 (0x880f59440)",
+    "memory": "largest free block 8584 MiB of 12352 MiB, heap 800 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261112-084559.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-r1-door-hog896-jit-reclaim2.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-r1-door-hog896-jit-reclaim2.txt events=12 waits=7"
+  ]
+}

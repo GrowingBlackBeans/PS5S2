@@ -1,0 +1,33 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1538-loadwinb185-RLOB2-loadsoom",
+ "batch": "loadwin-b",
+ "kit": "loadwin-b",
+ "arm": "RLOB (read-through only inside a load window, driver reserve and retry, frame ahead off, window closes after 30 quiet s)",
+ "arm_lines": [
+  "EDEN_UP_FAULT_LAST_TRY=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS=1",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_CLOSE_S=30",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_HOLD_MIB=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_MIB=256",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_WAIT_MS=250",
+  "EDEN_UP_VK_OOM_RETRY=5",
+  "RADV_PS5_INTERNAL_RESERVE_MIB=64"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 496 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through, graphics thread never waited. Black screen 21.5 s. 11.4 fps from 45 to 70 s after the load began (control 13.9), 14.0 afterwards.",
+ "written": "2026-11-14"
+}

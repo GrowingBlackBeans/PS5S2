@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1837-n191a-CB0-load",
+ "batch": "t191-t193-blocks",
+ "kit": "t191-t193-blocks",
+ "arm": "CB0 (control, T191 block a)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "warm-up start right after the install, logged but not judged by the kit's own rule",
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 520 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Throwaway control after the install: longest memory wait 2.5 s, no hang report. A picture fault at the title moment of the area (mostly black with patches of sky, about 0.2 s). The app closed with a guest panic about 13 s after the script end.",
+ "written": "2026-11-18"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1496-memroom184-R1-control",
+ "batch": "mem-room",
+ "kit": "mem-room",
+ "arm": "R (control: reclaim base)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through. One graphics-thread memory wait of 4.0 s, black screen 22.8 s, 14.5 fps in the area after the field. Fails the wait line of the gate.",
+ "written": "2026-11-14"
+}

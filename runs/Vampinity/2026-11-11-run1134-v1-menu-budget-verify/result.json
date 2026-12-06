@@ -1,0 +1,26 @@
+{
+  "number": 1,
+  "name": "v1-menu-budget-verify",
+  "folder": "run1134-v1-menu-budget-verify",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 273,
+  "game_after": 6,
+  "frames": 63,
+  "notes": [],
+  "fps": [
+    18.3385,
+    15.643
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-v1-menu-budget-verify.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-v1-menu-budget-verify.txt events=37 waits=5",
+    "wait_met line=28 at=45.478 score=95 looks=60",
+    "wait_met line=31 at=47.498 score=99 looks=3",
+    "wait_met line=38 at=52.525 score=0 looks=10",
+    "wait_met line=40 at=78.714 score=87 looks=51",
+    "script_end line=72 at=240.715",
+    "script_done at=240.715"
+  ]
+}

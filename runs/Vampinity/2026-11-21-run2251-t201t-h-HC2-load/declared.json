@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2251-t201t-h-HC2-load",
+ "batch": "t201t",
+ "kit": "t201t",
+ "arm": "HC2 (plain handheld control, play settings v4.0b + the two test lines), pair 2",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T201"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 525 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (525 s). Handheld, T201, v4.0b.",
+ "written": "2026-11-21"
+}

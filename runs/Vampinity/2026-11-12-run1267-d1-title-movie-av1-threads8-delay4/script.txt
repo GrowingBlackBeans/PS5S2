@@ -1,0 +1,13 @@
+# 12 Nov 2026: zelda-title-movie-watch.txt cut to end soon after the FIRST title movie ends, for the title movie
+# frame-drop test (batch-title-movie.json, console/notes/title-logo-stutter-2026-11-12.md). Hands-free: boot to the
+# title and touch nothing (an A on the title picks Continue and stops the movie).
+# Where the movie ends: it is 99.1 s of video (end-of-stream pts 99100000 us). With EDEN_UP_MOVIE_PACE=1 and
+# EDEN_UP_MOVIE_CLOCK=1 it plays in real time; in t77-v (run468-470, 8 Nov) the title WAIT was met 44.5-47.1 s
+# after launch and the 'end of stream' frame line came 90.2-90.9 s after that. Late frames are dropped, not
+# slowed, so a slow arm ends at the same time. END at 105 s leaves ~14 s; auto-run-wait.py ends the test 10 s
+# after script_done, so the log holds the end-of-stream line and the first seconds of the 30 s loop movie.
+# Score: python3 movie-speed.py <run folder> and the 'late dropped' frame lines, not the present fps.
+# Needs a build with the WAIT patch and auto-run-wait.py. Plan seconds: 215.
+# LOOK grid: title, "Options / ZELDA NOTES Setting" line of the title menu, as in zelda-title-movie-watch.txt.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+105 END

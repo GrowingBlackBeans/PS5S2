@@ -1,0 +1,36 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1623-all188-AN2-allnew",
+ "batch": "t188-allnew",
+ "kit": "t188-allnew",
+ "arm": "AN2: the same 13 new switches (repeat)",
+ "arm_lines": [
+  "EDEN_GBB_PS5_PRIO=1",
+  "EDEN_GBB_THREAD_PRIO_LOG=1",
+  "EDEN_GBB_TRANSCODE_LOW=1",
+  "EDEN_NX2_GRAPHICS_PIPELINE_LOW_MEMORY_GUARD=1",
+  "EDEN_UP_BC_DELETE_FRAMES=2",
+  "EDEN_UP_L1639_PARK_WAIT=1",
+  "EDEN_UP_L1783_SPAN=1",
+  "EDEN_UP_L1789_WRITE_FILTER=1",
+  "EDEN_UP_L1816_RELEASE=1",
+  "EDEN_UP_STAGING_CAP_MIB=64",
+  "EDEN_UP_SWIZZLE_CHUNKS=1",
+  "EDEN_UP_TC_COLLECT_FIXES=1",
+  "EDEN_UP_TC_KEEP_GPU_FRAMES=300"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 500 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end. The one AN start that got through: the walk ran 21.3 fps against 18.1 to 18.4, the stay 16.4 against 13.6 to 14.1, black 24.0 s against 30.8 to 41.3 s, 26 frames over 100 ms after the load against 108 to 330. A weak hint of more flashes in the stay (20 against 2 to 14). One start.",
+ "written": "2026-11-15"
+}

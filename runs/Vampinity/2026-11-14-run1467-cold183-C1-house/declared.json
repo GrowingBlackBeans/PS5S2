@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1467-cold183-C1-house",
+ "batch": "cold-house",
+ "kit": "cold-house",
+ "arm": "C (control: normal boot build)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the house-door route: continue the save, leave the house, a short walk in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 204 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (204 s). Normal boot build of the known pipelines, which took until 39.8 s; no pipeline work in play. Median 30.7 fps, worst frame in the town 150 ms, house load 1035 ms.",
+ "written": "2026-11-14"
+}

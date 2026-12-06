@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1674-ovc188-CH4-ht",
+ "batch": "hog-wait",
+ "kit": "hog-wait",
+ "arm": "CH (control: hog 512 + hitch log, wait limit 10 s; EDEN_TEST_POOL_HOG_MIB=512, EDEN_UP_HITCH_TRACE=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the walk in the field, the big load, then a stay in the area past the field (the standard route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 329 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control, 10 s limit. Crashed after 329 s: the app stopped itself after a 7.9 MiB graphics buffer was refused twice (out of device memory), on the drawing thread. No lost wait and no last try; longest wait 5833 ms by the counter. Black at the load 66 s.",
+ "written": "2026-11-15"
+}

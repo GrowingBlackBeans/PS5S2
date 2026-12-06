@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1385-t162-preload-d-cache-240s",
+ "batch": "preload-t162",
+ "kit": "preload-t162",
+ "arm": "d (driver cache with a larger size cap, pass 240 s)",
+ "arm_lines": [
+  "EDEN_UP_SHADER_SET_PREPASS_MAX_S=240",
+  "MESA_SHADER_CACHE_MAX_SIZE=8G",
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T162"
+ },
+ "store_at_boot": "prep_5093ab9e reused (7536)",
+ "ending": "script_end, 851 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (851 s). The larger cap did not stop the slowdown.",
+ "written": "2026-11-13"
+}

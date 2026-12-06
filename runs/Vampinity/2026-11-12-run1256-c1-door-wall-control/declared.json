@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1256-c1-door-wall-control",
+ "batch": "t134-doorwall",
+ "kit": "t134-doorwall",
+ "arm": "C1 (control, base set only)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 605 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (605 s) and passed the house door with 0 new pipeline compiles at the door (33 rebuilt from disk), heap flat at 1,248 to 1,280 MiB. Largest free block fell to about 22 MiB after the door, so it is still tight.",
+ "written": "2026-11-12"
+}

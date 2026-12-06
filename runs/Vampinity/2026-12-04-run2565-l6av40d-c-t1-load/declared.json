@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2565-l6av40d-c-t1-load",
+ "batch": "l6a-v40d",
+ "arm": "c-t1",
+ "arm_lines": [
+  "EDEN_UP_W_HEAP_RESERVE_FIX=1",
+  "EDEN_UP_AS_UNMAP_ROUNDUP=1",
+  "EDEN_UP_PS5_FAST_CLOCK=1"
+ ],
+ "control": true,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "on",
+ "notes": "glitch - black frame with only Navi's light, mid town fade (~194.6 s).",
+ "written": "2026-12-04"
+}

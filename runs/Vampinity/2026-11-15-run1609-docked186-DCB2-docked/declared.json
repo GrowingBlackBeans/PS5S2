@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1609-docked186-DCB2-docked",
+ "batch": "t186-docked",
+ "kit": "t186-docked",
+ "arm": "DCB2: docked, repeat",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 521 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through to script end but missed every smoothness line: black 55.2 s, under 1 fps for 46.6 s, longest wait 5.93 s, a 13.6 s frozen picture (one 16.2 s frame), about 148 hitches a minute. The field before the load ran 18.15 fps.",
+ "written": "2026-11-15"
+}

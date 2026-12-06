@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1362-t145w-b2-two-ahead",
+ "batch": "t145-ahead",
+ "kit": "t145-ahead",
+ "arm": "B2 (two frames ahead, load wait, two guard slots)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_GUARD_SLOTS=2",
+  "EDEN_UP_AHEAD_LOAD_WAIT=1",
+  "EDEN_UP_AHEAD_TWO=1"
+ ],
+ "counted": true,
+ "route": "a steered walking loop, three loops of about 104 s in all",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T145"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 216 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (213 s). Walking 25.03 fps (B's best), GPU wait 0.8%, second frame armed in 9.0% of presents. Four heavy windows (172 to 225 ms) and the most pipeline builds on the GPU thread of the batch; load 20.5 s with a 642 ms longest frame; 14 flashes.",
+ "written": "2026-11-13"
+}

@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1333-c5-opening-whiteflash-watch-control",
+ "batch": "t134-flash-watch2",
+ "kit": "t134-flash-watch2",
+ "arm": "C5 (control, flash fix off, third start)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The console lost its network connection after it reached gameplay (no reply, no resume) and the app was gone before the script ended.",
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "no_answer, 1046 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached gameplay (463 s) but the runner got no reply for 67 s and the app was gone after the drop, so the start never ended as a test (1,046 s on the clock).",
+ "written": "2026-11-12"
+}

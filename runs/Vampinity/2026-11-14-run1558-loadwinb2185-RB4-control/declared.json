@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1558-loadwinb2185-RB4-control",
+ "batch": "t185-loadwin-b2",
+ "kit": "t185-loadwin-b2",
+ "arm": "RB4 (control): the base without the window",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 493 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 32.9 s with 8 graphics-thread waits adding to 12.3 s and an 11.5 s gap between frames inside the black. fps +45..+70 13.8.",
+ "written": "2026-11-14"
+}

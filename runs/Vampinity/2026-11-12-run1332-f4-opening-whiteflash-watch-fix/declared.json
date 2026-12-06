@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1332-f4-opening-whiteflash-watch-fix",
+ "batch": "t134-flash-watch2",
+ "kit": "t134-flash-watch2",
+ "arm": "F4 (flash fix on, second start)",
+ "arm_lines": [
+  "EDEN_UP_STALE_BACKING_FIX=1",
+  "EDEN_UP_STALE_BACKING_FIX_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 604 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (604 s). Same automatic flash index as run1330 (no clear difference, no crash); cut not read.",
+ "written": "2026-11-12"
+}

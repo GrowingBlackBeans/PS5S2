@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1760-l193i-CB0-door3",
+ "batch": "door-proof",
+ "kit": "door-proof",
+ "arm": "CB (control), proving start for the house-door route",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "A proving start for a route: its door check did not recognise the prompt, so the measure after the door never ran.",
+ "route": "a house-door route into a town building (proving start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_stopped, 476 s",
+ "script": "route-indoor-door3.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The walk reached the door of a town building and the on-screen prompt was visible, but the route's image check scored 14 of 100 against the 85 it needs, waited its 14 s and gave up. The script stopped at 476 s and the indoor part never ran. The route was then re-cut with a new check.",
+ "written": "2026-11-17"
+}

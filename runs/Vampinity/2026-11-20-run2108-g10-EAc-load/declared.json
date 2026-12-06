@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2108-g10-EAc-load",
+ "batch": "batch-c",
+ "kit": "batch-c",
+ "arm": "EAc (mix EA: L1810+L949, two numbered patch switches (L1810, L949)), chunk g10",
+ "arm_lines": [
+  "EDEN_UP_L1810_EQUAL_ACQUIRE=1",
+  "EDEN_UP_L949_ACQUIRE=1"
+ ],
+ "counted": true,
+ "route": "short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 412 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Place 1 in its chunk. Field 18.25 fps, back to 12 fps in 63 s, 2707 frames in 190 s, 11.4 s under 1 fps, longest memory wait 2777 ms. Ran to script end; no crash, no lost memory wait.",
+ "written": "2026-11-20"
+}

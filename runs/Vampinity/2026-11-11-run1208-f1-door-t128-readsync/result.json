@@ -1,0 +1,28 @@
+{
+  "number": 2,
+  "name": "f1-door-t128-readsync",
+  "folder": "run1208-f1-door-t128-readsync",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 125,
+  "game_after": 7,
+  "frames": 30,
+  "notes": [],
+  "fps": [
+    55.4815,
+    17.287
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f1-door-t128-readsync.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f1-door-t128-readsync.txt events=12 waits=7",
+    "wait_met line=18 at=46.957 score=91 looks=61",
+    "wait_met line=21 at=48.984 score=99 looks=3",
+    "wait_met line=28 at=54.017 score=0 looks=10",
+    "wait_met line=30 at=75.720 score=99 looks=43",
+    "wait_met line=33 at=80.266 score=99 looks=6",
+    "wait_met line=37 at=80.315 score=99 looks=1",
+    "script_end line=45 at=100.317",
+    "script_done at=100.317"
+  ]
+}

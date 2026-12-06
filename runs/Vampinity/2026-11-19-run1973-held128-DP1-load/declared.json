@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1973-held128-DP1-load",
+ "batch": "held128",
+ "kit": "held128",
+ "arm": "DP (control + EDEN_UP_DEFER_PROTECT=1 (page protection after the lock)) (start DP1)",
+ "arm_lines": [
+  "EDEN_UP_DEFER_PROTECT=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 409 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (409 s). Handheld, T197M. Walk speed 19.27 new pictures a second, against a control band of 19.17 to 19.82.",
+ "written": "2026-11-19"
+}

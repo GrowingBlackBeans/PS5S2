@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1460-fps179-B1-aheadalways",
+ "batch": "fps-ahead",
+ "kit": "fps-ahead",
+ "arm": "B (EDEN_UP_AHEAD_ALWAYS=1)",
+ "arm_lines": [
+  "EDEN_UP_AHEAD_ALWAYS=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, with a stand at the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 529 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (529 s). Whole-run median 16.0 fps, last minute 16.0, worst frame 4.6 s. The fastest start of the batch, one start only.",
+ "written": "2026-11-14"
+}

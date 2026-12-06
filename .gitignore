@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# evaluation outputs (snapshots carry local paths): keep EVAL_DIR outside the clone
+/evaluation/

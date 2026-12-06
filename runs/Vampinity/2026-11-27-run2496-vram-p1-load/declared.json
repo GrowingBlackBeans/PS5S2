@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2496-vram-p1-load",
+ "batch": "vram",
+ "kit": "vram",
+ "arm": "step 1: T191 with param.json category 65536",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "never reached gameplay (crashed 43 s in); its one measure, the Available VRAM line at boot, was read",
+ "route": "town route with a long stand (the standard route, END at 1,200 s)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78758)",
+ "ending": "crash, 43 s",
+ "script": "route-wg-town-long.txt",
+ "available_vram_gib": "2.39",
+ "notes": "Available VRAM 2.39 GiB at boot; crash 43 s in: std::bad_alloc on nx2:vdec.",
+ "written": "2026-11-27"
+}

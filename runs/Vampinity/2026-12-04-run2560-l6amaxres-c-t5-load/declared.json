@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2560-l6amaxres-c-t5-load",
+ "batch": "l6a-maxres",
+ "arm": "c-t5",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "control (MAX_RES on): glitch - black bits + wash at the fade (~187-189 s).",
+ "written": "2026-12-04"
+}

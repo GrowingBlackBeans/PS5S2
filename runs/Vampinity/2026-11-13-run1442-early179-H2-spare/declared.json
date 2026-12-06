@@ -1,0 +1,34 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1442-early179-H2-spare",
+ "batch": "early179",
+ "kit": "early179",
+ "arm": "H2 (pre-load hold and load fixes)",
+ "arm_lines": [
+  "EDEN_UP_DMA_SCRATCH_MIB=11",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_BADALLOC_BACKSTOP=1",
+  "EDEN_UP_GPU_READ_THROUGH=2",
+  "EDEN_UP_HEAP_HOLD_REFILL_MIB=96",
+  "EDEN_UP_HEAP_HOLD_SPARE_MIB=64",
+  "EDEN_UP_LOAD_HOLD=8000",
+  "EDEN_UP_LOAD_HOLD_FREE_MIB=2200/512",
+  "EDEN_UP_TABLE_RESERVE=8",
+  "EDEN_UP_TC_OOM_SPARE_FRAMES=60",
+  "unset: EDEN_UP_TC_OOM_COUNT=1"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T179"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 228 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Died at 228 s, about 60 s after the hold released (after 227 ms, free memory 1,296 to 2,408 MiB), in the same wait-10-s starvation.",
+ "written": "2026-11-13"
+}

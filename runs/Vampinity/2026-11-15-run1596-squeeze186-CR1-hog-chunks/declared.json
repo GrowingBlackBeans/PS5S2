@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1596-squeeze186-CR1-hog-chunks",
+ "batch": "t186-squeeze",
+ "kit": "t186-squeeze",
+ "arm": "CR1: CH plus big-upload chunk release (EDEN_UP_BIG_UPLOAD_CHUNK_RELEASE=1)",
+ "arm_lines": [
+  "EDEN_UP_BIG_UPLOAD_CHUNK_RELEASE=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 514 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The switch gave nothing back (0 given back, 9 chunks the old way), so this is a second control. Got through: black 61.5 s, 65.2 s under 1 fps, fps back about 87 s after the load.",
+ "written": "2026-11-15"
+}

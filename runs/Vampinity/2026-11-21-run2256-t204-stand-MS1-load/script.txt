@@ -1,0 +1,54 @@
+# T204 field stand (20 Nov 2026, made by drafts-2026-11-20/t204-tests/make-t204-plans.py; NEVER RUN on a console
+# before the t204-tests kit). The lines below are route-field-to-past-field.works-run1397.txt (sha256 96b52ab429d5a796...)
+# up to and including its field minimap wait (the save loaded, the player standing in the field), then 180 s with
+# no input and END. For EDEN_UP_MIC=1 + EDEN_UP_MIC_LOG=1: whether the open and the first read come back on 12.40
+# when the game asks for the microphone. No walk, no load into the next area, so no load mark (line 92) here.
+#
+# Crash repro route (13 Nov 2026): the owner's newest save, loaded in the field, walked by minimap steering
+# across the field to the gate, over the bridge and into the gate passage, where the load into the area past the
+# field starts (the load that crashed in both hand sessions of 13 Nov: hand-20261113-0622 at ~770 s of its video,
+# hand-20261113-0959 at ~1040 s). Then 300 s in the new area if the load is survived, then END.
+# Read: console/drafts-2026-11-13/crash-repro/README.md. v2 (13 Nov, after the first start run1390, which walked into
+# the moat left of the bridge): new approach + ZL camera reset before the push. v3 (after run1393): approach on
+# x 896. v4 (after run1394-1396: v3 reached the load once in three, run1395, which crashed there; the other two
+# stuck on a stone ruin at ~900,773): around the ruin on the owner's line, then the last steer aims at the gate
+# itself. v1/v2/v3 kept as route-field-to-past-field.v1.txt / .v2.txt / .v3.txt. v4 has not run on a console.
+#
+# Save: console/save-backups/test-field-to-past-field-20261113 (a plain copy of REDACT-own-after-play-20261113-1018),
+# always with the runner's save put back (--save) and EDEN_TEST_DISCARD_SAVE=1, so the owner's save is never written.
+# Its newest entry is the field autosave the 09:59 session wrote at ~973 s of its video ("Saving..." on the dirt
+# path, minimap ~936,841; slot_04, the dirt-path picture). No later save in that session (checked frame by frame
+# up to the black at ~1040 s). The load list is newest first and the cursor starts on the newest, so the proven
+# "A on the newest save, A on Load" picks it with no cursor moves.
+#
+# Clock: seconds count from EDEN_GUEST_START. Lines after a WAIT, MAYBE or STEER count from the moment that line
+# was met (test_harness.h with sprint/waitfor/front.diff; STEER: console/minimap-steer/steer.diff).
+# Stick: raw 0-255, 128 centre, y=0 is up on the stick = where the camera looks.
+#
+# LOOK grids (make-look.py):
+#   title    bottom line of the title menu, whichever item is lit           (proven, unchanged)
+#   load     the gold "Load" bar at the top of the load screen              (proven, unchanged)
+#   fieldmap NEW: the field minimap's left part (the two red roofs and the oval), 845 820 48 80 8x8,
+#            cut from hand-20261113-0622 at 612 s. Scores (min 80): 100 on every field frame of both sessions
+#            (0622: 606-768 s, from the first frame after the load up to inside the gate passage; 0959: 930-1036 s),
+#            0 on the black of the load (0622 770-800 s, 0959 1040-1050 s), 18-31 on village frames, -53 on the
+#            title, -4 on the load list. The player's marker never comes near this part of the map on this route.
+
+# --- Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# --- Load screen: A on the newest save (the field one), A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# --- Loading the field. No input. The hand session's in-game load of the same kind of save took ~25 s; 240 s for a
+# cold start (as d3). Met = the field minimap is on screen. A village minimap (wrong save) does not match: the
+# script then stops here (wait_timeout), which is the sign to pick another entry (README, "Tune").
+0 WAIT 240 LOOK 845 820 48 80 8x8:removed 80
+# --- In the field: stand 180 s, no input (counted from the field minimap wait above), then END.
+180 END

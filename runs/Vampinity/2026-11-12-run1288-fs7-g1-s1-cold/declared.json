@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1288-fs7-g1-s1-cold",
+ "batch": "t134-v7",
+ "kit": "t134-v7",
+ "arm": "g1 cold (G1 + EDEN_NX2_PIPELINE_WORKERS=2 + EDEN_PIPELINE_MEMORY_GATE_MIB=256 + EDEN_PIPELINE_MEMORY_GATE_WORKERS=1: two builders and a memory gate; empty caches)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 542 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "First start with two builders. Black screen at the first scene 61 s; a heap wave of +416 MiB right after the door press; std::bad_alloc in the file-service thread (902,912 byte request) at 542 s, about 10 s after the press.",
+ "written": "2026-11-12"
+}

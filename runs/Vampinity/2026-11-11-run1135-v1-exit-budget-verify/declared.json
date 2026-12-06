@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1135-v1-exit-budget-verify",
+ "batch": "t126-exit",
+ "kit": "t126-exit",
+ "arm": "V1 (check mode: EDEN_UP_AREA_BUDGET=1 and EDEN_UP_AREA_BUDGET_VERIFY=1)",
+ "arm_lines": [
+  "EDEN_UP_AREA_BUDGET=1",
+  "EDEN_UP_AREA_BUDGET_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 217 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene. Check mode reported 0 MiB and 0 bursts different, but the check does not see bursts inside an open window, so this is not proof of agreement. 2,093 MiB deleted in 6 windows, 633 images re-made within 600 frames.",
+ "written": "2026-11-11"
+}

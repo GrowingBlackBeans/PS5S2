@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2563-l6bmov-c-t1-load",
+ "batch": "l6b-movie",
+ "arm": "c-t1",
+ "arm_lines": [],
+ "control": true,
+ "counted": false,
+ "route": "first-start opening (zelda-first-start-watch-wait-30s.v9.txt)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "Stalled at the New Game dialog (script timed out at 63 s). No movie played, no measurement.",
+ "written": "2026-12-04"
+}

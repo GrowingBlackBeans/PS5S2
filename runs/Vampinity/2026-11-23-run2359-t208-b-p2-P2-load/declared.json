@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2359-t208-b-p2-P2-load",
+ "batch": "t208",
+ "kit": "t208",
+ "arm": "P2 (EDEN_UP_L1868_PADDED_SQUARE=1)",
+ "arm_lines": [
+  "EDEN_UP_L1868_PADDED_SQUARE=1"
+ ],
+ "counted": true,
+ "route": "indoor route (T208 part B): field, big load, town, a door and a stand inside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T208"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 889 s",
+ "script": "route-t208-indoor.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean; 3,180 padded lookups. The second read found it stood outside the closed door for the stand (a false inside mark).",
+ "written": "2026-11-23"
+}

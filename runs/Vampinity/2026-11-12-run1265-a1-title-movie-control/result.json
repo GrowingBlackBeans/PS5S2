@@ -1,0 +1,23 @@
+{
+  "number": 1,
+  "name": "a1-title-movie-control",
+  "folder": "run1265-a1-title-movie-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 200,
+  "game_after": 6,
+  "frames": 46,
+  "notes": [],
+  "fps": [
+    59.94,
+    59.94
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-a1-title-movie-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-a1-title-movie-control.txt events=0 waits=2",
+    "wait_met line=12 at=49.017 score=93 looks=65",
+    "script_end line=13 at=154.017",
+    "script_done at=154.017"
+  ]
+}

@@ -60,8 +60,8 @@ def report(path):
                  f"{f(g['gpu_busy_pct'], 0)}{'%' if g['gpu_busy_pct'] is not None else ''} |")
     L += ["", "Per-frame ms unless noted. Light = fence wait < 1 ms with the back idle 20% or more (the game's CPU sets "
           "the pace); queued = no fence wait but the back over 80% busy (the GPU side throttles through the command "
-          "queue); heavy = fence wait ≥ 5 ms. Back busy from the split's idle figure; host GPU from stderr, aligned "
-          f"{'one window before the end' if s.get('gpu_align') == -1 else 'at the end'} of the session.", ""]
+          "queue); heavy = fence wait ≥ 5 ms. Back busy from the split's idle figure; host GPU placed in time: "
+          f"{s.get('gpu_align') or ('not placed' if run.gpu else 'no GPU time lines')}.", ""]
     hv = run.play("heavy")
     if hv and any(w.drains for w in hv):
         tot = {}
@@ -105,7 +105,7 @@ def report(path):
         g = s["guard"]
         L += ["## Copy guard", "", f"{g['copies_per_5s']} page copies per 5 s; pool peak {g['pool_peak']} of "
               f"{g['pool_size']}; full {g['pool_full']} times.", ""]
-    L += ["## Hitches (frames ≥ 100 ms in play)", ""]
+    L += ["## Hitches (a frame ≥ 100 ms and ≥ 2× its window's mean without it; stalls ≥ 500 ms reported)", ""]
     if s["hitches"]:
         L += ["| Log s | Worst ms | fps | Likely cause |", "|---|---|---|---|"]
         for h in s["hitches"]:

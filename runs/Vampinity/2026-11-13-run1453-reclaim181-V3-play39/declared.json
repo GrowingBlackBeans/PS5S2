@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1453-reclaim181-V3-play39",
+ "batch": "reclaim181",
+ "kit": "reclaim181",
+ "arm": "V3 (control, v3.9)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T181"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 236 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Died at 236 s with a memory fault in the load.",
+ "written": "2026-11-13"
+}

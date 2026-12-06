@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1803-l191n4-CB2-load",
+ "batch": "n4",
+ "kit": "n4",
+ "arm": "CB (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 532 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 45.2 s, stall 69 s, longest frozen picture 5.97 s, longest wait 4.1 s, mean 14.4 fps, 30.0 s lost in hitches, worst frame 13.2 s: the worst start of the batch.",
+ "written": "2026-11-17"
+}

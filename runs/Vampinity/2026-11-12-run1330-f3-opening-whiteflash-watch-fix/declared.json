@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1330-f3-opening-whiteflash-watch-fix",
+ "batch": "t134-flash-watch2",
+ "kit": "t134-flash-watch2",
+ "arm": "F3 (flash fix on: EDEN_UP_STALE_BACKING_FIX=1 and EDEN_UP_STALE_BACKING_FIX_VERIFY=1)",
+ "arm_lines": [
+  "EDEN_UP_STALE_BACKING_FIX=1",
+  "EDEN_UP_STALE_BACKING_FIX_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 610 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (610 s). The automatic index shows 21.0 flashes per minute for the fix arm against 18.8 for the controls (no clear difference, 2 against 2); the cut was not read.",
+ "written": "2026-11-12"
+}

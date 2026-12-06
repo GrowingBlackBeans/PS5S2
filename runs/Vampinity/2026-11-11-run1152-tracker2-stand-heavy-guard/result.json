@@ -1,0 +1,51 @@
+{
+  "number": 4,
+  "name": "tracker2-stand-heavy-guard",
+  "folder": "run1152-tracker2-stand-heavy-guard",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 256,
+  "game_after": 6,
+  "frames": 59,
+  "notes": [],
+  "live": {
+    "written_after": 114,
+    "seconds": 124.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    16.757,
+    16.731
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-tracker2-stand-heavy-guard.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-tracker2-stand-heavy-guard.txt events=7 waits=7",
+    "wait_met line=29 at=45.968 score=86 looks=60",
+    "wait_met line=32 at=47.986 score=99 looks=3",
+    "wait_met line=39 at=53.025 score=0 looks=10",
+    "wait_met line=41 at=72.674 score=88 looks=40",
+    "steer_point line=43 at=73.697 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=75.219 point=2/13 looks=4 seen=4",
+    "steer_point line=43 at=76.700 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=78.227 point=4/13 looks=10 seen=10",
+    "steer_point line=43 at=80.223 point=5/13 looks=14 seen=13",
+    "steer_point line=43 at=81.741 point=6/13 looks=17 seen=16",
+    "steer_point line=43 at=82.761 point=7/13 looks=19 seen=18",
+    "steer_point line=43 at=84.758 point=8/13 looks=23 seen=22",
+    "steer_point line=43 at=85.756 point=9/13 looks=25 seen=24",
+    "steer_point line=43 at=87.281 point=10/13 looks=28 seen=27",
+    "steer_point line=43 at=88.799 point=11/13 looks=31 seen=30",
+    "steer_point line=43 at=90.271 point=12/13 looks=34 seen=33",
+    "steer_point line=43 at=91.798 point=13/13 looks=37 seen=36",
+    "steer_met line=43 at=91.798 point=13/13 looks=37 seen=36",
+    "wait_met line=44 at=92.821 score=15 looks=1",
+    "script_end line=46 at=224.823",
+    "script_done at=224.823"
+  ]
+}

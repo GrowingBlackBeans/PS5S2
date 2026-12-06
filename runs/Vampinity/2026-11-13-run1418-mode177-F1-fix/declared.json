@@ -1,0 +1,31 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1418-mode177-F1-fix",
+ "batch": "mode177",
+ "kit": "mode177",
+ "arm": "F1 (fix arm, read-through mode 1)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_AT_AREA=1",
+  "EDEN_UP_DRAIN_TO_POOL=2",
+  "EDEN_UP_FAULT_GPU=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=1",
+  "EDEN_UP_HEAP_HOLD_AT_LOAD=20",
+  "EDEN_UP_RESERVE_SCRATCH_MIB=32",
+  "EDEN_UP_RESERVE_TABLES=1"
+ ],
+ "counted": true,
+ "route": "the frozen route from the field to the area past the field, no stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 233 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Died at 233 s with a memory fault on a game CPU thread; the fault reserve had kept the last two blocks for GPU threads that never needed them.",
+ "written": "2026-11-13"
+}

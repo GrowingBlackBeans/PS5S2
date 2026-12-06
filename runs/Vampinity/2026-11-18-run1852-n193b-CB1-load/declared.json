@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1852-n193b-CB1-load",
+ "batch": "t191-t193-blocks",
+ "kit": "t191-t193-blocks",
+ "arm": "CB1 (control, T193 block b)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T193"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 524 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Longest memory wait 3.9 s, no hang report, no guest panic.",
+ "written": "2026-11-18"
+}

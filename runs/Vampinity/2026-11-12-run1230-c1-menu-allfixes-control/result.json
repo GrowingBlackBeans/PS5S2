@@ -1,0 +1,26 @@
+{
+  "number": 2,
+  "name": "c1-menu-allfixes-control",
+  "folder": "run1230-c1-menu-allfixes-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 271,
+  "game_after": 7,
+  "frames": 61,
+  "notes": [],
+  "fps": [
+    26.319,
+    14.837
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c1-menu-allfixes-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c1-menu-allfixes-control.txt events=37 waits=5",
+    "wait_met line=28 at=45.349 score=91 looks=60",
+    "wait_met line=31 at=47.365 score=99 looks=3",
+    "wait_met line=38 at=52.398 score=0 looks=10",
+    "wait_met line=40 at=76.508 score=83 looks=48",
+    "script_end line=72 at=238.510",
+    "script_done at=238.510"
+  ]
+}

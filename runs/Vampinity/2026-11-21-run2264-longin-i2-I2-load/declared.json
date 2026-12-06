@@ -1,0 +1,17 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2264-longin-i2-I2-load",
+ "batch": "long stand and indoor kit, indoor start 2",
+ "arm": "I2: plain settings",
+ "arm_lines": [],
+ "control": true,
+ "route": "route-indoor-door4.txt",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "notes": "Build T191 (eboot sha16 c7a41ac1c9207bdf). Settings: play settings v4.0b (v4.0 plus EDEN_NX2_TC_SUPERSEDED=1 and EDEN_UP_DRAIN_TO_POOL=1) plus two test lines (EDEN_TEST_DISCARD_SAVE=1, EDEN_UP_FAULT_LOG=1), nothing else. Docked, 1x. Scripted indoor route: the field route up to the short walk in the town, then through the door of a building in the town, up to a person, one talk, then about 60 s indoors. This start missed the door (wait_timeout line=148), so the script stopped there. The bench marks it not valid: never reached gameplay: gameplay WAIT (line 148, the last WAIT LOOK) timed out at 430 s. Batch note: runs/Vampinity/2026-11-21-docked-v40b-plain-README.md.",
+ "written": "2026-11-21"
+}

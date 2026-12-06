@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1530-clothb185-RLO1-on",
+ "batch": "cloth-b",
+ "kit": "cloth-b",
+ "arm": "RLO on (load window plus driver reserve and retry, frame ahead on: reference)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through (512 s). Cloth blinks at the gate view: 138 and 117 a minute across the two on-starts, about one game frame in seven. Whole-scene dark flashes 13 and 19 across the two on-starts. Whole-run median 14.3 fps, last minute 14.0.",
+ "written": "2026-11-14"
+}

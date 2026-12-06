@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1635-tipb188-WK3-walk",
+ "batch": "t188-tips",
+ "kit": "t188-tips",
+ "arm": "WK3: walk at once (repeat)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the walk-at-once route: the standard route, but the player walks right after the load starts",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 532 s",
+ "script": "route-field-to-past-field.walk-at-once.DRAFT.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end. Crawled for about 291 s under 1 fps, fps 0.0 to 0.3 from +70 s to the end.",
+ "written": "2026-11-15"
+}

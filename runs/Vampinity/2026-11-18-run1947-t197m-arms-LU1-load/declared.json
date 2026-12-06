@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1947-t197m-arms-LU1-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "LU (control + EDEN_UP_L_LAZY_UNTRACK=1 + EDEN_UP_L_LAZY_UNTRACK_CHECK=1) (start LU1)",
+ "arm_lines": [
+  "EDEN_UP_L_LAZY_UNTRACK=1",
+  "EDEN_UP_L_LAZY_UNTRACK_CHECK=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 415 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (415 s). Handheld, T197M. The check read 0 bad pages in every line while the switch held 8.28 million pages over the start. Not a timing run; median 14.1 fps.",
+ "written": "2026-11-18"
+}

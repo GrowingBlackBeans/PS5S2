@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1136-v1-door-budget-verify",
+ "batch": "t126-door",
+ "kit": "t126-door",
+ "arm": "V1 (check mode: EDEN_UP_AREA_BUDGET=1 and EDEN_UP_AREA_BUDGET_VERIFY=1)",
+ "arm_lines": [
+  "EDEN_UP_AREA_BUDGET=1",
+  "EDEN_UP_AREA_BUDGET_VERIFY=1"
+ ],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 295 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the standing view. Check mode reported 0 MiB and 0 bursts different, but the house window stayed open through the door press, so there was nothing to compare. Only 785 MiB deleted (control 2,419), lowest largest free block 44 MiB (low 22).",
+ "written": "2026-11-11"
+}

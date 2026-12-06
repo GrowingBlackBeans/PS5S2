@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2396-n2r-e1-E1-load",
+ "batch": "n2r",
+ "kit": "n2r",
+ "arm": "E1 (no talk press)",
+ "arm_lines": [
+  "EDEN_UP_FLASH_COUNT=1"
+ ],
+ "counted": false,
+ "why_not_counted": "door miss: never got indoors, so the kit's read set it aside as not readable",
+ "route": "indoor talk route, E variant (no talk press)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_stopped, 485 s",
+ "script": "route-n2-e.txt",
+ "available_vram_gib": "6.00",
+ "notes": "the door look timed out (line 153) and the script stopped; Link faced the shut door in the town. No crash, 0 guard lines.",
+ "written": "2026-11-24"
+}

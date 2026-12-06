@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2546-t221pfvc3-load",
+ "batch": "t221pfv",
+ "kit": "t221pfv",
+ "arm": "C (control) c3",
+ "arm_lines": [],
+ "counted": true,
+ "route": "route-fv.txt (sr cut to a stand inside the shop)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78823)",
+ "notes": "no shop stall (0 s under 5 fps) while standing in the shop; 10 refused images; peak render-target 1,260 MiB; worst frame 4,873 ms.",
+ "written": "2026-12-03"
+}

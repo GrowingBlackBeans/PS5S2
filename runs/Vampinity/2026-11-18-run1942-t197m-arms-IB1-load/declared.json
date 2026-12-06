@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1942-t197m-arms-IB1-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "IB (control + EDEN_UP_L2163_INLINE_INDEX=1) (start IB1)",
+ "arm_lines": [
+  "EDEN_UP_L2163_INLINE_INDEX=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 430 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (430 s). Handheld, T197M. The switch never fired (0 inline index draws on this route), so it is untested. Median 14.2 fps. A short broken picture (black with patches of field sky) right after the big load, the same kind as in a control.",
+ "written": "2026-11-18"
+}

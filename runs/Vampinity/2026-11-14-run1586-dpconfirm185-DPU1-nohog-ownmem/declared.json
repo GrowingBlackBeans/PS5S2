@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1586-dpconfirm185-DPU1-nohog-ownmem",
+ "batch": "t185-dpconfirm",
+ "kit": "t185-dpconfirm",
+ "arm": "DPU1: CB plus DP (EDEN_UP_DRAIN_TO_POOL=1), no squeeze",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_TO_POOL=1",
+  "unset: EDEN_TEST_POOL_HOG_MIB=512"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 497 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black 19.2 s, no memory wait, fps level with CB1, 122 swap failures. Hitches were not lower though: 74 frames over 100 ms across the load against 48, and 15 against 13 in steady play. The flash meter counted 86 against 79, all the extra before the load. One start each, a count.",
+ "written": "2026-11-14"
+}

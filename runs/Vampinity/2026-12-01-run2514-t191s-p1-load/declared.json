@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2514-t191s-p1-load",
+ "batch": "t191s",
+ "kit": "t191s",
+ "arm": "P1 (proof start)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "never started: the console did not answer when the queue tried to start it, so there are no app logs",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "not started (no app logs)"
+ },
+ "notes": "not run: the console did not answer (no app logs; only the setup files are here). The proof start ran later as run2515.",
+ "written": "2026-12-01"
+}

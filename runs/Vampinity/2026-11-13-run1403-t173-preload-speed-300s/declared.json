@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1403-t173-preload-speed-300s",
+ "batch": "t173-preload",
+ "kit": "t173-preload",
+ "arm": "speed (pass held to 300 s, T172's cache fixes)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (33661)",
+ "ending": "script_end, 793 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (793 s). The pass held 55 to 60 keys a second for 250 s with only 47 MiB written; before the cache fixes it collapsed to about 5.",
+ "written": "2026-11-13"
+}

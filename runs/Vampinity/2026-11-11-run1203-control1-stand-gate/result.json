@@ -1,0 +1,38 @@
+{
+  "number": 2,
+  "name": "control1-stand-gate",
+  "folder": "run1203-control1-stand-gate",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 297,
+  "game_after": 7,
+  "frames": 69,
+  "notes": [],
+  "live": {
+    "written_after": 154,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.413,
+    21.642
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-control1-stand-gate.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-control1-stand-gate.txt events=12 waits=7",
+    "wait_met line=19 at=46.495 score=97 looks=61",
+    "wait_met line=22 at=48.520 score=99 looks=3",
+    "wait_met line=29 at=53.546 score=0 looks=10",
+    "wait_met line=31 at=75.983 score=99 looks=45",
+    "wait_met line=34 at=80.025 score=99 looks=5",
+    "wait_met line=38 at=80.065 score=99 looks=1",
+    "script_end line=46 at=263.066",
+    "script_done at=263.066"
+  ]
+}

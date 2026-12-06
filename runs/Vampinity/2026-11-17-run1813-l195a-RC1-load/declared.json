@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1813-l195a-RC1-load",
+ "batch": "t195-arms",
+ "kit": "t195-arms",
+ "arm": "RC1 (driver cache: EDEN_UP_L1653_RADV_CACHE=1, no pipeline file)",
+ "arm_lines": [
+  "EDEN_UP_L1653_RADV_CACHE=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 510 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The first start with the switch; the game started 49.0 s into the run against 50.9 to 51.1 for the controls. Field 19.62 fps, after the load 13.39 fps; black at the load 26.3 s. Script end after 510 s.",
+ "written": "2026-11-17"
+}

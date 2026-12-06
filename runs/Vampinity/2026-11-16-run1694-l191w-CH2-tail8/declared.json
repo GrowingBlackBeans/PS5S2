@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1694-l191w-CH2-tail8",
+ "batch": "t191-wait",
+ "kit": "t191-wait",
+ "arm": "CH (control: hog 384 + hitch log, wait limit 10 s; EDEN_TEST_POOL_HOG_MIB=384, EDEN_UP_HITCH_TRACE=1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route with the stay after the load lengthened to 8 minutes",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 700 s",
+ "script": "route-load-tail8.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Sitting 1. Ran to script end (700 s), 13.9 fps in the last minute. Longest memory wait 7642 ms, 3 hang reports.",
+ "written": "2026-11-16"
+}

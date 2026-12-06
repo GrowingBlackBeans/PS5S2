@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1809-l195a-RW1-load",
+ "batch": "t195-arms",
+ "kit": "t195-arms",
+ "arm": "RW1 (rearm wake: EDEN_UP_L2052_REARM_WAKE=1, wake a waiting thread at once)",
+ "arm_lines": [
+  "EDEN_UP_L2052_REARM_WAKE=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T195"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 516 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The switch gave 67 extra wakes, all before the field, then none. Field 19.48 fps, after the load 13.28 fps; black at the load 50.5 s, the longest of the batch. Script end after 516 s.",
+ "written": "2026-11-17"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2287-tcwh-t-k3-TK3-load",
+ "batch": "tcwh",
+ "kit": "tcwh",
+ "arm": "TK3 (title card control: T205, play settings v4.0 + the two test lines, small store)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T205"
+ },
+ "store_at_boot": "prep_c7869791 reused (3781)",
+ "ending": "script_end, 519 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The run ended at the script end after 519 s. Every control in this part showed a broken arrival picture (5 of 5 by the wide count, 3 of 5 by the kit's own words).",
+ "written": "2026-11-21"
+}

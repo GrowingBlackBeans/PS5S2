@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1867-m191ts-DP1-load",
+ "batch": "m191ts-reverse",
+ "kit": "m191ts-reverse",
+ "arm": "DP1 (EDEN_UP_DRAIN_TO_POOL=1)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_TO_POOL=1"
+ ],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 509 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Black at the load 18.3 s, 0 s under 2 fps, worst frame 0.8 to 1.4 s, 0 to 2 block waits: the best start of the batch and the best DP start on record.",
+ "written": "2026-11-18"
+}

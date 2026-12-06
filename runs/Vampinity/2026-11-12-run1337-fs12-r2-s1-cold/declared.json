@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1337-fs12-r2-s1-cold",
+ "batch": "untagged-v12",
+ "kit": "untagged-v12",
+ "arm": "s1 cold control of the wave test (r1 settings + EDEN_UP_BUILD_BURST_LOG=1 + EDEN_UP_DRIVER_BUILD_LOG=1 + EDEN_UP_IR_FREE_LOG=1, all log-only; empty caches)",
+ "arm_lines": [
+  "EDEN_UP_DRIVER_BUILD_LOG=1",
+  "EDEN_UP_IR_FREE_LOG=1"
+ ],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (12 Nov build)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 606 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Cold control. Script end at 606 s with both surges (+576 and +544 MiB, 1,088 MiB in all); 30 of 43 driver builds at the door took over 10 ms.",
+ "written": "2026-11-12"
+}

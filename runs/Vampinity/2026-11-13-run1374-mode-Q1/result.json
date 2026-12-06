@@ -1,0 +1,112 @@
+{
+  "number": 3,
+  "name": "mode-Q1",
+  "folder": "run1374-mode-Q1",
+  "ending": "crash",
+  "detail": "VK_ERROR_OUT_OF_DEVICE_MEMORY on GPUBack at eboot+0xb8bb5",
+  "seconds": 216,
+  "game_after": 6,
+  "frames": 53,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "0.75x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "0.75x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    55.3445,
+    22.656
+  ],
+  "crash": {
+    "time": "2026-11-13 09:10:07, 216 s after the app started",
+    "what": "the app stopped itself",
+    "reason": "VK_ERROR_OUT_OF_DEVICE_MEMORY",
+    "where": "eboot+0xb8bb5",
+    "thread": "GPUBack (0x880f5ee40)",
+    "memory": "largest free block 0 MiB of 12352 MiB, heap 1984 MiB and 0 MiB in 0 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261113-091007.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-mode-Q1.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-mode-Q1.txt events=7 waits=8",
+    "wait_met line=24 at=53.174 score=89 looks=72",
+    "wait_met line=27 at=55.191 score=99 looks=3",
+    "wait_met line=34 at=60.222 score=0 looks=10",
+    "wait_met line=36 at=79.106 score=83 looks=38",
+    "steer_point line=38 at=80.130 point=1/25 looks=1 seen=1",
+    "steer_point line=38 at=82.133 point=2/25 looks=5 seen=5",
+    "steer_point line=38 at=83.151 point=3/25 looks=7 seen=7",
+    "steer_point line=38 at=85.153 point=4/25 looks=11 seen=11",
+    "steer_point line=38 at=86.150 point=5/25 looks=13 seen=13",
+    "steer_point line=38 at=89.319 point=6/25 looks=19 seen=19",
+    "steer_point line=38 at=90.295 point=7/25 looks=21 seen=21",
+    "steer_point line=38 at=91.846 point=8/25 looks=24 seen=24",
+    "steer_point line=38 at=93.314 point=9/25 looks=27 seen=27",
+    "steer_point line=38 at=94.794 point=10/25 looks=30 seen=30",
+    "steer_point line=38 at=95.798 point=11/25 looks=32 seen=32",
+    "steer_point line=38 at=97.834 point=12/25 looks=36 seen=36",
+    "steer_point line=38 at=99.305 point=14/25 looks=39 seen=39"
+  ]
+}

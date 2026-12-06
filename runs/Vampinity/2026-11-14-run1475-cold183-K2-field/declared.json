@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1475-cold183-K2-field",
+ "batch": "cold-field",
+ "kit": "cold-field",
+ "arm": "K (cold: no graphics pipelines built at boot, shader set on, counting only)",
+ "arm_lines": [
+  "EDEN_UP_PIPELINE_COLD=1",
+  "EDEN_UP_SHADER_SET=1",
+  "EDEN_UP_SHADER_SET_WHY=1",
+  "unset: EDEN_NX2_PRELOAD_ALL_PIPELINES=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field, without the stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "crash, 195 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed 195 s in, 7.8 s after the big depth map, again with an out-of-device-memory stop, this time while closing a frame's command list. About 400 pipelines were built in play in the seconds before. Median 30.8 fps before it.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1526-c40field-A1-on",
+ "batch": "c40-field",
+ "kit": "c40-field",
+ "arm": "A (play behaviour: frame ahead on)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the long field route on a worn save",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 671 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran the long field route to the end (671 s). Ground flashes 210 and 192 across the two on-starts. Whole-run median 22.0 fps, last minute 15.7, worst frame 0.94 s.",
+ "written": "2026-11-14"
+}

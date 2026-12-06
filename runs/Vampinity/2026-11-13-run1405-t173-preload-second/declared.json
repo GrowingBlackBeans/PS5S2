@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1405-t173-preload-second",
+ "batch": "t173-preload",
+ "kit": "t173-preload",
+ "arm": "second start (pass should be skipped)",
+ "arm_lines": [
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": true,
+ "route": "the house-door route (warm start, second start of a pass test)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 198 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (198 s). The pass was skipped in 0.0 s with the full store (78,722 records) reused; median 31.4 fps, no crash.",
+ "written": "2026-11-13"
+}

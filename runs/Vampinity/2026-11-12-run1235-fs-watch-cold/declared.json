@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1235-fs-watch-cold",
+ "batch": "t130-default",
+ "kit": "t130-default",
+ "arm": "D cold (default settings, empty caches)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game with the whole opening watched, then the house wait",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_stopped, 784 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "First start on empty caches. Three 4 s waits ran out (223, 233 and 242 s), then no further picture and 17 reads of an unmapped GPU address; the test was closed from outside at 784 s, no crash file.",
+ "written": "2026-11-12"
+}

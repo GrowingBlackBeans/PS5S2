@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1175-c3-door-control",
+ "batch": "t126-door6",
+ "kit": "t126-door6",
+ "arm": "C3 (control, budget off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "house-door route: new game, the house, through the door into the town, then standing",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T126"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 294 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "1,571 MiB deleted, lowest largest free block at the load 92 MiB, at the change 18 MiB, standing block 86 MiB, standing fps 22.38, worst frame at the door press 211 ms.",
+ "written": "2026-11-11"
+}

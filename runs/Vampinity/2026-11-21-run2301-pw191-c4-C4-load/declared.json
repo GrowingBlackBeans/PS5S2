@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2301-pw191-c4-C4-load",
+ "batch": "pw191",
+ "kit": "pw191",
+ "arm": "C4 (round 4 control; long stand in the town)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "a long stand in the town (about 10.5 minutes)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 951 s",
+ "script": "route-pw191-town-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 951 s. Field 18.72 fps, after the load 13.55 fps, black at the load 35.3 s, longest memory wait 4011 ms (summed 55.3 s). Long stand route: it stood in the town for the long stand (the route's first console runs).",
+ "written": "2026-11-21"
+}

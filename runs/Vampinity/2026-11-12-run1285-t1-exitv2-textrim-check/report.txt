@@ -1,0 +1,47 @@
+# run1285-t1-exitv2-textrim-check
+Zelda Ocarina of Time, build ?
+Settings: NX2_TC_LOG=1 HEAP_KEEP_ARENAS=1 NX2_PIPELINE_FAIL_SOFT=1 NX2_OOT_MAX_RESOLUTION=1 NX2_UPSCALE_SAME_SIZE=1 NX2_UPSCALE_SQUARE=1 NX2_TENSOR=compact NX2_TENSOR_ONLY=c00 NX2_TENSOR_BACKGROUND=1 NX2_NET_BARRIER=1 NX2_HANG_WATCH=1 NX2_OOT_DYNAMIC_FPS=1 NX2_TABLE_POOL_MIB=128 NX2_OOT_VISUAL_WORKAROUND=0 NX2_TRANSCODE_KEEP_MIB=32 NX2_TRANSCODE_WAIT=1 NX2_BC_COLLECT_MIB=256 NX2_TC_TEMP_BUFFER_FRAMES=600 PS5_LAZY_PRESENT=1 NX2_UPLOAD_CAP_MIB=256 AREA_CHANGE_SCRATCH_RELEASE=1 RADV_PS5_MEMORY_REPORT=1 NX2_JUNK_TRACE=1 GUEST_SWAP=3 GUEST_SWAP_COLD_S=30 GUEST_SWAP_AHEAD_MIB=12288 NX2_RADV_MESH_COMPUTE=1 NX2_RADV_STALL_DUMP=1 NX2_DOWNLOAD_GUARDS=0 NX2_PAIRED_POINTERS=1 NX2_NATIVE_TABLES=1 NX2_COND_TRACE=1 KERNEL_RESOURCE_MIB=8 GMMU_SPARSE=1 GUEST_RESERVE_FLOOR=32 JIT_RESERVE_LEND=1 GUEST_SWAP_RECLAIM=1 NUP_CACHE_MIB=64 NX2_RADV_MESH_COMPUTE_LONE=1 NX2_TEX_TRIM_MIB=64 NX2_NO_UPLOAD_STORE=1 NX2_RADV_MESH_COMPUTE_LATE_DEREFS=1 NX2_ZPASS_PAUSE=1 MEMORY_REPORT_THREAD=1 JIT_CACHE_MIB=256,192,192 NX2_FETCH_COUNT=1 GBB_FPS_5S=1 JIT_TABLE=1 JIT_FCMP_ADC=1 JIT_CHECKBIT_FLAGS=1 JIT_FREE_MOVES=1 JIT_R13=1 UP_OOT_FRAME_WAIT=1 NX2_AREA_EVICT=40 NX2_CRAM_RESERVE_MIB=256 UP_VDEC_BUSY=1 UP_FS_NO_THROTTLE=1 UP_AM_THREADS=1 UP_MOVIE_PACE=1 UP_MOVIE_CLOCK=1 NX2_DMA_SNAPSHOT=1 JIT_PAGE_REUSE=1 NX2_PIPELINE_WORKERS=8 NX2_TC_EXPECTED_MIB=2560 NX2_TC_CRITICAL_MIB=3328 NX2_QUERY_KEEP_PENDING=0 GBB_PIPELINE_SAVE_20S=1 UP_NUP_LAZY_DECODE=1 UP_BLIT_EDGE_CLAMP=1 PS5_PIN=pairs PS5_PLACE=CPUCore_4=0/CPUCore_0=1/CPUCore_5=2/CPUCore_1=3/CPUCore_3=4/CPUCore_2=5/GPU=6/GPUBack=8/VulkanWorker=10,11 NX2_TC_KEEP_ASYNC=300 UP_WIDE_COMPUTE_SSBOS=1 UP_SHADER_PREP=1 GBB_TRUST_COPY=1 NX2_RESNAPSHOT=0 NX2_FRAMES_AHEAD=1 UP_AHEAD_GUARD=3 RADV_PS5_SUBMIT_THREAD=1 NX2_GPU_TRANSCODE_MIB=256 UP_HEAP_WAIT_MS=2000 UP_FRITCHII_USAGE_TRACKER=1 TEST_DISCARD_SAVE=1 UP_MEM_CENSUS=1 UP_PIPELINE_LIST_KEEP=1 UP_TEX_TRIM_2D=1 UP_TEX_TRIM_2D_CHECK=1 TEST_BOOT=0400486024DEC000 TEST_SCRIPT=auto-run-t1-exitv2-textrim-check.txt
+
+Duration: 222 s after the app started, 220 s after the game did
+Ended: no crash report; auto-run says script_end
+
+Timeline (from eden_log; no log names the scene):
+  game session began: 2 s
+  first picture: 31 s
+  movie decoder opened: 40 s
+  save data written: 67 s
+  mip levels trimmed: 84-84 s (2x)
+  image over the memory budget: 184 s
+  collector short of device memory: 184 s
+Last game event: present #6600 at 218 s; new pipeline at 175 s (213 built); GetVibrationMasterVolume (Service.SET) at 221 s
+
+FPS: median 31.6 whole run (10-90%: 15 to 60), last minute 36.5, last sample 38.3, worst frame 1115 ms
+FPS over the run, each digit x6 fps: 9899999999142432222323445544455666666
+Held: jit 464, tables 166 MiB
+Heap: 1280 + 120 MiB, 1034 in use, 0 given back
+Collector: 11701 images made, 9368 deleted by it (458 costly, 1042 downloaded), 10832 uploads 20843 MiB
+
+Compared with run61-zelda-next14-plain:
+                             this     base   change
+seconds                       222      326     -104
+first 3D at, s                  -       90         
+over budget from, s           184      185       -1
+frames shown                 6542     8407    -1865
+fps median                   31.6     22.2     +9.4
+fps last minute              36.5     17.5      +19
+pool free MiB                   -        6         
+largest free MiB                -        2         
+guest MiB                    5489     6158     -669
+images MiB                      -     2386         
+image count                     -     1155         
+VMA MiB                         -     3287         
+heap pieces MiB              1280     1376      -96
+heap large MiB                120      335     -215
+jit MiB                       464      464        =
+tables MiB                    166      114      +52
+collector counts MiB            -     6139         
+images deleted               9368    53543   -44175
+images downloaded            1042    15417   -14375
+refusal reports                 0       36      -36
+images refused                  0      435     -435
+buffers refused                 0       68      -68

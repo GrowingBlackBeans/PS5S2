@@ -1,0 +1,31 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1264-a2-door-wall-all",
+ "batch": "t134-doorwall",
+ "kit": "t134-doorwall",
+ "arm": "A2 (all arms together plus the JIT lend, second start)",
+ "arm_lines": [
+  "EDEN_UP_DECODE_KEPT_LEVELS=2",
+  "EDEN_UP_GUEST_WRITE_WAIT_MS=10000",
+  "EDEN_UP_HEAP_STEAL=3",
+  "EDEN_UP_HLE_OOM_RETRY=1",
+  "EDEN_UP_HLE_REPLY_BUFFER=1",
+  "EDEN_UP_JIT_LEND_UNDER_FLOOR=2",
+  "EDEN_VMA_BLOCK_MIB=8",
+  "unset: EDEN_HEAP_KEEP_ARENAS=1"
+ ],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 609 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (609 s), same env as run1263, second sample. Passed the door on warm caches; its own counter lines were not read in the surviving notes.",
+ "written": "2026-11-12"
+}

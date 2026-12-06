@@ -1,0 +1,111 @@
+{
+  "number": 1,
+  "name": "dfb-a-k4-K4-load",
+  "folder": "run2422-dfb-a-k4-K4-load",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 530,
+  "game_after": 6,
+  "frames": 114,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    13.579,
+    13.79
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-dfb-a-k4-K4-load.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-dfb-a-k4-K4-load.txt events=13 waits=10",
+    "wait_met line=32 at=45.480 score=94 looks=60",
+    "wait_met line=35 at=48.014 score=99 looks=4",
+    "wait_met line=42 at=53.045 score=0 looks=10",
+    "wait_met line=46 at=78.880 score=100 looks=52",
+    "steer_point line=57 at=86.893 point=1/11 looks=1 seen=1",
+    "steer_point line=57 at=88.899 point=2/11 looks=5 seen=3",
+    "steer_point line=57 at=92.451 point=3/11 looks=12 seen=10",
+    "steer_point line=57 at=115.546 point=4/11 looks=58 seen=18",
+    "steer_point line=57 at=118.578 point=5/11 looks=64 seen=22",
+    "steer_point line=57 at=122.075 point=6/11 looks=71 seen=28",
+    "steer_point line=57 at=126.163 point=7/11 looks=79 seen=36",
+    "steer_point line=57 at=130.167 point=8/11 looks=87 seen=43",
+    "steer_point line=57 at=134.660 point=9/11 looks=96 seen=52",
+    "steer_point line=57 at=137.660 point=10/11 looks=102 seen=58",
+    "steer_point line=57 at=141.187 point=11/11 looks=109 seen=65",
+    "steer_met line=57 at=141.187 point=11/11 looks=109 seen=65",
+    "steer_point line=70 at=145.228 point=1/3 looks=9 seen=9",
+    "steer_point line=70 at=149.290 point=2/3 looks=17 seen=17",
+    "steer_point line=70 at=151.272 point=3/3 looks=21 seen=21",
+    "steer_met line=70 at=151.272 point=3/3 looks=21 seen=21",
+    "steer_point line=75 at=155.333 point=1/1 looks=9 seen=9",
+    "steer_met line=75 at=155.333 point=1/1 looks=9 seen=9",
+    "wait_met line=92 at=164.436 score=-24 looks=16",
+    "wait_skipped line=97 at=304.438 best=16 looks=40 seen=8x8:removed",
+    "script_end line=102 at=464.439",
+    "script_done at=464.439"
+  ]
+}

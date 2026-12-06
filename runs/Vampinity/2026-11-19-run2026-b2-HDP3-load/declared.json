@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2026-b2-HDP3-load",
+ "batch": "b2-load",
+ "kit": "b2-load",
+ "arm": "DP (control + EDEN_UP_DRAIN_TO_POOL=1) (start DP3)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_TO_POOL=1"
+ ],
+ "counted": true,
+ "route": "the standard field route: the save loads in the field, the script walks to the gate, the big load starts, then a screenshot look and a stick push in the area past the field, ending about 300 s after the load mark",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 518 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (518 s). Handheld, T191. Black at the load 20.3 s, 0 s under 2 fps, worst frame 2.45 s, no memory wait logged, 0 block waits, back at 10 fps 26 s after the load mark.",
+ "written": "2026-11-19"
+}

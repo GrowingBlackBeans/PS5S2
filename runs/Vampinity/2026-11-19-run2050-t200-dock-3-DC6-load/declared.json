@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2050-t200-dock-3-DC6-load",
+ "batch": "t200",
+ "kit": "t200",
+ "arm": "DC (plain docked control, play settings v4.0)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T200"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 522 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Control. Ended at the script end (522 s), no lost wait. Back to 12 fps 280 s after the load, the slowest control.",
+ "written": "2026-11-19"
+}

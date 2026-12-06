@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1431-fps177-K2-keep",
+ "batch": "fps177",
+ "kit": "fps177",
+ "arm": "K2 (play candidate lines plus keep-remade textures)",
+ "arm_lines": [
+  "EDEN_NX2_TC_POOL_CRITICAL_MIB=8",
+  "EDEN_UP_TC_KEEP_REMADE=1",
+  "EDEN_UP_TC_KEEP_REMADE_MIN_MIB=1"
+ ],
+ "counted": true,
+ "route": "the route from the field to the area past the field with a 33 s stand before the gate",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T177"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78722)",
+ "ending": "script_end, 534 s",
+ "script": "route-field-to-past-field.t175-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Stand route. Through the load; ended at the script end (534 s). Remakes cut from about 3,500 to about 270 per 600 frames; fps stayed about 15.9.",
+ "written": "2026-11-13"
+}

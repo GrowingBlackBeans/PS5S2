@@ -1,0 +1,19 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1785-l191shards-SH1-load",
+ "batch": "site shards pair, 17 Nov, four starts in the order CB1 SH1 SH2 CB2",
+ "arm": "SH1: site shards",
+ "arm_lines": [
+  "EDEN_UP_JIT_SITE_SHARDS=1"
+ ],
+ "control": false,
+ "route": "route-field-to-past-field.works-run1397.txt",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "notes": "Build T191 (eboot sha16 c7a41ac1c9207bdf). Settings: play settings v4.0 plus two test lines (EDEN_TEST_DISCARD_SAVE=1, EDEN_UP_FAULT_LOG=1), plus EDEN_UP_JIT_SITE_SHARDS=1, the one line under test. Handheld, 1x. Scripted field route: a save in the field, walked by minimap steering to the gate, the load into the next area (load start = EDEN_TEST wait_met line=92), then about 300 s there. Site shards pair, order CB1 SH1 SH2 CB2. The bench marks it not valid: stalled 21 s in gameplay (from about 215 s app time), then went on. That stall is the big load of this route; the start went on after it. Batch note: runs/Vampinity/2026-11-17-site-shards-pair-README.md.",
+ "written": "2026-11-21"
+}

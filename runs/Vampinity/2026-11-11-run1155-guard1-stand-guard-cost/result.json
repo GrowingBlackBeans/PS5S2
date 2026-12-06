@@ -1,0 +1,38 @@
+{
+  "number": 3,
+  "name": "guard1-stand-guard-cost",
+  "folder": "run1155-guard1-stand-guard-cost",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 293,
+  "game_after": 6,
+  "frames": 67,
+  "notes": [],
+  "live": {
+    "written_after": 151,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    24.057,
+    24.472
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-guard1-stand-guard-cost.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-guard1-stand-guard-cost.txt events=12 waits=7",
+    "wait_met line=19 at=45.855 score=91 looks=60",
+    "wait_met line=22 at=47.880 score=99 looks=3",
+    "wait_met line=29 at=52.911 score=0 looks=10",
+    "wait_met line=31 at=74.017 score=99 looks=42",
+    "wait_met line=34 at=78.058 score=98 looks=5",
+    "wait_met line=38 at=78.107 score=98 looks=1",
+    "script_end line=46 at=261.107",
+    "script_done at=261.107"
+  ]
+}

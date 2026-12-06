@@ -1,0 +1,23 @@
+{
+  "number": 4,
+  "name": "a2-title-movie-control",
+  "folder": "run1268-a2-title-movie-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 175,
+  "game_after": 6,
+  "frames": 40,
+  "notes": [],
+  "fps": [
+    59.94,
+    59.939
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-a2-title-movie-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-a2-title-movie-control.txt events=0 waits=2",
+    "wait_met line=12 at=45.482 score=96 looks=60",
+    "script_end line=13 at=150.484",
+    "script_done at=150.484"
+  ]
+}

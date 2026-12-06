@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2373-memt-06-m3-M3-load",
+ "batch": "memt",
+ "kit": "memt",
+ "arm": "M3 (EDEN_DESCRIPTOR_START_DIV=8)",
+ "arm_lines": [
+  "EDEN_DESCRIPTOR_START_DIV=8"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78757)",
+ "ending": "script_end, 514 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Free block after the load 20 MiB (K3 17); after-load fps 13.17. One Hang watch event in the load stretch and the kit's worst load frame (11,172 ms); it recovered.",
+ "written": "2026-11-23"
+}

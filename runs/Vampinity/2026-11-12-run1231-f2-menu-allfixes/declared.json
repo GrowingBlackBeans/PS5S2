@@ -1,0 +1,31 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1231-f2-menu-allfixes",
+ "batch": "t130-fixes-menu",
+ "kit": "t130-fixes-menu",
+ "arm": "F2 (all crash fixes on plus the area budget, second start)",
+ "arm_lines": [
+  "EDEN_PE_TRANSCODE_BOUND=1",
+  "EDEN_PS5_TRANSCODE_PENDING_MIB=64",
+  "EDEN_UP_AREA_BUDGET=1",
+  "EDEN_UP_ASTC_SCAN_CHUNKS=1",
+  "EDEN_UP_HEAP_STEAL=3",
+  "EDEN_UP_JIT_SITE_SHARDS=1",
+  "EDEN_UP_NEW_WAIT_MS=2000",
+  "EDEN_UP_PREP_UNREAD_HANDLE=1"
+ ],
+ "counted": true,
+ "route": "pause-menu route: six pause-menu visits at the field, each opened and closed",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 264 s",
+ "script": "zelda-field-menu-cycles-v2.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Six menu visits to script end. Worst frame at the closes 131, 126, 184, 199, 454, 219 ms: the 454 ms is visit 5, where the budget had run down to 16 and then 12 MiB and 1,067 images were rebuilt. 3,283 images (2,590 MiB) deleted, lowest largest free block 285 MiB.",
+ "written": "2026-11-12"
+}

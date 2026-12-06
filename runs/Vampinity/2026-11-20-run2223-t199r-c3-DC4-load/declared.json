@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2223-t199r-c3-DC4-load",
+ "batch": "t199r",
+ "kit": "t199r",
+ "arm": "DC (plain docked control, play settings v4.0b + the two test lines) (part c3, start DC4)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 508 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (508 s). Docked, T199, v4.0b. Video: one 0.2 s black picture with torn blocks after the load.",
+ "written": "2026-11-20"
+}

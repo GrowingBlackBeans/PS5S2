@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1544-calibb185-hog-RB1-control",
+ "batch": "t185-calibb",
+ "kit": "t185-calibb",
+ "arm": "RB (control): the plain frame-ahead-off base, no load window, with 512 MiB of the memory pool taken away (EDEN_TEST_POOL_HOG_MIB=512)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 496 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through the big load but slowly: black 130.4 s, 220 graphics-thread waits (longest 8.37 s), 1177 swap failures, under 1 fps for 205 s. After the black the picture stayed dim and half drawn for about 100 s more.",
+ "written": "2026-11-14"
+}

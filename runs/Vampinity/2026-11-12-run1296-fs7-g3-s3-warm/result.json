@@ -1,0 +1,95 @@
+{
+  "number": 3,
+  "name": "fs7-g3-s3-warm",
+  "folder": "run1296-fs7-g3-s3-warm",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 527,
+  "game_after": 7,
+  "frames": 116,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    25.8705,
+    20.222
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-fs7-g3-s3-warm.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-fs7-g3-s3-warm.txt events=76 waits=9",
+    "wait_met line=30 at=45.802 score=96 looks=61",
+    "wait_met line=34 at=47.417 score=93 looks=1",
+    "wait_met line=37 at=48.938 score=99 looks=4",
+    "wait_met line=41 at=50.551 score=97 looks=3",
+    "wait_met line=45 at=53.125 score=0 looks=6",
+    "wait_met line=108 at=433.176 score=100 looks=1",
+    "wait_met line=114 at=444.229 score=99 looks=4",
+    "wait_met line=117 at=444.279 score=99 looks=1",
+    "script_end line=126 at=504.280",
+    "script_done at=504.280"
+  ]
+}

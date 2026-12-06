@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1245-w2-exit-wd-check",
+ "batch": "t130-ported",
+ "kit": "t130-ported",
+ "arm": "W2 (check modes: EDEN_UP_ASTC_SCAN_CHUNKS=2 and EDEN_UP_JIT_SITE_SHARDS=2)",
+ "arm_lines": [
+  "EDEN_UP_ASTC_SCAN_CHUNKS=2",
+  "EDEN_UP_JIT_SITE_SHARDS=2"
+ ],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 217 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the next-area scene. The scan in 16 KiB pieces matched the old answer 1,363 of 1,363 times (0 differ); the jump-site table was counted. Nothing changes in behaviour in these modes.",
+ "written": "2026-11-12"
+}

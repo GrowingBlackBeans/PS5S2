@@ -1,0 +1,34 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1547-calibb185-double-CB1-close10",
+ "batch": "t185-calibb",
+ "kit": "t185-calibb",
+ "arm": "CB on the double-load route (no squeeze): the save is loaded a second time through the pause menu",
+ "arm_lines": [
+  "EDEN_UP_FAULT_LAST_TRY=1",
+  "EDEN_UP_FAULT_RESERVE=1",
+  "EDEN_UP_GPU_READ_THROUGH=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS=1",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_CLOSE_S=10",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_HOLD_MIB=2",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_MIB=256",
+  "EDEN_UP_GPU_READ_THROUGH_LOADS_WAIT_MS=250",
+  "EDEN_UP_VK_OOM_RETRY=5",
+  "RADV_PS5_INTERNAL_RESERVE_MIB=64",
+  "unset: EDEN_TEST_POOL_HOG_MIB=512"
+ ],
+ "counted": true,
+ "route": "the double-load route: the field, then the save loaded a second time from the pause menu",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 292 s",
+ "script": "route-double-save-load.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The menu steps all met and a real second load of the save followed: second black about 8 s (11.2 s by the gate tool), no memory waits, no swap failures, 17.5 to 17.6 fps afterwards. Script end after 292 s.",
+ "written": "2026-11-14"
+}

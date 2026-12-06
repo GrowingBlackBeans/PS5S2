@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2402-np-c1-C1-load",
+ "batch": "np",
+ "kit": "np",
+ "arm": "C1 (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "indoor talk route with the door re-look (N2's T route)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "crash, 535 s",
+ "script": "route-np-t.txt",
+ "available_vram_gib": "6.00",
+ "notes": "slow inside (first window under 5 fps at door +35, slowest 0.14 fps), then a crash at app 535 s (door +109): std::bad_alloc on CPUCore_2.",
+ "written": "2026-11-24"
+}

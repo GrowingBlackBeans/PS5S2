@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1182-t1-exit-env-vmatrim",
+ "batch": "exit-vma",
+ "kit": "exit-vma",
+ "arm": "T1 (driver memory trim)",
+ "arm_lines": [
+  "EDEN_UP_VMA_TRIM=1"
+ ],
+ "counted": true,
+ "route": "the steered exit route from the first area: a walk, a talk scene, a dark stretch, the area change, then about 35 s in the next area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T122"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 222 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 222 s; crossed. Area-change low 32 MiB; slack median 303 MiB, but 15 over-budget images and five 'out of device memory, keeping more free' warnings at the first load, with the trim freeing and retaking about the same amount. No fps cost.",
+ "written": "2026-11-11"
+}

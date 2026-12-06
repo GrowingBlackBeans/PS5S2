@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2060-t199-dock-i1-I1b-load",
+ "batch": "t199",
+ "kit": "t199",
+ "arm": "I1 (IC + EDEN_UP_L1977_IDLE_SUBMIT=1)",
+ "arm_lines": [
+  "EDEN_UP_L1977_IDLE_SUBMIT=1"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T199"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 281 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Idle-submit arm. Three threads lost their waits at about 270 s and all three last tries at about 280 s; the game crashed at 281 s (about 1 s later), the earliest crash of the kit.",
+ "written": "2026-11-19"
+}

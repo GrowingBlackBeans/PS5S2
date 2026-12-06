@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1882-t196-entry-CB3-load",
+ "batch": "t196-entry",
+ "kit": "t196-entry",
+ "arm": "CB3 (control, nothing set)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 513 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Entry check 3 of 3: nothing new set, the build had to run like the one before it. Ran to script end after 513 s; whole-run fps median 14, last 14 on the game's counter.",
+ "written": "2026-11-18"
+}

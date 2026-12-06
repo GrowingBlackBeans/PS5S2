@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2584-l6dtex-off1-load",
+ "batch": "TEX_SHARE alone",
+ "kit": "l6dtex",
+ "arm": "OFF (control) start 1",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "notes": "clean: no junk frame in the load and the fade-in (junk detector + stills by eye); load black 15.8 s; worst frame 653 ms; refused images 0. Ran to the 300 s time limit.",
+ "written": "2026-12-05"
+}

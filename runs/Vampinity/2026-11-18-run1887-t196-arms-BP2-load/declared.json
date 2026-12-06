@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1887-t196-arms-BP2-load",
+ "batch": "t196-arms",
+ "kit": "t196-arms",
+ "arm": "BP2 (driver budget counts free pieces: RADV_PS5_BUDGET_FREE_PIECES=1)",
+ "arm_lines": [
+  "RADV_PS5_BUDGET_FREE_PIECES=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 529 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second start with the budget switch, after a control. Script end after 529 s; fps median 14, last 14, as the controls.",
+ "written": "2026-11-18"
+}

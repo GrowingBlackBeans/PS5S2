@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1562-dynfpsb185-NB2-nodiv",
+ "batch": "t185-dynfps",
+ "kit": "t185-dynfps",
+ "arm": "NB2: no divider (repeat of NB1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the long field route from a worn-in save: field walks, a scripted fight and pause-menu cycles, no big load",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T185"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 672 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Fairy bob 0.355 Hz at about 14 fps. Script end, no flashes over the whole picture.",
+ "written": "2026-11-14"
+}

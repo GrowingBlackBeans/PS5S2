@@ -1,0 +1,28 @@
+{
+  "number": 1,
+  "name": "c1-door-t128-control",
+  "folder": "run1205-c1-door-t128-control",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 131,
+  "game_after": 6,
+  "frames": 33,
+  "notes": [],
+  "fps": [
+    44.953500000000005,
+    32.089
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-c1-door-t128-control.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-c1-door-t128-control.txt events=12 waits=7",
+    "wait_met line=18 at=46.033 score=96 looks=61",
+    "wait_met line=21 at=48.054 score=99 looks=3",
+    "wait_met line=28 at=53.089 score=0 looks=10",
+    "wait_met line=30 at=75.246 score=99 looks=44",
+    "wait_met line=33 at=79.279 score=98 looks=5",
+    "wait_met line=37 at=79.319 score=98 looks=1",
+    "script_end line=45 at=99.319",
+    "script_done at=99.319"
+  ]
+}

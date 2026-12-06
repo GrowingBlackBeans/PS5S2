@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2366-t208-d-g2-G2-load",
+ "batch": "t208",
+ "kit": "t208",
+ "arm": "G2 (EDEN_UP_TC_GC_ITERATIONS=20)",
+ "arm_lines": [
+  "EDEN_UP_TC_GC_ITERATIONS=20"
+ ],
+ "counted": true,
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T208"
+ },
+ "store_at_boot": "prep_c7869791 reused (73762)",
+ "ending": "script_end, 533 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. The knob never acted (0 collector passes where the limit applies).",
+ "written": "2026-11-23"
+}

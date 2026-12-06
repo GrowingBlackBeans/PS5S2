@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1230-c1-menu-allfixes-control",
+ "batch": "t130-fixes-menu",
+ "kit": "t130-fixes-menu",
+ "arm": "C1 (control, fixes off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "pause-menu route: six pause-menu visits at the field, each opened and closed",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 271 s",
+ "script": "zelda-field-menu-cycles-v2.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Six menu visits to script end. Worst frame at the closes 335, 426, 393, 370, 373, 450 ms, each close rebuilt 937 to 1,079 images, 8,692 images (8,408 MiB) deleted, lowest largest free block 267 MiB, field about 15 fps.",
+ "written": "2026-11-12"
+}

@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1404-t173-preload-full",
+ "batch": "t173-preload",
+ "kit": "t173-preload",
+ "arm": "full pass, no time limit",
+ "arm_lines": [
+  "unset: EDEN_UP_SHADER_SET_PREPASS_MAX_S=300"
+ ],
+ "counted": true,
+ "route": "the house-door route with a long title wait (cold start)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T173"
+ },
+ "store_at_boot": "prep_5093ab9e reused (49555)",
+ "ending": "crash, 2007 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The full pass took 29,167 keys in 1,505 s (fast for 250 s, then about 12 a second) and ended with 29,166 of 29,167 kept. The game part then crashed at 2,007 s with a memory fault in a copy, about 380 s after the guest start: a play session in the same process as a full pass is not safe.",
+ "written": "2026-11-13"
+}

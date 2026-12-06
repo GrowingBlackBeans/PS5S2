@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2466-t217-crawl-2-load",
+ "batch": "t217",
+ "kit": "t217",
+ "arm": "crawl-2 (+ the skip count)",
+ "arm_lines": [
+  "EDEN_UP_EMPTY_DRAW_STATS=1",
+  "EDEN_UP_ENCORE_STALL_SNAPSHOT=1",
+  "EDEN_UP_SKIPDRAW_COUNT=1"
+ ],
+ "counted": true,
+ "route": "crawl route (the indoor talk route with the door re-look)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ending": "script_stopped, 499 s",
+ "script": "route-t217-crawl.txt",
+ "available_vram_gib": "6.00",
+ "notes": "a 14.7 s frame and a Hang watch event in the big load, then went on; the door re-look timed out (line 154) and the script stopped outside. 1,012 rejected draws, 10,382 pipeline draws.",
+ "written": "2026-11-25"
+}

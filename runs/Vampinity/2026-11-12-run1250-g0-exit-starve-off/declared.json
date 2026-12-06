@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1250-g0-exit-starve-off",
+ "batch": "t130-starve",
+ "kit": "t130-starve",
+ "arm": "G0 (control, heap steal off)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "minimap-steered exit route from the first area to the next-area scene",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T130"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 81 s",
+ "script": "see script.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crash (bad_alloc on the graphics back thread) 81 s in, as expected for the control. First refusal 402,440 bytes, fatal second one the same size, at the pool merge step.",
+ "written": "2026-11-12"
+}

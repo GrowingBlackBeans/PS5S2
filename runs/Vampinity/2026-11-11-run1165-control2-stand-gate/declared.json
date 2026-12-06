@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1165-control2-stand-gate",
+ "batch": "gate-t120",
+ "kit": "gate-t120",
+ "arm": "C2 (control: second T120 start)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the door-wait route: a start in the house, the door, a short scene, then standing still outside the house in the first area",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T120"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 295 s",
+ "script": "batch-live-stand-tracker-control-zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end after 295 s. Standing mean 22.28 fps (0.01 under the first start), p99 79.2 ms, worst frame 94 ms.",
+ "written": "2026-11-11"
+}

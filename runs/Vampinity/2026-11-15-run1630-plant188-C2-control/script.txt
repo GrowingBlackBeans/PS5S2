@@ -1,0 +1,73 @@
+# Plant test pad script (15 Nov 2026), made by make-plant-plans.py. NOT RUN when written.
+# Save test-field-to-past-field-20261113 (always with --save and EDEN_TEST_DISCARD_SAVE=1: the owner's save is
+# never written). Its field autosave loads facing north: the walls behind the bridge and gate and the far hills,
+# grass and flowers in front (T188 gate frames run1617 f0027/f0028, run1618; T186 run1613 f0024/f0025).
+# Opening = route-field-to-past-field.works-run1397.txt lines 31-46, copied unchanged by the generator (the
+# field minimap WAIT was met at 78.5 s in both T188 gate starts and at 77.7 s in run1613). The hearts LOOK of
+# field-fight-standin.txt is NOT used: the minimap WAIT is the one proven on this save.
+# After the field WAIT: no stick input at all (the camera stays where the load left it).
+#   still1   0-120 s  standing (the place card goes after ~5 s)
+#   swing  120-200 s  a plain sword swing every 2 s: CROSS (the game's B with the owner's mapping, AUTO-RUN.md)
+#                     held 100 ms, 40 taps (the owner, 10:11: a plain swing is enough)
+#   still2 200-330 s  standing, END at 330 s
+# Readings use 10-118 / 120-200 / 205-320 s; a census or stats window that straddles a phase change is dropped.
+# Unproven: that a swing shows the missing plants or far treelines AT THIS SPOT (C1's swing phase is its own
+# calibration), and that Link stands undisturbed and in daylight for 330 s (the video shows it).
+# --- Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# --- Load screen: A on the newest save (the field one), A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# --- Loading the field. No input. The hand session's in-game load of the same kind of save took ~25 s; 240 s for a
+# cold start (as d3). Met = the field minimap is on screen. A village minimap (wrong save) does not match: the
+# script then stops here (wait_timeout), which is the sign to pick another entry (README, "Tune").
+0 WAIT 240 LOOK 845 820 48 80 8x8:removed 80
+# --- the phases (seconds after the field WAIT above is met)
+120.000 CROSS 100
+122.000 CROSS 100
+124.000 CROSS 100
+126.000 CROSS 100
+128.000 CROSS 100
+130.000 CROSS 100
+132.000 CROSS 100
+134.000 CROSS 100
+136.000 CROSS 100
+138.000 CROSS 100
+140.000 CROSS 100
+142.000 CROSS 100
+144.000 CROSS 100
+146.000 CROSS 100
+148.000 CROSS 100
+150.000 CROSS 100
+152.000 CROSS 100
+154.000 CROSS 100
+156.000 CROSS 100
+158.000 CROSS 100
+160.000 CROSS 100
+162.000 CROSS 100
+164.000 CROSS 100
+166.000 CROSS 100
+168.000 CROSS 100
+170.000 CROSS 100
+172.000 CROSS 100
+174.000 CROSS 100
+176.000 CROSS 100
+178.000 CROSS 100
+180.000 CROSS 100
+182.000 CROSS 100
+184.000 CROSS 100
+186.000 CROSS 100
+188.000 CROSS 100
+190.000 CROSS 100
+192.000 CROSS 100
+194.000 CROSS 100
+196.000 CROSS 100
+198.000 CROSS 100
+330.000 END

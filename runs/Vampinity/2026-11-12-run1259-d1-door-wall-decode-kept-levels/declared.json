@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1259-d1-door-wall-decode-kept-levels",
+ "batch": "t134-doorwall",
+ "kit": "t134-doorwall",
+ "arm": "D1 (decode of kept levels only: EDEN_UP_DECODE_KEPT_LEVELS=2)",
+ "arm_lines": [
+  "EDEN_UP_DECODE_KEPT_LEVELS=2"
+ ],
+ "counted": true,
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 604 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (604 s) and survived the door like the control, so it credits no gain. The surviving notes did not read its own counter lines.",
+ "written": "2026-11-12"
+}

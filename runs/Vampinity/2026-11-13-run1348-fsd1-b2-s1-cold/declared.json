@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1348-fsd1-b2-s1-cold",
+ "batch": "door-d1",
+ "kit": "door-d1",
+ "arm": "b2 baseline (cold, same settings)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the script timed out waiting for the house in the cold load, so it never reached the door measure; used only as a scale for compile sizes",
+ "route": "Continue from a house save, out of the door at once, stand 60 s",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T137"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_stopped, 169 s",
+ "script": "zelda-continue-door-stand60.d1.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second baseline, same ending: the house wait timed out at 122 s. Same mesh compile peaks as run1347.",
+ "written": "2026-11-13"
+}

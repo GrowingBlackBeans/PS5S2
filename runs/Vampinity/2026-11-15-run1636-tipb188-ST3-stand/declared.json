@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1636-tipb188-ST3-stand",
+ "batch": "t188-tips",
+ "kit": "t188-tips",
+ "arm": "ST3: stand after the load (repeat)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T188"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 527 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end. Crawled for the same range as the walking starts, fps 0.0 to 0.3 from +70 s to the end.",
+ "written": "2026-11-15"
+}

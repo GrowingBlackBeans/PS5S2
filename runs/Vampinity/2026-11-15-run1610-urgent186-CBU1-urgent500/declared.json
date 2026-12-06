@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1610-urgent186-CBU1-urgent500",
+ "batch": "t186-urgent",
+ "kit": "t186-urgent",
+ "arm": "CBU1: CB plus an urgent memory reclaim after 500 ms (EDEN_UP_WAIT_RECLAIM_URGENT_MS=500)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "The kit's own read marks this batch unreadable: the 4 s wait it targeted never occurred and there was no same-batch control.",
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 499 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Reached the script end. The long wait the switch was meant to shorten never happened in this start, and the batch had no matching control start.",
+ "written": "2026-11-15"
+}

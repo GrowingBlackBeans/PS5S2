@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1280-a2-door-hog896-jit-lend-ahead",
+ "batch": "t132-jit",
+ "kit": "t132-jit",
+ "arm": "A2 (lend plus map-ahead, second start)",
+ "arm_lines": [
+  "EDEN_UP_JIT_COMMIT_AHEAD=2",
+  "EDEN_UP_JIT_LEND_UNDER_FLOOR=2"
+ ],
+ "counted": true,
+ "route": "short house-door route: the house, through the door into the town, then a stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 98 s",
+ "script": "zelda-newgame-door-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed at 98 s with a bad_alloc on the file thread (heap exhausted, largest free block 0 MiB), not the code-store abort. The hook never refused anything. Two starts cannot say whether map-ahead's held memory caused it.",
+ "written": "2026-11-12"
+}

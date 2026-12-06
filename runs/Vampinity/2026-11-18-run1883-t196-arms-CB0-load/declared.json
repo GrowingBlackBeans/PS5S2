@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1883-t196-arms-CB0-load",
+ "batch": "t196-arms",
+ "kit": "t196-arms",
+ "arm": "CB0 (control, throwaway start after the entry check)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "Throwaway control right after the entry check; the kit's own rule does not count it.",
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 510 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "The throwaway control right after the entry check, kept out of the comparison. Script end after 510 s; whole-run fps median 14, last 14.",
+ "written": "2026-11-18"
+}

@@ -1,0 +1,60 @@
+# areas-ks (18 Nov 2026): the village route of the T177 / T183 house runs (preload-test-t162 copy, sha256 ce9ade73...) with ONLY its stand made longer: line 60 "27 END" -> "147 END", line 59 its comment. Never run with the longer stand.
+# T160 first start, s2, the second start (13 Nov 2026, console/drafts-2026-11-13/t160-first-start/READ.md).
+# A copy of console/drafts-2026-11-11/first-start/zelda-continue-door-stand60-wait240.d3.txt (Continue, house,
+# door; proven route) with its waits unchanged, and a short open-loop walk in the village
+# added after the door instead of d3's 60 s stand. Every line from the title WAIT to the third A at the door is
+# d3's byte for byte.
+# The clock: seconds count from EDEN_GUEST_START (main.cpp: "the test script's clock starts here"), which the app
+# logs AFTER the boot's shader build (run1374: build done at 106 s, guest start 112 s, title met at script 53 s).
+# So no button can reach the boot screen, however long the store build takes. This second start keeps d3's
+# 180 s title wait (only the s1 copy has 600 s); the store is warm here, so the title should come early.
+# Sections count from the moment the WAIT before them was met (test_harness.h with sprint/waitfor/front.diff).
+# House at spawn: the character FACING the camera, the door behind the camera to the left. Stick y=255 is down, x=0 left.
+# LOOK grids (make-look.py; see console/notes/wait-scripts-2026-11-08.md):
+#   title    "Options / ZELDA NOTES Setting" line of the title menu, whichever item is lit
+#   load     the gold "Load" bar at the top of Continue's load screen
+#   hearts   the hearts top left, so the game is being played
+#   hint     "Move (L)  Change View (R)" at the bottom, shown from the first moment of control
+#   dialog   "Previous autosave data will be overwritten. Would you like to proceed?"
+#   start    the Start button lit (white outline); Cancel lit does not match
+#   newgame  the ornament right of a lit "New Game"
+#   skip     "Skip (+)" bottom right
+#   aopen    "(A) Open" next to the button diamond, at a door
+
+# Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# Load screen: A on the newest save, A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# Loading the house. No input. d3 (13 Nov): the ONLY change from d1 is this wait, 60 -> 240 s (cold load took over 60 s in run1347/run1348).
+0 WAIT 240 LOOK 390 917 215 35 24x3:removed
+# Control. Run down-left toward the door until "A Open" shows (the run is cut off there), at most 4 s.
+2.0 LSTICK 60 255 4000
+2.0 MAYBE 5 LOOK 568 782 75 48 12x3:removed
+# Fallback if he stopped short: a short push forward in the new camera view. Dropped if A Open is already up
+# (looked for at 0 and 0.5 s, the push starts at 0.8 s).
+0.8 LSTICK 128 0 1500
+0 WAIT 3 LOOK 568 782 75 48 12x3:removed
+# A Open is up: the stick is let go. A three times without looking: no picture readbacks in the 1 s where the
+# crash came (4 of 4 door openings). If the first A opened the door, the others land in its animation.
+0.4 A 150
+1.4 A 150
+2.4 A 150
+# NEW from here (not in d3, not run on a console): the village. No input while the village loads, the fly-over
+# with the place card and the short scene on arrival play (v6/d3 runs: both door waves at about A+2 s and A+10 s).
+# 45 s after the "(A) Open" wait, look up to 30 s for the hearts (top left: control is back). MAYBE: if they
+# never show, the script goes on anyway (wait_skipped), so the walk and the END still come.
+45 MAYBE 30 LOOK 44 56 63 26 9x3:removed 80
+# A short walk: forward 6 s, then forward-right 4 s (open loop, camera-relative; where he ends up is not
+# checked and does not matter: this is a look at walking in the village, not a route).
+1.0 LSTICK 128 0 6000
+7.5 LSTICK 200 40 4000
+# Stand 135 s after the walk (areas-ks: was 15 s, so the village gives a standing fps read), then the script is done; auto-run-wait.py ends the test 10 s later.
+147 END

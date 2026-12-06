@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2400-n2r-e3-E3-load",
+ "batch": "n2r",
+ "kit": "n2r",
+ "arm": "E3 (no talk press)",
+ "arm_lines": [
+  "EDEN_UP_FLASH_COUNT=1"
+ ],
+ "counted": true,
+ "route": "indoor talk route, E variant (no talk press)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T209"
+ },
+ "store_at_boot": "prep_c7869791 reused (78757)",
+ "ending": "script_end, 872 s",
+ "script": "route-n2-e.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end; the guard dropped the picture read 5 times. Crawled indoors (5 low windows, frames up to 15.1 s).",
+ "written": "2026-11-24"
+}

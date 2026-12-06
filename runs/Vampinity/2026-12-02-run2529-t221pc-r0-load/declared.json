@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2529-t221pc-r0-load",
+ "batch": "t221pc",
+ "kit": "t221pr0b",
+ "arm": "R0 repeat",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the walk ended beside the shop door and the script stopped at its door wait, so the shop (the kit's question) was not reached",
+ "route": "long shop walk (sr)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T221p"
+ },
+ "store_at_boot": "prep_377ded68 reused (78789)",
+ "notes": "shop not reached: the script stopped at its door wait (app ~389 s) with Link beside the door; 16-18 fps before that, no freeze.",
+ "written": "2026-12-02"
+}

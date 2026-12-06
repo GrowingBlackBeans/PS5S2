@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2332-n5-s2-S2-load",
+ "batch": "n5",
+ "kit": "n5",
+ "arm": "S2 (plain)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "return route (N5): field, big load, town, back out to the field, back to the gate, the second big load, a 120 s stand",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78740)",
+ "ending": "script_end, 838 s",
+ "script": "route-n5-return.txt",
+ "available_vram_gib": "6.00",
+ "notes": "ran to the script end, clean. Load 1: black 28.2 s, back to 12 fps after 73 s, 2 frames of 5 s or more. Load 2: black 17.0 s, back to 12 fps after 36 s, no frame of 5 s or more; 22 MiB free in total before it. A usual close-time panic line at the very end (not a crash).",
+ "written": "2026-11-22"
+}

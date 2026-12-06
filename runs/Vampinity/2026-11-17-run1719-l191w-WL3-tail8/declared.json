@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1719-l191w-WL3-tail8",
+ "batch": "t191-wait",
+ "kit": "t191-wait",
+ "arm": "WL (CH with the wait limit 30 s; EDEN_UP_GUEST_WRITE_WAIT_MS=30000)",
+ "arm_lines": [
+  "EDEN_UP_GUEST_WRITE_WAIT_MS=30000",
+  "unset: EDEN_UP_GUEST_WRITE_WAIT_MS=10000"
+ ],
+ "counted": true,
+ "route": "the load route with the stay after the load lengthened to 8 minutes",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 332 s",
+ "script": "route-load-tail8.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Sitting 2. Crashed after 332 s on the drawing thread: the app stopped itself after a graphics allocation was refused (out of device memory). No lost wait and no last try; longest memory wait 7184 ms. A different kind of crash from the wait-limit one.",
+ "written": "2026-11-17"
+}

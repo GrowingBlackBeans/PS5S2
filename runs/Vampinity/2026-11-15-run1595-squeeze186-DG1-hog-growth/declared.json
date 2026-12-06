@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1595-squeeze186-DG1-hog-growth",
+ "batch": "t186-squeeze",
+ "kit": "t186-squeeze",
+ "arm": "DG1: CH plus drain-on-growth, memory freed sooner (EDEN_UP_DRAIN_ON_GROWTH=1)",
+ "arm_lines": [
+  "EDEN_UP_DRAIN_ON_GROWTH=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk to the gate, the big load, then standing and a short walk in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T186"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 504 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Got through: black 42.7 s, 33.4 s under 1 fps, fps back about 51 s after the load, 13.3 fps from +70 s. 22 growth drains freed 1927 MiB. Two short wrong whole-screen pictures: a white garbled one for 0.28 s at +64.7 s and a 3-frame dark scene with the HUD at +163.8 s, both with a render target that got no memory.",
+ "written": "2026-11-15"
+}

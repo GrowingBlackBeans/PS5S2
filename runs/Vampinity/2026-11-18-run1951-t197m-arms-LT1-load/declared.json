@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1951-t197m-arms-LT1-load",
+ "batch": "t197m-arms",
+ "kit": "t197m-arms",
+ "arm": "LT (control + EDEN_UP_L_LAZY_UNTRACK=1, the switch alone, for timing) (start LT1)",
+ "arm_lines": [
+  "EDEN_UP_L_LAZY_UNTRACK=1"
+ ],
+ "counted": true,
+ "route": "the short-stand route: the standard route's field walk and big load, then a shorter stand in the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T197M"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 415 s",
+ "script": "route-field-to-past-field.short-stand.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (415 s). Handheld, T197M. 8.04 million pages held over the start, 97.9 % tracked again. Median 14.3 fps, inside the controls' 14.0 to 14.6, so no speed gain.",
+ "written": "2026-11-18"
+}

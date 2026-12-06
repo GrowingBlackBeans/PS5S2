@@ -1,0 +1,51 @@
+{
+  "number": 1,
+  "name": "live-prof-heavy-chain-s",
+  "folder": "run1140-live-prof-heavy-chain-s",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 284,
+  "game_after": 6,
+  "frames": 65,
+  "notes": [],
+  "live": {
+    "written_after": 145,
+    "seconds": 124.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20.0
+  },
+  "fps": [
+    12.907,
+    12.772
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-live-prof-heavy-chain-s.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-live-prof-heavy-chain-s.txt events=7 waits=7",
+    "wait_met line=29 at=48.331 score=94 looks=66",
+    "wait_met line=32 at=50.351 score=99 looks=3",
+    "wait_met line=39 at=55.389 score=0 looks=10",
+    "wait_met line=41 at=75.964 score=88 looks=41",
+    "steer_point line=43 at=76.994 point=1/13 looks=1 seen=1",
+    "steer_point line=43 at=79.024 point=2/13 looks=5 seen=5",
+    "steer_point line=43 at=80.007 point=3/13 looks=7 seen=7",
+    "steer_point line=43 at=82.011 point=4/13 looks=11 seen=11",
+    "steer_point line=43 at=83.514 point=5/13 looks=14 seen=14",
+    "steer_point line=43 at=86.556 point=6/13 looks=20 seen=19",
+    "steer_point line=43 at=88.041 point=7/13 looks=23 seen=22",
+    "steer_point line=43 at=89.551 point=8/13 looks=26 seen=25",
+    "steer_point line=43 at=91.065 point=9/13 looks=29 seen=28",
+    "steer_point line=43 at=92.582 point=10/13 looks=32 seen=31",
+    "steer_point line=43 at=94.093 point=11/13 looks=35 seen=34",
+    "steer_point line=43 at=96.667 point=12/13 looks=40 seen=39",
+    "steer_point line=43 at=109.223 point=13/13 looks=65 seen=44",
+    "steer_met line=43 at=109.223 point=13/13 looks=65 seen=44",
+    "wait_met line=44 at=110.269 score=6 looks=1",
+    "script_end line=46 at=242.272",
+    "script_done at=242.272"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1270-d2-title-movie-av1-threads8-delay4",
+ "batch": "title-av1",
+ "kit": "title-av1",
+ "arm": "D (control + EDEN_NX2_AV1_THREADS=8 + EDEN_NX2_AV1_FRAME_DELAY=4), warm shader store",
+ "arm_lines": [
+  "EDEN_NX2_AV1_FRAME_DELAY=4",
+  "EDEN_NX2_AV1_THREADS=8"
+ ],
+ "counted": true,
+ "route": "the title left alone with no button until the title movie ends",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 175 s",
+ "script": "zelda-title-movie-to-end.txt",
+ "available_vram_gib": "6.00",
+ "notes": "74 frames dropped, the fewest of the six: 27 (4.3%) in the first 10.4 s of the movie, then 12 (2.0%) from 10.4 to 20.6 s. A few single 42 to 49 ms frames in play, 60 fps held.",
+ "written": "2026-11-12"
+}

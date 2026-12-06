@@ -49,7 +49,9 @@ def main():
             ("split joined to its window", any(w.back_busy_ms_per_frame for w in r.windows)),
             ("back busy per frame", any(abs((w.back_busy_ms_per_frame or 0) - 770 / w.fps) < 0.05 for w in r.windows)),
             ("pipelines counted", s["pipelines_in_play"] == 3),
-            ("hitches attributed", all("shaders" in h["cause"] for h in s["hitches"])),
+            ("hitches attributed", all("shaders" in h["cause"] for h in s["hitches"] if h["kind"] == "play")),
+            # 4 Dec: a window with a frame >= 500 ms and >= 20 frames (here the door) is reported, not dropped
+            ("stall or short load reported", any(h["t"] == door and h["cause"].startswith("stall or short load") for h in s["hitches"])),
             ("summary is JSON-able", bool(json.dumps(s))),
         ]
         bad = [n for n, ok in checks if not ok]

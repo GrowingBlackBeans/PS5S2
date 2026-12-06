@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2235-t201t-entry-DC0-load",
+ "batch": "t201t",
+ "kit": "t201t",
+ "arm": "DC0 (plain docked control, play settings v4.0b + the two test lines), entry start",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "entry start: one of the first two starts after the install, not counted by the kit's own rule",
+ "route": "standard route (works-run1397): the field walk, the big load, the town with the short walk",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T201"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78737)",
+ "ending": "script_end, 534 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ended at the script end (534 s). Docked, T201, v4.0b.",
+ "written": "2026-11-20"
+}

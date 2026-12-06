@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1505-guard-early-G1a-rbase-t184",
+ "batch": "guard-early",
+ "kit": "guard-early",
+ "arm": "G1 (early guard setting 1 instead of 2)",
+ "arm_lines": [
+  "EDEN_GBB_GUARD_EARLY=1",
+  "unset: EDEN_GBB_GUARD_EARLY=2"
+ ],
+ "counted": true,
+ "route": "the long field route on a worn save",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T183/T184"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78723)",
+ "ending": "script_end, 675 s",
+ "script": "zelda-worn-field-long.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to the end (675 s). Flashes in the first 150 s: 189, no real change from the control's 201 and 213. Whole-run median 21.5 fps, last minute 15.3.",
+ "written": "2026-11-14"
+}

@@ -1,0 +1,100 @@
+{
+  "number": 1,
+  "name": "fs-g1-s1-cold",
+  "folder": "run1271-fs-g1-s1-cold",
+  "ending": "crash",
+  "detail": "SIGSEGV (invalid memory access), code 2, address 0x00000081bb200000 on CPUCore_5 at 0x0000001212b5eddc (outside the app's code: a system library or generated code)",
+  "seconds": 513,
+  "game_after": 6,
+  "frames": 115,
+  "notes": [
+    "config: games.0400486024DEC000.renderer is not in the app's file",
+    "config: games.0400486024DEC000.fps_overlay is not in the app's file",
+    "config: games.0400486024DEC000.resolution is not in the app's file",
+    "config: games.0400486024DEC000.upscaling_filter is not in the app's file",
+    "config: games.0400486024DEC000.refresh_rate is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_type is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_target is not in the app's file",
+    "config: games.0400486024DEC000.frame_gen_multiplier is not in the app's file",
+    "config: games.0400486024DEC000.performance.block_list is not in the app's file",
+    "config: games.0400486024DEC000.performance.async_shaders is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_cpu is not in the app's file",
+    "config: games.0400486024DEC000.performance.unsafe_dma is not in the app's file",
+    "config: games.0400486024DEC000.performance.skip_invalidation is not in the app's file"
+  ],
+  "config": {
+    "performance": {
+      "block_list": false,
+      "async_shaders": false,
+      "fast_gpu": false,
+      "unsafe_cpu": false,
+      "unsafe_dma": false,
+      "reactive_flushing": true,
+      "skip_invalidation": false
+    },
+    "video": {
+      "renderer": "vulkan",
+      "fps_overlay": true,
+      "resolution": "1x",
+      "upscaling_filter": "bilinear",
+      "refresh_rate": "60",
+      "output_resolution": "1080p",
+      "frame_gen": false,
+      "frame_gen_type": "fsr3",
+      "frame_gen_target": "auto",
+      "frame_gen_multiplier": "2"
+    },
+    "diagnostics": {
+      "immediate_logs": false,
+      "detailed_logging": false
+    },
+    "games": {
+      "0400486024DEC000": {
+        "console_mode": "docked",
+        "renderer": "vulkan",
+        "fps_overlay": true,
+        "resolution": "1x",
+        "upscaling_filter": "bilinear",
+        "refresh_rate": "60",
+        "frame_gen": false,
+        "frame_gen_type": "fsr3",
+        "frame_gen_target": "auto",
+        "frame_gen_multiplier": "2",
+        "performance": {
+          "block_list": false,
+          "async_shaders": false,
+          "fast_gpu": true,
+          "unsafe_cpu": false,
+          "unsafe_dma": false,
+          "reactive_flushing": false,
+          "skip_invalidation": false
+        }
+      }
+    }
+  },
+  "fps": [
+    24.922,
+    20.153
+  ],
+  "crash": {
+    "time": "2026-11-12 07:42:39, 513 s after the app started",
+    "what": "SIGSEGV (invalid memory access), code 2, address 0x00000081bb200000",
+    "where": "0x0000001212b5eddc (outside the app's code: a system library or generated code)",
+    "thread": "CPUCore_5 (0x880f5bcc0)",
+    "memory": "largest free block 0 MiB of 12352 MiB, heap 2816 MiB and 125 MiB in 2 large blocks",
+    "then": "the app starts again",
+    "report": "crash-20261112-074239.txt"
+  },
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-fs-g1-s1-cold.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-fs-g1-s1-cold.txt events=76 waits=9",
+    "wait_met line=30 at=46.206 score=89 looks=60",
+    "wait_met line=34 at=48.325 score=96 looks=2",
+    "wait_met line=37 at=49.843 score=98 looks=4",
+    "wait_met line=41 at=51.460 score=96 looks=3",
+    "wait_met line=45 at=54.028 score=0 looks=6",
+    "wait_met line=108 at=494.719 score=100 looks=121"
+  ]
+}

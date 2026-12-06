@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1272-fs-g1-s2-warm",
+ "batch": "t134-v6",
+ "kit": "t134-v6",
+ "arm": "G1 warm (same settings, caches from start 1)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "crash, 455 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Second start. std::bad_alloc in the file-service thread (a 744,576 byte reply buffer, pool 3 MiB) about 1 s after the door press, at 455 s.",
+ "written": "2026-11-12"
+}

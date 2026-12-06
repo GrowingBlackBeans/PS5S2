@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1850-n191b-CB3-load",
+ "batch": "t191-t193-blocks",
+ "kit": "t191-t193-blocks",
+ "arm": "CB3 (control, T191 block b)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "the load route: the field, one big load into the area past the field, then a stand and short walk there",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T191"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "script_end, 512 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Longest memory wait 2.2 s, no hang report. The shortest stall at the load of the T191 starts (4.3 s under 2 fps, black 26.1 s).",
+ "written": "2026-11-18"
+}

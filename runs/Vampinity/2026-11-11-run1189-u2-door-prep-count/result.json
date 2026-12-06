@@ -1,0 +1,38 @@
+{
+  "number": 2,
+  "name": "u2-door-prep-count",
+  "folder": "run1189-u2-door-prep-count",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 293,
+  "game_after": 7,
+  "frames": 69,
+  "notes": [],
+  "live": {
+    "written_after": 159,
+    "seconds": 175.0,
+    "order": [
+      "A",
+      "B"
+    ],
+    "rounds": 3,
+    "period": 20
+  },
+  "fps": [
+    22.4455,
+    22.447
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-u2-door-prep-count.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-u2-door-prep-count.txt events=12 waits=7",
+    "wait_met line=19 at=45.804 score=87 looks=60",
+    "wait_met line=22 at=47.818 score=99 looks=3",
+    "wait_met line=29 at=52.867 score=0 looks=10",
+    "wait_met line=31 at=74.522 score=99 looks=43",
+    "wait_met line=34 at=78.551 score=99 looks=5",
+    "wait_met line=38 at=78.596 score=99 looks=1",
+    "script_end line=46 at=261.596",
+    "script_done at=261.596"
+  ]
+}

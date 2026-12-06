@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2573-l6ccross-bs2-load",
+ "batch": "l6ccross sitting 1",
+ "arm": "bs2",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "long shop walk (sr)",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsq"
+ },
+ "max_resolution": "on",
+ "w_switches": "off",
+ "notes": "old build, long walk: clean.",
+ "written": "2026-12-04"
+}

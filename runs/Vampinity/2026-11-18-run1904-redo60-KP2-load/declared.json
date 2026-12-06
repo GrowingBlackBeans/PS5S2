@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1904-redo60-KP2-load",
+ "batch": "redo60",
+ "kit": "redo60",
+ "arm": "KP2 (keep-pass alone: EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1)",
+ "arm_lines": [
+  "EDEN_UP_DJ_FEEDBACK_KEEP_PASS=1"
+ ],
+ "counted": true,
+ "route": "the standard route: the field walk, the big load, then a stand in the area past the field",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, handheld, 1x",
+ "build": {
+  "tag": "T196"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78735)",
+ "ending": "crash, 236 s",
+ "script": "route-field-to-past-field.works-run1397.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Crashed after 236 s, about 26 s into the big load: an invalid memory access on the GPU fencing thread, at an address outside the app's own code, with the memory pool at 0 MiB free. Whole-run fps median 25, last 18 before it ended. Counted as a result: keep-pass alone crashed once handheld in three starts.",
+ "written": "2026-11-18"
+}

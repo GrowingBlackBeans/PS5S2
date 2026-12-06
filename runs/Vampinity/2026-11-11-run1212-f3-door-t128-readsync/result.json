@@ -1,0 +1,28 @@
+{
+  "number": 2,
+  "name": "f3-door-t128-readsync",
+  "folder": "run1212-f3-door-t128-readsync",
+  "ending": "script_end",
+  "detail": "",
+  "seconds": 128,
+  "game_after": 6,
+  "frames": 30,
+  "notes": [],
+  "fps": [
+    53.6,
+    22.592
+  ],
+  "test_marks": [
+    "on boot=0400486024DEC000 script=auto-run-f3-door-t128-readsync.txt record=0",
+    "boot title=0400486024DEC000",
+    "script_start file=auto-run-f3-door-t128-readsync.txt events=12 waits=7",
+    "wait_met line=18 at=46.415 score=96 looks=61",
+    "wait_met line=21 at=48.439 score=99 looks=3",
+    "wait_met line=28 at=53.467 score=0 looks=10",
+    "wait_met line=30 at=75.745 score=99 looks=44",
+    "wait_met line=33 at=79.789 score=100 looks=5",
+    "wait_met line=37 at=79.851 score=99 looks=1",
+    "script_end line=45 at=99.853",
+    "script_done at=99.853"
+  ]
+}

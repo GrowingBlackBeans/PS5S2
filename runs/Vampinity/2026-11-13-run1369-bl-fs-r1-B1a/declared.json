@@ -1,0 +1,31 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1369-bl-fs-r1-B1a",
+ "batch": "boot-fs",
+ "kit": "boot-fs",
+ "arm": "B1a (control + EDEN_UP_HLE_REPLY_BUFFER=1, EDEN_UP_HLE_OOM_RETRY=1, EDEN_UP_DOOR_WAIT=1, EDEN_UP_BUILD_GIVE_BACK=1, EDEN_UP_HEAP_STEAL=2, EDEN_UP_JIT_SITE_SHARDS=1, EDEN_UP_IR_FREE=1, EDEN_UP_IR_FREE_RUNTIME=1)",
+ "arm_lines": [
+  "EDEN_UP_BUILD_GIVE_BACK=1",
+  "EDEN_UP_DOOR_WAIT=1",
+  "EDEN_UP_HEAP_STEAL=2",
+  "EDEN_UP_HLE_OOM_RETRY=1",
+  "EDEN_UP_HLE_REPLY_BUFFER=1",
+  "EDEN_UP_IR_FREE=1",
+  "EDEN_UP_IR_FREE_RUNTIME=1",
+  "EDEN_UP_JIT_SITE_SHARDS=1"
+ ],
+ "counted": true,
+ "route": "New Game, the whole opening watched, out of the house door, then a stand outside",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "untagged (13 Nov build c)"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 549 s",
+ "script": "zelda-first-start-watch-wait-30s.v6.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Script end at 549 s. No better than the control at the low point outside the house.",
+ "written": "2026-11-13"
+}

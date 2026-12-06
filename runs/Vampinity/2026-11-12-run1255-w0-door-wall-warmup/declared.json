@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run1255-w0-door-wall-warmup",
+ "batch": "t134-doorwall",
+ "kit": "t134-doorwall",
+ "arm": "W0 (warm-up, base set only)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "Warm-up start, not counted by the kit.",
+ "route": "new-game route with the long opening played out, through the house door into the town",
+ "intended_cache": "warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T132/T134"
+ },
+ "store_at_boot": "no store line in the log",
+ "ending": "script_end, 623 s",
+ "script": "zelda-first-start-watch-wait.txt",
+ "available_vram_gib": "6.00",
+ "notes": "Ran to script end (623 s) and passed the door; 6 new pipeline compiles at the door. Fills the owner's caches for the route. Also used to measure the title-movie frame drops.",
+ "written": "2026-11-12"
+}
