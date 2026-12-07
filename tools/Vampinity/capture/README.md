@@ -69,6 +69,13 @@ lit gameplay: grid cells that dip or rise against their own before/after medians
 things; a load-garbage event is not what the flash rule targets (in whole-video mode `count_flashes.py` even leaves
 black/loading stretches out), so don't read one tool's count as the other's.
 
+They can overlap, though (GrowingBlackBeans, from reading the code, not yet from a run): the pale banded garbage is
+brighter than the field, so `count_flashes.py` (dips only) mostly misses it; that is `bright_scan.py`'s side. The
+near-black garbage does dip: a burst under ~0.15 s with lit field on both sides likely counts, a longer one (up to
+~0.88 s) likely counts once but shorter than it is, and one within ~0.35 s of the load's black is not judged at all.
+So both tools can see a dark garbage burst, the counter may undercount or miss it near the black, and the two counts
+must not be added. One `count_flashes.py --from/--to` over a clip with a known garbage burst would settle it.
+
 ## far-detail streak check
 Some builds render far detail (distant trees, a far wall) as blocky coloured streaks. Pull stills at marks where the far
 detail is in view, then diff the band it sits in:

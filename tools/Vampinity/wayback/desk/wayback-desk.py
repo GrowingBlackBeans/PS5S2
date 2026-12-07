@@ -9,7 +9,7 @@ Two parts:
      against a loopback /fs server. It also asserts wayback's STATE_FILE and CONFIG_PATH match auto-run.py's.
 
 No console, no network beyond 127.0.0.1. Run: python3 -I desk/wayback-desk.py"""
-import copy, http.server, json, os, re, socket, sys, tempfile, threading, time, fcntl
+import contextlib, copy, http.server, io, json, os, re, socket, sys, tempfile, threading, time, fcntl
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -329,17 +329,48 @@ try:
         _origrb = wayback.RealBackend
         wayback.RealBackend = lambda: Fake(state={})
         try:
-            rc = wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0", "--ports", "8080,2121"])
+            rc = wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0", "--ports", "8080,2121,8765"])
             check("36d main --ports reaches Plan.ports and passes with only those ports",
-                  rc == 0 and seen["ports"] == {"websrv": 8080, "ftp": 2121})
+                  rc == 0 and seen["ports"] == {"websrv": 8080, "ftp": 2121, "nowplaying": 8765})
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0", "--ports", "8080,2121"])
+            res = json.loads(buf.getvalue())
+            check("36d2 main --ports 8080,2121 (no nowplaying) -> refused up front, rc 1",
+                  rc == 1 and res["result"].startswith("refused: the app check needs nowplaying (8765)")
+                  and "wait_ready" not in res["steps"], json.dumps(res))
             wayback.main(["--host", "127.0.0.1", "--out-root", d, "--step", "0"])
             check("36e no --ports -> Plan default (all five)", seen["ports"] is None)
         finally:
             wayback.RealBackend = _origrb
 finally:
     wayback.Plan = _orig_plan
-r = wb(Fake(drop_port=8084), ports={"websrv": 8080, "ftp": 2121})
+r = wb(Fake(drop_port=8084), ports={"websrv": 8080, "ftp": 2121, "nowplaying": 8765})
 check("36f Payload Manager down but not in ports -> wait passes", r["steps"]["wait_ready"]["ok"] is True)
+
+# 39 a port list without websrv or nowplaying is refused UP FRONT (GBB on PR #61): strict app check kept, but no
+#    full-timeout wait first; the local state read still runs, so latch/pending are reported; nothing probed or run
+f = Fake(state=dict(PEND))
+r = wb(f, ports={"websrv": 8080, "ftp": 2121}, timeout=600)
+check("39a no nowplaying -> refused, names 8765, no probe, no restore",
+      (not r["ok"]) and r["result"] == ("refused: the app check needs nowplaying (8765); add it to --ports "
+                                         "(nothing probed, nothing done)")
+      and f.calls == 0 and f.lock_probes == 0 and not f.restore_called and "wait_ready" not in r["steps"],
+      json.dumps(r))
+check("39b the refusal still reports the pending restore", r["steps"]["state"]["pending"] == ["pending_restore"],
+      json.dumps(r["steps"]))
+f = Fake()
+r = wb(f, ports={"ftp": 2121, "nowplaying": 8765})
+check("39c no websrv -> refused, names 8080", (not r["ok"]) and "needs websrv (8080);" in r["result"] and f.calls == 0,
+      r.get("result", ""))
+r = wb(Fake(), ports={"ftp": 2121})
+check("39d neither -> refused, names both", "needs websrv (8080) and nowplaying (8765);" in r.get("result", ""),
+      r.get("result", ""))
+r = wb(Fake(state={"stopped": {"kind": "x", "test": "t", "when": "now"}}), ports={"websrv": 8080})
+check("39e latch set + refused -> latch still reported", (not r["ok"]) and r["latch_set"] is True
+      and r["result"].startswith("refused:"), json.dumps(r))
+r = wb(Fake(state=dict(PEND), sha="ab" * 32), begin_config_sha="ab" * 32, ports=dict(wayback.PAYLOAD_PORTS))
+check("39f default five ports -> not refused (way back OK)", r["ok"] and "ports" not in r["steps"], json.dumps(r))
 
 # 37 ping wait flag: -W on Linux (-t is TTL there), -t on macOS; count flag the same
 check("37a ping on Linux uses -W 2", wayback.ping_argv("h", "Linux") == ["ping", "-c", "1", "-W", "2", "h"])

@@ -24,8 +24,10 @@ What it does, in order (local checks FIRST so latch/pending are always reported,
   2. Refuse while the runner holds `.auto-run.lock` (a non-blocking flock probe; the file is not created/truncated).
   3. Wait (up to --timeout) for the console to be STABLY up: ping AND all side-effect-free payload ports answer for
      `stable_samples` consecutive probes (websrv 8080, FTP 2121, Payload Manager 8084, nowplaying 8765, Garlic 8082;
-     --ports sets another list, e.g. --ports 8080,2121 for a console with only websrv and ftpsrv). Step 4 still
-     needs websrv and nowplaying to answer.
+     --ports sets another list, e.g. --ports 8080,2121,8765 to skip Payload Manager and Garlic). The list must hold
+     websrv (8080) and nowplaying (8765): step 4 needs both, so a list without them is refused UP FRONT, right after
+     the local state read and before any probe (a console with only websrv and ftpsrv can never pass the way back;
+     it says so at once instead of waiting out the timeout and then reading as "app may be open").
   4. Confirm the app is CLOSED using the runner's/kits' own checks, not nowplaying alone (app_closed.py, auto-run.py
      mounted_sandboxes/other_games): eden_log.txt steady over `settle` s, NO PPSA98515 sandbox with a `data` mount
      (minus the state's stale_sandboxes), NO other-game sandbox, and nowplaying `running` not True. ANY unknown => NOT
@@ -51,6 +53,7 @@ import argparse, contextlib, fcntl, hashlib, json, math, os, platform, re, socke
 import urllib.parse, urllib.request
 
 PAYLOAD_PORTS = {"websrv": 8080, "ftp": 2121, "pldmgr": 8084, "nowplaying": 8765, "garlic": 8082}
+APP_CHECK_PORTS = ("websrv", "nowplaying")             # app_state needs both; a port list without them is refused
 RUNNER = "auto-run.py"                                   # the runner's file name (in-repo: ../runner/)
 PENDING_KEYS = ("pending_restore", "warm_pending", "cold_pending")   # auto-run.py restore_command puts all three back
 STATE_FILE = "auto-run-state.json"                       # auto-run.py load_state/save_state
@@ -396,6 +399,16 @@ def wayback(plan):
     if other_host(pend):
         return out
 
+    # 1b. the app check (step 5) needs websrv and nowplaying. Refuse up front, before any probe, when the port list
+    #     leaves one out: the app check stays strict (no nowplaying = never "closed"), but it should not look like a
+    #     console problem after the full timeout.
+    missing = [f"{n} ({PAYLOAD_PORTS[n]})" for n in APP_CHECK_PORTS if n not in plan.ports]
+    if missing:
+        out["steps"]["ports"] = {"ok": False, "missing": missing, "ports": plan.ports}
+        out["result"] = (f"refused: the app check needs {' and '.join(missing)}; add it to --ports "
+                         "(nothing probed, nothing done)")
+        return out
+
     # 2. lock probe (local): never write while the runner is running.
     if plan.backend.lock_held(plan.out_root):
         out["steps"]["lock"] = {"held": True}
@@ -523,7 +536,8 @@ def main(argv):
     ap.add_argument("--step", type=float, default=5)
     ap.add_argument("--ports", type=parse_ports, default=None,
                     help="comma-separated payload ports that must answer (default: "
-                         + ",".join(str(p) for p in PAYLOAD_PORTS.values()) + ")")
+                         + ",".join(str(p) for p in PAYLOAD_PORTS.values())
+                         + "); must include 8080 and 8765, the app check needs websrv and nowplaying")
     ap.add_argument("--dry", action="store_true", help="probe + decide, but don't run --restore-env")
     a = ap.parse_args(argv)
     plan = Plan(host=a.host, out_root=a.out_root, runner=a.runner, begin_config_sha=a.begin_config_sha,
