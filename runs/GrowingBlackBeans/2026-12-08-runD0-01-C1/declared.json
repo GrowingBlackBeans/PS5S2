@@ -1,0 +1,19 @@
+{
+  "run_id": "runD0-01-C1",
+  "control": true,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, docked, 1x",
+  "env_from": "env-control/env.txt: the control env unchanged (the runner writes EDEN_TEST_BOOT and EDEN_TEST_SCRIPT)",
+  "intent": "9c step 1, D0: eight docked controls on the warm store ws2, to set 9c step 2's base (control env, or the control plus a pair if 2 or more of 8 crash).",
+  "batch": "9c D0",
+  "batch_position": 1,
+  "cache_copy": "ws2 (the shared warm store)",
+  "declared_note": "written 8 Dec after the starts ran, from the D0 plan (d0-01-08.json): the runner's raw folders carry none"
+}
