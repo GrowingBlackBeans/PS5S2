@@ -170,9 +170,59 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
 - **`OoT resource poll backoff: walks in 10 s, avg walk us, slept`**: needs `EDEN_UP_OOT_POLL_BACKOFF`.
 - In stderr: **`EDEN_HEAP_SITE`**, **`EDEN_AREA_EVICT frame N: images`**, **`EDEN_JIT_MEMORY`**, **`RADV_PSN_MEMORY`**, all from Vampinity's memory work.
 
+### `EDEN_RADV_OUT_OF_MEMORY` stops at 64 — it is a cap, not a count
+
+`headless/performance.cpp` prints this line only for the first 64 calls per process
+(`static std::atomic<unsigned> logged; if (logged.fetch_add(1) < 64)`). **A run reporting 64 is
+reporting "at least 64".** In the archive, 26 of the 51 runs that print the line at all sit exactly at
+64, and no run anywhere reports more — the signature of a ceiling.
+
+The uncapped totals exist: `radv_oom_callbacks`, `radv_oom_covered` and `radv_oom_short`, printed every
+10 s as `EDEN_UP_RADV_OOM_LEND … N callbacks (C covered, S short)`. They are only kept when the lend
+switch is non-zero, and **no archived run has it on**, so the true count is unavailable for the whole
+corpus so far. Turning it on is a one-line, measurement-only change.
+
+Never put a raw count of these lines in a results row without marking it censored at 64. See
+`EglantinePS5-package/findings/findings-2026-11-16-oom-count-is-capped.md`.
+
+### The largest free block — two lines, two clocks (read this before using either)
+
+Both of these carry the number the memory wall is actually about: the **largest free block**, not the
+total free. `headless/performance.cpp` says so in its own comment. We read it as the total on 15 Nov
+2026 and published a wrong conclusion twice in one day.
+
+- **`RADV_PS5_MEMORY t_s=N pool_mib=12352 available_mib=X driver_mib=... retired_mib=... ` + per-category fields**
+  — the driver's accounting, printed about every 10 s. `available_mib` is the largest free block.
+  **In 1,160 of the 1,324 packed run folders** (88%). Read it with **`memfree.py`** (ours).
+- **`EDEN_MEM_CENSUS n= why= t_s= largest= low= mark= ... target=`** — the emulator's own census,
+  every ~2 s *and on every low*; `why=` says what triggered it. **In 91 runs** (7%). Read it with
+  Vampinity's `tools/Vampinity/anatomy/memmap.py`, which also gives the holder table.
+  `EDEN_MEM_CENSUS_POOL` on the next line splits the pool by holder.
+
+**The two are on different clocks.** `EDEN_MEM_CENSUS t_s=` is the **script clock** (the one
+`EDEN_TEST ... at=` uses); `RADV_PS5_MEMORY t_s=` is the **app clock** (the one `eden_log.txt`'s
+`[ seconds]` uses). The offset is the `EDEN_GUEST_START` stamp in `eden_log.txt` — 40.2 s in run1590,
+10.6 s in run1637 — so two readings with the same `t_s` can be forty seconds apart. `memfree.py` reads
+that stamp and converts; only 47 of the 90 runs that carry both lines carry the stamp.
+
+**They agree on value, not on extremes.** Over 2,888 paired readings the per-run median difference is
+0 MiB (exactly 0 in 34 of 47 runs), but a run's *minimum* differs because the census samples ~5× more
+often and catches dips the driver line misses: median 0, 87% within 64 MiB, worst 300 MiB. The driver
+line's per-run minimum is **biased high**. Always record which line a number came from, and never mix
+the two inside one column. Full numbers:
+`EglantinePS5-package/findings/findings-2026-11-16-second-memory-reader.md`.
+
+**`EDEN_REFUSED_POOL 12352 MiB in all, [at least ]F MiB free in B blocks after Q questions: the largest L MiB, M2 MiB in blocks of 2 MiB or more, M16 MiB of 16 MiB or more; ...`** (added 8 Dec 2026)
+- Switch: none; the alpha prints it at a refusal (`headless/performance.cpp`, ReportPool), throttled like the other refusal lines.
+- What: a walk of the pool's free space at that moment: the total free, how many pieces, the largest, and how much is in pieces of 2 and 16 MiB or more. "at least": the walk stopped early, so the figures are lower bounds.
+- Reader: `poolwalk.py` (`walks`, `show`, `bins`; test `tests/test_poolwalk.py`). No time on the line: each walk takes the `t_s` of the last `RADV_PS5_MEMORY` line before it (app clock); the black is memfree's.
+- Pitfalls: a sample of refusals, never a count (count `graphics_refusals`); a run without refusals has no walk, which is no reading, not "no fragmentation".
+- Found 8 Dec over 479 warm alpha field-route runs (405 with walks): about 20 s after the black the whole pool has a median **7 MiB free in ~261 pieces, the largest 0 MiB**, nothing in pieces of 2 MiB or more. At a refusal the pool is used up; the slack is inside the holders (VMA blocks, heap), which only the census and the VMA dumps see.
+
 ## Build and session
 
 - **`logs/boot-trace.txt`:** `diagnostic build <version> (<build time>), firmware sdk_version 0x..., pid N`. The pid ties sampler files to the session.
+  **The version alone does not identify a build:** T185 and T186 are both `01.219.028`, and 74 of our 9 Nov runs say `01.219.028` too. Use the eboot hash (T186 is sha16 `97bdd9ecea13cfe2`) or the build time, which the boot trace also prints.
 - **`EDEN_GBB: position invariant on, colour NaN guard on`**: the AMD fixes are active.
 - **Menu settings** are in **stderr**, `[EglantinePS5] launch: ...` lines: renderer, console mode (Handheld or Docked), resolution and output, and `Performance: block list, async shaders, fast GPU, unsafe CPU (= the menu's Faster CPU emulation), unsafe DMA, reactive flushing, skip invalidation`. `eglog` reads them into `run.menu`. The `Profile:` line can hold an account name; the packer redacts it.
 
@@ -198,3 +248,50 @@ Where things are: `eden_log.txt` (everything below unless noted), `stderr.log` (
 - What: host GPU submissions by the code that asked for them, and the waits on each. Read with `anatomy.py submits` (self-checks that the sites add up to the total).
 - Cost: **about 2%** (measured 13 Nov, `runGS1` against `runGP1`: -2.0% fps at a heavy stop, 0.0% at a light one).
 - Pitfalls: the "fence" waits for the GPU (7.6-15.8 ms a frame in Kokiri) are on `GPUFencingThread`, not on the back thread, so they are not on the back's critical path. Don't add them to back time.
+
+## The allocator's maps: `mkw-vma-<pid>-<tag>.json` (8 Dec 2026)
+
+- **What:** VMA's detailed JSON (`vmaBuildStatsString`): every block of every memory type and pool, every allocation
+  in it (`IMAGE_OPTIMAL`, `BUFFER`) and every free range (`FREE`), with offsets and sizes. Written in the console's
+  `logs/` folder, announced in stderr by `MKW_VMA_MAP tag=<tag> bytes=<n> written=1`.
+- **Who writes one (alpha T186):**
+  - `EDEN_UP_AREA_VMA_SNAPSHOT=1` (patch 0731, **on in the control**): when the allocator holds over 512 MiB that no
+    census field names, at most 3 a session, tags 900001-900003, after the line `EDEN_UP_AREA_VMA_SNAPSHOT <n>: ...`;
+  - `EDEN_UP_VMA_SLACK_MAP=<MiB>` (patch 0886, **not in the control**): in a quiet moment with the pool short and
+    block slack over <MiB>, tags 90001<n>.
+
+  Both need `EDEN_UP_MEM_CENSUS=1`.
+- **Cautions:**
+  - **Trigger bias:** a map exists only at a stressed moment.
+  - **Leftovers:** the console's `logs/` folder keeps maps from earlier processes (runPlay6/logs holds 15 from 6 pids),
+    and the stderr has no pid. A map is placed only when its tag is in exactly one stderr line and one file.
+  - **No time on the line:** a map takes the `t_s` of the last `RADV_PS5_MEMORY` line before it.
+- Reader: `vmamap.py` (`show`, `map`, `sum [--placed]`; test `tests/test_vmamap.py`).
+
+## The stack sampler's windows: `sample-<pid>-<window>-<thread>.bin` (8 Dec 2026)
+
+- **What:** `headless/mkw_native_sample.inc` (in the alpha). A helper thread signals one worker every 5 ms; its handler
+  copies the pc, 64 stack words and a frame-pointer chain of up to 24. Header: magic `MKWSAMP2`, pid, target, samples,
+  sample size, code start and end, signals sent, window ms, stack bounds, words, frames (13 u64). The
+  `-blocks.bin` files beside them are not windows.
+- **Switches:** `EDEN_SAMPLE_THREADS=GPUBack,GPU` (names: CPUCore_0-5, GPU, GPUBack; not VulkanWorker), plus
+  `EDEN_SAMPLE_START_S` (90), `EDEN_SAMPLE_COUNT` (6000, ~30 s) and `EDEN_SAMPLE_ROUNDS` (2). Off in the control.
+- **Cautions:**
+  - **Built without frame pointers** (`EDEN_SAMPLER_FRAME_POINTERS` defaults off), the callers come from scanning
+    64 stack words. Deep calls lose their outer frames.
+  - **Leftovers:** the console's logs/ folder keeps windows of earlier processes.
+  - **Build match:** a window reads only with its own build's ELF (the code size must match .text). The alpha's ELF
+    is `eps5-build-tree/symbols/T186-alpha-llvm-pie.elf`.
+- Reader: `samples.py` (`report`, `zones`, `check`; test `tests/test_samples.py`).
+
+## a186-gbb5's own lines (8 Dec 2026; the build's README has the switches)
+
+- **`EDEN_UP_UPLOAD_BYTES window_ms=W calls=C copies=K bytes=B largest=L mapped=M`** (stderr; `on: every 5 s` once).
+  The buffer cache's uploads from guest memory, from the uploading thread, at most every 5 s, only while uploading.
+  No time on the line. Reader: `uploads.py`.
+- **`EDEN_UP_GPU_THREAD_CPU name=N cpu_ms=C wall_ms=W calls=K`** (heap.log; `on: name=N` once per thread). The thread's
+  own CPU clock since its last line, for GPU, GPUBack and VulkanWorker. `cpu_ms=-1`: the firmware's clock check
+  failed. No time on the line; wall_ms gives each thread a running clock. Reader: `threadcpu.py`.
+- **`EDEN_UP_MEM_MAP_EVERY <n>: vma blocks …, used …, slack …; separate pools (MiB blocks/used/slack): buffers …,
+  sparse pages …, trimmed images …; heap space pages empty=p/MiB lt5=… 5_25=… 25_50=… 50_90=… ge90=…; arena pages …`**
+  (stderr), with maps for the first `EDEN_UP_MEM_MAP_EVERY_MAX`. Reader: `memmap.py`; maps: `vmamap.py`.
