@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2593-r1b-k1-load",
+ "batch": "r1b (420 s, B2 dropped)",
+ "kit": "r1b",
+ "arm": "K1 (warm-up control)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "K1 is the warm-up start, never counted by design; it was stopped as a freeze while the town load was still black",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "stopped as a freeze (424 s)",
+ "notes": "K1 again, now 420 s, after a fresh console restart and with arm B2 dropped from the plan. Store kept (78,758). The load mark came at app ~288 s; the town load was still black at the 420 s end (black from video ~285 s), so the runner stopped it as a freeze. A look at the screen afterwards showed the town gate: the load finished after the cut, so a very slow load, not a hang. Worst frame 37,348 ms.",
+ "written": "2026-12-05"
+}

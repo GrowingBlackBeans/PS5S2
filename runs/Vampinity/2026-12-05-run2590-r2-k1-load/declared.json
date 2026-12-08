@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2590-r2-k1-load",
+ "batch": "r2",
+ "kit": "r2",
+ "arm": "K1 (warm-up control)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "K1 is the warm-up start, never counted by design; the 300 s time limit also ended inside the town load",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy; driver cache cold",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "time limit (301 s)",
+ "notes": "K1, the warm-up control. Store kept (prep_c7869791 reused, 78,758 pipelines). The route ran late on this base: the load mark (line 92) came at app ~248 s and the 300 s time limit ended inside the town load, so the fade was never reached (the first read's 62.4 s 'load black' and 'junk clean' were the end of the video, not the load). The last 5 s lines fell to 3.2, 0.2 and 0.1 fps; worst frame 20,481 ms. The guard after it stopped the sitting.",
+ "written": "2026-12-05"
+}

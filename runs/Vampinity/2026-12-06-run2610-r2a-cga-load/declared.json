@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2610-r2a-cga-load",
+ "batch": "r2a",
+ "kit": "r2a",
+ "arm": "CG: EDEN_TABLE_NO_RESERVE=1 (a)",
+ "arm_lines": [
+  "EDEN_TABLE_NO_RESERVE=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "ended": "time limit (304 s)",
+ "notes": "Store kept (gate 0); town load black 15.7 s; refused images 0; worst frame 713 ms; field fps median 53.2; frames of 5 s or more 0; no junk frames in the town window. Arm CG (2 starts, a screen): NOT EXERCISED.",
+ "written": "2026-12-06"
+}
