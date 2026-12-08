@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2617-t217f-nka-load",
+ "batch": "t217f",
+ "kit": "t217f",
+ "arm": "K a (control)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "store gate 6: the store opened 'new (0)' again (the same T217 pattern as t217d's N1); never counted",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the store NW left, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 new (0)",
+ "ended": "time limit (304 s)",
+ "notes": "K a (control). Store: prep_c7869791 new (0 pipelines) (gate 6). Save load 26.0 s; the load mark (line 92) at 161.8 s; town load 17.7 s; worst frame 2,068 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-06"
+}

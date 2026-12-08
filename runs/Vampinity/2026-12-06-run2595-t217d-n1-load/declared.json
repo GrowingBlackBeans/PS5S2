@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2595-t217d-n1-load",
+ "batch": "t217d",
+ "kit": "t217d",
+ "arm": "N1 (warm driver cache)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "store gate 6: the store opened 'new (0)' again for the same name (T217 keeps no records from an empty first start); not judged for the store, its town load stands as a warm-driver-cache number",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the store N-w left, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 new (0)",
+ "ended": "script stopped at a wait it never met (466 s)",
+ "notes": "N1, warm driver cache. Store: prep_c7869791 new (0 pipelines) (gate 6). Save load 24.3 s; the load mark (line 92) at 164.8 s; town load 16.2 s; worst frame 3,084 ms.",
+ "written": "2026-12-06"
+}

@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2614-t217s-ka-load",
+ "batch": "t217s",
+ "kit": "t217s",
+ "arm": "KA (control, warm)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "store gate 5 (the store reset at boot); the frame-wait question was not judged",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "script stopped at a wait it never met (492 s)",
+ "notes": "KA (warm control): the store RESET at boot ('1 of 1239 pipelines built at boot translate differently'), which ended the kit; the frame-wait starts never ran. Store: prep_c7869791 reused (78758 pipelines) (gate 5). Save load 30.2 s; the load mark (line 92) at 180.5 s; town load 18.3 s; worst frame 4,467 ms; 0 give-ups in the town window (2 in the run).",
+ "written": "2026-12-06"
+}

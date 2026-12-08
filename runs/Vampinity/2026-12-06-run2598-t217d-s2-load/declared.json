@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2598-t217d-s2-load",
+ "batch": "t217d",
+ "kit": "t217d",
+ "arm": "S2 (T203 seed store, warm)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "store gate 5 (the store reset at boot); the recording was not of the console and a file copy from the console overlapped this start",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "script stopped at a wait it never met (492 s)",
+ "notes": "S2: the T203 seed store RESET at boot ('1 of 1253 pipelines built at boot translate differently'), store gate 5, which ended block S (S3 never ran). Log side only: the load mark at 167.2 s, worst frame 4,095 ms. The recording was not of the console (the summary's 24.1 s town load is void), and the same file copy overlapped it.",
+ "written": "2026-12-06"
+}

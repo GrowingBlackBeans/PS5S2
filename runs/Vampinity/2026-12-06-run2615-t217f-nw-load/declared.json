@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2615-t217f-nw-load",
+ "batch": "t217f (300 s)",
+ "kit": "t217f",
+ "arm": "NW (warm-up, new store, cold), 300 s",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "cut by the 300 s time limit inside the cold town load; the guard ended the sitting and NW was re-run at 600 s as run2616",
+ "route": "short gate walk (lk)",
+ "intended_cache": "cold: a new empty store and no driver cache (the T203 seed without prep_c7869791), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 new (0)",
+ "ended": "time limit (303 s)",
+ "notes": "NW at 300 s: a new empty store and no driver cache. Save load 66.8 s; the load mark at 247.6 s; the 300 s time limit ended inside the cold town load (52.8 s or more, still black at the end); 5 give-ups in the town window (10 in the run); worst frame 19,734 ms. The guard read the cut load as a stall, so the sitting ended here.",
+ "written": "2026-12-06"
+}
