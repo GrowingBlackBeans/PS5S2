@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2654-micips-m1-load",
+ "batch": "micips",
+ "kit": "micips",
+ "arm": "M1 (tracer patch + test tone)",
+ "arm_lines": [
+  "EDEN_UP_MIC=1",
+  "EDEN_UP_MIC_TEST_TONE=200",
+  "EDEN_UP_MIC_LOG=2"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "cold: a new empty store and no driver cache (the T203 seed without prep_c7869791), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 new (0)",
+ "ended": "script stopped at a wait it never met (525 s)",
+ "notes": "M1: T217 with waveydude's mic tracer patch (an IPS, loaded as a mod) plus EDEN_UP_MIC=1, EDEN_UP_MIC_TEST_TONE=200 and EDEN_UP_MIC_LOG=2. ARMED: the mod was named at launch, the IPS was applied and the tracer's boot line printed; the tracer's four call counters (config, open, option, setup) read 1 each. The 200 Hz test-tone line printed; 0 level lines (in a scripted start the game never listens to the mic). Cold start (new store, no driver cache): town load 162.8 s. The script then stopped at the shop-door wait, which T217 misses on this route.",
+ "written": "2026-12-08"
+}
