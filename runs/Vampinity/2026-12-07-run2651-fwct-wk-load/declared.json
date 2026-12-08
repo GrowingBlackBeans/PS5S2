@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2651-fwct-wk-load",
+ "batch": "fwct",
+ "kit": "fwct",
+ "arm": "WK (K = v4.0d, warm)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "store gate 6 (the store opened new); never counted",
+ "route": "route-lk-cold.txt (the lk walk to the town load, no shop waits)",
+ "intended_cache": "warm on the store CK2 built, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e new (0)",
+ "ended": "time limit (304 s)",
+ "notes": "WK (v4.0d), meant to be warm on CK2's store, but the store opened 'new (0)'. Store: prep_5093ab9e new (0 pipelines) (gate 6). Save load 23.9 s; the load mark (line 92) at 162.7 s; town load 20.2 s; worst frame 2,187 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-07"
+}

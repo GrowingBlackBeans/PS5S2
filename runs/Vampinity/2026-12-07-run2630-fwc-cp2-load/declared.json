@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2630-fwc-cp2-load",
+ "batch": "fwc",
+ "kit": "fwc",
+ "arm": "CP2 (P = v4.0e, 'cold')",
+ "arm_lines": [
+  "EDEN_UP_FRAME_WAIT_PROGRESS=15",
+  "EDEN_UP_FRAME_WAIT_PROGRESS_IDLE_MS=4000"
+ ],
+ "counted": false,
+ "why_not_counted": "store gate 6: the start took the kept pipeline records, so it was not the cold case the kit asked about; never counted",
+ "route": "route-lk-cold.txt (the lk walk to the town load, no shop waits)",
+ "intended_cache": "'cold' copy: a new empty prep_5093ab9e and no driver cache; the shader set and the vulkan pipeline cache kept, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e new (0)",
+ "ended": "time limit (606 s)",
+ "notes": "P (v4.0e), 'cold' copy: the new empty store and no driver cache, but T191bsqW took the kept shader set and vulkan pipeline cache (PrepareKept: reused, crossed build, probes 256), so this was not the slow cold case. Store: prep_5093ab9e new (0 pipelines) (gate 6). Save load 25.3 s; the load mark (line 92) at 163.4 s; town load 19.6 s; worst frame 2,878 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-07"
+}
