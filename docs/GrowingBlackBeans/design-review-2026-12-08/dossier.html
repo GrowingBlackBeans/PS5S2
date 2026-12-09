@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Hat Boy, 8 December: architecture, register, instruments and the plan</title>
+<meta name="claude:search" content="A dossier for a collaborator on a PS5 port of a Switch emulator: two one-sheets on a day of design review, the architecture review, a ranked register of design changes with how each prototype would be proved or killed, the measure-only instrument build and its log readers, and the schedule for its first test run.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineering review, newspaper graphics desk: finding first, figures with their scope, then what to do.
+   IDEA: a metro map: the frame travels a line of stations (threads); interchanges are the seams; the pool is the ground.
+   PICTURE: the machine as a metro map, then the relay as timing bars, the pool as stacked bars.
+   COLOUR and TYPE: white / night #0e1116; speed blue, smooth amber, stable red, headroom green; Figtree 800 + Figtree.
+   LAYOUT: one band per figure, content to 1100px, register table last; stacks below 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#e8eaee);--mute:light-dark(#5b6270,#9aa3b2);
+--line:light-dark(#d9dce2,#2a303a);--soft:light-dark(#f4f5f7,#161b23);--speed:light-dark(#0a5cff,#5b93ff);--smooth:light-dark(#b37d00,#ffb400);
+--stable:light-dark(#e6261f,#ff5a52);--ok:light-dark(#00a05a,#2fd08a);--track:light-dark(#111318,#e8eaee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 Figtree,sans-serif;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font:800 26px/1.15 Figtree,sans-serif;margin:0 0 8px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.kpi{border-left:6px solid var(--c);padding:6px 0 6px 12px}.kpi b{display:block;font:800 clamp(24px,3vw,34px)/1.1 Figtree,sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.scroll{display:flex;gap:16px;overflow-x:auto;padding:12px max(5vw,16px);border-top:1px solid var(--line);font-size:14px}
+.scroll a{color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}.scroll a:hover{text-decoration:underline}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+figure{margin:18px 0 0}figcaption{font-size:13px;color:var(--mute);margin-top:8px;max-width:80ch}
+svg.map{width:100%;height:auto;display:block}
+svg.map text{font:600 13px Figtree,sans-serif;fill:var(--ink)}svg.map text.s{font-weight:400;font-size:12px;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.relay{display:grid;gap:18px;margin-top:16px}
+.place h3{font:600 15px Figtree,sans-serif;margin:0 0 6px}.place h3 small{font-weight:400;color:var(--mute)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bar{position:relative;height:14px;background:var(--soft);border-radius:2px}
+.bar>span{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.bar .budget{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink);opacity:.55}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stackbar{display:flex;height:34px;border-radius:3px;overflow:hidden;margin:4px 0 2px}
+.stackbar span{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:8px}.keys i{display:inline-block;width:10px;height:10px;margin-right:5px}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.spot{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.spot h3{font:600 15px Figtree,sans-serif;margin:0 0 6px}
+.spot p{font-size:14px;margin:0 0 8px}.spot code{font-size:12px;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin:0 4px 4px 0;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+td.r{white-space:nowrap}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:6em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:no-preference){.bar>span{transition:width .6s ease}}
+
+.cover h1{max-width:30ch}
+nav.toc{font-weight:600}
+.part{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:3px solid var(--ink)}
+.kicker{font:600 13px Figtree,sans-serif;letter-spacing:.04em;color:var(--mute);margin:0 0 4px}
+h2.big{font:800 clamp(26px,3.4vw,38px)/1.1 Figtree,sans-serif;margin:0 0 14px;max-width:34ch;text-wrap:balance}
+h3.sub{font:800 17px/1.2 Figtree,sans-serif;margin:8px 0 8px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 18px;counter-reset:s}
+.st{border-top:6px solid var(--c);background:var(--soft);border-radius:0 0 8px 8px;padding:10px 12px 12px;position:relative}
+.st .n{position:absolute;top:8px;right:10px;font:800 22px Figtree,sans-serif;color:var(--c);opacity:.5}
+.st h3{font:800 15px/1.2 Figtree,sans-serif;margin:0 0 6px;padding-right:22px}.st p{font-size:13.5px;margin:0 0 6px;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}
+.hb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.hb .track{position:relative;height:18px;background:var(--soft);border-radius:3px}
+.hb .now{position:absolute;left:0;top:0;bottom:0;background:var(--speed);border-radius:3px 0 0 3px}
+.hb .ceil{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--speed) 28%,var(--bg));border:1px dashed var(--speed)}
+.hb .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.stack2{display:flex;height:30px;border-radius:4px;overflow:hidden;margin:4px 0 6px;font-size:12px;font-weight:600}
+.stack2 span{display:flex;align-items:center;padding:0 8px;color:#fff;white-space:nowrap;overflow:hidden}
+ol.ladder{list-style:none;margin:0;padding:0;counter-reset:l}
+ol.ladder li{counter-increment:l;border-left:6px solid var(--c);padding:6px 0 6px 12px;margin:0 0 8px;display:grid;gap:2px}
+ol.ladder li b::before{content:counter(l) " · ";color:var(--c)}ol.ladder li span{font-size:13.5px;color:var(--mute)}
+ul.tight{margin:0;padding-left:1.1em;font-size:14px}ul.tight li{margin:3px 0}
+.layers{display:grid;gap:6px;margin-top:6px}
+.ly{display:grid;grid-template-columns:17em minmax(0,1fr);gap:12px;align-items:baseline;border-left:8px solid var(--c);background:var(--soft);padding:9px 12px;border-radius:0 6px 6px 0;font-size:14px}
+.ly b{font-weight:800}.ly span{color:var(--mute)}
+table.map3 code{font-size:12.5px}table.map3 td:first-child,table.map3 td:nth-child(3){white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.tool{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.tool b{font:800 15px Figtree,sans-serif}
+.tool .t{float:right;font-size:12px;color:var(--ok);font-weight:600}.tool p{font-size:13.5px;margin:6px 0 0}
+.sched{display:grid;grid-template-columns:7.5em repeat(var(--n),minmax(118px,1fr));gap:5px;min-width:calc(7.5em + var(--n) * 123px);font-size:12.5px}
+.sched .d{font-weight:600;color:var(--mute);padding:2px 4px}.sched .rl{color:var(--mute);padding:8px 4px}
+.sched .c4,.sched .c6{border-radius:6px;padding:7px 8px;line-height:1.3;min-height:48px}
+.sched .c4{background:color-mix(in srgb,var(--speed) 14%,var(--bg));border-left:4px solid var(--speed)}
+.sched .c4.k{background:var(--soft);border-left-color:var(--mute)}.sched .c4.e{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.sched .c4.a{background:color-mix(in srgb,var(--smooth) 10%,var(--bg));border:1.5px dashed var(--smooth)}
+.sched .c6{background:color-mix(in srgb,var(--stable) 16%,var(--bg));border-left:4px solid var(--stable);font-weight:600}
+.legend.sl i{border-radius:3px}
+.order{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.order .o{width:30px;height:30px;display:grid;place-items:center;border-radius:5px;font-weight:800;font-size:13px;color:#fff;background:var(--stable)}
+.order .o.C{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-top:6px}
+.nx{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px}.nx b{font-weight:800}.nx span{font-size:13.5px;color:var(--mute)}
+.arrow{align-self:center;font-weight:800;color:var(--mute)}
+.note-moved{border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin-top:6px}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.ly{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.hb{grid-template-columns:7em minmax(0,1fr) 6em}}
+@media print{nav{display:none}.part{break-before:page;border-top:0}.sheet{break-inside:avoid}.st,.tool,.nx,.ly,.kpi{break-inside:avoid}body{font-size:13px}}
+
+#p4-scope ul.lines{margin:6px 0 0;padding-left:1.1em;max-width:76ch}#p4-scope ul.lines li{margin:4px 0}
+#p4-scope .grid{display:grid;grid-template-columns:9.5em repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+#p4-scope .grid .h{font-size:13px;color:var(--mute);padding:4px 6px;align-self:end}
+#p4-scope .grid .rl{font-size:13px;color:var(--mute);padding:8px 6px;border-top:1px solid var(--line)}
+#p4-scope .cell{background:var(--soft);border-radius:6px;padding:6px;min-height:64px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+#p4-scope .cell.best{outline:2px solid var(--ok);outline-offset:-2px}
+#p4-scope .c{font-size:13px;line-height:1.25;padding:4px 8px;border-radius:5px;background:var(--bg);border:2px solid var(--k);max-width:100%}
+#p4-scope .c b{color:var(--k)}#p4-scope .c.rebuild{border-style:dashed}#p4-scope .c.redesign{border-style:double;border-width:4px}
+#p4-scope .legend i{border-radius:3px}
+#p4-scope .sw{display:inline-block;width:22px;height:12px;border:2px solid var(--mute);border-radius:3px;margin-right:6px;vertical-align:-1px}
+#p4-scope td.id{font-weight:800;white-space:nowrap}
+#p4-scope .cards7{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}
+#p4-scope .c7{border:1px solid var(--line);border-top:5px solid var(--k);border-radius:0 0 8px 8px;padding:10px 12px;break-inside:avoid}
+#p4-scope .c7 .hd{font:800 15px Figtree,sans-serif}#p4-scope .c7 .hd b{color:var(--k)}
+#p4-scope .c7 .bd{font-size:13px;color:var(--mute);margin:2px 0 6px}
+#p4-scope .c7 dl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:3px 8px;margin:0;font-size:13.5px;line-height:1.4}
+#p4-scope .c7 dt{color:var(--mute)}#p4-scope .c7 dd{margin:0}
+@media(max-width:760px){#p4-scope .grid{grid-template-columns:minmax(0,1fr)}#p4-scope .grid .h{display:none}#p4-scope .grid .rl{border-top:0;padding:10px 0 0;font-weight:600;color:var(--ink)}
+#p4-scope .cell::before{content:attr(data-cost);display:block;width:100%;font-size:12px;color:var(--mute)}#p4-scope .cell{min-height:0}#p4-scope .cell:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band cover" style="border-top:0"><div class="wrap">
+<p class="mute small">GrowingBlackBeans · Green Hat Boy · 8 December 2026 · for Vampinity · alpha T186, firmware 13.60</p>
+<h1>One day, four outputs: an architecture review, a ranked register, measure-only instruments, and a date to run them</h1>
+<p>We read the whole emulator's design against what the corpus measures, ranked what to refactor, rebuild or redesign,
+narrowed the biggest memory lead with two new readers, and built the instruments the rest of the list needs. Nothing
+here changes how the alpha plays; the instrument build waits for phase 4's runs to finish.</p>
+</div></header>
+<nav class="scroll toc" aria-label="Parts"><a href="#p1">1 · The day</a><a href="#p2">2 · Where it points</a><a href="#p3">3 · Architecture review</a><a href="#p4">4 · The register</a><a href="#p5">5 · What we built</a><a href="#p6">6 · The schedule</a></nav>
+
+<section class="part sheet" id="p1"><div class="wrap">
+<p class="kicker">Part 1 · one-sheet</p>
+<h2 class="big">8 December in one page</h2>
+<div class="flow">
+ <div class="st" style="--c:var(--ok)"><span class="n">1</span><h3>Phase 4 kept moving</h3>
+  <p><b>D0 read:</b> 8 of 8 docked controls completed on ws2, none FAST. So 9C's base is the plain control env.</p>
+  <p><b>9C frozen</b> and running docked, 16 starts: start 1 clean, 2-16 on the console now. <b>L5S1</b> follows tonight, handheld.</p>
+ </div>
+ <div class="st" style="--c:var(--speed)"><span class="n">2</span><h3>The whole design, read</h3>
+  <p>A frame is a <b>relay</b>: game, back and GPU take turns, losing 17-31 ms a frame. The <b>pool</b> is held more than it is used. Shaders, eight hot spots, <b>14 ranked changes</b>.</p>
+ </div>
+ <div class="st" style="--c:var(--stable)"><span class="n">3</span><h3>Memory, narrowed twice</h3>
+  <p><b>The pool walk:</b> at a refusal the pool has ~7 MiB free, none in pieces of 2 MiB (405 runs). The room is <i>inside</i> the holders.</p>
+  <p><b>The VMA maps:</b> when slack is large, 94% of it sits in the buffer cache's own 16 MiB pool, held open by small buffers.</p>
+ </div>
+ <div class="st" style="--c:var(--smooth)"><span class="n">4</span><h3>How we'd prototype</h3>
+  <p>A prototype is a <b>measurement, not a commitment</b>: a switch, off by default, its rules frozen first. Two kinds: a throwaway <b>spike</b> to test a bound, a <b>candidate</b> to keep.</p>
+ </div>
+ <div class="st" style="--c:var(--ink)"><span class="n">5</span><h3>Instruments built</h3>
+  <p><b>a186-gbb5</b>: the alpha plus five measure-only switches (memory on a clock, upload bytes, the GPU threads' own CPU time, VulkanWorker in the sampler, waveydude’s flash counter 1211). <b>Six readers</b>, all tested.</p>
+ </div>
+</div>
+<div class="kpis">
+ <div class="kpi" style="--c:var(--speed)"><b>18.4 → 32.7</b><span>fps on the field walk: now, and the most a full overlap could give (479 runs)</span></div>
+ <div class="kpi" style="--c:var(--stable)"><b>~7 MiB</b><span>free in the whole pool at a refusal, in ~261 pieces, the largest 0 (405 runs)</span></div>
+ <div class="kpi" style="--c:var(--stable)"><b>94%</b><span>of large VMA slack in one pool of buffers; packing it frees a median 300 MiB (10 maps, cold and arm starts)</span></div>
+ <div class="kpi" style="--c:var(--ok)"><b>Thu 17</b><span>earliest night for the instrument batch, if 9C moves (Tue 15 if it's quiet)</span></div>
+</div>
+<p class="mute small">Scope: alpha T186 field-route runs, handheld, warm store, unless a line says otherwise. Bounds are ceilings from measured inputs, not predictions.</p>
+</div></section>
+
+<section class="part sheet" id="p2"><div class="wrap">
+<p class="kicker">Part 2 · one-sheet</p>
+<h2 class="big">Where it points: the bounds, the first prototypes, and the batch that decides them</h2>
+<div class="two">
+ <div>
+  <h3 class="sub">The size of each prize</h3>
+  <div class="hb"><span class="lab">Field walk fps</span><div class="track"><span class="now" style="width:56%"></span><span class="ceil" style="left:56%;width:44%"></span></div><span class="v">18.4 → 32.7</span></div>
+  <div class="hb"><span class="lab">After the black fps</span><div class="track"><span class="now" style="width:43%"></span><span class="ceil" style="left:43%;width:33%"></span></div><span class="v">14.0 → 24.7</span></div>
+  <p class="mute small">Bar to 33 fps. Solid: now. Light: what a full overlap of game, back and GPU allows. After the black the PS5's GPU alone needs 40.6 ms a frame, so that place also needs less GPU work.</p>
+  <h3 class="sub" style="margin-top:18px">Memory held but unusable, 5 min after the black (182 controls)</h3>
+  <div class="stack2"><span style="width:69%;background:var(--stable)">VMA slack 645</span><span style="width:31%;background:color-mix(in srgb,var(--stable) 45%,var(--bg))">heap 290</span></div>
+  <p class="mute small">~935 MiB. In the cold maps, the large VMA slack is the buffer pool's: 120-664 MiB a packer could free (median 300). Whether warm controls look the same is the instrument batch's first question.</p>
+  <h3 class="sub" style="margin-top:18px">The front's wait on the back (18.9 ms a frame on the walk)</h3>
+  <div class="stack2"><span style="width:46%;background:var(--speed)">DMA snapshot miss 8.7</span><span style="width:27%;background:color-mix(in srgb,var(--speed) 60%,var(--bg))">list writers 5.1</span><span style="width:27%;background:color-mix(in srgb,var(--speed) 30%,var(--bg))">acquires 4.9</span></div>
+  <p class="mute small">Two thirds at the shared-memory seam, one third at semaphores (479 runs). It ranks where an overlap design must act; it isn't a separate gain.</p>
+ </div>
+ <div>
+  <h3 class="sub">The first prototypes, in order</h3>
+  <ol class="ladder">
+   <li style="--c:var(--ok)"><b>Instrument batch (IN)</b><span>gbb5, 30 starts: each instrument's cost, and the first readings. Decides how big S1′ is and which step F3 should cut.</span></li>
+   <li style="--c:var(--stable)"><b>S1′ spike · S3 · S2</b><span>Unpin the buffer pool (one block-size constant first); your half-size shadow map; no host copies of GPU-only images. Stable first, the agreed order.</span></li>
+   <li style="--c:var(--speed)"><b>F1 spike, alongside</b><span>Frame-ahead with the guards off, flashes allowed: is the 32.7 ceiling real on the alpha? Worth a candidate at 22 fps or more; under +12% means the back caps it.</span></li>
+   <li style="--c:var(--speed)"><b>F3 · F2</b><span>A cheaper back once the sampler names the step; less GPU work after the black (feedback views, depth recheck).</span></li>
+   <li style="--c:var(--smooth)"><b>M1</b><span>Keep the store's pipelines through play. Smooth, the third domain; it moves the store, so a store control.</span></li>
+  </ol>
+  <p class="mute small">Every prototype: its own switch, off by default; rules frozen first; 4 v 4 to screen, 8 v 8 to confirm; the seven numbers at p &lt; 0.01; a kill condition written down before it's built (Part 4).</p>
+  <h3 class="sub" style="margin-top:14px">What we'd like to settle with you</h3>
+  <ul class="tight">
+   <li>The order above, and which of these you'd rather own (S2, S3, F2 and M1 sit in your areas).</li>
+   <li>When prototypes start: we built instruments only, so far.</li>
+   <li>F1's spike: you know frame-ahead's guards best.</li>
+  </ul>
+ </div>
+</div>
+</div></section>
+<section class="part" id="p3"><div class="wrap"><p class="kicker">Part 3 · the architecture review</p></div></section>
+<div class="band">
+<div class="wrap">
+<p class="mute small">Green Hat Boy · desk review, 8 Dec 2026 · alpha T186, handheld, firmware 13.60, warm shader store · nothing here was built or run for it</p>
+<h2 class="big">A frame is a relay that waits on itself, and the pool is held more than it is used</h2>
+<p>The emulator keeps the game, its GPU threads and the PS5's GPU taking turns: 17-31 ms of every frame goes to waiting, everywhere we measure. Overlapping them is the biggest speed lever, but after the black the PS5's GPU alone needs 40.6 ms, so that place also needs less GPU work. Memory fails inside the holders: at a refusal the pool itself has about 7 MiB free, all in pieces under 2 MiB, while about 935 MiB sits as slack inside VMA blocks and the heap.</p>
+<div class="kpis">
+<div class="kpi" style="--c:var(--speed)"><b>18.4 → 32.7</b><span>fps on the field walk: now, and the ceiling if the relay fully overlapped (479 runs)</span></div>
+<div class="kpi" style="--c:var(--speed)"><b>14.0 → 24.7</b><span>fps after the black: the GPU's 40.6 ms is the floor (479 runs)</span></div>
+<div class="kpi" style="--c:var(--stable)"><b>~935 MiB</b><span>held but unusable 5 min after the black: VMA slack 645 + heap fragments 290 (182 controls)</span></div>
+<div class="kpi" style="--c:var(--smooth)"><b>~30%</b><span>of 5 s walk windows hold a spike, with shaders built in play (484 runs)</span></div>
+</div>
+</div>
+</div>
+
+
+<section class="band" id="rv-machine"><div class="wrap">
+<h2>The machine: three lines, three interchanges, one ground</h2>
+<p>The game's code, its GPU work and its OS services each run on their own threads, like three metro lines. They meet at three seams. Everything stands on one 12,352 MiB pool shared by CPU and GPU. Station colour says which quality is under tension there (<code>EVALUATION/CURRENT.md</code>, cycle 1).</p>
+<figure>
+<svg class="map" viewBox="0 0 980 400" role="img" aria-label="Metro map of the emulator: the game CPU line, the GPU line and the OS line, joined by seams A, B and C, all standing on the memory pool. The back, the PS5 GPU and the pool are under tension.">
+<defs><marker id="rv-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 80H860" stroke="var(--track)" stroke-width="8"/>
+<path d="M60 200H920" stroke="var(--track)" stroke-width="8"/>
+<path d="M60 300H860" stroke="var(--track)" stroke-width="8"/>
+<path d="M240 80V120L280 160V200" stroke="var(--speed)" stroke-width="5" stroke-dasharray="2 9"/>
+<path d="M420 80V200" stroke="var(--speed)" stroke-width="5" stroke-dasharray="2 9"/>
+<path d="M600 80V300" stroke="var(--mute)" stroke-width="5" stroke-dasharray="2 9"/>
+<path d="M860 200V250L820 290V300" stroke="var(--speed)" stroke-width="5" stroke-dasharray="2 9"/>
+</g>
+<rect x="40" y="345" width="900" height="34" rx="4" fill="var(--stable)" opacity=".16"/>
+<rect x="40" y="345" width="900" height="34" rx="4" fill="none" stroke="var(--stable)"/>
+<text x="56" y="367">The pool, 12,352 MiB: guest 5.6 GiB · heap 1.2 · VMA 2.3 · JIT 0.4 · largest block 1.2 GiB → ~35 MiB at the black</text>
+<text x="60" y="52">Job 1 · the game's CPU (six JIT cores)</text>
+<text x="60" y="232" class="s">Job 2 · the game's GPU, on the PS5</text>
+<text x="60" y="332" class="s">Job 3 · the OS: kernel, files, zstd, audio, display</text>
+<g stroke="var(--bg)" stroke-width="3">
+<circle cx="140" cy="80" r="13" fill="var(--ok)"/><circle cx="600" cy="80" r="11" fill="var(--mute)"/>
+<circle cx="280" cy="200" r="13" fill="var(--speed)"/><circle cx="480" cy="200" r="16" fill="var(--speed)"/><circle cx="680" cy="200" r="11" fill="var(--mute)"/><circle cx="860" cy="200" r="16" fill="var(--speed)"/>
+<circle cx="600" cy="300" r="11" fill="var(--mute)"/><circle cx="420" cy="300" r="13" fill="var(--stable)"/><circle cx="820" cy="300" r="13" fill="var(--speed)"/>
+</g>
+<text x="140" y="112" text-anchor="middle">Game threads</text><text x="140" y="128" text-anchor="middle" class="s">11-16 ms a frame</text>
+<text x="600" y="62" text-anchor="middle" class="s">seam A · system calls (silent)</text>
+<text x="252" y="148" class="s" text-anchor="end">seam B</text><text x="252" y="164" class="s" text-anchor="end">shared memory</text>
+<text x="430" y="104" class="s">seam C · submits, syncpoints</text>
+<text x="296" y="232" text-anchor="start">Front</text><text x="296" y="248" text-anchor="start" class="s">waits ~19 ms</text>
+<text x="480" y="172" text-anchor="middle">Back</text><text x="480" y="244" text-anchor="middle" class="s">busy 30-37 ms</text>
+<text x="680" y="176" text-anchor="middle">VulkanWorker</text><text x="680" y="244" text-anchor="middle" class="s">replays, submits</text>
+<text x="860" y="156" text-anchor="middle">PS5 GPU</text><text x="860" y="174" text-anchor="middle" class="s">30-41 ms</text>
+<text x="420" y="282" text-anchor="middle" class="s">files, zstd: the load</text>
+<text x="820" y="282" text-anchor="end" class="s" dx="-24">present, frame wait</text>
+<text x="600" y="282" text-anchor="middle" class="s" dx="-70">kernel</text>
+</svg>
+<div class="legend"><span><i style="background:var(--speed)"></i>speed under tension</span><span><i style="background:var(--stable)"></i>stability under tension</span><span><i style="background:var(--ok)"></i>has headroom</span><span><i style="background:var(--mute)"></i>silent or not measured</span><span>dotted links: the seams</span></div>
+<figcaption>The game hands its GPU work over at seam C (<code>SubmitGPFIFO</code>), and waits at the present for a syncpoint the back raises (<code>nx2_gsv.h</code> <code>PresentClientBuffer</code> → <code>WaitForFrame</code>). The front reads command lists and drains to the back at 24 named sites (<code>video_core/gpu_split_sites.h</code>). The back runs every engine method and records Vulkan work (<code>vk_rasterizer.cpp</code>). VulkanWorker replays it into command buffers (<code>vk_scheduler.cpp</code>), and RADV submits it. Seam B is guest memory that both the CPU and the GPU side touch: snapshots, write tracking, the copy guard.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="rv-relay"><div class="wrap">
+<h2>The relay: each runner waits for the last one to finish</h2>
+<p>With frame-ahead off (the play settings, v4.0), the game blocks at the present until the back has recorded the whole frame. The front, back and GPU then mostly take turns. Each bar is the median busy time per frame. The frame is close to their sum, and the ceiling is what a fully overlapped relay would take: the longest single runner. The dashed line is the 30 fps budget, 33.3 ms.</p>
+<div class="relay" id="rv-relaybars"></div>
+<figcaption>Measured: median of run medians, warm clean alpha runs (field route 479 runs, Kokiri stops 4 each, village 6). Game time from Vampinity's frame_split on the field route (515-517 runs). Elsewhere it is frame minus present wait, a subtraction. The ceiling is a bound, not a prediction: frame-ahead in older builds bought +12-25% where it was measured, and made the back the limit (82-87% busy). The front's own waits (18.9 ms walk, 20.9 after the black) are two thirds at shared-memory sites (DMA snapshot miss 8.7, list writers 5.1) and one third at semaphore acquires (4.9): <code>sizing.md</code> read 2.</figcaption>
+</div></section>
+
+<section class="band" id="rv-pool"><div class="wrap">
+<h2>The pool: full at the black, and more broken five minutes later</h2>
+<p>The pool is PS5 direct memory shared by everything. Long-lived blocks are placed from the top down (<code>src/direct_memory.c</code>). Everything else gets the system's lowest-fit room from the bottom: guest 2 MiB slots that come and go with write faults, heap arenas, VMA blocks (8 MiB in the control; over 4 MiB gets its own allocation), and RADV's own buffers. Mixed lifetimes in one lowest-fit space leave holes, and a VMA block can't be returned until every image in it is gone.</p>
+<div id="rv-poolbars"></div>
+<div class="keys" id="rv-poolkeys"></div>
+<figcaption>Measured: 182 warm control starts in 17 batches (M1 to L7W, L5's 16 included), last census before the black (median 29.7 s old) and before script end (about 5 minutes after the black). The largest free block at the black is 1,203 MiB (833-1,372); after the black the corpus puts the wall at about 35 MiB. Hatched: held but unusable. Reader: <code>pool_holders.py</code> (copy of 8 Dec with the crash-index fix). At a refusal, about 20 s after the black, the whole pool has a median 7 MiB free in about 261 pieces, none of 2 MiB (405 of 479 runs, <code>eglog/poolwalk.py</code>): the free bar above is the census's account, taken before the black and at script end, and the two accounts differ by about 1 GiB at script end (open).</figcaption>
+</div></section>
+
+<section class="band" id="rv-shaders"><div class="wrap">
+<h2>Shaders: two compilers in a row, and a store that keeps the walk quiet</h2>
+<figure>
+<svg class="map" viewBox="0 0 980 250" role="img" aria-label="Shader path: a draw needs a pipeline; if it is not cached, the store's kept SPIR-V or a fresh translation on the back feeds RADV's builders; pipelines unused for 9,000 frames are evicted and translated again.">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+<path d="M60 90H900" stroke="var(--track)"/>
+<path d="M360 90V140L400 180H620L660 140V90" stroke="var(--smooth)"/>
+<path d="M820 90V40H220V90" stroke="var(--mute)" stroke-width="4" stroke-dasharray="3 8"/>
+</g>
+<g stroke="var(--bg)" stroke-width="3"><circle cx="100" cy="90" r="13" fill="var(--ok)"/><circle cx="360" cy="90" r="13" fill="var(--ok)"/><circle cx="510" cy="180" r="16" fill="var(--smooth)"/><circle cx="660" cy="90" r="13" fill="var(--smooth)"/><circle cx="880" cy="90" r="13" fill="var(--ok)"/></g>
+<text x="100" y="124" text-anchor="middle">Draw</text><text x="100" y="140" text-anchor="middle" class="s">pipeline cached?</text>
+<text x="378" y="124">Store record</text><text x="378" y="140" class="s">kept SPIR-V, 80,770</text>
+<text x="510" y="214" text-anchor="middle">No record: translate on the back</text><text x="510" y="232" text-anchor="middle" class="s">8-18 ms, up to 280 (mesh)</text>
+<text x="678" y="124">RADV build</text><text x="678" y="140" class="s">2-3 ms if seen</text>
+<text x="880" y="124" text-anchor="middle">Drawn</text>
+<text x="520" y="30" text-anchor="middle" class="s">unused for 9,000 frames: evicted, translated again on next use</text>
+</svg>
+<figcaption>Measured: on 13.60 the walk builds shaders in play even with the warm store, and those windows spike. Vampinity (PR #91) found the store's records, not the firmware, keep it quiet: with about 6,600 records the walk builds 2 shaders; with none, 1,150-1,381. In a long play (runPlay6) the 9,000-frame eviction caused 2,495 of 6,717 run-time builds. A draw waits on its build unless async shaders are on (<code>vk_graphics_pipeline.cpp</code>), and translation itself stays on the back unless <code>EDEN_UP_ASYNC_TRANSLATION</code> (+6.7 fps cold, 2 runs, flash risk).</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="rv-hotspots"><div class="wrap">
+<h2>Eight hot spots in the code</h2>
+<p>Each is a place where the design, not a setting, costs one of the three qualities. Evidence says how we know: measured in the corpus, inferred from the code, or silent (nothing on disk reads it).</p>
+<div class="spots" id="rv-spots"></div>
+</div></section>
+
+<section class="band" id="rv-register"><div class="wrap"><h2>The register</h2><p>The ranked list of changes is Part 4, with how each of the top seven would be proved or killed.</p></div></section>
+
+<section class="band" id="rv-gaps"><div class="wrap"><h2>Two gaps that only the console can fill: now instrumented</h2><p>The back's steps (gap 3b) and buffer upload volume (gaps 6-7) were proposals when this review was written. Both now have a switch in gbb5 and a tested reader, and run in the instrument batch (Parts 5 and 6).</p></div></section>
+
+<section class="band" id="rv-scope"><div class="wrap">
+<h2>Scope and sources</h2>
+<p class="small">Corpus: snapshot 2026-12-05-2 (3,493 distinct runs, GHB e66d1d34), alpha T186 01.219.028, handheld 1x, firmware 13.60, warm store, no profiler. Pool: 182 control starts on disk. Code: the alpha's rebuilt tree, read without building, file names as in the tree. Living assessment: <code>EVALUATION/CURRENT.md</code> (cycle 1, 4 Dec); nothing here contradicts it. Silent parts: seam A (system calls), the back's five steps, input lag, frame pacing within a window, flashes across the corpus, and how long a session lasts. Leads and their status come from the primer, the Mihawk breakdown, the phase 6 gaps, the 21 Nov Fable synthesis (tabled until the roadmap is done), and Vampinity's and waveydude's findings on GHB. Sizing reads: <code>our sizing reads of 8 Dec</code>.</p>
+</div></section>
+
+<script>
+{
+const relay=[
+ {p:'Field walk',n:'479 runs',fps:18.45,frame:54.2,game:11.2,back:30.4,gpu:30.6},
+ {p:'After the black',n:'479 runs',fps:14.0,frame:71.4,game:15.9,back:37.4,gpu:40.6},
+ {p:'Kokiri stop A',n:'4 runs',fps:19.3,frame:51.8,game:15.6,back:33.2,gpu:25.4},
+ {p:'Kokiri stop C',n:'4 runs',fps:17.7,frame:56.5,game:14.9,back:36.2,gpu:28.9},
+ {p:'Kokiri stop D',n:'4 runs',fps:17.8,frame:56.2,game:15.1,back:38.4,gpu:30.4},
+ {p:'Village, standing',n:'6 runs',fps:21.45,frame:46.6,game:14.1,back:29.3,gpu:21.1}];
+const S=80,pc=v=>Math.min(100,v/S*100).toFixed(2)+'%';
+const row=(l,v,c)=>`<div class="row"><span>${l}</span><div class="bar"><span style="width:${pc(v)};background:${c}"></span><i class="budget" style="left:${pc(33.3)}"></i></div><span class="num">${v.toFixed(1)} ms</span></div>`;
+document.getElementById('rv-relaybars').innerHTML=relay.map(r=>{const b=Math.max(r.game,r.back,r.gpu);
+ return `<div class="place"><h3>${r.p} <small>${r.n} · ${r.fps} fps now · ceiling ${(1000/b).toFixed(1)} fps</small></h3>`+
+ row('Game',r.game,'var(--mute)')+row('Back',r.back,'var(--speed)')+row('PS5 GPU',r.gpu,'var(--speed)')+
+ row('Frame now',r.frame,'var(--ink)')+row('Ceiling',b,'var(--ok)')+'</div>'}).join('');
+
+const total=12352,hatch='repeating-linear-gradient(45deg,var(--c) 0 5px,transparent 5px 9px)';
+const parts=[['Guest memory','guest','var(--speed)'],['Heap','heap','light-dark(#7a8494,#8892a3)'],['Heap fragments','frag','var(--stable)',1],
+ ['VMA used','vma','var(--smooth)'],['VMA slack','slack','var(--stable)',1],['JIT + reserve','jit','light-dark(#3d4452,#c3c9d4)'],['Tables + rest','rest','light-dark(#b9bfca,#4a5262)'],['Free','free','var(--ok)']];
+const pool=[{t:'At the black',guest:5637,heap:891,frag:261,vma:2106,slack:222,jit:688,rest:857},{t:'5 min after the black',guest:5513,heap:958,frag:290,vma:2328,slack:645,jit:528,rest:889}];
+pool.forEach(p=>{p.free=total-['guest','heap','frag','vma','slack','jit','rest'].reduce((a,k)=>a+p[k],0)});
+document.getElementById('rv-poolbars').innerHTML=pool.map(p=>`<h3 style="font:600 15px Figtree,sans-serif;margin:16px 0 2px">${p.t} <span class="mute small" style="font-weight:400">held but unusable ${p.frag+p.slack} MiB · free ${p.free} MiB</span></h3><div class="stackbar">`+
+ parts.map(([l,k,c,h])=>`<span title="${l}: ${p[k]} MiB" style="--c:${c};width:${(p[k]/total*100).toFixed(2)}%;background:${h?hatch:c}"></span>`).join('')+'</div>').join('');
+document.getElementById('rv-poolkeys').innerHTML=parts.map(([l,k,c,h])=>`<span><i style="--c:${c};background:${h?hatch:c}"></i>${l}</span>`).join('');
+
+const D={speed:['speed','var(--speed)'],smooth:['smooth','var(--smooth)'],stable:['stable','var(--stable)']};
+const E={m:['measured','var(--ok)'],i:['inferred','var(--mute)'],s:['silent','var(--mute)']};
+const chip=([t,c])=>`<span class="chip" style="--c:${c}">${t}</span>`;
+const spots=[
+ ['The game waits for the whole frame','The present blocks until the back has recorded the frame and the syncpoint rises, so CPU, front, back and GPU take turns. 17-31 ms a frame.',['speed'],'m','nx2_gsv.h PresentClientBuffer → WaitForFrame'],
+ ['Two cache locks on every draw','The buffer and texture cache mutexes are taken per draw, and the CPU side contends for the same locks on invalidations and flushes.',['speed'],'i','vk_rasterizer.cpp:1326'],
+ ['Configure grows with every binding','Per draw: read handles from constant buffers, resolve each view and sampler, bind buffers, push descriptors. Heavy places carry more words per draw (about 2.3×).',['speed'],'m','vk_graphics_pipeline.cpp ConfigureImpl 643-1130'],
+ ['Copies inside one memory','Buffer uploads go guest → staging → device buffer, and textures are unswizzled on the CPU, although CPU and GPU share the same physical pool.',['speed','stable'],'s','buffer_cache.h'],
+ ['A capability the driver offers, unused','VK_EXT_external_memory_host is listed but nothing imports host pointers; the PS5 driver can let the GPU read guest pages in place.',['stable','speed'],'i','vulkan_device.h:141'],
+ ['Everything is recorded twice','The back records closures; VulkanWorker replays them into command buffers; submits pass one mutex.',['speed'],'i','vk_scheduler.cpp'],
+ ['One lowest-fit pool for every lifetime','Guest slots, heap, VMA blocks and RADV share one pool; recovery is reactive (refusals, drains, holds). At a refusal the pool has ~7 MiB free (405 runs); about 935 MiB sits unusable inside VMA blocks and the heap.',['stable','smooth'],'m','src/direct_memory.c, guest_memory_service.inc'],
+ ['1,300 switch names','853 EDEN_ names in the core and 492 in the host layer, many read by one-off getenv calls; every design question becomes a switch question.',['speed'],'s','common/live_switch.h']];
+document.getElementById('rv-spots').innerHTML=spots.map(([h,p,d,e,f])=>`<div class="spot"><h3>${h}</h3><p>${p}</p>${d.map(x=>chip(D[x])).join('')}${chip(E[e])}<br><code>${f}</code></div>`).join('');
+
+const reg=[
+ ['S1','Recover slack inside VMA blocks and the heap (placement by lifetime second)','rebuild','~935 MiB held but unusable inside the holders 5 min after the black; at a refusal the pool itself has ~7 MiB free, all in pieces under 2 MiB (405 runs)','measured (182 controls; pool walk, 405 runs); how much is recoverable silent (gap 8: VMA dumps next)','VMA 16 → 8 MiB in the control; VMA_TRIM no lead (3 v 3); BUDGET_FREE_PIECES parked; in-place pack =2 (W-20) built, never run','large; touches direct memory and VMA policy; load crash risk','Vampinity (memory); fragmentation open (was waveydude’s)'],
+ ['S2','Keep no host copies of GPU-written images the CPU never reads','refactor','326 MiB growth after the black (390 → 716)','measured (182)','stale targets measured (1,192 → 1,014 without)','small; picture risk if a readback is needed','Vampinity'],
+ ['S3','Stop huge single requests','refactor','288 MiB depth clear; 12288² shadow map 288 → 72 MiB; a 171 MiB buffer','inferred','half-size shadow map (T191-hs) built, never run; padded depth square live in v4.0d','small; shadow detail','Vampinity (the find was waveydude’s)'],
+ ['S4','Refusal fit and in-place packing','refactor','big freezes 29 → 8, walk +2-3 fps on his build','measured (his build)','a186-gbb4 built; batch RF Tue 15 (phase 4)','built; in the roadmap already','us (RF, phase 4; waveydude’s fit)'],
+ ['S5','Let the GPU read guest memory in place','rebuild','fewer copies and less duplicated memory; size silent (gap 2)','silent','pinned for phase 6','medium; frame-ahead collision risk','Vampinity (memory programme)'],
+ ['F1','Overlap the relay safely: frame-ahead redesigned around seam B','redesign','walk 18.4 → ≤32.7 fps, after the black 14.0 → ≤24.7; measured +12-25%','measured (bound and partial)','frame-ahead + guards (187-191 flashes in 150 s); two-frame guard 24.9 v 17.2 (one run, never flash-counted); park wait +2.5 fps docked; read sync closed','largest; flashes; needs both of us to agree','Vampinity (frame-ahead), us'],
+ ['F2','Less GPU work after the black','refactor','GPU 40.6 ms is the floor there; under 33 ms for 30 fps','measured (town, their builds)','feedback views: town +28%, GPU busy 41-44% → 24-28%, stalled 3 of 6; depth-feedback recheck +31-36%, long submissions','medium; stalls','Vampinity (the recheck was waveydude’s)'],
+ ['F3','A cheaper back: Configure per binding, no per-draw double lock','refactor','the floor at stops C and D (36-38 ms back)','zones silent (gap 1)','fast draw: +0.04 fps; frame anatomy (ours, closed 13 Nov)','medium','us'],
+ ['F4','The front-back hand-off (part of F1)','refactor','front waits 18.9 / 20.9 ms; seam B two thirds','measured (479)','LISTSYNC +0.35-1.0 (2 of 3); L949 slower; cutting one site moves the wait','not a gain on its own','us, Vampinity'],
+ ['F5','One recording pass instead of a replay','rebuild','unknown','inferred','none','medium','us and Vampinity'],
+ ['F6','A parallel back end','redesign','the back floor (stops C, D) and the back limit under overlap','inferred','Mihawk breakdown: the biggest lever','largest; a renderer rewrite; needs both of us to agree','us and Vampinity'],
+ ['M1','Store coverage and the eviction rule','refactor','~30% spike windows on the walk; records 6,600 → 2 builds','measured','9,000-frame rule: 2,495 of 6,717 builds in a long play; store guard (T221p)','small to medium; memory held by kept pipelines; moves the store','Vampinity'],
+ ['M2','Translate off the back','rebuild','+6.7 fps cold (2 runs)','measured, thin','async translation (0508), off','medium; flash risk','Vampinity'],
+ ['M3','Compile ahead by area','refactor','unknown','silent (gap 5)','the JIT list, in the alpha, off','small','us']];
+(document.querySelector('#rv-reg tbody')||{}).innerHTML=reg.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' class="r"':''}>${i==2?chip([c,c=='redesign'?'var(--stable)':c=='rebuild'?'var(--smooth)':'var(--ok)']):c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+<div id="p4-scope"><section class="part" id="p4"><div class="wrap"><p class="kicker">Part 4 · the design-change register</p></div></section>
+<div class="band"><div class="wrap">
+<p class="mute small">GrowingBlackBeans · 8 Dec 2026 · a desk review of the alpha T186 (handheld, 13.60, warm store) · for discussion</p>
+<h2 class="big">Fourteen design changes, ranked: slack inside the memory holders, host copies and overlapping the relay come first</h2>
+<ul class="lines">
+<li><b>Built so far: measure-only instruments, nothing that changes play</b> (Part 5). When prototypes start is ours to agree.</li>
+<li><b>Speed:</b> game, back and GPU take turns, losing 17-31 ms a frame. Overlapping them is worth at most 18.4 → 32.7 fps on the field walk and 14.0 → 24.7 after the black (479 runs). Frame-ahead got +12-25%. After the black the GPU's own 40.6 ms is the floor.</li>
+<li><b>Stable:</b> at a refusal the pool itself is used up: about 7 MiB free, all in pieces under 2 MiB (405 runs). The room is inside the holders: five minutes after the black about 935 MiB is held but unusable, VMA slack 645 plus heap fragments 290 (182 controls). GPU-written images grow by 326 MiB that the CPU never reads.</li>
+<li><b>Ranked</b> stable, then fast, then smooth (the agreed order), and within each by bound × evidence ÷ cost. The grid shows the trade: the top-left corner is cheap and well evidenced.</li>
+</ul>
+</div></div>
+
+<section class="band"><div class="wrap">
+<h2>How well we know it, against what it costs</h2>
+<div class="grid" id="rg-grid" role="img" aria-label="Grid of fourteen changes by evidence (rows) and cost (columns). The cheap, measured corner holds S2 and S4; overlap (F1) is measured but the costliest."></div>
+<div class="legend">
+<span><i style="background:var(--stable)"></i>stable</span><span><i style="background:var(--speed)"></i>fast</span><span><i style="background:var(--smooth)"></i>smooth</span>
+<span><span class="sw"></span>refactor</span><span><span class="sw" style="border-style:dashed"></span>rebuild</span><span><span class="sw" style="border-style:double;border-width:4px"></span>redesign</span>
+<span><span class="sw" style="border-color:var(--ok)"></span>start here</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The register</h2>
+<div class="scroll"><table class="stack" id="rg-reg"><thead><tr><th>#</th><th>Change</th><th>Class</th><th>Bound on the gain</th><th>Evidence</th><th>Existing work</th><th>Proposed owner</th></tr></thead><tbody></tbody></table></div>
+<p class="mute small" style="margin-top:14px">Scope: corpus snapshot of 5 Dec (3,493 distinct runs, GHB e66d1d34), warm clean alpha runs; the pool from 182 control starts. Code read from the alpha's rebuilt tree, not built. "Bound" is a ceiling from measured parts, not a prediction. Leads waveydude found keep his credit; he is no longer on the project, so the roles he held are open.</p>
+</div></section>
+
+
+<section class="band"><div class="wrap">
+<h2>The top seven: what proves each, what kills it</h2>
+<p>Written before anything is built, so a result can't be argued into a pass afterwards. Bounds are ceilings from measured inputs.</p>
+<div class="cards7">
+<div class="c7" style="--k:var(--stable)"><div class="hd"><b>S1′</b> Unpin the buffer pool</div><p class="bd">bound ~300 MiB median (cold maps, up to 664); warm share unknown</p><dl><dt>Change</dt><dd>spike: the pool’s blocks 16 → 4 MiB; then small buffers in a pool of their own; compaction last</dd><dt>Proves</dt><dd>pool slack −150 MiB and refusals, time under 16 MiB or the largest block better; no number worse</dd><dt>Kills</dt><dd>warm controls hold under 100 MiB in that pool, or the slack falls and the wall doesn’t move</dd><dt>Needs</dt><dd>the instrument batch, arm m</dd></dl></div><div class="c7" style="--k:var(--stable)"><div class="hd"><b>S3</b> No huge single requests</div><p class="bd">bound ~216 MiB off one shadow map (288 → 72)</p><dl><dt>Change</dt><dd>your half-size shadow map (T191-hs), the padded depth square</dd><dt>Proves</dt><dd>refusals or the worst frame after the black down; the shadows look the same in A/B stills</dd><dt>Kills</dt><dd>nothing moves, or the shadows visibly change</dd><dt>Needs</dt><dd>a port to the alpha line</dd></dl></div><div class="c7" style="--k:var(--stable)"><div class="hd"><b>S2</b> No host copies of GPU-only images</div><p class="bd">bound 326 MiB growth after the black (390 → 716)</p><dl><dt>Change</dt><dd>no CPU-side copy for images nothing reads back</dd><dt>Proves</dt><dd>GPU-written MiB −150, time under 16 MiB or refusals down, picture unchanged</dd><dt>Kills</dt><dd>a readback the game needs</dd><dt>Needs</dt><dd>one long play for the picture</dd></dl></div><div class="c7" style="--k:var(--speed)"><div class="hd"><b>F1</b> Overlap the relay</div><p class="bd">bound walk 18.4 → 32.7 fps, after the black → 24.7</p><dl><dt>Change</dt><dd>spike: frame-ahead, guards off; then a guard designed around the shared-memory seam</dd><dt>Proves</dt><dd>spike ≥ 22 fps on the walk; candidate fps up with flashes no higher than the control</dd><dt>Kills</dt><dd>spike under +12%: the back caps it, so F3 or F6 first</dd><dt>Needs</dt><dd>the flash counter’s warm cost (batch IN, f)</dd></dl></div><div class="c7" style="--k:var(--speed)"><div class="hd"><b>F3</b> A cheaper back</div><p class="bd">bound the back’s 36-38 ms at Kokiri stops C, D</p><dl><dt>Change</dt><dd>the costliest step inside PrepareDraw (Configure expected)</dd><dt>Proves</dt><dd>the back’s own CPU −3 ms a frame; fps up where the back limits</dd><dt>Kills</dt><dd>Configure under ~20% of busy, or steps that can’t be placed</dd><dt>Needs</dt><dd>batch IN, arms s and t</dd></dl></div><div class="c7" style="--k:var(--speed)"><div class="hd"><b>F2</b> Less GPU work after the black</div><p class="bd">bound GPU 40.6 → under 33 ms; the back caps near 27 fps</p><dl><dt>Change</dt><dd>your feedback views; waveydude’s depth-feedback recheck</dd><dt>Proves</dt><dd>GPU ms and fps after the black up; no stalls, no more flashes</dd><dt>Kills</dt><dd>town’s stalls repeat on the route, or the back becomes the limit</dd><dt>Needs</dt><dd>nothing new</dd></dl></div><div class="c7" style="--k:var(--smooth)"><div class="hd"><b>M1</b> Keep the store’s pipelines</div><p class="bd">bound the share of ~30% spike windows that are builds</p><dl><dt>Change</dt><dd>store pipelines exempt from the 9,000-frame eviction</dd><dt>Proves</dt><dd>builds and spike windows down, memory not worse</dd><dt>Kills</dt><dd>memory at the load gets worse, or the spikes weren’t builds</dd><dt>Needs</dt><dd>a store control (it moves the store)</dd></dl></div>
+</div></div></section><script>
+{
+const R=[
+ ['S1','stable','rebuild','Recover slack inside VMA blocks and the heap: first, stop small buffers pinning the buffer pool','~935 MiB held but unusable 5 min after the black (182 controls); in the large cold maps 94% of VMA slack is in the buffer cache’s 16 MiB pool, held open by ~30 MiB of 64 KiB buffers: packing frees 120-664 MiB (median 300)','measured','large','VMA 16 → 8 MiB in the control (default pools only); VMA_TRIM no lead (3 v 3); BUDGET_FREE_PIECES parked; in-place pack =2 (W-20) built, never run','Vampinity (memory)'],
+ ['S2','stable','refactor','No host copies of GPU-written images the CPU never reads','326 MiB growth after the black (390 → 716)','measured','small','stale targets measured (1,192 → 1,014 without)','Vampinity'],
+ ['S3','stable','refactor','Stop huge single requests','288 MiB depth clear; 12288² shadow map 288 → 72 MiB; a 171 MiB buffer','inferred','small','half-size shadow map (T191-hs) built, never run; padded depth square live in v4.0d','Vampinity (the find was waveydude’s)'],
+ ['S4','stable','refactor','Refusal fit and in-place packing','big freezes 29 → 8, walk +2-3 fps on waveydude’s build','elsewhere','small','a186-gbb4 built; batch RF on Tue 15 (phase 4)','GrowingBlackBeans'],
+ ['S5','stable','rebuild','Let the GPU read guest memory in place (external_memory_host)','fewer copies, less duplicated memory; size unmeasured','silent','medium','pinned for phase 6; the driver offers it, nothing imports','Vampinity (memory programme)'],
+ ['F1','speed','redesign','Overlap the relay safely: frame-ahead redesigned around shared memory','walk 18.4 → ≤32.7 fps; after the black 14.0 → ≤24.7; frame-ahead measured +12-25%','measured','largest','frame-ahead + guards (187-191 flashes in 150 s); two-frame guard 24.9 v 17.2 (1 run, no flash count); park wait +2.5 fps docked; read sync closed','Vampinity (frame-ahead), GrowingBlackBeans'],
+ ['F2','speed','refactor','Less GPU work after the black','GPU 40.6 ms is the floor there; under 33 ms for 30 fps','elsewhere','medium','feedback views: town +28%, GPU busy 41-44% → 24-28%, stalled 3 of 6; depth-feedback recheck +31-36%, long submissions','Vampinity'],
+ ['F3','speed','refactor','A cheaper back: Configure per binding, no two cache locks per draw','the floor at Kokiri stops C and D (36-38 ms back)','silent','medium','fast draw +0.04 fps; frame anatomy (closed 13 Nov)','GrowingBlackBeans'],
+ ['F4','speed','refactor','The front-back hand-off (part of F1)','front waits 18.9 / 20.9 ms a frame: two thirds shared memory, one third acquires','measured','medium','LISTSYNC +0.35-1.0 (2 of 3); L949 slower; cutting one site moves the wait','GrowingBlackBeans, Vampinity'],
+ ['F5','speed','rebuild','One recording pass instead of the VulkanWorker replay','unknown','inferred','medium','none','both'],
+ ['F6','speed','redesign','A parallel back end','the back floor (stops C, D) and the back limit under overlap','inferred','largest','Mihawk breakdown: the biggest lever; a renderer rewrite','both'],
+ ['M1','smooth','refactor','Store coverage and the 9,000-frame eviction rule','~30% spike windows on the walk; 6,600 records → 2 builds in play','measured','medium','eviction caused 2,495 of 6,717 builds in a long play; store guard (T221p)','Vampinity'],
+ ['M2','smooth','rebuild','Translate shaders off the back','+6.7 fps cold (2 runs); flash risk','elsewhere','medium','async translation (0508), off','Vampinity'],
+ ['M3','smooth','refactor','Compile ahead by area','unknown','silent','small','the JIT list, in the alpha, off','GrowingBlackBeans']];
+const ROWS=[['measured','Measured in the corpus'],['elsewhere','Measured on other builds or places'],['inferred','Inferred from the code'],['silent','Silent: no log reads it']];
+const COLS=['small','medium','large','largest'],K={stable:'var(--stable)',speed:'var(--speed)',smooth:'var(--smooth)'};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short={S1:'Slack in VMA blocks and heap',S2:'No host copies of GPU-only images',S3:'No huge single requests',S4:'Refusal fit, packing',S5:'GPU reads guest memory',F1:'Overlap the relay',F2:'Less GPU work after the black',F3:'Cheaper Configure',F4:'Front-back hand-off',F5:'One recording pass',F6:'Parallel back end',M1:'Store coverage, eviction',M2:'Translate off the back',M3:'Compile ahead'};
+let g='<div></div>'+COLS.map(c=>`<div class="h">cost: ${c}</div>`).join('');
+for(const [ev,label] of ROWS){g+=`<div class="rl">${label}</div>`;
+ for(const c of COLS){const best=(ev==='measured'||ev==='elsewhere')&&c==='small';
+  g+=`<div class="cell${best?' best':''}" data-cost="cost: ${c}">`+R.filter(r=>r[5]===ev&&r[6]===c).map(r=>`<span class="c ${r[2]}" style="--k:${K[r[1]]}"><b>${r[0]}</b> ${esc(short[r[0]])}</span>`).join('')+'</div>'}}
+document.getElementById('rg-grid').innerHTML=g;
+const evname={measured:'measured',elsewhere:'measured elsewhere',inferred:'inferred',silent:'silent'};
+document.querySelector('#rg-reg tbody').innerHTML=R.map(r=>`<tr><td class="id" style="color:${K[r[1]]}">${r[0]}</td><td>${esc(r[3])}</td><td>${r[2]}</td><td>${esc(r[4])}</td><td>${evname[r[5]]}</td><td>${esc(r[7])}</td><td>${esc(r[8])}</td></tr>`).join('');
+}
+</script>
+</div>
+<section class="part" id="p5"><div class="wrap">
+<p class="kicker">Part 5</p>
+<h2 class="big">What we built: one instrument build and six readers</h2>
+<p>Everything here only measures. Every switch is off unless set; unset, each costs one test of a static. The build is
+not installed: it waits for phase 4's runs to finish.</p>
+
+<h3 class="sub">a186-gbb5 (01.219.931), layer by layer</h3>
+<div class="layers">
+ <div class="ly" style="--c:var(--mute)"><b>The alpha T186</b><span>tree <code>b61e7cd9…</code>, its 643 patches, untouched</span></div>
+ <div class="ly" style="--c:var(--smooth)"><b>+ 1211, waveydude’s flash counter</b><span>unchanged, as in a186-gbb2: <code>EDEN_UP_FLASH_COUNT=1</code></span></div>
+ <div class="ly" style="--c:var(--speed)"><b>+ 1310, our core instruments</b><span>three loop ticks (front, back, VulkanWorker), an upload count in <code>BufferCache::UploadMemory</code>, a clocked memory map beside the alpha's two map triggers</span></div>
+ <div class="ly" style="--c:var(--speed)"><b>+ three port files</b><span><code>eden_thread_cpu_tick</code> (performance.cpp), <code>eden_heap_page_map</code> (a read-only walk of the heap's per-page live bytes), VulkanWorker appended to the sampler's thread list</span></div>
+ <div class="ly" style="--c:var(--ok)"><b>+ the alpha's store id, forced</b><span>the id's own inputs hash to the alpha code's (<code>0f221957…</code>, as gbb2 and gbb4 computed), so ws2 loads honestly; no translation input changed</span></div>
+</div>
+<p class="mute small">Checked: build exit 0, the same six skipped anchors as gbb4, every switch and line format in the eboot, the new hooks defined in the ELF. Not checked yet: anything on the console. Credit: the flash counter is waveydude's; the sampler and map triggers it sits beside are in your tree.</p>
+
+<h3 class="sub" style="margin-top:22px">Switch → what it prints → reader → the register row it sizes</h3>
+<div class="scroll"><table class="map3">
+<thead><tr><th>Switch</th><th>Prints</th><th>Reader</th><th>Sizes</th></tr></thead>
+<tbody>
+<tr><td><code>EDEN_UP_MEM_MAP_EVERY_S=&lt;s&gt;</code></td><td>VMA slack, the buffer pool, the other pools, the heap's 2 MiB pages by fill, every &lt;s&gt; s; full maps for the first few</td><td><code>memmap.py</code> · <code>vmamap.py</code></td><td><span class="chip" style="--c:var(--stable)">S1</span></td></tr>
+<tr><td><code>EDEN_UP_UPLOAD_BYTES=1</code></td><td>buffer upload bytes, calls and the largest call, every 5 s</td><td><code>uploads.py</code></td><td><span class="chip" style="--c:var(--stable)">S5</span></td></tr>
+<tr><td><code>EDEN_UP_GPU_THREAD_CPU=1</code></td><td>the front's, back's and VulkanWorker's own CPU time, every 5 s</td><td><code>threadcpu.py</code></td><td><span class="chip" style="--c:var(--speed)">F3</span><span class="chip" style="--c:var(--speed)">F5</span></td></tr>
+<tr><td><code>EDEN_SAMPLE_THREADS=…,VulkanWorker</code></td><td>stack samples (the alpha's sampler, one more thread)</td><td><code>samples.py</code></td><td><span class="chip" style="--c:var(--speed)">F3</span><span class="chip" style="--c:var(--speed)">F5</span></td></tr>
+<tr><td><code>EDEN_UP_FLASH_COUNT=1</code></td><td>flash candidates (1211)</td><td>1211's own</td><td><span class="chip" style="--c:var(--speed)">F1</span><span class="chip" style="--c:var(--smooth)">M2</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub" style="margin-top:22px">The readers (our log toolkit, each with its own tests)</h3>
+<div class="tools">
+ <div class="tool"><b>poolwalk.py</b><span class="t">11 checks</span><p>The pool's free space by piece, from the walk the alpha prints at each refusal, in time from the black. Found the pool itself used up at the wall.</p></div>
+ <div class="tool"><b>vmamap.py</b><span class="t">25 checks</span><p>Inside VMA's own maps: slack by pool, blocks by fill, what keeps sparse blocks open, and the packing bound. Found the buffer pool.</p></div>
+ <div class="tool"><b>samples.py</b><span class="t">21 checks</span><p>The sampler's windows, named from the ELF's own symbol table (no container), sorted into the back's steps inside <code>PrepareDraw</code>. A port of our 11 Nov sample-report.</p></div>
+ <div class="tool"><b>memmap.py</b><span class="t">15 checks</span><p>gbb5's clocked memory line: the buffer pool's slack and the heap's free and pinned pages, by stretch.</p></div>
+ <div class="tool"><b>uploads.py · threadcpu.py</b><span class="t">21 checks</span><p>gbb5's upload bytes and the GPU threads' CPU time, by stretch, MiB and ms a frame.</p></div>
+ <div class="tool"><b>stretch.py</b><span class="t">shared</span><p>The walk, the load and after the black on the app clock, as the scorer cuts them.</p></div>
+</div>
+<p class="mute small">The tests for gbb5's three line readers build their input from the format strings in gbb5's own eboot, so reader and build can't drift apart unnoticed.</p>
+</div></section>
+
+<section class="part" id="p6"><div class="wrap">
+<p class="kicker">Part 6</p>
+<h2 class="big">The schedule: gbb5's first run sits at the seam of phase 4 and phase 6</h2>
+<p>The alpha stays installed through phase 4. gbb5 goes on the console straight after RF (one swap fewer), runs its
+proof start and the instrument batch, and the alpha goes back. Where that falls depends on 9C, now running.</p>
+
+<h3 class="sub">If 9C moves (our expectation): the split takes Mon 14 and Tue 15</h3>
+<div class="scroll"><div class="sched" style="--n:7">
+ <div></div><div class="d">Sun 13</div><div class="d">Mon 14</div><div class="d">Tue 15</div><div class="d">Wed 16</div><div class="d">Thu 17</div><div class="d">Fri 18</div><div class="d">Sat 19 · Sun 20</div>
+ <div class="rl">Console, day</div><div class="c4">Store r5</div><div class="c4 k">Read S6; RF rules</div><div class="c4 k">Read the 9c families</div><div class="c4">Install a186-gbb4; RF store</div><div class="c6">Install gbb5; wait 2 h; proof start; freeze IN</div><div class="c4">Alpha back on; read IN</div><div class="c4 k">Cycle 2 · phase 4 met</div>
+ <div class="rl">Console, night</div><div class="c4">L5S S6</div><div class="c4 a">9c families</div><div class="c4 a">9c singles</div><div class="c4">RF</div><div class="c6">IN: 30 starts on gbb5</div><div class="c4 e">free</div><div class="c4 e">free</div>
+</div></div>
+
+<h3 class="sub" style="margin-top:18px">If 9C is quiet: no split, everything moves up two days</h3>
+<div class="scroll"><div class="sched" style="--n:6">
+ <div></div><div class="d">Sun 13</div><div class="d">Mon 14</div><div class="d">Tue 15</div><div class="d">Wed 16</div><div class="d">Thu 17</div><div class="d">Fri 18</div>
+ <div class="rl">Console, day</div><div class="c4">Store r5</div><div class="c4">Read S6; install a186-gbb4; RF store</div><div class="c6">Install gbb5; wait 2 h; proof start; freeze IN</div><div class="c4">Alpha back on; read IN</div><div class="c4 k">Cycle 2</div><div class="c4 k">Phase 4 met</div>
+ <div class="rl">Console, night</div><div class="c4">L5S S6</div><div class="c4">RF</div><div class="c6">IN: 30 starts on gbb5</div><div class="c4 e">free</div><div class="c4 e">free</div><div class="c4 e">free</div>
+</div></div>
+<div class="legend sl"><span><i style="background:var(--speed)"></i>our console, phase 4</span><span><i style="background:var(--stable)"></i>gbb5, phase 6</span><span><i style="border:1.5px dashed var(--smooth)"></i>only if 9C moves</span><span><i style="background:var(--soft)"></i>desk</span></div>
+
+<h3 class="sub" style="margin-top:22px">The instrument batch (IN), start by start</h3>
+<div class="order">
+<span class="o C">C</span><span class="o m">M</span><span class="o u">U</span><span class="o t">T</span><span class="o C">C</span><span class="o s">S</span><span class="o f">F</span><span class="o C">C</span><span class="o m">M</span><span class="o u">U</span><span class="o C">C</span><span class="o t">T</span><span class="o s">S</span><span class="o f">F</span><span class="o C">C</span><span class="o C">C</span><span class="o f">F</span><span class="o s">S</span><span class="o t">T</span><span class="o C">C</span><span class="o u">U</span><span class="o m">M</span><span class="o C">C</span><span class="o f">F</span><span class="o s">S</span><span class="o C">C</span><span class="o t">T</span><span class="o u">U</span><span class="o m">M</span><span class="o C">C</span>
+</div>
+<p class="mute small">10 controls (gbb5, nothing set) and 4 starts of each arm, mirrored so every arm sits at mean place 15.5; never more than three arm starts in a row; ~6 h. m: memory on a clock · u: upload bytes · t: thread CPU · s: the sampler (front, back, VulkanWorker; four 20 s rounds: walk, load, the rough minute, after) · f: flash counter. Start 0, before it, must boot exactly as the alpha does on ws2 (3 own records, Total Pipeline Count 4, the driver cache loaded): no forced-id rebuild has been run on a console yet.</p>
+
+<h3 class="sub" style="margin-top:22px">Then, in phase 6</h3>
+<div class="next">
+ <div class="nx"><b>Read IN</b><span>each instrument's cost (moved at p &lt; 0.01 means its readings carry a caveat); the first warm readings for S1, S5, F3, F5</span></div>
+ <div class="arrow">→</div>
+ <div class="nx"><b>Decide the first prototypes</b><span>S1′ stays if warm controls hold 100+ MiB of buffer-pool slack; F3's step from the sampler; frame pointers next if over a quarter of samples can't be placed</span></div>
+ <div class="arrow">→</div>
+ <div class="nx"><b>The rest of phase 6's instruments</b><span>capture in every start, audio drops, reference shots on your route, input lag: each with its own cost check, as IN</span></div>
+</div>
+<p class="mute small">Dates are estimates: with one console each, a night can slip a day. Your side of phase 4 (to about Sun 13) is unchanged on the shared board.</p>
+</div></section>
+</body>
+</html>
