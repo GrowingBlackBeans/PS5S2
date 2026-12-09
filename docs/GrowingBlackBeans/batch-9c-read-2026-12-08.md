@@ -1,8 +1,16 @@
 # 9c step 2, batch 9C: the 25 memory lines off together, docked, read (8 Dec 2026)
 
 **Found:** taking out the 25 memory lines phase 4 called quiet handheld **slows the field walk docked**: 18.33 fps
-against 18.76 (−0.43, −2.3%), p 0.0002, no overlap (the best arm start is under the worst control). **Memory didn't
-move:** refusals, room at the black, time under 16 MiB, the worst stall and the load are all quiet. No crash.
+against 18.76 (−0.43, −2.3%), p 0.0002, **lower than 16 identical controls** (this sitting's 8 and D0's 8, same env,
+route and store; p 0.0002 against all 16). Inside this sitting the ranges don't overlap, but D0's controls ran
+18.17-19.18 and 3 of them fall inside q's range (17.98-18.43). **Memory didn't move:** refusals, room at the black,
+time under 16 MiB, the worst stall and the load are all quiet. No crash.
+
+**Walk length** (after review of #95): q's walks took longer, a median 78 s against 70 s for the 16 controls (the
+walk window, 8 s after the route's line 46 to line 92), and longer walks run slower in both groups (r −0.70 in q,
+−0.68 in the controls). It isn't only that: among walks of 72 s or less, q's 3 starts (18.32-18.43) are still lower
+than the 12 controls' (p 0.002). Whether the longer walks are a cause or a sign of the slower game isn't settled
+here; 9CF's report gives walk length per start.
 
 **So:** 9C is **moved**, and by its frozen call 9c splits by memory family. The split's rules are frozen too
 (`batch-9cf-rules/`, sha1 ea090ce78f2d): six families, each out alone, 4 starts each against 12 docked controls.
