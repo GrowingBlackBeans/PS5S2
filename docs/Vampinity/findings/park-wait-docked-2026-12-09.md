@@ -9,19 +9,20 @@ instead of staying busy. Off unless set. It is not a translation input, so the s
 ## The setup
 
 Base PS5, docked, 1x, firmware 12.40, build T191bsqW, the test copy of the warm store (`prep_5093ab9e`, reused in every
-start), our short gate walk (lk, 300 s). K = the live play env (v4.0d) plus two test lines; P = K + the park wait line.
-K and P alternate. The first K of each sitting is a warm-up and isn't counted. The third sitting was split over two
+start), our short gate walk (lk, 300 s). K = the live play env (v4.0d) plus the harness lines (`EDEN_TEST_DISCARD_SAVE=1`, the boot and script lines) and one
+log-only line (`EDEN_UP_GPU_PASS_TIME=1`); P = K + the park wait line.
+K and P alternate. The first K of each sitting is a warm-up and isn't counted (pw8g's run2688 is that K1). The third sitting was split over two
 loads: pw8f ran P1-P3 with K2-K3, and pw8g ran K4-K7 with P4-P6. **pw8f's runs are marked "not counted" in PR #91
 because that load stopped early; pw8g finished the sitting, and they count in the pooled read below.**
 
-## The result (field fps median, per start)
+## The result (field fps median per start; the table gives the median of those per-start medians)
 
 | Sitting | P (park wait) | K (control) | Every P above every K |
 |---|---|---|---|
-| pw8d | 20.5 (6 starts) | 18.0 (6) | yes |
-| pw8e | 20.8 (6) | 18.2 (6) | yes |
-| pw8f + pw8g | 20.4 (6) | 18.0 (6) | yes (P lowest 20.0, K highest 18.3) |
-| **pooled** | **20.5 (18; 20.0-21.2)** | **18.1 (18; 17.6-18.5)** | **yes** |
+| pw8d | 20.5 (6; 20.4-20.7) | 18.05 (6; 17.6-18.4) | yes |
+| pw8e | 20.6 (6; 20.5-21.2) | 18.2 (6; 17.6-18.5) | yes |
+| pw8f + pw8g | 20.4 (6; 20.0-20.7) | 18.05 (6; 17.7-18.3) | yes |
+| **pooled** | **20.55 (18; 20.0-21.2)** | **18.10 (18; 17.6-18.5)** | **yes** |
 
 ## Two costs
 
@@ -29,9 +30,9 @@ because that load stopped early; pw8g finished the sitting, and they count in th
   images than the K starts around them (+5.5 and +10.5), and the same two showed broken frames (garbage; P5 also a
   dropout). P6's worst frame was 3,438 ms. In pw8e and in the third sitting, 0 of 12 P starts showed either. 0 of 18
   counted K starts showed junk. Why only the first sitting (a boot effect, the test copy, or chance) isn't known.
-- **A longer worst frame.** In the third sitting the slowest single frame of a start was 689-1,553 ms with P (median about
-  960) against 701-779 ms for K (median about 730). Field fps was the pre-registered measure; this one is reported because
-  it is what a player would notice.
+- **A longer worst frame.** The slowest single frame of a start, median per sitting, P against K: pw8d 808 v 744 ms
+  (P up to 3,438, K up to 2,429), pw8e 718 v 705, third sitting 960 v 726 (P 689-1,553, K 701-779). Pooled 796 v 721.
+  Field fps was the pre-registered measure; this one is reported because it is what a player would notice.
 
 ## Not covered
 

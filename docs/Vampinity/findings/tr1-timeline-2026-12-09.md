@@ -8,8 +8,10 @@ T191bsqWt is T191bsqW plus log-only trace switches (GBB's 0922 vitals and timeli
 for 30 s, here from 80 s after the first present (inside the field walk). The file has no GPU events: GPU time is only in
 the vitals lines of `eden_log.txt`. Read with our own reader of the GBBTL1 format (taken from 0922's writer code).
 
-Base PS5, docked, 1x, firmware 12.40, the test copy of the warm store (reused), our short gate walk (lk). VA1 also has
-`EDEN_UP_L1028_DMA_WAIT` with its verify, VM1 `EDEN_UP_DMA_MISS_WAIT` with its verify; both verified with 0 differences.
+Base PS5, docked, 1x, firmware 12.40, the test copy of the warm store (reused), our short gate walk (lk). **Both timelines come from verify
+starts, not plain ones:** VA1 also has `EDEN_UP_L1028_DMA_WAIT` with its verify, VM1 `EDEN_UP_DMA_MISS_WAIT` with its
+verify (both verified with 0 differences), so these are frames with a wait switch and its checks on, on the live play env
+(v4.0d) plus the trace lines.
 
 ## Per frame (from one present to the next), median / p90 / max, ms
 
@@ -26,14 +28,14 @@ Per frame also: about 540 front waits, 27 guest syncpoint increments and about 1
 
 ## What it shows
 
-- The present waits on the frame's fence for most of the frame: 80-83% of the 30 s.
+- The present waits on the frame's fence for most of the frame: 80-83% of the 30 s. (The rows are per-thread times that
+  overlap: present wait, front waits and back recording don't add up to the frame time.)
 - The back records for about 30 ms of each 50 ms frame; the front spends about 18 ms of it waiting on the back.
-- The slowest frames (80-92 ms) come with more back time (33-50 ms) and longer front waits (20-38 ms), not with shader
-  builds: none were built in either window.
+- No shaders were built in either window, so the slow frames aren't shader builds.
 
 ## Not covered
 
 - GPU time per frame (not in the timeline; the vitals lines give it per second).
 - Any other place than this 30 s of the field walk, handheld, or another build.
-- The trace's own cost: the gate start with every trace switch off ran 17.6 fps, inside the 17.6-18.5 band of earlier
-  controls, and the traced controls ran 18.2 (3 starts). Nothing visible, on that evidence.
+- The trace's own cost: the one start with every trace switch off ran 17.6 fps and the three traced controls 18.2. One
+  start against three can't rule out a small cost; and the timeline itself records only 30 s of each start.
