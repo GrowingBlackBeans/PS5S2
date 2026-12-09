@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2697-bc1-ks1-load",
+ "batch": "bc1",
+ "kit": "bc1",
+ "arm": "KS1 (control, builds its own store, not counted)",
+ "arm_lines": [
+  "EDEN_UP_FAST_DRAW=0",
+  "EDEN_UP_L949_STATS=1"
+ ],
+ "control": true,
+ "counted": false,
+ "why_not_counted": "builds KS's store (never counted)",
+ "route": "short gate walk (lk)",
+ "intended_cache": "own store (new)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); town load black 16.7 s; refused images 0; worst frame 678 ms; field fps median 18.1; frames of 5 s or more 0; junk: clean.",
+ "written": "2026-12-09"
+}

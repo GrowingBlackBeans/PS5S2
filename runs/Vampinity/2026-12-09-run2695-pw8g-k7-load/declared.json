@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2695-pw8g-k7-load",
+ "batch": "pw8g",
+ "kit": "pw8g",
+ "arm": "K7 (control)",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "ended": "time limit",
+ "notes": "Store kept (gate 0); town load black 16.5 s; refused images 0; worst frame 733 ms; field fps median 18.1; frames of 5 s or more 0; junk: clean.",
+ "written": "2026-12-09"
+}

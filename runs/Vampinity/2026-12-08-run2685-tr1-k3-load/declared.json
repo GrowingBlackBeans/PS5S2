@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2685-tr1-k3-load",
+ "batch": "tr1",
+ "kit": "tr1",
+ "arm": "K3 (control)",
+ "arm_lines": [
+  "EDEN_GBB_VITALS=1",
+  "EDEN_UP_BACK_COUNTS=1"
+ ],
+ "control": true,
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqWt"
+ },
+ "ended": "time limit",
+ "notes": "Store kept (gate 0); town load black 16.9 s; refused images 0; worst frame 750 ms; field fps median 18.3; frames of 5 s or more 0; junk: clean.",
+ "written": "2026-12-08"
+}

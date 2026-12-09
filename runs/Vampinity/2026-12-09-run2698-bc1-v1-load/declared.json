@@ -1,0 +1,27 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2698-bc1-v1-load",
+ "batch": "bc1",
+ "kit": "bc1",
+ "arm": "V1 (the keep + verify, the gate for U)",
+ "arm_lines": [
+  "EDEN_UP_FAST_DRAW=1",
+  "EDEN_UP_FAST_DRAW_OOT_EXEMPT=1",
+  "EDEN_UP_L949_UBO_KEEP=1",
+  "EDEN_UP_L1521_KEEP_GAPS=1",
+  "EDEN_UP_L949_UBO_KEEP_VERIFY=1"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "the verify start: its gate said NOT SAFE, so the night stopped (no U start)",
+ "route": "short gate walk (lk)",
+ "intended_cache": "own store (new)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); town load black 17.0 s; refused images 0; worst frame 727 ms; field fps median 17.5; frames of 5 s or more 0; junk: clean. V1 GATE: NOT SAFE (14,256 verify mismatches, 112 verify error lines, all stage 0 slot 14).",
+ "written": "2026-12-09"
+}
