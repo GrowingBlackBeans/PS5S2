@@ -1,0 +1,31 @@
+{
+  "run_id": "runM1L5-25-M4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 6 line(s) removed",
+  "intent": "Phase 4 M1B-F batch L5: memory mix out, against this batch's own controls.",
+  "batch": "M1 batch L5",
+  "batch_position": 25,
+  "rules_sha1_12": "4c50473dc6af",
+  "cache_copy": "l5-m (this arm's own store, BATCH-L5-RULES.md)",
+  "arm": {
+    "name": "M1L5-m",
+    "unit": "memory mix",
+    "lines_removed": [
+      "EDEN_STREAM_RING_MIB",
+      "EDEN_TC_SCRATCH_KEEP_MIB",
+      "EDEN_NX2_TRANSCODE_KEEP_MIB",
+      "EDEN_GMMU_SPARSE",
+      "EDEN_PS5_LAZY_PRESENT",
+      "EDEN_VMA_BLOCK_MIB"
+    ]
+  }
+}
