@@ -21,7 +21,8 @@ verify. Kit rule written before the start: V1 must show 0 mismatches, or no keep
   the previous draw, and a kept bind that this draw sends down the cached path instead of the streamed one (most likely
   because the cache marks that memory as written by the GPU). A bind can count once for each.
 - **All 112 logged lines are the second kind:** stage 0 (vertex), constant buffer slot 14, "is no longer streamed", at
-  two addresses. The log stops after 16 mismatches per 600 frames, so these are the first 16 of each of the 7 blocks.
+  49 addresses, in two sizes (+0x180 and +0x1b0). The log stops after 16 mismatches per 600 frames, so these are the first 16 of each of the 7 blocks; the 7th block's
+  lines come after the last total (273.7 s) and have no total, so 14,256 leaves out an uncounted last block.
 - The cache marks GPU writes per memory page, not per byte, while the keep's own write list is byte exact, and the GPU
   writes the buffer cache marks are also noted to the keep (a write into the buffer ends the keep before any check). So
   these lines most likely come from GPU writes next to the buffer on the same page, where the kept bytes would still

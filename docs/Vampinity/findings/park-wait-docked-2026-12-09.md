@@ -30,6 +30,10 @@ because that load stopped early; pw8g finished the sitting, and they count in th
   images than the K starts around them (+5.5 and +10.5), and the same two showed broken frames (garbage; P5 also a
   dropout). P6's worst frame was 3,438 ms. In pw8e and in the third sitting, 0 of 12 P starts showed either. 0 of 18
   counted K starts showed junk. Why only the first sitting (a boot effect, the test copy, or chance) isn't known.
+  Refused images still lean the same way in sittings 2-3: P 11 against K 3 over the counted starts (pw8e P 2 v K 0,
+  pw8f P 7 v K 1, pw8g P 2 v K 2; pw8f P1 and P2 had 3 each); not significant (p about 0.14). Separately, tr1's K2
+  (run2682, a control without park wait, on the trace build T191bsqWt) had one garbage event with 5 refused images: on
+  another build, but it shows garbage can come without park wait. (Both pointed out by GrowingBlackBeans in #96.)
 - **A longer worst frame.** The slowest single frame of a start, median per sitting, P against K: pw8d 808 v 744 ms
   (P up to 3,438, K up to 2,429), pw8e 718 v 705, third sitting 960 v 726 (P 689-1,553, K 701-779). Pooled 796 v 721.
   Field fps was the pre-registered measure; this one is reported because it is what a player would notice.

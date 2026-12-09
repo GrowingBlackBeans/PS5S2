@@ -6,7 +6,8 @@ comparison and not a verdict.*
 T191bsqWt is T191bsqW plus log-only trace switches (GBB's 0922 vitals and timeline, our back counts). With
 `EDEN_GBB_TIMELINE=80,30` a start writes every present, front wait, back batch, guest syncpoint increment and fence pop
 for 30 s, here from 80 s after the first present (inside the field walk). The file has no GPU events: GPU time is only in
-the vitals lines of `eden_log.txt`. Read with our own reader of the GBBTL1 format (taken from 0922's writer code).
+the vitals lines of `eden_log.txt`. Read with our own reader of the GBBTL1 format (taken from 0922's writer code), `tools/Vampinity/timeline/tl_read.py`;
+the two files are in the run folders as `gbb-timeline-293.bin.gz` (run2677, VA1) and `gbb-timeline-295.bin.gz` (run2678, VM1).
 
 Base PS5, docked, 1x, firmware 12.40, the test copy of the warm store (reused), our short gate walk (lk). **Both timelines come from verify
 starts, not plain ones:** VA1 also has `EDEN_UP_L1028_DMA_WAIT` with its verify, VM1 `EDEN_UP_DMA_MISS_WAIT` with its
@@ -37,5 +38,5 @@ Per frame also: about 540 front waits, 27 guest syncpoint increments and about 1
 
 - GPU time per frame (not in the timeline; the vitals lines give it per second).
 - Any other place than this 30 s of the field walk, handheld, or another build.
-- The trace's own cost: the one start with every trace switch off ran 17.6 fps and the three traced controls 18.2. One
+- The trace's own cost: the one start with every trace switch off ran 17.6 fps and the three traced controls 18.3 (median of 18.0, 18.4 and 18.3; #96 said 18.2, their mean). One
   start against three can't rule out a small cost; and the timeline itself records only 30 s of each start.
