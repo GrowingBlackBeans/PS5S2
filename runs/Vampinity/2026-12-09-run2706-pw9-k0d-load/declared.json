@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2706-pw9-k0d-load",
+ "batch": "pw9",
+ "kit": "pw9",
+ "arm": "K0D (control)",
+ "arm_lines": [],
+ "control": true,
+ "counted": false,
+ "why_not_counted": "the door route's proving start (not proven, so no door block ran)",
+ "route": "house-door walk (door route)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); ended script_end; town load black - s; refused images 0; worst frame 1154 ms; field fps median -; junk: NOT READ.",
+ "written": "2026-12-09"
+}
