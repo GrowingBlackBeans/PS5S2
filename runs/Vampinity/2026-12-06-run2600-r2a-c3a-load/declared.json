@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2600-r2a-c3a-load",
+ "batch": "r2a",
+ "kit": "r2a",
+ "arm": "C3: EDEN_NX2_TC_POOL_PRESSURE=1 + EDEN_UP_TESS_TOPOLOGY=1 (a)",
+ "arm_lines": [
+  "EDEN_NX2_TC_POOL_PRESSURE=1",
+  "EDEN_UP_TESS_TOPOLOGY=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "ended": "time limit (305 s)",
+ "notes": "Store kept (gate 0); town load black 28.3 s; refused images 18; worst frame 4,877 ms; field fps median 36.0; frames of 5 s or more 0; no junk frames in the town window. Arm C3 (2 starts, a screen): WORSE (load black, refused images, worst frame).",
+ "written": "2026-12-06"
+}

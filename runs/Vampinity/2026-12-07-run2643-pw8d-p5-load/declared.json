@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2643-pw8d-p5-load",
+ "batch": "pw8d",
+ "kit": "pw8d",
+ "arm": "P5 (park wait on)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "ended": "time limit (304 s)",
+ "notes": "Store kept (gate 0); town load black 16.2 s; refused images 6; worst frame 1,223 ms; field fps median 20.5; frames of 5 s or more 0; junk: load garbage and a dark dropout in the town window.",
+ "written": "2026-12-07"
+}

@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2618-t217f-npa-load",
+ "batch": "t217f",
+ "kit": "t217f",
+ "arm": "P a (frame wait on)",
+ "arm_lines": [
+  "EDEN_UP_FRAME_WAIT_PROGRESS=15",
+  "EDEN_UP_FRAME_WAIT_PROGRESS_IDLE_MS=4000"
+ ],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "the store NW left, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (1256)",
+ "ended": "time limit (305 s)",
+ "notes": "P a (frame wait on), warm. Store: prep_c7869791 reused (1256 pipelines) (gate 0). Save load 25.9 s; the load mark (line 92) at 158.0 s; town load 20.7 s; worst frame 2,025 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-06"
+}

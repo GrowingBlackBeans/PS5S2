@@ -13,7 +13,7 @@ Names are `T<number>-<main change>`; the number kept counting from the old `ocar
 Switches are listed one row each in [SWITCHES.md](SWITCHES.md). "Built on" is the base the build list names
 ("T133 + ...", "T19 plus ..."); `-` where it names none. Findings behind the newest verdicts are in [findings/](findings/).
 
-## Builds T191 to T226 (Vampinity's test builds, 15 Nov to 5 Dec 2026)
+## Builds T191 to T226, T191bsqWo and T191bsqWt (Vampinity's test builds, 15 Nov to 8 Dec 2026)
 
 This section uses its own format: one short entry per build, oldest first within each line. The table further down
 (newest first) covers T190 and earlier.
@@ -458,6 +458,26 @@ Built with the source checks on. Three changes, each after someone else's work:
     - On a fresh boot (kit l6c-cross, 4-5 Dec, two sittings), T191bsq had 0 of 8 and T191bsqW 1 of 8 (run2582).
     - The kit l6e-buildage (both builds on a long-running console) will tell whether this is the build or the
       session.
+
+#### T191bsqWo (7 Dec, on T191bsqW)
+- `EDEN_UP_NUP_MODS=1`: the NUP app loads romfs mods (before, it ignored them).
+- `EDEN_UP_AUDIO_51=1`: a native 5.1 audio port (before, the app opened only a stereo one).
+- Both off unless set. The ideas come from Oberon 3.1.0; the code is our own. Keeps the store.
+- Verdict: with both off it costs nothing.
+  - Control gate (kit wogate, 8 Dec, run2653 and run2669), both switches off: 2 of 2 kept the store, no shop stall.
+  - Not the play build; the mod and 5.1 tests come next.
+
+#### T191bsqWt (8 Dec, on T191bsqW): a trace build, log only
+- `EDEN_GBB_VITALS=1` and `EDEN_GBB_TIMELINE=1`: GrowingBlackBeans' vitals and frame timeline (his patch 0922), ported
+  by hand onto T191bsqW.
+- `EDEN_UP_BACK_COUNTS=1`: counts two kinds of repeated back-thread work: descriptor pushes that repeat the last one,
+  and render passes begun again on the same framebuffer.
+- All three are log only and off unless set. Not based on T191bsqWo (no mod or 5.1 switches in it).
+- Keeps the store: the translation id stays `src7f9773...` (418 files).
+- **The first try moved the store (package `79107a`, never install).** 0922's hook in `vk_pipeline_cache.cpp` feeds a
+  file that is part of the translation id, so that build got a new id (`srcc3241...`) and would have rebuilt every
+  shader. The hook was dropped, so the vitals' two shader fields read 0 in this build; the rebuild kept the id.
+- Not the play build. It is for a trace kit (counters on the field walk); no results yet.
 
 ## Notes on two builds
 

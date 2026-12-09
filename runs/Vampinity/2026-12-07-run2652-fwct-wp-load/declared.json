@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2652-fwct-wp-load",
+ "batch": "fwct",
+ "kit": "fwct",
+ "arm": "WP (P = v4.0e, warm)",
+ "arm_lines": [
+  "EDEN_UP_FRAME_WAIT_PROGRESS=15",
+  "EDEN_UP_FRAME_WAIT_PROGRESS_IDLE_MS=4000"
+ ],
+ "counted": false,
+ "why_not_counted": "the warm pair is not judged: its K start (WK) had store gate 6",
+ "route": "route-lk-cold.txt (the lk walk to the town load, no shop waits)",
+ "intended_cache": "warm on the store CK2 built, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (1218)",
+ "ended": "time limit (305 s)",
+ "notes": "WP (v4.0e) warm on CK2's store. Store: prep_5093ab9e reused (1218 pipelines) (gate 0). Save load 24.2 s; the load mark (line 92) at 147.3 s; town load 19.6 s; worst frame 2,182 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-07"
+}

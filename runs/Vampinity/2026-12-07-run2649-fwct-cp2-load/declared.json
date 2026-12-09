@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2649-fwct-cp2-load",
+ "batch": "fwct",
+ "kit": "fwct",
+ "arm": "CP2 (P = v4.0e, true cold)",
+ "arm_lines": [
+  "EDEN_UP_FRAME_WAIT_PROGRESS=15",
+  "EDEN_UP_FRAME_WAIT_PROGRESS_IDLE_MS=4000"
+ ],
+ "counted": true,
+ "route": "route-lk-cold.txt (the lk walk to the town load, no shop waits)",
+ "intended_cache": "true cold: a new empty store, no driver cache, no shader set, no vulkan*.bin, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e new (0)",
+ "ended": "time limit (606 s)",
+ "notes": "P (v4.0e), true cold: no store, no driver cache, no shader set and no vulkan*.bin (no kept pipeline records taken). Store: prep_5093ab9e new (0 pipelines) (gate 0). Save load 66.3 s; the load mark (line 92) at 241.7 s; town load 149.7 s; worst frame 26,848 ms; 4 give-ups in the town window (5 in the run).",
+ "written": "2026-12-07"
+}

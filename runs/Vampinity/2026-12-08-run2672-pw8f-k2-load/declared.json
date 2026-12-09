@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2672-pw8f-k2-load",
+ "batch": "pw8f",
+ "kit": "pw8f",
+ "arm": "K2 (control, v4.0d)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the pw8f sitting was stopped after 6 of 13 starts, so its read is partial and not judged",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "ended": "time limit (303 s)",
+ "notes": "Store kept (gate 0); town load black 15.8 s; refused images 1; worst frame 701 ms; field fps median 18.1; frames of 5 s or more 0; no junk frames in the town window.",
+ "written": "2026-12-08"
+}

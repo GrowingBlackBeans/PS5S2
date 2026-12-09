@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2613-t217s-w-load",
+ "batch": "t217s",
+ "kit": "t217s",
+ "arm": "W (warm-up, T203 seed store, cold driver cache)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the warm-up start, never counted for the frame-wait question by design; its town load is the cold-start number the kit's read uses",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "script stopped at a wait it never met (513 s)",
+ "notes": "W, the warm-up: the T203 seed store, no driver cache; the capture was checked to be the console. Store: prep_c7869791 reused (78758 pipelines) (gate 0). Save load 67.3 s; the load mark (line 92) at 223.3 s; town load 163.3 s; worst frame 26,878 ms; 7 give-ups in the town window (17 in the run).",
+ "written": "2026-12-06"
+}

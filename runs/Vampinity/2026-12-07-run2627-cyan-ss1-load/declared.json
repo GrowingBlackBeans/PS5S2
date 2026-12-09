@@ -1,0 +1,24 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2627-cyan-ss1-load",
+ "batch": "cyan (second try)",
+ "kit": "cyan",
+ "arm": "SS1 (set build with EDEN_UP_SHADOW_REGISTERS=1)",
+ "arm_lines": [
+  "EDEN_UP_SHADOW_REGISTERS=1",
+  "EDEN_UP_SHADER_SET=1"
+ ],
+ "counted": false,
+ "why_not_counted": "stopped on request before the set pass finished; no warm start ran, so the cyan fix is not judged",
+ "route": "route-field.txt",
+ "intended_cache": "a new store (built in this start) on a test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_65c62bd3 new (0)",
+ "ended": "stopped on request (7625 s)",
+ "notes": "SS1 again, the same kit. Stopped on request after 7,625 s, before the set pass finished, because the console was needed. The set gate reads NOT SHOWN; no warm start ran, so the cyan question (does EDEN_UP_SHADOW_REGISTERS=1 turn the cyan far trees green?) is NOT JUDGED.",
+ "written": "2026-12-07"
+}

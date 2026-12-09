@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2620-t217f-nkb-load",
+ "batch": "t217f",
+ "kit": "t217f",
+ "arm": "K b (control)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "the store NW left, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (1304)",
+ "ended": "time limit (305 s)",
+ "notes": "K b (control), warm. Store: prep_c7869791 reused (1304 pipelines) (gate 0). Save load 24.9 s; the load mark (line 92) at 152.8 s; town load 17.2 s; worst frame 1,613 ms; 0 give-ups in the town window (1 in the run).",
+ "written": "2026-12-06"
+}

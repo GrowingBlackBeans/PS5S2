@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2591-r1b-k1-load",
+ "batch": "r1b (300 s)",
+ "kit": "r1b",
+ "arm": "K1 (warm-up control)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "K1 is the warm-up start, never counted by design; the 300 s time limit also ended inside the town load",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "time limit (306 s)",
+ "notes": "K1, the warm-up control, after a fresh console restart: the same picture as run2590, so not console age. Store kept (78,758). The load mark came at app ~272 s and the 300 s time limit ended inside the town load (the first read's 43.1 s 'load black' was the end of the video). The last 5 s lines fell to 14.5 then 0.2 fps; worst frame 19,680 ms.",
+ "written": "2026-12-05"
+}

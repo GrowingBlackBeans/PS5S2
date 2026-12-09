@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2597-t217d-s1-load",
+ "batch": "t217d",
+ "kit": "t217d",
+ "arm": "S1 (T203 seed store, cold driver cache)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "the recording was not of the console (every video read is void) and a file copy from the console overlapped this start",
+ "route": "short gate walk (lk)",
+ "intended_cache": "the T203 seed store (prep_c7869791, 78,758 pipelines), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (78758)",
+ "ended": "script stopped at a wait it never met (563 s)",
+ "notes": "S1: the T203 seed store reused (78,758 pipelines), no driver cache. Store gate 0. Log side only: the load mark at 270.1 s (block N: 156-165 s), worst frame 30,187 ms. The recording was not of the console for this start (a wrong capture source), so the save load, town load, junk and stills are void; a file copy from the console over FTP also overlapped it.",
+ "written": "2026-12-06"
+}

@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2596-t217d-n2-load",
+ "batch": "t217d",
+ "kit": "t217d",
+ "arm": "N2 (warm)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "short gate walk (lk)",
+ "intended_cache": "the store N-w left, test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 reused (1228)",
+ "ended": "time limit (606 s)",
+ "notes": "N2, warm. Store: prep_c7869791 reused (1228 pipelines) (gate 0). Save load 24.0 s; the load mark (line 92) at 155.7 s; town load 17.1 s; worst frame 7,410 ms.",
+ "written": "2026-12-06"
+}

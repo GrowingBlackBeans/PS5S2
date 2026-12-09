@@ -1,0 +1,20 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2626-t217g-ck2-load",
+ "batch": "t217g",
+ "kit": "t217g",
+ "arm": "CK2 (K, cold)",
+ "arm_lines": [],
+ "counted": true,
+ "route": "route-lk-cold.txt (the lk walk to the town load, no shop waits)",
+ "intended_cache": "cold: a new empty store and no driver cache (the T203 seed without prep_c7869791), test copy",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T217"
+ },
+ "store_at_boot": "prep_c7869791 new (0)",
+ "ended": "crash (432 s)",
+ "notes": "K, cold: a fresh copy without the store or the driver cache before the start. Store: prep_c7869791 new (0 pipelines) (gate 0). Save load 74.3 s; the load mark (line 92) at 267.0 s; town load 158.9 s; worst frame 24,978 ms; 13 give-ups in the town window (17 in the run). Then the app crashed at app ~429 s, right at the end of the cold town load.",
+ "written": "2026-12-07"
+}

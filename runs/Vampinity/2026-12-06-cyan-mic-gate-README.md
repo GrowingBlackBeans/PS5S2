@@ -1,0 +1,39 @@
+# Three one-off checks, 6 to 8 Dec 2026: the cyan set build (stopped twice), the mic tracer patch without hands, and the T191bsqWo control gate (runs 2612, 2627, 2653 to 2655, 2669)
+
+Six scripted starts from three small kits that do not belong to the larger sets. Each run folder holds the logs as they came off the console, redacted line by line (the console user number, the save-profile id, other titles in config.json, private words); timestamps and numbers are unchanged. Each folder has its own `NOTE.md` and `declared.json`.
+
+## The route and the setup
+
+- **Console:** base PS5, docked, resolution 1x. Writes go to a copy (`EDEN_TEST_DISCARD_SAVE=1`), never to the save. Every start ran on a test copy of the caches; the owner's own caches were set aside and put back after.
+- **Builds** (from the store line's build number = the eboot's size, and the boot trace's build date):
+  - T217: T216 plus core patch 1377 (`EDEN_UP_SKIPDRAW_COUNT`, log only), 85,231,013 bytes (built Nov 24 2026). Its own test store is prep_c7869791.
+  - T191bsqW: T191bsq plus three changes behind switches (`EDEN_UP_W_HEAP_RESERVE_FIX`, `EDEN_UP_AS_UNMAP_ROUNDUP`, `EDEN_UP_PS5_FAST_CLOCK`), 84,787,678 bytes (built Dec 3 2026). Its store is prep_5093ab9e.
+  - T191bsqWo: T191bsqW plus two new switches, both off unless set: `EDEN_UP_NUP_MODS` (romfs mods for the NUP app, core patch 1413) and `EDEN_UP_AUDIO_51` (a native 5.1 port), 84,788,702 bytes (built Dec 7 2026). Same source id as T191bsqW, so it keeps the store.
+
+## The runs
+
+| run | kit | arm | build | how it ended | result | counted |
+|---|---|---|---|---|---|---|
+| 2612 | cyan | SS1 (set build with EDEN_UP_SHADOW_REGISTERS=1) | T191bsqW | stopped on request (744 s) | SS1, the whole-set shader pass on T191bsqW with EDEN_UP_SHADOW_REGISTERS=1, building a new store (prep_65c62bd3) on a test copy, so the warm starts after it could test the cyan far-tree fix. Stopped on request after 744 s, long before the pass could finish, because the console was needed. The set gate reads NOT SHOWN; no warm start ran. | no: stopped on request early in the set pass (the console was needed); nothing to judge |
+| 2627 | cyan (second try) | SS1 (set build with EDEN_UP_SHADOW_REGISTERS=1) | T191bsqW | stopped on request (7625 s) | SS1 again, the same kit. Stopped on request after 7,625 s, before the set pass finished, because the console was needed. The set gate reads NOT SHOWN; no warm start ran, so the cyan question (does EDEN_UP_SHADOW_REGISTERS=1 turn the cyan far trees green?) is NOT JUDGED. | no: stopped on request before the set pass finished; no warm start ran, so the cyan fix is not judged |
+| 2653 | wogate | R0, start 1 (all new and W switches off) | T191bsqWo | script end (828 s) | T191bsqWo's first boot on a test copy of the store: store KEPT (prep_5093ab9e reused, 78,695 pipelines; crossed build, 256 records compared, no 'translate differently'). In the town shop: no stall (lowest 5 s line 22.3 fps, worst frame 106 ms, from the entry to 150 s after). Off, proven from env.txt: the two new switches (EDEN_UP_NUP_MODS, EDEN_UP_AUDIO_51) and the three W switches; the padded-square switch is on, as in the control env. Ran to the script end. | yes |
+| 2654 | micips | M1 (tracer patch + test tone) | T217 | script stopped at a wait it never met (525 s) | M1: T217 with waveydude's mic tracer patch (an IPS, loaded as a mod) plus EDEN_UP_MIC=1, EDEN_UP_MIC_TEST_TONE=200 and EDEN_UP_MIC_LOG=2. ARMED: the mod was named at launch, the IPS was applied and the tracer's boot line printed; the tracer's four call counters (config, open, option, setup) read 1 each. The 200 Hz test-tone line printed; 0 level lines (in a scripted start the game never listens to the mic). Cold start (new store, no driver cache): town load 162.8 s. The script then stopped at the shop-door wait, which T217 misses on this route. | yes |
+| 2655 | micips | M2 (tracer patch + kept HQ mic port) | T217 | time limit (303 s) | M2: the same patch plus EDEN_UP_MIC=1, EDEN_UP_MIC_HQ=1, EDEN_UP_MIC_LOG=2, EDEN_UP_MIC_KEEP_OPEN=1, EDEN_UP_MIC_WHY=1 (no tone). ARMED; the tracer's counters read 1 each. The kept HQ port opened 0.4 s after the app started (48 kHz, 128-frame reads); its first second read average -70 dBFS, peak -55 dBFS (real input, nobody speaking); 304 level lines in the run; 0 frames went to the game, which never listened. The kit's first read said NOT JUDGED because its filter missed T217's log tag; the fixed re-read says ARMED. Town load 19.2 s; store gate 6 (T217 opened the empty store 'new (0)' again, a known pattern, not a patch finding). | yes |
+| 2669 | wogate | R0, start 2 (all new and W switches off) | T191bsqWo | script end (836 s) | The same gate, second start: store KEPT again (78,695 pipelines, no 'translate differently'); no shop stall (lowest 5 s line 22.3 fps, worst frame 92 ms); the same switches off, padded square on. The margins picture read found no rhythmic blink. Ran to the script end. | yes |
+
+6 starts; 4 counted. "Counted" follows each kit's own read: warm-up starts, starts whose store gate was not 0, and stopped or superseded starts are not counted, with the reason.
+
+## What each kit tested, and what it showed
+
+**cyan (runs 2612, 2627): does `EDEN_UP_SHADOW_REGISTERS=1` turn the cyan far trees green?** On T191bsqW the far terrain loses a colour draw (a rejected shader program), and the far trees show flat cyan. The kit first builds a new store with the switch on (a whole-set shader pass before gameplay, route-field.txt, up to 10,200 s, with the set-build lines in `env.txt`), then runs warm starts with and without it. Both tries of the set start were **stopped on request before the pass finished** (after 744 s and 7,625 s), because the console was needed. The set gate reads NOT SHOWN, no warm start ran, and the cyan question is **NOT JUDGED**. The logs are here for the record.
+
+**micips (runs 2654, 2655): the mic tracer patch on T217, without hands.** waveydude's tracer IPS was put in a mods folder for Zelda on the console's game drive (and removed after); `launch: Mods:` names it and the log shows the IPS applied. M1 (`EDEN_UP_MIC=1`, `EDEN_UP_MIC_TEST_TONE=200`, `EDEN_UP_MIC_LOG=2`) and M2 (`EDEN_UP_MIC=1`, `EDEN_UP_MIC_HQ=1`, `EDEN_UP_MIC_LOG=2`, `EDEN_UP_MIC_KEEP_OPEN=1`, `EDEN_UP_MIC_WHY=1`) are both **ARMED**: the tracer ran and counted the game's mic calls (config, open, option, setup: 1 each). M1 printed the test-tone line. M2's kept HQ port opened and read real input (first second: average -70 dBFS, peak -55 dBFS; nobody spoke). In a scripted start the game never listens to the mic, so 0 frames went to the game in both. The kit's first read called M2 NOT JUDGED because its filter missed T217's log tag; the fixed re-read says ARMED, and the rows use it. Pitch is not measured: the tracer counts calls, and nobody hummed.
+
+**wogate (runs 2653, 2669): the control gate for T191bsqWo, "off costs nothing".** One shop start (route-sr-crawl.r0c, "sr with the door ladder") on a test copy of the play store, with the two new switches and the three W switches off and the padded-square switch on (the control env of the 4 Dec wctl start on T191bsqW, run2556: store kept, lowest 22.4 fps, worst frame 87 ms). T191bsqWo was installed for these starts and T191bsqW put back after. Both starts: **store KEPT** on the crossed-build boot (78,695 pipelines, 256 records compared, no `translate differently`), **no shop stall** (lowest 5 s line 22.3 fps in both; worst frame 106 and 92 ms), the new switches proven off from `env.txt` and the logs (no `8-channel port` line).
+
+## What this does NOT show
+
+- cyan: no answer at all; the set start must finish first.
+- micips: no pitch and no game-side listening; that needs a person at the controller.
+- wogate: two starts with the new switches off; it says nothing about what they do when on.
+- Nothing here changes any play settings.

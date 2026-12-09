@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2634-pw8d-k1-load",
+ "batch": "pw8d",
+ "kit": "pw8d",
+ "arm": "K1 (warm-up control)",
+ "arm_lines": [],
+ "counted": false,
+ "why_not_counted": "K1 is the warm-up start, never counted by design",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78695)",
+ "ended": "time limit (307 s)",
+ "notes": "Store kept (gate 0); town load black 16.7 s; refused images 0; worst frame 741 ms; field fps median 17.9; frames of 5 s or more 0; no junk frames in the town window.",
+ "written": "2026-12-07"
+}

@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2671-pw8f-p1-load",
+ "batch": "pw8f",
+ "kit": "pw8f",
+ "arm": "P1 (park wait on)",
+ "arm_lines": [
+  "EDEN_UP_L1639_PARK_WAIT=1"
+ ],
+ "counted": false,
+ "why_not_counted": "the pw8f sitting was stopped after 6 of 13 starts, so its read is partial and not judged",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "store_at_boot": "prep_5093ab9e reused (78701)",
+ "ended": "time limit (304 s)",
+ "notes": "Store kept (gate 0); town load black 18.6 s; refused images 3; worst frame 1,121 ms; field fps median 20.5; frames of 5 s or more 0; no junk frames in the town window.",
+ "written": "2026-12-08"
+}
