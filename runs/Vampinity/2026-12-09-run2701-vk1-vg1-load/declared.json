@@ -1,0 +1,29 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2701-vk1-vg1-load",
+ "batch": "vk1",
+ "kit": "vk1",
+ "arm": "VG1 (VS + streamed-only guard)",
+ "arm_lines": [
+  "EDEN_UP_FAST_DRAW=1",
+  "EDEN_UP_FAST_DRAW_OOT_EXEMPT=1",
+  "EDEN_UP_L949_UBO_KEEP=1",
+  "EDEN_UP_L1521_KEEP_GAPS=1",
+  "EDEN_UP_L949_UBO_KEEP_VERIFY=1",
+  "EDEN_UP_L949_KEEP_SPLIT=1",
+  "EDEN_UP_L949_KEEP_STREAMED_ONLY=1"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "a verify start (a screen, nothing kept)",
+ "route": "short gate walk (lk)",
+ "intended_cache": "own store",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqWk"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); town load black 16.8 s; refused images 0; worst frame 739 ms; field fps median 17.1; junk: clean. Split: kind (1) 0, kind (2) 0; 14,823 keeps refused on the cached path; field walk verified 1,395,150.",
+ "written": "2026-12-09"
+}

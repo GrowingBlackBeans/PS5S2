@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2699-vk1-g1-load",
+ "batch": "vk1",
+ "kit": "vk1",
+ "arm": "G1 (the gate + warm-up, no keep)",
+ "arm_lines": [],
+ "control": true,
+ "counted": false,
+ "why_not_counted": "the gate start, never counted",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqWk"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); town load black 16.2 s; refused images 0; worst frame 687 ms; field fps median 17.6; frames of 5 s or more 0; junk: clean. No keep line (as the rule wants).",
+ "written": "2026-12-09"
+}

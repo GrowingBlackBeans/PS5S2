@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2700-vk1-vs1-load",
+ "batch": "vk1",
+ "kit": "vk1",
+ "arm": "VS1 (keep + verify + split; builds the fast-draw store)",
+ "arm_lines": [
+  "EDEN_UP_FAST_DRAW=1",
+  "EDEN_UP_FAST_DRAW_OOT_EXEMPT=1",
+  "EDEN_UP_L949_UBO_KEEP=1",
+  "EDEN_UP_L1521_KEEP_GAPS=1",
+  "EDEN_UP_L949_UBO_KEEP_VERIFY=1",
+  "EDEN_UP_L949_KEEP_SPLIT=1"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "a verify start (a screen, nothing kept)",
+ "route": "short gate walk (lk)",
+ "intended_cache": "own store (new)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqWk"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); town load black 17.2 s; refused images 0; worst frame 797 ms; field fps median 17.8; junk: clean. Split: kind (1) 0, kind (2) 13,963; 112 page lines, all GPU-modified, no noted writer in the last 32.",
+ "written": "2026-12-09"
+}
