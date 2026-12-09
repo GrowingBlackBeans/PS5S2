@@ -40,7 +40,7 @@ just turning the keep off). G1 must print no keep line.
 - G1 printed no keep line. G1 field fps 17.6; all five starts clean for junk, 0 refused images, worst frame 687-797 ms.
 
 ## What it means, and what it doesn't
-By the rule this is GUARD HOLDS (SCREEN): with streamed-only, the verify found nothing in either kind. That allows one
+By the rule this is GUARD HOLDS (SCREEN): with streamed-only, the verify counted no mismatch of either kind. That allows one
 next step: a keep-on A/B with streamed-only against a control, where binds are actually kept. It does not say the keep
 is safe or faster, and it does not say what writes those pages. The keep stays off in play.
 
