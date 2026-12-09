@@ -189,6 +189,10 @@ def _stderr_files(rundir):
 def maps(rundir, load_line=92):
     """Every map in one run folder (its top and logs/), each read and placed in time where its line is found once."""
     files = sorted(glob.glob(os.path.join(rundir, "mkw-vma-*.json")) + glob.glob(os.path.join(rundir, "logs", "mkw-vma-*.json")))
+    # review of #92: a file named mkw-vma-*.json without the pid and the tag (a hand copy, "mkw-vma-old.json") is
+    # left out and listed, rather than crashing on .group(2)
+    odd = [f for f in files if not NAME.search(os.path.basename(f))]
+    files = [f for f in files if f not in odd]
     r = memfree.readings(rundir, load_line=load_line, whole=True)
     radv = r.get("radv", []) if isinstance(r, dict) else []
     black = ((r.get("at_black") or {}).get("t_s")) if isinstance(r, dict) else None
@@ -210,7 +214,7 @@ def maps(rundir, load_line=92):
             ts = radv[k - 1]["t_s"] if k > 0 else None
             lines.setdefault(m.group(1), []).append({"line": i, "t_s": ts, "written": m.group(3) == "1", "trigger": trig})
             trig = None
-    out = {"run": os.path.basename(os.path.normpath(rundir)), "black_t_s": black, "maps": []}
+    out = {"run": os.path.basename(os.path.normpath(rundir)), "black_t_s": black, "maps": [], "names_left_out": [os.path.basename(f) for f in odd]}
     tags = [NAME.search(os.path.basename(f)).group(2) for f in files]
     for f in files:
         x = read_map(f)
@@ -253,7 +257,7 @@ def summary(all_maps, placed_only=False):
     out = {"maps": len(M), "duplicates_left_out": sum(len(r["maps"]) for r in all_maps) - len(unique(all_maps)),
            "unplaced_left_out": len(unique(all_maps)) - len(M),
            "runs": sum(1 for r in all_maps if r["maps"]), "placed": sum(1 for x in M if x["placed"]),
-           "after_black": sum(1 for x in M if (x["t_from_black_s"] or -1) >= 0),
+           "after_black": sum(1 for x in M if x["t_from_black_s"] is not None and x["t_from_black_s"] >= 0),
            **{k: med(k) for k in ROW}, "range": {k: (min(x[k] for x in M), max(x[k] for x in M)) for k in ROW}}
     share = lambda d, x: (d / x["slack_mib"]) if x["slack_mib"] else 0.0
     out["slack_share_in_ranges"] = {k: round(st.median(share(x["slack_in_ranges_mib"][k], x) for x in M), 3)

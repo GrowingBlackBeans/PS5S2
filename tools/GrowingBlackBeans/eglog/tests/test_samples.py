@@ -86,6 +86,9 @@ def main():
         ("a pc outside the code still takes its callers", z["other_work"] == 0.2),
         ("self names the outside pc", dict(r["self"]).get("[outside eboot]") == 0.2),
         ("busy and PrepareDraw shares", r["busy_share"] == 0.6 and r["prepare_draw_share"] == 0.4),
+        ("busy among placed samples (review of #92)", r["busy_placed_share"] == round(
+            (1 - r["zones"]["unplaced"] - r["zones"]["waiting"]) / (1 - r["zones"]["unplaced"]), 4)
+         and r["busy_placed_share"] >= r["busy_share"]),
         ("steps of PrepareDraw", r["steps_of_prepare_draw"]["configure"] == 0.5 and r["steps_of_prepare_draw"]["flush_work"] == 0.5),
         ("inclusive counts a function once a sample", dict(r["inclusive"]).get("VideoCommon::GpuSplit::Execute") == 0.6),
         ("CLI: a window of another build is refused", len(cz) == 2 and "another build" in cz[1].get("error", "")),

@@ -41,6 +41,22 @@ def main():
         ("empty bin", b[(120, 300)]["runs"] == 0),
         ("share", b[(-60, 0)]["share_in_2mib_pieces"] == 0.6),
     ]
+    # review of #92: a walk printed after the last driver line but before the marker is before the black
+    lines2 = [RADV.format(t=150, a=1100), WALK.format(lb="", free=400, pieces=30, largest=64, m2=200, m16=128),
+              "[EglantinePS5] test: EDEN_TEST wait_met line=92 at=120.0 score=-11 looks=17",
+              WALK.format(lb="", free=80, pieces=500, largest=0, m2=0, m16=0)]
+    d2 = tempfile.mkdtemp()
+    with open(os.path.join(d2, "stderr.log"), "w") as f:
+        f.write("\n".join(lines2) + "\n")
+    w2 = poolwalk.walks(d2)
+    s2 = poolwalk.summarise(w2)
+    b2 = {(r["from_s"], r["to_s"]): r for r in poolwalk.bins([w2])}
+    checks += [
+        ("same second as the black, before the marker: before", [x["before_black"] for x in w2["walks"]] == [True, False]
+         and [x["t_from_black_s"] for x in w2["walks"]] == [0, 0]),
+        ("summary counts only the walk after the marker", s2["after_black"] == 1 and s2["first_free"] == 80),
+        ("bins: before-marker walk in the bin ending at 0", b2[(-60, 0)]["free_mib"] == 400 and b2[(0, 30)]["free_mib"] == 80),
+    ]
     for n, ok in checks:
         print(("ok   " if ok else "FAIL ") + n)
     return 0 if all(ok for _, ok in checks) else 1

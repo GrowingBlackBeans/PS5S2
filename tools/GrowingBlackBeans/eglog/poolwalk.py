@@ -55,6 +55,9 @@ def walks(rundir, load_line=92):
     path = os.path.join(rundir, name) if name.startswith("crash-") else memfree.stderr_of(rundir)
     radv = r.get("radv", [])
     black = (r.get("at_black") or {}).get("t_s")
+    # review of #92: a walk printed after the last driver line but before the marker shares the black's time
+    # (t_from_black 0); the log order, not the clock, says it came before the black
+    mark_line = r.get("load_marker_line")
     out = {"run": r["run"], "stderr": name, "black_t_s": black, "load_marker_found": r["load_marker_found"],
            "walks": []}
     k = 0
@@ -68,15 +71,27 @@ def walks(rundir, load_line=92):
         g = [int(x) if x and x.isdigit() else x for x in m.groups()]
         out["walks"].append({
             "line": i, "t_s": t, "t_from_black_s": (t - black) if (t is not None and black is not None) else None,
+            "before_black": mark_line is not None and i < mark_line,
             "pool_mib": g[0], "lower_bound": bool(m.group(2)), "free_mib": g[2], "pieces": g[3], "questions": g[4],
             "largest_mib": g[5], "from_2_mib": g[6], "from_16_mib": g[7], "reserve_held_mib": g[8],
             "reserve_target_mib": g[9], "writes_waiting": g[10], "kernel_maps_mib": g[11]})
     return out
 
 
+def in_bin(x, lo, hi):
+    """Is walk x in [lo, hi) s from the black? A walk printed before the marker is never after the black, even at
+    t_from_black 0; it falls in the bin that ends at 0 (review of #92)."""
+    t = x["t_from_black_s"]
+    if t is None:
+        return False
+    if x.get("before_black") and t >= 0:
+        return hi == 0
+    return lo <= t < hi
+
+
 def summarise(w):
     """One row per run: walks after the black; the first after it, and the one with the least free."""
-    after = [x for x in w.get("walks", []) if x["t_from_black_s"] is not None and x["t_from_black_s"] >= 0]
+    after = [x for x in w.get("walks", []) if in_bin(x, 0, float("inf"))]
     row = {"run": w["run"], "walks": len(w.get("walks", [])), "after_black": len(after),
            "black_t_s": w.get("black_t_s")}
     if after:
@@ -96,7 +111,7 @@ def bins(all_walks):
     for lo, hi in BINS:
         per_run = []
         for w in all_walks:
-            xs = [x for x in w.get("walks", []) if x["t_from_black_s"] is not None and lo <= x["t_from_black_s"] < hi]
+            xs = [x for x in w.get("walks", []) if in_bin(x, lo, hi)]
             if xs:
                 per_run.append({f: st.median(x[f] for x in xs) for f in FIELDS})
         row = {"from_s": lo, "to_s": hi, "runs": len(per_run)}

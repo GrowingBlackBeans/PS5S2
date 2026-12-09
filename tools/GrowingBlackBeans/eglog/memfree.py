@@ -12,10 +12,11 @@ Why (16 Nov 2026). The number that says how close a start came to the memory wal
 free block**, not the total free. Two lines in the same stderr.log carry it:
 
   - `EDEN_MEM_CENSUS ... largest=` — the emulator's own census, every 2 s. This is what Vampinity's
-    `tools/Vampinity/anatomy/memmap.py` reads. **80 of 1,332 archived runs carry it.**
-  - `RADV_PS5_MEMORY ... available_mib=` — the driver's own accounting. **1,149 runs carry it.**
+    `tools/Vampinity/anatomy/memmap.py` reads. **91 of 1,324 packed runs carry it** (LOGS.md's count).
+  - `RADV_PS5_MEMORY ... available_mib=` — the driver's own accounting. **1,160 of 1,324 carry it.**
+    (Counts as LOGS.md gives them; an earlier count, 80 of 1,332 and 1,149, was taken over a different set of folders.)
 
-So the column exists in 87% of the archive and was readable in 6% of it. This tool reads the second
+So the column exists in 87% of the archive and was readable in 7% of it. This tool reads the second
 line, which is the only reason it exists. It is not a replacement for `memmap.py`: that one says *who
 is holding the memory* (the holder table), and this one only says *how much contiguous room is left*.
 
@@ -49,6 +50,7 @@ import gzip
 import json
 import os
 import re
+import statistics as st
 import sys
 
 RADV = re.compile(
@@ -142,7 +144,7 @@ def readings(rundir, load_line=92, whole=False):
     out = {"run": name, "stderr": os.path.basename(path), "load_line": load_line,
            "guest_start_s": gs, "clock": "app" if gs is not None else "script (no EDEN_GUEST_START)",
            "load_marker_found": mark_at is not None, "radv_lines": len(radv),
-           "census_lines": len(census)}
+           "census_lines": len(census), "load_marker_line": mark_at}
     cut = -1 if whole else (mark_at if mark_at is not None else None)
     if cut is None:
         out["error"] = "the load marker (%s) is not in this log; use --whole to read it anyway" % marker
@@ -177,7 +179,7 @@ def summarise(r):
     out["pool_mib"] = rows[0]["pool_mib"]
     out["low"] = {"available_mib": low["available_mib"], "t_s": low["t_s"],
                   "driver_mib": low["driver_mib"], "retired_mib": low["retired_mib"]}
-    out["median_mib"] = vals[len(vals) // 2]
+    out["median_mib"] = st.median(vals)   # review of #92: the true median (was the upper middle for an even count)
     out["last_mib"] = rows[-1]["available_mib"]
     cens = r.get("census") or []
     if cens:
@@ -192,7 +194,7 @@ def summarise(r):
         if pairs:
             d = sorted(p["census_minus_driver"] for p in pairs)
             out["paired_diff_mib"] = {"min": d[0], "p25": d[len(d) // 4],
-                                      "median": d[len(d) // 2], "p75": d[(3 * len(d)) // 4],
+                                      "median": st.median(d), "p75": d[(3 * len(d)) // 4],
                                       "max": d[-1]}
             out["paired_both_under_64"] = sum(
                 1 for p in pairs if p["driver"] < 64 and p["census"] < 64)
@@ -266,7 +268,7 @@ def main(argv):
             ab_txt = "-" if not ab else "%d (t_s=%d)" % (ab["available_mib"], ab["t_s"])
             if not s["low"]:
                 print(s["run"], "|", ab_txt, "| no reading after the load"); continue
-            print("%s | %s | %d | %d (t_s=%d) | %d | %d | %d" % (
+            print("%s | %s | %d | %d (t_s=%d) | %g | %d | %d" % (
                 s["run"], ab_txt, s["after_load_readings"], s["low"]["available_mib"], s["low"]["t_s"],
                 s["median_mib"], s["last_mib"], s["low"]["driver_mib"]))
         return 0
@@ -285,19 +287,19 @@ def main(argv):
         pd = s.get("paired_diff_mib")
         print("%s | %d | %d | %+d | %d | %s | %s/%s" % (
             s["run"], s["low"]["available_mib"], s["census_low"]["largest"], s["gap_mib"],
-            s.get("pairs", 0), "-" if pd is None else "%+d" % pd["median"],
+            s.get("pairs", 0), "-" if pd is None else "%+g" % pd["median"],
             s.get("paired_both_under_64", "-"), s.get("pairs", 0)))
     if both:
         gaps = sorted(s["gap_mib"] for s in both)
         agree = sum(1 for s in both if abs(s["gap_mib"]) <= 64)
         print("\n%d runs carry both." % len(both))
-        print("low against low, census - driver: min %+d, median %+d, max %+d; "
-              "%d of %d within 64 MiB" % (gaps[0], gaps[len(gaps) // 2], gaps[-1], agree, len(both)))
+        print("low against low, census - driver: min %+d, median %+g, max %+d; "
+              "%d of %d within 64 MiB" % (gaps[0], st.median(gaps), gaps[-1], agree, len(both)))
         allp = [p for s in both for p in [s.get("paired_diff_mib")] if p]
         if allp:
             meds = sorted(p["median"] for p in allp)
-            print("per-run median of the paired differences: min %+d, median %+d, max %+d"
-                  % (meds[0], meds[len(meds) // 2], meds[-1]))
+            print("per-run median of the paired differences: min %+g, median %+g, max %+g"
+                  % (meds[0], st.median(meds), meds[-1]))
     return 0
 
 

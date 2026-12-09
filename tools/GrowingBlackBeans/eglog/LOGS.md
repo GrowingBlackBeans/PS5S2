@@ -215,7 +215,7 @@ the two inside one column. Full numbers:
 **`EDEN_REFUSED_POOL 12352 MiB in all, [at least ]F MiB free in B blocks after Q questions: the largest L MiB, M2 MiB in blocks of 2 MiB or more, M16 MiB of 16 MiB or more; ...`** (added 8 Dec 2026)
 - Switch: none; the alpha prints it at a refusal (`headless/performance.cpp`, ReportPool), throttled like the other refusal lines.
 - What: a walk of the pool's free space at that moment: the total free, how many pieces, the largest, and how much is in pieces of 2 and 16 MiB or more. "at least": the walk stopped early, so the figures are lower bounds.
-- Reader: `poolwalk.py` (`walks`, `show`, `bins`; test `tests/test_poolwalk.py`). No time on the line: each walk takes the `t_s` of the last `RADV_PS5_MEMORY` line before it (app clock); the black is memfree's.
+- Reader: `poolwalk.py` (`walks`, `show`, `bins`; test `tests/test_poolwalk.py`). No time on the line: each walk takes the `t_s` of the last `RADV_PS5_MEMORY` line before it (app clock); the black is memfree's. A walk printed after that line but before the marker shares the black's time; it is marked `before_black` by log order and never counted after the black (review of #92).
 - Pitfalls: a sample of refusals, never a count (count `graphics_refusals`); a run without refusals has no walk, which is no reading, not "no fragmentation".
 - Found 8 Dec over 479 warm alpha field-route runs (405 with walks): about 20 s after the black the whole pool has a median **7 MiB free in ~261 pieces, the largest 0 MiB**, nothing in pieces of 2 MiB or more. At a refusal the pool is used up; the slack is inside the holders (VMA blocks, heap), which only the census and the VMA dumps see.
 
@@ -282,7 +282,7 @@ the two inside one column. Full numbers:
   - **Leftovers:** the console's logs/ folder keeps windows of earlier processes.
   - **Build match:** a window reads only with its own build's ELF (the code size must match .text). The alpha's ELF
     is `eps5-build-tree/symbols/T186-alpha-llvm-pie.elf`.
-- Reader: `samples.py` (`report`, `zones`, `check`; test `tests/test_samples.py`).
+- Reader: `samples.py` (`report`, `zones`, `check`; test `tests/test_samples.py`). `busy_share` counts unplaced samples as not busy, so it reads low by up to the unplaced share; `busy_placed_share` is busy among placed samples (review of #92). Report both.
 
 ## a186-gbb5's own lines (8 Dec 2026; the build's README has the switches)
 

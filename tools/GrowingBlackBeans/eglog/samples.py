@@ -29,6 +29,8 @@ Cautions:
     EDEN_SAMPLER_FRAME_POINTERS off (its default), so a deep call loses its outer callers: those samples land in an
     inner zone or in "unplaced", never in a wrong outer one. The report gives the share with a frame-pointer chain
     and the share unplaced; read zones only when "unplaced" is small.
+  - **busy_share counts unplaced samples as idle**, so it reads low by up to the unplaced share (review of #92);
+    busy_placed_share gives busy among placed samples only. Report both, or the range between them.
   - A stack word that happens to point just after a call instruction is taken as a caller (the same check as
     sample-report.py); it can add a stale frame. Self time (the leaf pc) has no such doubt.
   - The console's logs/ folder keeps windows from earlier processes; pass the files of one run's pid.
@@ -249,6 +251,10 @@ def analyse(elf, win, top=25, jit=()):
         if win["thread"] == "GPUBack":
             busy = 1 - out["zones"]["waiting"] - out["zones"]["unplaced"]
             out["busy_share"] = round(busy, 4)
+            # review of #92: busy_share counts unplaced samples as not busy, so it reads low by up to the unplaced
+            # share; busy_placed_share is the same among placed samples only. The truth lies between the two.
+            placed = 1 - out["zones"]["unplaced"]
+            out["busy_placed_share"] = round((placed - out["zones"]["waiting"]) / placed, 4) if placed > 0 else None
             out["prepare_draw_share"] = round(sum(out["zones"][z] for z in BACK_STEPS), 4)
             out["steps_of_prepare_draw"] = ({z: round(out["zones"][z] / out["prepare_draw_share"], 4) for z in BACK_STEPS}
                                             if out["prepare_draw_share"] else None)

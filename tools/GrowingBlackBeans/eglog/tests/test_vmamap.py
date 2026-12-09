@@ -69,7 +69,20 @@ def main():
     with open(os.path.join(d, "sparse.json"), "w") as f:
         json.dump(sp, f)
     y = vmamap.read_map(os.path.join(d, "sparse.json"))
+    # review of #92: a map at exactly 0 s from the black counts after it; a file named without pid and tag is left out
+    z = tempfile.mkdtemp()
+    with open(os.path.join(z, "mkw-vma-77-900001.json"), "w") as f:
+        json.dump(the_map(), f)
+    with open(os.path.join(z, "mkw-vma-old.json"), "w") as f:
+        json.dump(the_map(), f)
+    with open(os.path.join(z, "stderr.log"), "w") as f:
+        f.write("\n".join([lines[0], lines[1], lines[3], lines[4]]) + "\n")   # no driver line after the black
+    rz = vmamap.maps(z)
+    sz = vmamap.summary([rz])
     checks = [
+        ("a map at 0 s from the black counts after it", len(rz["maps"]) == 1 and rz["maps"][0]["t_from_black_s"] == 0
+         and sz["after_black"] == 1),
+        ("a name without pid and tag is left out, not a crash", rz["names_left_out"] == ["mkw-vma-old.json"]),
         ("a sparse block: two small images pin it", y["sparse_blocks"] == 1 and y["sparse_allocs"] == 2 and
          y["sparse_alloc_median_kib"] == 384.0 and y["blocks_by_fill"]["lt25"] == 1),
         ("pools with blocks or dedicated only", sorted(p["pool"] for p in x["pools"]) == ["Type 0", "Type 0 pool 0"]),
