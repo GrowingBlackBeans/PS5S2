@@ -1,0 +1,28 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2677-tr1-va1-load",
+ "batch": "tr1",
+ "kit": "tr1",
+ "arm": "VA1 (verify: L1028 DMA wait)",
+ "arm_lines": [
+  "EDEN_GBB_VITALS=1",
+  "EDEN_UP_BACK_COUNTS=1",
+  "EDEN_UP_L1028_DMA_WAIT=1",
+  "EDEN_UP_L1028_DMA_WAIT_VERIFY=1",
+  "EDEN_UP_L1028_STATS=1",
+  "EDEN_GBB_TIMELINE=80,30"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "a verify start (one start, informative)",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqWt"
+ },
+ "ended": "time limit",
+ "notes": "Store kept (gate 0); town load black 16.5 s; refused images 0; worst frame 1247 ms; field fps median 17.6; frames of 5 s or more 0; junk: clean.",
+ "written": "2026-12-08"
+}
