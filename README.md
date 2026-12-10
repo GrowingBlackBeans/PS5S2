@@ -1,6 +1,6 @@
 # PS5S2
 
-**Making a Switch 2 game playable on a base PS5, measured one change at a time.**
+**A Switch 2 emulator for the base PS5, measured one change at a time.**
 
 PS5S2 carries on the work of [Green Hat Boy](https://github.com/Vampinity/GreenHatBoy) (GHB) and keeps its full
 history. It adds GrowingBlackBeans' measuring tools, docs and builds. The emulator was **EglantinePS5**, a PS5 port
@@ -8,25 +8,45 @@ of the Eden Switch emulator, run as homebrew; now, it's **PS5S2**.
 
 > [!IMPORTANT]
 > **Unofficial and experimental. No game is included here, and none is linked.** This repository holds emulator work,
-> tools and test logs: no game files, no keys, no firmware, no shader caches, no saves, and nothing cut from the game's
-> picture. You need your own legally obtained copy of the game. Not affiliated with or endorsed by Nintendo, Sony, the
-> Eglantine team or the Eden team. It is free, and it is not for sale.
+> tools and test logs: no game files, no keys, no firmware, no shader caches, no saves, and nothing cut from any game's
+> picture. You need your own legally obtained copies of the games you play. Not affiliated with or endorsed by
+> Nintendo, Sony, the Eglantine team or the Eden team. It is free, and it is not for sale.
 
 ## The project
 
-The aim is **a played session that is smooth, survives, and looks right**, on a base PS5 (firmware 13.60, handheld,
-1x):
+PS5S2 is about Switch 2 games on a base PS5 (firmware 13.60, handheld, 1x). The aim for each game is **a played
+session that is smooth, survives, and looks right**:
 - a steady 30 fps (33.3 ms a frame) **without frame-generation**;
 - no long hitches;
 - no out-of-memory crashes at area loads;
 - no flashes.
 
-The work goes by **anatomy, not bug-hunting**. For each problem we ask what the game asks for, what each stage of the
+The work goes by **anatomy, not bug-hunting**. For each problem we ask what a game asks for, what each stage of the
 emulator spends supplying it, and what the budget allows. Each decision rule is written down before the measuring. Every
 change is judged on four numbers at once: fps, hitch time a minute, the largest free memory block, and flashes a minute.
 A fix often moves a problem from one of them to another.
 
-## Where it stands (10 December 2026)
+The measuring regime isn't tied to one game: one control, scripted routes, one scorer, one regression gate
+([`docs/MEASURING.md`](docs/MEASURING.md)). A new game gets its own routes, its own control starts and its own noise
+floors. The emulator changes are judged on all of them.
+
+## The games
+
+| Round | Game | State |
+|---|---|---|
+| 1 | **Ocarina of Time** (the Switch 2 release) | **in progress**: the first alpha shipped; the regime is built on it; alpha v2 is next |
+| 2 | **Pokopia** | after Ocarina of Time holds a steady 30 fps |
+| 2 | **Orbitals** | after Ocarina of Time holds a steady 30 fps |
+| 2 | **Donkey Kong Bananza** | after Ocarina of Time holds a steady 30 fps |
+
+Round 2 starts by measuring, not fixing. For each game:
+- scripted routes over its opening;
+- control starts on the current base, and its floors;
+- a first anatomy read: where its frame goes, and where its memory runs out.
+
+Only then does any change for it go through the gate, and a change for one game is also checked against the others.
+
+## Where it stands (10 December 2026): Ocarina of Time
 
 **The first alpha shipped on 15 November**: GHB's build T186 with play settings v4.0
 ([alpha-t186 in GHB's Releases](https://github.com/Vampinity/GreenHatBoy/releases/tag/alpha-t186)). It runs from a new
@@ -47,13 +67,13 @@ No single stage is saturated. After the load, the GPU alone is over the 30 fps b
 
 **Since the alpha, no new patches go in until we can measure what a change does.** With three people, three builds,
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the
-measuring itself: one control, scripted routes, one scorer and one regression gate
-([`docs/MEASURING.md`](docs/MEASURING.md)). Since 10 December, a result counts only if it ran on the alpha's own build
-and the control env (§1a, checked by `tools/GrowingBlackBeans/local/stk/base_check.py`).
+measuring itself. Since 10 December, a result counts only if it ran on the alpha's own build and the control env
+(MEASURING.md §1a, checked by `tools/GrowingBlackBeans/local/stk/base_check.py`).
 
 ## The roadmap
 
-Seven phases. Each one ends on a condition, not a date.
+Seven phases, built on round 1's game. Each one ends on a condition, not a date. Round 2's games reuse the regime
+and start at phase 3 (make the control real) for each game.
 
 | Phase | Goal | State |
 |---|---|---|
@@ -66,7 +86,7 @@ Seven phases. Each one ends on a condition, not a date.
 | 6. Finish the regime | Every box has a number | **started**: 1 of 13 done, 6 part done |
 
 ### Phase 4: explain the control
-The alpha's settings file has 172 lines. Phase 4 asks which of them do anything on this game, a batch at a time, each
+The alpha's settings file has 172 lines. Phase 4 asks which of them do anything on Ocarina of Time, a batch at a time, each
 line tested on and off against the control on a scripted route.
 - **Done:**
   - lanes 4 and 7, batches A to D, the docked screen of the quiet lines (9b), and the report thread (RT);
@@ -108,7 +128,7 @@ Every box on the coverage map gets a number. **In:**
 
 ## The timeline to alpha v2
 
-**Alpha v2 is the first new release built under the regime**: candidate changes from the architecture review, each one
+**Alpha v2 is the first new release built under the regime**, for Ocarina of Time: candidate changes from the architecture review, each one
 through the gate and judged on all four numbers. Its order:
 1. **Phase 4 met.** Our side: about 20 December.
 2. **Phase 5: the gate live, and the freeze ends.** One stage and one decision left.
@@ -138,6 +158,8 @@ mid-February.
 - a second console, which would pull it in by about a week.
 
 Phases 5 and 6 still end on conditions, not dates, so this estimate gets revised as each step is read.
+
+**After alpha v2:** Ocarina of Time on to a steady 30 fps, then round 2 (Pokopia, Orbitals, Donkey Kong Bananza).
 
 ## What's here
 - `docs/MEASURING.md`, `docs/RUN-CONTRACT.md`: the measuring rules and what a run records.

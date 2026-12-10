@@ -19,7 +19,7 @@ GPL-3.0 (`LICENSE`).
 - **Releases:** our builds a186-gbb3, a186-gbb4, a186-gbb5 and t134-gbb10, each with its symbols.
 
 ## What was taken out, and why
-- **Anything from the game, or produced from it.** No game files, keys, shader stores, driver caches, captures,
+- **Anything from a game, or produced from one.** No game files, keys, shader stores, driver caches, captures,
   screenshots, frames or saves, in any commit. Taken out of the history:
   - glitch screenshots and a field picture;
   - the flash-grid files;
@@ -34,8 +34,8 @@ GPL-3.0 (`LICENSE`).
 - **Working notes:** session transcripts, briefs and drafts stay with their authors.
 
 ## Bring your own
-This repository is emulator work and test logs. It is not the game and doesn't contain or link to it. Everyone uses
-their own dumps and keys.
+This repository is emulator work and test logs. It contains no game and links to none. Everyone uses
+their own copies of their games, and their own keys.
 
 ## Credit
 Green Hat Boy is Vampinity's, made together with GrowingBlackBeans and waveydude (`CREDITS.md`). It builds on
