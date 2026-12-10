@@ -1,0 +1,21 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2713-pw9-k4f-load",
+ "batch": "pw9",
+ "kit": "pw9",
+ "arm": "K4F (control)",
+ "arm_lines": [],
+ "control": true,
+ "counted": false,
+ "why_not_counted": "ran after the registered stop (a failed start ends the night); description only",
+ "route": "short gate walk (lk)",
+ "intended_cache": "warm (test copy of the caches)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "host_extra": "nexHEN v1.00 loaded (one-shot, plugins.ini empty)",
+ "notes": "Store kept (gate 0); ended time limit; town load black 16.2 s; refused images 0; worst frame 752 ms; field fps median 17.5; junk: clean.",
+ "written": "2026-12-09"
+}
