@@ -4,6 +4,8 @@
 
 # Green Hat Boy
 
+**This is PS5S2, GrowingBlackBeans' copy of Green Hat Boy: what's in it and what was taken out is in [PS5S2.md](PS5S2.md).**
+
 Emulator test builds, patches and test logs for a jailbroken base PS5. Bring your own game.<br>
 This repository is emulator work and test logs. It is not the game and does not contain or link to it.
 
