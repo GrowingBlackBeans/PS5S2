@@ -49,7 +49,7 @@ No single stage is saturated. After the load, the GPU alone is over the 30 fps b
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the
 measuring itself: one control, scripted routes, one scorer and one regression gate
 ([`docs/MEASURING.md`](docs/MEASURING.md)). Since 10 December, a result counts only if it ran on the alpha's own build
-and the control env (§1a, checked by `tools/stk/base_check.py`).
+and the control env (§1a, checked by `tools/GrowingBlackBeans/local/stk/base_check.py`).
 
 ## The roadmap
 
@@ -123,8 +123,8 @@ will go here once phase 4 is read and phase 5's "live" is defined.
 - `docs/GrowingBlackBeans/package/`: the overview, the technical guide, builds, stops and the route plan.
 - `docs/GrowingBlackBeans/`, `docs/Vampinity/`, `docs/waveydude/`: each person's findings and reads.
 - `runs/` and `index.csv`: every packed test run, about 3,700 of them.
-- `tools/stk/`: the scorer and the base check.
-- `tools/GrowingBlackBeans/local/`: the log toolkit, the steering tools, the batch kit and the runner tooling.
+- `tools/stk/`: the shared scorer.
+- `tools/GrowingBlackBeans/local/`: the log toolkit and the base check, the steering tools, the batch kit and the runner tooling.
 - [Releases](https://github.com/GrowingBlackBeans/PS5S2/releases): our builds a186-gbb3/4/5 and t134-gbb10, with
   symbols.
 - [PS5S2-source](https://github.com/GrowingBlackBeans/PS5S2-source): the T-build source line and our build branches.
