@@ -23,7 +23,7 @@ m's move, was wrong. Sitting 3 reads m6 (`EDEN_VMA_BLOCK_MIB`), the last m singl
 
   One sitting, the night of 9-10 Dec, 419 minutes. 36 of 36 completed. Every boot came from its own copy, as its proof
   start did. None was FAST, and nothing crashed. 16 of 16 controls are eligible.
-- **Base check** (`tools/GrowingBlackBeans/stk/base_check.py`, MEASURING.md §1a): `36 of 36 on the control's base`.
+- **Base check** (`tools/stk/base_check.py`, MEASURING.md §1a): `36 of 36 on the control's base`.
 - **Rules:** `batch-l5s-rules/BATCH-L5S-RULES.md` (sha1 a27ba0d045be) with `BATCH-L5S-AMENDMENT-1.md` (sha1
   f89b53c13b86, frozen before this sitting): three singles in one sitting, order
   `CsCaCbCdsCsCbaCdsCCsdCabCsCsdCbCaCsC` (a m3, b m4, d m5). Each single is called against s at p < 0.01 on any of the
