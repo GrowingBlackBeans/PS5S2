@@ -55,8 +55,8 @@ Firmware and console mode may differ (12.40 and docked are agreed); the build an
   batch's tooling writes from the frozen rules (`after.py` does). A line a run declares that the rules don't give it
   puts the run off base. (Vampinity's review of PR #105.)
 - **Earlier results are read the same way.** A result from before 10 Dec counts if its starts pass the check; if not,
-  it keeps its label. Batch D, for example: its starts ran on T186 with the 13.x swap-ahead (2048) on 12.40, then on
-  T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` on. They're labelled with that base. D's question is answered on the
+  it keeps its label. Batch D, for example: its counted starts ran on T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` on, on
+  waveydude's 9.40 console, and they're labelled with that base (its 12.40 starts never counted). D's question is answered on the
   control by DG (G not repeated there), and that's what the roadmap counts.
 - **A run off base isn't thrown away.** It is labelled "on <build + env>". It can inform, but it can't close a
   roadmap item, settle a switch's verdict, or count toward a phase.
