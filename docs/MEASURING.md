@@ -30,6 +30,29 @@ all, so two envs that look identical are not. This is the kind of thing the cont
 **It has a baseline now:** eleven packed starts on T185/T186, with the exact scoring windows written
 out, in `runs/Vampinity/2026-11-15-t186-control-README.md`.
 
+## 1a. The base check (10 Dec 2026): a result counts only on the control's base
+
+**Every post-alpha roadmap result (phase 4 onwards), ours or anyone's, counts only if each of its starts ran on
+the control's base:** the alpha T186 eboot, and the control env changed by that test's own lines and nothing else.
+Firmware and console mode may differ (12.40 and docked are agreed); the build and the env may not.
+
+- **The build is told by its compile time, never by its version number.** Every T-build since the alpha prints
+  `01.219.028`; only the boot trace's time tells them apart. The alpha is `01.219.028 (Nov 14 2026 23:24:15)`.
+- **The env:** the alpha's `env.txt` plus the test's own lines. The one firmware exception is swap-ahead: 2048 on
+  13.x, 12288 (the alpha's own value) elsewhere. A play env (v4.0b, v4.0c, v4.0d…) is not the control.
+- **Checked by a tool, not by eye:** `tools/stk/base_check.py RUN… --alpha-env alpha-T186/PPSA98515/env.txt`.
+  It reads the build from the boot trace and the env from each run, takes the test's lines from `declared.json`
+  (or `--arm`), and says "control base", "control base + arm" or "OFF BASE" with the reasons. Exit 1 if any start
+  is off base.
+- **A run off base isn't thrown away.** It is labelled "on <build + env>". It can inform, but it can't close a
+  roadmap item, settle a switch's verdict, or count toward a phase.
+- **Reviews check it first.** Before approving any PR whose result is meant for the roadmap, run the base check on
+  its runs and quote its last line in the review. No base check, no approval.
+
+Why (10 Dec): phase 4 kits run on a play build and play env (T191bsqW + v4.0d, seven lines from the control) were
+put on the phase 4 board, approved in review and counted on the roadmap, and nobody checked the base. The version
+number was the same as the alpha's, which is why it read as the control.
+
 ## 2. Controlled routes
 
 Not one route — **four scopes, each controlled**. They are not interchangeable: each answers a
