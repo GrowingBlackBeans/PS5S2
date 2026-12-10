@@ -16,7 +16,7 @@ of the Eden Switch emulator, run as homebrew; now, it's **PS5S2**.
 
 The aim is **a played session that is smooth, survives, and looks right**, on a base PS5 (firmware 13.60, handheld,
 1x):
-- a steady 30 fps (33.3 ms a frame);
+- a steady 30 fps (33.3 ms a frame) **without frame-generation**;
 - no long hitches;
 - no out-of-memory crashes at area loads;
 - no flashes.
