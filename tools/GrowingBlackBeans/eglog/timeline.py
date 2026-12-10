@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """timeline.py gbb-timeline-<pid>.bin [--perfetto out.json] [--frames out.csv]
 
-Reads the EDEN_GBB_TIMELINE file (patch 0923) and answers, frame by frame, where the time went:
+Reads the EDEN_GBB_TIMELINE file (patch 0922) and answers, frame by frame, where the time went:
 
   present #N   interval to the next present, the present's wait, and on the GPU-thread side:
                back busy ms, front waits on the back (ms, count), shaders built, fence pops,
