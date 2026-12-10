@@ -47,6 +47,13 @@ class Rule(unittest.TestCase):
         self.assertFalse(r["on_base"])
         self.assertIn("not the alpha", r["reasons"][0])
 
+    def test_t186w_with_heap_fix_is_not_a_base_on_any_firmware(self):
+        t186w = "01.219.028 (Nov 27 2026 12:00:00)"  # any build that isn't the alpha's compile time
+        env = dict(ALPHA, EDEN_UP_W_HEAP_RESERVE_FIX="1")
+        for fw in ("12.40", "13.60"):
+            self.assertFalse(judge(t186w, fw, env, ALPHA, set())["on_base"])
+            self.assertFalse(judge(t186w, fw, env, ALPHA, {"EDEN_UP_W_HEAP_RESERVE_FIX"})["on_base"])
+
     def test_allowed_test_build_passes_only_when_named(self):
         tb = "01.219.028 (Dec  6 2026 10:00:00)"
         self.assertFalse(judge(tb, "13.60", dict(ALPHA), ALPHA, set())["on_base"])

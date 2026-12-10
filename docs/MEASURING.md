@@ -36,6 +36,12 @@ out, in `runs/Vampinity/2026-11-15-t186-control-README.md`.
 the control's base:** the alpha T186 eboot, and the control env changed by that test's own lines and nothing else.
 Firmware and console mode may differ (12.40 and docked are agreed); the build and the env may not.
 
+- **The base is the alpha T186 on every firmware.** 12.x included: no other build is the base on any firmware, and
+  T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` is not the 12.x base (decided 10 Dec, answering point 2 of
+  Vampinity's review of PR #105). If T186 can't finish a route on a console, that console's starts don't count for
+  that route; the crash is itself a finding, and the fix goes through the roadmap as a test on the control like any
+  other.
+
 - **The build is told by its compile time, never by its version number.** Every T-build since the alpha prints
   `01.219.028`; only the boot trace's time tells them apart. The alpha is `01.219.028 (Nov 14 2026 23:24:15)`.
 - **The env:** the alpha's `env.txt` plus the test's own lines. The one firmware exception is swap-ahead: 2048 on

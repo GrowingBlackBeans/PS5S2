@@ -20,6 +20,8 @@ What it checks, per start:
         (Vampinity's review of GHB PR #105, 10 Dec.)
     The harness lines (EDEN_TEST_SCRIPT, EDEN_TEST_BOOT, EDEN_TEST_DISCARD_SAVE) are ignored.
   - firmware and console mode are reported, never failed: 12.40 and docked are agreed bases.
+  - the build is the alpha T186 on every firmware. T186W with EDEN_UP_W_HEAP_RESERVE_FIX=1 is not a 12.x base
+    (decided 10 Dec, point 2 of the review of GHB PR #105).
 
 One exception: a test build made from the alpha's source plus the test's own code only, off unless set (our
 a186-gbbN line), passes with --allow-build "<its version line>" when the batch's frozen rules name it. A play build
