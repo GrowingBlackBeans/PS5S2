@@ -98,17 +98,24 @@ store of their own, or a route other than the field.
 <p align="center"><img src="docs/img/ps5s2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9: what each lane tested and found, and every settings line in it"></p>
 
 - **Done:**
-  - lanes 4 and 7, batches A to D, the docked screen of the quiet lines (9b), and the report thread (RT);
-  - a read of the whole corpus: 2,012 runs, two independent reads that agree.
-- **Running now: lane 5, line by line.** Each line gets its own shader store, against a store control.
-  - m1 to m4 are quiet.
-  - **m5 moved** (`EDEN_PS5_LAZY_PRESENT`): with it off, the load at the end of the field runs about 10 s longer and the
-    memory sits under 16 MiB two to four times as long.
-  - m6 and the five r lines run 10 to 12 December.
+  - lanes 0 to 4 and lane 7: 144 of the 172 lines are explained;
+  - every quiet line taken out at once, handheld: still quiet, except the memory report thread, which was then confirmed
+    on its own;
+  - where a frame's time goes, read over the whole corpus: 2,012 runs, two independent reads that agree.
+- **Running now: lane 5, one line at a time.** Each of these lines is part of the shader store's name, so each needs a
+  store of its own, built and checked before its test, and is compared with a store built the same way with nothing
+  taken out.
+  - Quiet: `EDEN_STREAM_RING_MIB`, `EDEN_TC_SCRATCH_KEEP_MIB`, `EDEN_NX2_TRANSCODE_KEEP_MIB`, `EDEN_GMMU_SPARSE`.
+  - **Moved: `EDEN_PS5_LAZY_PRESENT`.** With it off, the big load at the end of the field takes about 10 s longer, and
+    free memory sits under 16 MiB two to four times as long. So it stays on.
+  - Next: `EDEN_VMA_BLOCK_MIB`, `EDEN_NX2_RESNAPSHOT` and `EDEN_NX2_DOWNLOAD_GUARDS` on 10 December;
+    `EDEN_UP_FRITCHII_GRHAND`, `EDEN_NX2_TRANSCODE_THREADS` and `EDEN_NX2_PIPELINE_WORKERS` on 11 December.
 - **Next:**
-  - **9CF**, the docked split of the quiet lines (14 December);
-  - **RF**, waveydude's refusal fit on the alpha (16 December);
-  - the gbb5 instruments.
+  - every quiet line taken out at once, **docked** (14 December). Docked, the first try moved the field walk, so it is
+    split in two to find which half did it;
+  - the **memory-refusal fit**: waveydude's model of when the PS5 refuses the emulator's memory requests, run on the
+    alpha (16 December);
+  - a **measure-only build** that adds readers for the gaps the architecture review found.
 - **Phase 4 met, our side: about 20 December.** Some items ran off the control base and are being redone on it before
   they count.
 
