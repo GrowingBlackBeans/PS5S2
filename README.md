@@ -130,7 +130,11 @@ checks and the memory readers are in. **Left:**
 ### Phase 6: finish the regime
 The **coverage map** has one box per thing that decides whether a game is good to play: frame time, hitches,
 memory at each load, flashes, crashes, audio, input lag. Phase 6 ends when every box has a number from a tool that
-repeats, not a guess. **In:**
+repeats, not a guess.
+
+<p align="center"><img src="docs/img/ps5s2/phase6-coverage.svg" width="100%" alt="Phase 6's coverage map: every box with what it measures and whether it has a number, in progress or not started"></p>
+
+**In:**
 - all five scripted routes;
 - unattended starts on a runner;
 - the evaluation pipeline and its living report;

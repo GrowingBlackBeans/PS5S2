@@ -4,7 +4,8 @@
 
 Writes OUT_DIR/frame-relay.svg (the frame relay on the alpha), OUT_DIR/roadmap.svg (phases 0-6 for outside readers:
 each phase's goal and meaning, and its main items, from PHASES below) and OUT_DIR/phase4-lanes.svg (phase 4's lanes 0-9:
-what each tested, and its lines, from LANES and LANE_LINES below). Each figure is drawn on its own white card, so it
+what each tested, and its lines, from LANES and LANE_LINES below), and OUT_DIR/phase6-coverage.svg (phase 6's
+coverage map: what each box measures and its state, from COVERAGE below). Each figure is drawn on its own white card, so it
 reads the same in GitHub's light and dark themes. Standard library only. Nothing here comes from any game's picture.
 """
 import html, json, pathlib, sys
@@ -281,6 +282,99 @@ LANE_LINES = {
 }
 
 
+# Phase 6's coverage map for outside readers (10 Dec 2026): what each box measures and where it stands, in plain words.
+# Curated from the working map of 1 Dec, brought up to date (the architecture review, the measure-only build a186-gbb5).
+COVERAGE = [
+    ('What a frame costs, piece by piece',
+     'Tools that split a frame\'s time and memory into its parts, so a fix can aim at the part that costs most.', [
+        ('CPU time of each graphics thread', 'partial', 'In the measure-only build; not yet run.'),
+        ('GPU time per kind of pass', 'partial', 'In the alpha, off in the control: turned on for one batch.'),
+        ('What the graphics front waits for', 'partial', 'In the alpha, log only: about 12.5 ms a frame.'),
+        ('The back\'s time by code region', 'partial', 'A sampler in the alpha; needs symbols to name regions.'),
+        ('Memory maps on a clock', 'partial', 'In the measure-only build: pools and heap pages by fill.'),
+        ('Upload bytes every 5 s', 'partial', 'In the measure-only build; not yet run.'),
+        ('Who holds the memory pool', 'done', 'Read from 101 control runs: slack and GPU-written images.'),
+        ('Memory packing against hitches', 'done', 'During the big load, nearly every slow window was unpacking.'),
+        ('System calls and kernel locks', 'notyet', 'Hidden inside the core threads; needs a build.'),
+        ('JIT compile cost per hitch', 'notyet', 'Would show whether compiling ahead could help.'),
+     ]),
+    ('Picture, sound and feel',
+     'What a player notices beyond frame rate. Each needs a tool that gives the same number twice.', [
+        ('Hitch trace on the control', 'partial', 'The alpha bins frame times; the rule for a hitch is fixed.'),
+        ('One flash counter', 'partial', 'Two exist (in the emulator, and from a capture); pick one.'),
+        ('Game speed', 'partial', 'The alpha can log it; not on in the control yet.'),
+        ('Capture in every start', 'notyet', 'A full-rate video beside every scripted start.'),
+        ('Audio dropouts', 'notyet', 'Dropouts a minute and time lost, from a capture with sound.'),
+        ('Input lag', 'notyet', 'Milliseconds from a button press to the frame that shows it.'),
+        ('Rendering checks', 'notyet', 'Missing or wrong objects at fixed camera points.'),
+     ]),
+    ('Unattended starts',
+     'A small computer cabled to the console runs scripted starts on its own, so batches run overnight.', [
+        ('Safety checklist', 'done', 'Written and approved before the first start.'),
+        ('The runner, built and guarded', 'done', 'Stops itself on a wrong settings file or a fast start.'),
+        ('Batches overnight', 'done', 'Every phase 4 batch since late November.'),
+        ('Hand against runner', 'partial', 'The check that runner starts match hand starts, 4 and 4.'),
+        ('Saved cache copies', 'partial', 'Each start restores the same caches from a checked copy.'),
+     ]),
+    ('Coverage still without a number',
+     'Parts of the game and of play that no tool measures yet.', [
+        ('Long sessions', 'partial', 'Hand play only: memory wears by about 190-490 MiB a session.'),
+        ('Crashes per 100 starts, by kind', 'partial', 'Every start is sorted; a rate is not compiled yet.'),
+        ('Later areas', 'partial', 'Routes exist; floors measured for one later area.'),
+        ('Handheld or docked, per run', 'partial', 'Not yet recorded as a column for every run.'),
+        ('Restart against reload', 'notyet', 'Memory after each, at the same point in the game.'),
+        ('In-game time at each stop', 'notyet', 'Needs area markers in the log.'),
+     ]),
+    ('Reading it all',
+     'Turning the numbers into a picture of what the emulator does, kept up to date.', [
+        ('Architecture review', 'done', '14 parts of the design, 7 candidate changes, each with a test.'),
+        ('Living evaluation report', 'partial', 'Every batch updates it; corrections are kept in the open.'),
+     ]),
+]
+
+
+def coverage():
+    W, x0, cols, gapx, gapy = 1100, 20, 3, 10, 10
+    cw = (W - 2 * x0 - 28 - (cols - 1) * gapx) // cols
+    blocks, y = [], 104
+    for title, summary, items in COVERAGE:
+        d = wrap(summary, 150)
+        rows, ih = [], []
+        for r in range(0, len(items), cols):
+            row = [(t, st, wrap(desc, 50)) for t, st, desc in items[r:r + cols]]
+            rows.append(row)
+            ih.append(max(30 + len(w) * 16 for *_, w in row) + 6)
+        h = 34 + len(d) * 17 + 8 + sum(ih) + gapy * (len(ih) - 1) + 14
+        blocks.append((title, d, rows, ih, y, h))
+        y += h + 10
+    H = y + 10
+    n = {k: sum(1 for *_, its in COVERAGE for it in its if it[1] == k) for k in ('done', 'partial', 'notyet')}
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 6: the coverage map, box by box (10 Dec 2026)</text>',
+         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Phase 6 ends when every box has a number from a tool that repeats. '
+         f'{n["done"]} done, {n["partial"]} in progress, {n["notyet"]} not started.</text>',
+         legend(x0, 84, [('done', 'has a number'), ('partial', 'in progress'), ('notyet', 'not started')])]
+    for title, d, rows, ih, y, h in blocks:
+        s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{h}" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>')
+        s.append(f'<text x="{x0 + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{INK}">{esc(title)}</text>')
+        for k, line in enumerate(d):
+            s.append(f'<text x="{x0 + 14}" y="{y + 44 + k * 17}" font-size="12.5" fill="{MUTE}">{esc(line)}</text>')
+        yy = y + 44 + len(d) * 17
+        for row, rh in zip(rows, ih):
+            for j, (t, st, w) in enumerate(row):
+                f, b, tc = STATE[st]
+                bx = x0 + 14 + j * (cw + gapx)
+                dash = ' stroke-dasharray="4 3"' if st == 'notyet' else ''
+                s.append(f'<rect x="{bx}" y="{yy}" width="{cw}" height="{rh}" rx="6" fill="{f}" stroke="{b}"{dash}/>')
+                s.append(f'<text x="{bx + 10}" y="{yy + 19}" font-size="13" font-weight="600" fill="{tc}">{esc(t)}</text>')
+                for k, line in enumerate(w):
+                    s.append(f'<text x="{bx + 10}" y="{yy + 37 + k * 16}" font-size="12" fill="{tc}">{esc(line)}</text>')
+            yy += rh + gapy
+    s.append('</svg>')
+    return '\n'.join(s)
+
+
 # The frame relay on the alpha (EVALUATION/CURRENT.md, corpus read of 4 Dec 2026: 484 field-route runs, ms a frame)
 STAGES = [
     ("The game's CPU", 'runs the game', '~11 ms', '~16 ms', 'notyet'),
@@ -342,4 +436,5 @@ if __name__ == '__main__':
     (out / 'roadmap.svg').write_text(roadmap())
     (out / 'phase4-lanes.svg').write_text(lanes())
     (out / 'frame-relay.svg').write_text(relay())
+    (out / 'phase6-coverage.svg').write_text(coverage())
     print('wrote', out / 'roadmap.svg', out / 'phase4-lanes.svg', out / 'frame-relay.svg')

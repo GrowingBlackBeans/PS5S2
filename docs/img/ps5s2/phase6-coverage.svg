@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1367" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1100" height="1367" rx="12" fill="#FFFFFF"/>
+<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">Phase 6: the coverage map, box by box (10 Dec 2026)</text>
+<text x="20" y="56" font-size="13" fill="#5F5E5A">Phase 6 ends when every box has a number from a tool that repeats. 6 done, 16 in progress, 8 not started.</text>
+<rect x="20" y="74" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11"/><text x="40" y="85" font-size="12" fill="#5F5E5A">has a number</text><rect x="134" y="74" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="154" y="85" font-size="12" fill="#5F5E5A">in progress</text><rect x="241" y="74" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780"/><text x="261" y="85" font-size="12" fill="#5F5E5A">not started</text>
+<rect x="20" y="104" width="1060" height="359" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>
+<text x="34" y="128" font-size="15" font-weight="600" fill="#1A201D">What a frame costs, piece by piece</text>
+<text x="34" y="148" font-size="12.5" fill="#5F5E5A">Tools that split a frame&#x27;s time and memory into its parts, so a fix can aim at the part that costs most.</text>
+<rect x="34" y="165" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="184" font-size="13" font-weight="600" fill="#633806">CPU time of each graphics thread</text>
+<text x="44" y="202" font-size="12" fill="#633806">In the measure-only build; not yet run.</text>
+<rect x="381" y="165" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="184" font-size="13" font-weight="600" fill="#633806">GPU time per kind of pass</text>
+<text x="391" y="202" font-size="12" fill="#633806">In the alpha, off in the control: turned on for</text>
+<text x="391" y="218" font-size="12" fill="#633806">one batch.</text>
+<rect x="728" y="165" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="738" y="184" font-size="13" font-weight="600" fill="#633806">What the graphics front waits for</text>
+<text x="738" y="202" font-size="12" fill="#633806">In the alpha, log only: about 12.5 ms a frame.</text>
+<rect x="34" y="243" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="262" font-size="13" font-weight="600" fill="#633806">The back&#x27;s time by code region</text>
+<text x="44" y="280" font-size="12" fill="#633806">A sampler in the alpha; needs symbols to name</text>
+<text x="44" y="296" font-size="12" fill="#633806">regions.</text>
+<rect x="381" y="243" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="262" font-size="13" font-weight="600" fill="#633806">Memory maps on a clock</text>
+<text x="391" y="280" font-size="12" fill="#633806">In the measure-only build: pools and heap pages by</text>
+<text x="391" y="296" font-size="12" fill="#633806">fill.</text>
+<rect x="728" y="243" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="738" y="262" font-size="13" font-weight="600" fill="#633806">Upload bytes every 5 s</text>
+<text x="738" y="280" font-size="12" fill="#633806">In the measure-only build; not yet run.</text>
+<rect x="34" y="321" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="44" y="340" font-size="13" font-weight="600" fill="#27500A">Who holds the memory pool</text>
+<text x="44" y="358" font-size="12" fill="#27500A">Read from 101 control runs: slack and GPU-written</text>
+<text x="44" y="374" font-size="12" fill="#27500A">images.</text>
+<rect x="381" y="321" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="391" y="340" font-size="13" font-weight="600" fill="#27500A">Memory packing against hitches</text>
+<text x="391" y="358" font-size="12" fill="#27500A">During the big load, nearly every slow window was</text>
+<text x="391" y="374" font-size="12" fill="#27500A">unpacking.</text>
+<rect x="728" y="321" width="337" height="68" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="738" y="340" font-size="13" font-weight="600" fill="#444441">System calls and kernel locks</text>
+<text x="738" y="358" font-size="12" fill="#444441">Hidden inside the core threads; needs a build.</text>
+<rect x="34" y="399" width="337" height="52" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="44" y="418" font-size="13" font-weight="600" fill="#444441">JIT compile cost per hitch</text>
+<text x="44" y="436" font-size="12" fill="#444441">Would show whether compiling ahead could help.</text>
+<rect x="20" y="473" width="1060" height="281" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>
+<text x="34" y="497" font-size="15" font-weight="600" fill="#1A201D">Picture, sound and feel</text>
+<text x="34" y="517" font-size="12.5" fill="#5F5E5A">What a player notices beyond frame rate. Each needs a tool that gives the same number twice.</text>
+<rect x="34" y="534" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="553" font-size="13" font-weight="600" fill="#633806">Hitch trace on the control</text>
+<text x="44" y="571" font-size="12" fill="#633806">The alpha bins frame times; the rule for a hitch</text>
+<text x="44" y="587" font-size="12" fill="#633806">is fixed.</text>
+<rect x="381" y="534" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="553" font-size="13" font-weight="600" fill="#633806">One flash counter</text>
+<text x="391" y="571" font-size="12" fill="#633806">Two exist (in the emulator, and from a capture);</text>
+<text x="391" y="587" font-size="12" fill="#633806">pick one.</text>
+<rect x="728" y="534" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="738" y="553" font-size="13" font-weight="600" fill="#633806">Game speed</text>
+<text x="738" y="571" font-size="12" fill="#633806">The alpha can log it; not on in the control yet.</text>
+<rect x="34" y="612" width="337" height="68" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="44" y="631" font-size="13" font-weight="600" fill="#444441">Capture in every start</text>
+<text x="44" y="649" font-size="12" fill="#444441">A full-rate video beside every scripted start.</text>
+<rect x="381" y="612" width="337" height="68" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="391" y="631" font-size="13" font-weight="600" fill="#444441">Audio dropouts</text>
+<text x="391" y="649" font-size="12" fill="#444441">Dropouts a minute and time lost, from a capture</text>
+<text x="391" y="665" font-size="12" fill="#444441">with sound.</text>
+<rect x="728" y="612" width="337" height="68" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="738" y="631" font-size="13" font-weight="600" fill="#444441">Input lag</text>
+<text x="738" y="649" font-size="12" fill="#444441">Milliseconds from a button press to the frame that</text>
+<text x="738" y="665" font-size="12" fill="#444441">shows it.</text>
+<rect x="34" y="690" width="337" height="52" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="44" y="709" font-size="13" font-weight="600" fill="#444441">Rendering checks</text>
+<text x="44" y="727" font-size="12" fill="#444441">Missing or wrong objects at fixed camera points.</text>
+<rect x="20" y="764" width="1060" height="219" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>
+<text x="34" y="788" font-size="15" font-weight="600" fill="#1A201D">Unattended starts</text>
+<text x="34" y="808" font-size="12.5" fill="#5F5E5A">A small computer cabled to the console runs scripted starts on its own, so batches run overnight.</text>
+<rect x="34" y="825" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="44" y="844" font-size="13" font-weight="600" fill="#27500A">Safety checklist</text>
+<text x="44" y="862" font-size="12" fill="#27500A">Written and approved before the first start.</text>
+<rect x="381" y="825" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="391" y="844" font-size="13" font-weight="600" fill="#27500A">The runner, built and guarded</text>
+<text x="391" y="862" font-size="12" fill="#27500A">Stops itself on a wrong settings file or a fast</text>
+<text x="391" y="878" font-size="12" fill="#27500A">start.</text>
+<rect x="728" y="825" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="738" y="844" font-size="13" font-weight="600" fill="#27500A">Batches overnight</text>
+<text x="738" y="862" font-size="12" fill="#27500A">Every phase 4 batch since late November.</text>
+<rect x="34" y="903" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="922" font-size="13" font-weight="600" fill="#633806">Hand against runner</text>
+<text x="44" y="940" font-size="12" fill="#633806">The check that runner starts match hand starts, 4</text>
+<text x="44" y="956" font-size="12" fill="#633806">and 4.</text>
+<rect x="381" y="903" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="922" font-size="13" font-weight="600" fill="#633806">Saved cache copies</text>
+<text x="391" y="940" font-size="12" fill="#633806">Each start restores the same caches from a checked</text>
+<text x="391" y="956" font-size="12" fill="#633806">copy.</text>
+<rect x="20" y="993" width="1060" height="203" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>
+<text x="34" y="1017" font-size="15" font-weight="600" fill="#1A201D">Coverage still without a number</text>
+<text x="34" y="1037" font-size="12.5" fill="#5F5E5A">Parts of the game and of play that no tool measures yet.</text>
+<rect x="34" y="1054" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="1073" font-size="13" font-weight="600" fill="#633806">Long sessions</text>
+<text x="44" y="1091" font-size="12" fill="#633806">Hand play only: memory wears by about 190-490 MiB</text>
+<text x="44" y="1107" font-size="12" fill="#633806">a session.</text>
+<rect x="381" y="1054" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="1073" font-size="13" font-weight="600" fill="#633806">Crashes per 100 starts, by kind</text>
+<text x="391" y="1091" font-size="12" fill="#633806">Every start is sorted; a rate is not compiled yet.</text>
+<rect x="728" y="1054" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="738" y="1073" font-size="13" font-weight="600" fill="#633806">Later areas</text>
+<text x="738" y="1091" font-size="12" fill="#633806">Routes exist; floors measured for one later area.</text>
+<rect x="34" y="1132" width="337" height="52" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="44" y="1151" font-size="13" font-weight="600" fill="#633806">Handheld or docked, per run</text>
+<text x="44" y="1169" font-size="12" fill="#633806">Not yet recorded as a column for every run.</text>
+<rect x="381" y="1132" width="337" height="52" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="391" y="1151" font-size="13" font-weight="600" fill="#444441">Restart against reload</text>
+<text x="391" y="1169" font-size="12" fill="#444441">Memory after each, at the same point in the game.</text>
+<rect x="728" y="1132" width="337" height="52" rx="6" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="738" y="1151" font-size="13" font-weight="600" fill="#444441">In-game time at each stop</text>
+<text x="738" y="1169" font-size="12" fill="#444441">Needs area markers in the log.</text>
+<rect x="20" y="1206" width="1060" height="141" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>
+<text x="34" y="1230" font-size="15" font-weight="600" fill="#1A201D">Reading it all</text>
+<text x="34" y="1250" font-size="12.5" fill="#5F5E5A">Turning the numbers into a picture of what the emulator does, kept up to date.</text>
+<rect x="34" y="1267" width="337" height="68" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="44" y="1286" font-size="13" font-weight="600" fill="#27500A">Architecture review</text>
+<text x="44" y="1304" font-size="12" fill="#27500A">14 parts of the design, 7 candidate changes, each</text>
+<text x="44" y="1320" font-size="12" fill="#27500A">with a test.</text>
+<rect x="381" y="1267" width="337" height="68" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="391" y="1286" font-size="13" font-weight="600" fill="#633806">Living evaluation report</text>
+<text x="391" y="1304" font-size="12" fill="#633806">Every batch updates it; corrections are kept in</text>
+<text x="391" y="1320" font-size="12" fill="#633806">the open.</text>
+</svg>
