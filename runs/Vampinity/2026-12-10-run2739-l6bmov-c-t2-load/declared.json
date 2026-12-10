@@ -1,0 +1,23 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2739-l6bmov-c-t2-load",
+ "batch": "6b",
+ "kit": "v10e2",
+ "arm": "c (control: both AV1 lines on, as in play)",
+ "start": "c-t2",
+ "role": "measured",
+ "arm_lines": [],
+ "control": true,
+ "counted": true,
+ "route": "first-start opening (route-v10e, 1,000 s cap)",
+ "intended_cache": "the arm's own route-warm store",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW",
+  "env": "v4.0d play env"
+ },
+ "ending": "script_end",
+ "notes": "Movie 2 (C+5..C+150): 9,238 frames, 59.9 fps, 16 late dropped (body 13), worst 5 s frame line 64.6 ms, 0 pipelines built in the window. Movie 1 (second figure): 44.82 fps, 406 late dropped, worst 345.8 ms.",
+ "written": "2026-12-10"
+}

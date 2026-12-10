@@ -1,0 +1,25 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2743-l6bmov-t-t3-load",
+ "batch": "6b",
+ "kit": "v10e4",
+ "arm": "t (EDEN_NX2_AV1_THREADS=8 removed)",
+ "start": "t-t3",
+ "role": "measured",
+ "arm_lines": [
+  "EDEN_NX2_AV1_THREADS=8 removed"
+ ],
+ "control": false,
+ "counted": true,
+ "route": "first-start opening (route-v10e, 1,000 s cap)",
+ "intended_cache": "the arm's own route-warm store",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW",
+  "env": "v4.0d play env"
+ },
+ "ending": "script_end",
+ "notes": "Movie 2 (C+5..C+150): 9,235 frames, 59.9 fps, 19 late dropped (body 15), worst 5 s frame line 46.0 ms, 14 pipelines built in the window. Movie 1 (second figure): 46.17 fps, 360 late dropped, worst 110.1 ms.",
+ "written": "2026-12-10"
+}

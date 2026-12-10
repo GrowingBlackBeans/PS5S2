@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2726-l6bmov-t-t2-load",
+ "batch": "6b",
+ "kit": "v10d",
+ "arm": "t (EDEN_NX2_AV1_THREADS=8 removed)",
+ "start": "t-t2",
+ "role": "measured",
+ "arm_lines": [
+  "EDEN_NX2_AV1_THREADS=8 removed"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "kit v10d's store gate misread the reused store (an error in the kit's own gate); its read stopped the arm",
+ "route": "first-start opening (route-v10e, 1,000 s cap)",
+ "intended_cache": "the arm's own route-warm store",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW",
+  "env": "v4.0d play env"
+ },
+ "ending": "script_end",
+ "notes": "Movie 2 (C+5..C+150): 9,241 frames, 59.9 fps, 13 late dropped (body 11), worst 5 s frame line 38.5 ms, 2 pipelines built in the window. Movie 1 (second figure): 57.41 fps, 27 late dropped, worst 99.4 ms.",
+ "written": "2026-12-09"
+}
