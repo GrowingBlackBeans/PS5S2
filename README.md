@@ -3,8 +3,8 @@
 **Making a Switch 2 game playable on a base PS5, measured one change at a time.**
 
 PS5S2 carries on the work of [Green Hat Boy](https://github.com/Vampinity/GreenHatBoy) (GHB) and keeps its full
-history. It adds GrowingBlackBeans' measuring tools, docs and builds. The emulator is **EglantinePS5**, a PS5 port of
-the Eden Switch emulator, run as homebrew.
+history. It adds GrowingBlackBeans' measuring tools, docs and builds. The emulator was **EglantinePS5**, a PS5 port
+of the Eden Switch emulator, run as homebrew; now, it's **PS5S2**.
 
 > [!IMPORTANT]
 > **Unofficial and experimental. No game is included here, and none is linked.** This repository holds emulator work,
