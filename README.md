@@ -115,8 +115,29 @@ through the gate and judged on all four numbers. Its order:
 3. **Phase 6 far enough to judge a change**, at minimum the hitch trace and a flash count on the control.
 4. **The candidates, one at a time**, then a release.
 
-There is no date for alpha v2 yet. Phases 5 and 6 end on conditions, and a calendar would hide what they wait on. A date
-will go here once phase 4 is read and phase 5's "live" is defined.
+**Estimate (10 December): alpha v2 about the end of January 2027.** The range runs from about 20 January to
+mid-February.
+
+| Step | When (estimated) | What it takes |
+|---|---|---|
+| Phase 4 met | about 20 Dec | lane 5's last sittings, the docked split, the refusal fit |
+| Batch IN | about 21-23 Dec | the instruments build: what each instrument costs, including the flash counter |
+| The gate live, phase 6's minimum | by about 5 Jan | "live" defined, a first change through the gate, a hitch trace and a flash count on the control |
+| Stable candidates (S1′, S3, S2) | about 5-15 Jan | per candidate: a build, its own shader store (about 4.5 h), one sitting (about 6 h) |
+| Fast candidates (F1's spike, then F2 or F3) | about 12-24 Jan | after IN and F1, as the candidate sheets order them |
+| Release check | about 24-31 Jan | every route cold and warm against the floors, and long play sessions |
+
+**What it assumes:**
+- the console runs most days through the holidays;
+- about half of the candidates pass the gate;
+- M1 (keeping pipelines through play) waits for the release after.
+
+**What moves it:**
+- a candidate that fails, or that fixes one number by worsening another;
+- holidays;
+- a second console, which would pull it in by about a week.
+
+Phases 5 and 6 still end on conditions, not dates, so this estimate gets revised as each step is read.
 
 ## What's here
 - `docs/MEASURING.md`, `docs/RUN-CONTRACT.md`: the measuring rules and what a run records.
