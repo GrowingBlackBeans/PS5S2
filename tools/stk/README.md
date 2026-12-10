@@ -23,7 +23,8 @@ only; it reads and never writes, except `--out`. Missing numbers are `null` with
 
 Is each start on the control's base: the alpha T186 eboot (told by the boot trace's compile time,
 `01.219.028 (Nov 14 2026 23:24:15)`, since every later T-build prints the same version number), and the alpha's env
-changed only by the test's own lines (from `declared.json`, or `--arm`)? Swap-ahead 2048 is allowed on 13.x only. A
+changed only by the test's own lines, taken from the batch's frozen rules (`--arm`, or `--arm-map` written from
+them; a run's own `declared.json` can only fail it)? Swap-ahead 2048 is allowed on 13.x only. A
 named test build passes only with `--allow-build`. Exit 1 if any start is off base. GrowingBlackBeans', 10 Dec 2026.
 The run-folder tests need `GBB_PKG` (a folder with the alpha env and runs); without it they're skipped.
 

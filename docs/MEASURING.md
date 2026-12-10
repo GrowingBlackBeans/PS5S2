@@ -44,6 +44,14 @@ Firmware and console mode may differ (12.40 and docked are agreed); the build an
   It reads the build from the boot trace and the env from each run, takes the test's lines from `declared.json`
   (or `--arm`), and says "control base", "control base + arm" or "OFF BASE" with the reasons. Exit 1 if any start
   is off base.
+- **The test's own lines come from the batch's frozen rules**, never from a run's own `declared.json`, so no run can
+  declare itself onto the base. `base_check.py` takes them from `--arm` or from `--arm-map`, a run-by-run list that the
+  batch's tooling writes from the frozen rules (`after.py` does). A line a run declares that the rules don't give it
+  puts the run off base. (Vampinity's review of PR #105.)
+- **Earlier results are read the same way.** A result from before 10 Dec counts if its starts pass the check; if not,
+  it keeps its label. Batch D, for example: its starts ran on T186 with the 13.x swap-ahead (2048) on 12.40, then on
+  T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` on. They're labelled with that base. D's question is answered on the
+  control by DG (G not repeated there), and that's what the roadmap counts.
 - **A run off base isn't thrown away.** It is labelled "on <build + env>". It can inform, but it can't close a
   roadmap item, settle a switch's verdict, or count toward a phase.
 - **Reviews check it first.** Before approving any PR whose result is meant for the roadmap, run the base check on

@@ -61,16 +61,36 @@ class Rule(unittest.TestCase):
 
 @unittest.skipUnless(ALPHA_ENV.is_file(), "the package's alpha env isn't on this machine")
 class RealRuns(unittest.TestCase):
-    def run_tool(self, runs):
-        return subprocess.run([sys.executable, "-I", str(HERE / "base_check.py"), *runs, "--alpha-env", str(ALPHA_ENV)],
-                              capture_output=True, text=True)
+    def run_tool(self, runs, *extra):
+        return subprocess.run([sys.executable, "-I", str(HERE / "base_check.py"), *runs, "--alpha-env", str(ALPHA_ENV),
+                               *extra], capture_output=True, text=True)
 
-    def test_our_l5s_controls_and_arms_pass(self):
+    def l5s1(self):
         runs = sorted(glob.glob(str(PKG / "sessions/*/runs/runM1L5S1-0[1-4]-*")))
         if not runs:
             self.skipTest("L5S1 runs not on disk")
-        p = self.run_tool(runs)
+        return runs
+
+    def arm_map(self, d, lines):
+        import json, tempfile
+        f = Path(tempfile.mkdtemp()) / "map.json"
+        f.write_text(json.dumps({"runM1L5S1-04-A1": lines}))
+        return str(f)
+
+    def test_our_l5s_controls_and_arms_pass_with_the_rules_map(self):
+        p = self.run_tool(self.l5s1(), "--arm-map", self.arm_map(None, ["EDEN_STREAM_RING_MIB"]))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+    def test_an_arm_start_without_the_rules_fails(self):
+        # declared.json alone no longer puts a run on the base (review of PR #105)
+        p = self.run_tool(self.l5s1())
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn("runM1L5S1-04-A1: OFF BASE", p.stdout)
+
+    def test_a_declared_line_the_rules_do_not_give_fails(self):
+        # the rules give A1 another line; its declared.json claims STREAM_RING_MIB
+        p = self.run_tool(self.l5s1(), "--arm-map", self.arm_map(None, ["EDEN_GMMU_SPARSE"]))
+        self.assertIn("declared.json claims lines the frozen rules don't give this run", p.stdout)
 
 
 if __name__ == "__main__":

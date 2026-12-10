@@ -5,7 +5,7 @@ A post-alpha roadmap result (phase 4 onwards) counts only if each start ran on t
 the alpha T186 eboot, and the control env changed by the test's own lines and nothing else.
 This tool says, per start, whether that holds, and why not when it doesn't.
 
-    python3 -I base_check.py RUN [RUN ...] --alpha-env PATH [--arm LINE ...] [--json]
+    python3 -I base_check.py RUN [RUN ...] --alpha-env PATH [--arm LINE ...] [--arm-map JSON] [--json]
 
 What it checks, per start:
   - build: the boot trace's version line with its compile time must be the alpha's,
@@ -13,8 +13,11 @@ What it checks, per start:
     so the compile time is what tells them apart. Never accept a build by its version number alone.
   - env: every line that differs from the alpha's own env.txt must be either
       * EDEN_GUEST_SWAP_AHEAD_MIB=2048 on firmware 13.x (the release notes' value; 12288 elsewhere), or
-      * one of the test's own lines: --arm NAME, or declared.json's arm lines
-        (`arm_lines`, `arm.lines_removed`, `arm.lines_added`).
+      * one of the test's own lines, taken from the batch's frozen rules only: --arm NAME (every start), or
+        --arm-map FILE, a JSON object {run folder name: [line, ...]} that the batch's tooling writes from its frozen
+        rules (after.py does). A run's own declared.json is never the source: a run could declare itself onto the
+        base. It is still read, and a line it declares that the rules don't give it makes the run OFF BASE.
+        (Vampinity's review of GHB PR #105, 10 Dec.)
     The harness lines (EDEN_TEST_SCRIPT, EDEN_TEST_BOOT, EDEN_TEST_DISCARD_SAVE) are ignored.
   - firmware and console mode are reported, never failed: 12.40 and docked are agreed bases.
 
@@ -90,13 +93,18 @@ def judge(build_key: str | None, firmware: str | None, env: dict[str, str], alph
 
 
 def check_run(run: Path, alpha_env_path: Path, cli_arm: set[str], alpha_build: str = ALPHA_BUILD,
-              allow_builds: frozenset = frozenset()) -> dict:
+              allow_builds: frozenset = frozenset(), arm_map: dict | None = None) -> dict:
     s = score_run(run, alpha_env_path)
     alpha_env, _ = parse_env_text(alpha_env_path.read_text(errors="replace"))
     envp = run / "env.txt"
     env = parse_env_text(envp.read_text(errors="replace"))[0] if envp.is_file() else {}
-    arm = cli_arm | declared_arm_lines(run)
+    arm = set(cli_arm) | set(arm_map.get(run.name, ()) if arm_map else ())
     out = judge(s.get("build_key"), s.get("firmware"), env, alpha_env, arm, alpha_build, allow_builds)
+    undeclared = sorted(declared_arm_lines(run) - arm)
+    if undeclared:
+        out["on_base"] = False
+        out["verdict"] = "OFF BASE"
+        out["reasons"].append("declared.json claims lines the frozen rules don't give this run: " + ", ".join(undeclared))
     if s.get("build_key") in allow_builds and out["on_base"]:
         out["verdict"] += " (allowed test build)"
     out.update(run=str(run), build=s.get("build_key"), firmware=s.get("firmware"),
@@ -109,6 +117,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--alpha-env", required=True, help="the alpha's env.txt (alpha-T186/PPSA98515/env.txt)")
     ap.add_argument("--arm", action="append", default=[], help="a line the test itself changes (NAME or NAME=value)")
+    ap.add_argument("--arm-map", help="JSON {run folder name: [line, ...]} from the batch's frozen rules")
     ap.add_argument("--alpha-build", default=ALPHA_BUILD)
     ap.add_argument("--allow-build", action="append", default=[],
                     help="a test build's version line, allowed only when the batch's frozen rules name it: the alpha's "
@@ -120,7 +129,10 @@ def main(argv: list[str]) -> int:
         print(f"base_check: no alpha env at {ae}", file=sys.stderr)
         return 2
     arm = {line_name(x) for x in a.arm}
-    rows = [check_run(Path(r), ae, arm, a.alpha_build, frozenset(a.allow_build)) for r in a.runs]
+    amap = None
+    if a.arm_map:
+        amap = {k: {line_name(x) for x in v} for k, v in json.loads(Path(a.arm_map).read_text()).items()}
+    rows = [check_run(Path(r), ae, arm, a.alpha_build, frozenset(a.allow_build), amap) for r in a.runs]
     if a.json:
         print(json.dumps(rows, indent=1))
     else:
