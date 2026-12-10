@@ -17,6 +17,16 @@ definitions, transcribed from `runs/Vampinity/2026-11-15-t186-control-README.md`
 A run folder can be raw (flat, or with `logs/`) or packed (`runs/<author>/…`, logs `.gz`). Standard library
 only; it reads and never writes, except `--out`. Missing numbers are `null` with a reason, never 0.
 
+## The base check (MEASURING.md §1a)
+
+    python3 tools/stk/base_check.py <run folder> [...] --alpha-env <the alpha's env.txt> [--arm LINE] [--allow-build "<version line>"] [--json]
+
+Is each start on the control's base: the alpha T186 eboot (told by the boot trace's compile time,
+`01.219.028 (Nov 14 2026 23:24:15)`, since every later T-build prints the same version number), and the alpha's env
+changed only by the test's own lines (from `declared.json`, or `--arm`)? Swap-ahead 2048 is allowed on 13.x only. A
+named test build passes only with `--allow-build`. Exit 1 if any start is off base. GrowingBlackBeans', 10 Dec 2026.
+The run-folder tests need `GBB_PKG` (a folder with the alpha env and runs); without it they're skipped.
+
 ## Shader store preflight
 
     python3 tools/stk/stamp_guard.py reference.env candidate.env --cpp /path/to/vk_pipeline_prep.cpp
