@@ -1,9 +1,10 @@
 """Draw the README's two SVG figures from data, so they can be redrawn rather than hand-edited (10 Dec 2026).
 
-    python3 -I tools/GrowingBlackBeans/local/readme_figs.py ROADMAP_JSON OUT_DIR
+    python3 -I tools/GrowingBlackBeans/local/readme_figs.py OUT_DIR
 
-Writes OUT_DIR/frame-relay.svg (the frame relay on the alpha), OUT_DIR/roadmap.svg (phases 0-6, every item a box coloured by its state, from roadmap.json) and
-OUT_DIR/phase4-lanes.svg (phase 4's lanes 0-9, from LANES below). Each figure is drawn on its own white card, so it
+Writes OUT_DIR/frame-relay.svg (the frame relay on the alpha), OUT_DIR/roadmap.svg (phases 0-6 for outside readers:
+each phase's goal and meaning, and its main items, from PHASES below) and OUT_DIR/phase4-lanes.svg (phase 4's lanes 0-9:
+what each tested, and its lines, from LANES and LANE_LINES below). Each figure is drawn on its own white card, so it
 reads the same in GitHub's light and dark themes. Standard library only. Nothing here comes from any game's picture.
 """
 import html, json, pathlib, sys
@@ -33,75 +34,251 @@ def legend(x, y, items):
     return ''.join(out)
 
 
-def roadmap(d):
-    phases = d['phases']
-    colw, gap, x0, y0, ih = 192, 10, 20, 96, 22
-    rows = max(len(p['items']) for p in phases)
-    W = x0 * 2 + len(phases) * colw + (len(phases) - 1) * gap
-    H = y0 + 64 + rows * (ih + 4) + 24
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
-         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">The roadmap, phases 0 to 6 (as of {esc(d["as_of"])})</text>',
-         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Each phase ends on a condition, not a date. Every box is one item; its colour is its state.</text>',
-         legend(x0, 80, [('done', 'done'), ('partial', 'part done or in review'), ('notyet', 'not started')])]
-    for i, p in enumerate(phases):
-        x = x0 + i * (colw + gap)
-        f, b, t = STATE[p['state'] if p['state'] in STATE else 'notyet']
-        n = {k: sum(1 for it in p['items'] if it['state'] == k) for k in ('done', 'partial', 'notyet')}
-        s.append(f'<rect x="{x}" y="{y0}" width="{colw}" height="56" rx="8" fill="{f}" stroke="{b}" stroke-width="1.5"/>')
-        s.append(f'<text x="{x + 10}" y="{y0 + 20}" font-size="13" font-weight="600" fill="{t}">{p["no"]}. {esc(clip(p["title"], 25))}</text>')
-        s.append(f'<text x="{x + 10}" y="{y0 + 37}" font-size="11" fill="{t}">{esc(clip(p["goal"], 33))}</text>')
-        s.append(f'<text x="{x + 10}" y="{y0 + 51}" font-size="11" fill="{t}">{n["done"]} done · {n["partial"]} part · {n["notyet"]} not yet</text>')
-        for j, it in enumerate(p['items']):
-            y = y0 + 64 + j * (ih + 4)
-            f, b, t = STATE[it['state'] if it['state'] in STATE else 'notyet']
-            w = 2.2 if it.get('moved') else 1
-            s.append(f'<rect x="{x}" y="{y}" width="{colw}" height="{ih}" rx="5" fill="{f}" stroke="{b}" stroke-width="{w}">'
-                     f'<title>{esc(it["title"])}: {esc(it.get("note", ""))}</title></rect>')
-            s.append(f'<text x="{x + 8}" y="{y + 15}" font-size="11" fill="{t}">{esc(clip(it["title"], 32))}</text>')
-    s.append('</svg>')
-    return '\n'.join(s)
+MONO = 'font-family="SFMono-Regular,Menlo,Consolas,monospace"'
 
 
-# Phase 4's lanes, 10 Dec 2026 (the dossier's phase 4 map of 5 Dec, brought up to date). state: done/partial/notyet/offbase
-LANES = [
-    ('0', 'Already explained', 43, 'done', 'no starts needed'),
-    ('1', 'Finish what was running', 2, 'done', ''),
-    ('2', 'Desk work before console time', 16, 'done', ''),
-    ('3', 'Memory batches A to D', 19, 'done', 'B, C, CR read; D not repeated on the control (DG)'),
-    ('4', 'Everything else, same store', 30, 'done', 'mixes, singles, partners read; closed 2 Dec'),
-    ('5', 'Lines that need their own shader store', 22, 'partial', 'L5S line by line: m1-m4 quiet, m5 moved; m6, r1-r5 10-12 Dec; 5p, 5v to run on the control'),
-    ('6', 'Lines the field route cannot answer', 6, 'partial', '6c quiet (ours); 6a, 6b ran off the control base: to redo'),
-    ('7', 'Weak verdicts: re-open or accept', 34, 'done', 'the JIT set split (L7W); closed 2 Dec'),
-    ('8', 'Open questions on the roadmap', None, 'partial', 'memory after the field, wear in play answered; park wait to redo on the control'),
-    ('9', 'Close the phase', None, 'partial', 'all quiet lines off (9B) read; docked split 9CF 14 Dec; refusal fit 16 Dec; verdicts'),
+def wrap(text, n):
+    """Greedy word wrap to lines of at most n characters."""
+    out, cur = [], ''
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > n:
+            out.append(cur); cur = w
+        else:
+            cur = f'{cur} {w}' if cur else w
+    return out + ([cur] if cur else [])
+
+
+# The roadmap for outside readers (10 Dec 2026): each phase's goal and what it means, and its main items in plain
+# words. Curated from the working roadmap; internal bookkeeping items are left out. state: done/partial/notyet
+PHASES = [
+    ('0', 'Secure what exists', 'done', 'Nothing can be lost to one command.',
+     "The build branch, the alpha's source and the test recordings are backed up and can be restored.",
+     [('Build branch rescued', 'done'), ("Alpha's source bundled, restored", 'done'), ('Recordings backed up', 'done')]),
+    ('1', 'Read what we already have', 'done', 'Every earlier run scored.',
+     'Before testing anything new, score every run already on file with one shared scorer, and publish what it covers.',
+     [('One scorer for every run', 'done'), ('1,332 earlier runs scored', 'done'), ('Memory readers for the logs', 'done'),
+      ('Coverage report published', 'done')]),
+    ('2', 'Write the rules down', 'done', 'How to measure is written in the repo.',
+     'How a run is set up, what it records, which numbers count, and in what order problems are taken.',
+     [('Measuring rules', 'done'), ('Run contract: ten fixed numbers', 'done'), ('Order of priorities', 'done'),
+      ('No game pictures in the repo', 'done')]),
+    ('3', 'Make the control real', 'done', 'One stable, repeatable reference.',
+     "The control is the unchanged alpha with its own settings file. Every test is a difference from it, so it has to repeat.",
+     [('Source rebuilds identically', 'done'), ('Control on three firmwares', 'done'), ('Control runs packed, shared', 'done'),
+      ('Scripted route arrives 5 of 5', 'done')]),
+    ('4', 'Explain the control', 'partial', 'No setting in the control unexplained.',
+     "The control's settings file has 172 lines. Each is tested on and off against the control, lane by lane (below), "
+     'and gets a verdict.',
+     [('Every line mapped to a lane', 'done'), ('Settings screened, bisected', 'done'), ('Memory batches A to D', 'done'),
+      ('Same-store lines (lane 4)', 'done'), ('Weak verdicts re-tested (lane 7)', 'done'), ("Where a frame's time goes", 'done'),
+      ('Memory wear in long play', 'done'), ('Base check on every result', 'done'), ('Own-store lines (lane 5)', 'partial'),
+      ('Picture, movies, long play (6)', 'partial'), ('Docked, quiet lines off', 'partial'), ('Memory refusals: the fit', 'partial'),
+      ('Verdicts written up', 'partial')]),
+    ('5', 'Build the gate', 'partial', 'Every change judged by the same gate.',
+     'Noise floors from identical control runs, a permutation test, and four stages: stable, picture, fast, smooth.',
+     [('Noise floors, cold and warm', 'done'), ('The gate tool', 'done'), ('Warm starts start the same', 'done'),
+      ('Memory at the wall measured', 'done'), ('Crashes and refusals scored', 'done'), ('The frame after a black screen', 'done'),
+      ('Picture stage: flash counter', 'partial')]),
+    ('6', 'Finish the regime', 'partial', 'Every part of the coverage map has a number.',
+     'Frame time, hitches, memory, flashes, crashes, audio and input lag, each measured by a tool that repeats.',
+     [('Architecture review', 'done'), ('Five scripted routes', 'partial'), ('Unattended starts', 'partial'),
+      ('Hitch trace on the control', 'partial'), ('One flash counter', 'partial'), ('Living evaluation report', 'partial'),
+      ('Measure-only instruments build', 'partial'), ('Capture in every start', 'notyet'), ('Audio dropouts', 'notyet'),
+      ('Input lag', 'notyet')]),
 ]
 
 
-def lanes():
-    W, x0, y0, rh = 1100, 20, 104, 40
-    H = y0 + len(LANES) * (rh + 6) + 20
-    total = sum(n for *_, n, _, _ in [(l[0], l[1], l[2], l[3], l[4]) for l in LANES] if n)
+def roadmap(as_of='10 Dec 2026'):
+    W, x0, lw, gap = 1100, 20, 330, 16
+    cx = x0 + lw + gap                      # where the item boxes start
+    cols, cw, ch, cg = 3, 232, 28, 6       # item boxes: 3 a row
+    rows_out, y = [], 100
+    for no, title, st, goal, desc, items in PHASES:
+        d = wrap(desc, 50)
+        lh = 30 + 20 + len(d) * 17 + 14     # title, goal, description
+        n = (len(items) + cols - 1) // cols
+        ih = n * (ch + cg) - cg
+        h = max(lh, ih)
+        rows_out.append((no, title, st, goal, d, items, y, h))
+        y += h + 14
+    H = y + 6
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
          f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
-         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 4: every line of the control, by lane (10 Dec 2026)</text>',
-         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">The control\'s settings file has 172 lines. Each lane groups lines that are tested the same way; '
-         f'{total} lines sit in lanes 0-7.</text>',
-         legend(x0, 84, [('done', 'closed'), ('partial', 'in progress'), ('offbase', 'part ran off the control base')])]
-    for i, (no, title, n, st, note) in enumerate(LANES):
-        y = y0 + i * (rh + 6)
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">The roadmap, phases 0 to 6 ({esc(as_of)})</text>',
+         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Each phase ends on a condition, not a date. On the left, the phase and '
+         f'what it means; on the right, its main pieces of work.</text>',
+         legend(x0, 82, [('done', 'done'), ('partial', 'in progress'), ('notyet', 'not started')])]
+    for no, title, st, goal, d, items, y, h in rows_out:
         f, b, t = STATE[st]
-        s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{rh}" rx="7" fill="{f}" stroke="{b}"/>')
-        s.append(f'<text x="{x0 + 12}" y="{y + 25}" font-size="15" font-weight="600" fill="{t}">{esc(no)}</text>')
-        s.append(f'<text x="{x0 + 40}" y="{y + 25}" font-size="14" font-weight="600" fill="{t}">{esc(title)}</text>')
-        if n:
-            s.append(f'<text x="{x0 + 360}" y="{y + 25}" font-size="13" fill="{t}">{n} lines</text>')
-        s.append(f'<text x="{x0 + 440}" y="{y + 25}" font-size="12" fill="{t}">{esc(clip(note, 95))}</text>')
-        if no in ('6', '8'):
-            s.append(f'<rect x="{W - x0 - 18}" y="{y + 12}" width="12" height="12" rx="2" fill="{STATE["offbase"][0]}" '
-                     f'stroke="{STATE["offbase"][1]}" stroke-dasharray="4 3"/>')
+        s.append(f'<rect x="{x0}" y="{y}" width="{lw}" height="{h}" rx="8" fill="{f}" stroke="{b}" stroke-width="1.5"/>')
+        s.append(f'<text x="{x0 + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{t}">{no}. {esc(title)}</text>')
+        s.append(f'<text x="{x0 + 14}" y="{y + 44}" font-size="13" font-style="italic" fill="{t}">{esc(goal)}</text>')
+        for k, line in enumerate(d):
+            s.append(f'<text x="{x0 + 14}" y="{y + 66 + k * 17}" font-size="12.5" fill="{t}">{esc(line)}</text>')
+        for j, (it, ist) in enumerate(items):
+            ix, iy = cx + (j % cols) * (cw + cg), y + (j // cols) * (ch + cg)
+            f, b, t = STATE[ist]
+            s.append(f'<rect x="{ix}" y="{iy}" width="{cw}" height="{ch}" rx="6" fill="{f}" stroke="{b}"/>')
+            s.append(f'<text x="{ix + 10}" y="{iy + 18.5}" font-size="12.5" fill="{t}">{esc(it)}</text>')
     s.append('</svg>')
     return '\n'.join(s)
+
+
+# Phase 4's lanes (10 Dec 2026): every line of the control's settings file, in the lane that tests it, with what the
+# lane tested and found, in plain words. The lines are the map of 22 Nov (PHASE4-LINES.md); EDEN_VMA_BLOCK_MIB, mapped
+# to lane 7, was also tested alone in lane 5. state: done/partial; MOVED marks a line whose test moved a number.
+LANES = [
+    ('0', 'Already explained', 'done',
+     'Logging, diagnostic and test-harness lines, plus the guest-swap lines, which already had clear verdicts (turning '
+     'the swapper off crashed 3 of 3 starts). Nothing left to run.'),
+    ('1', 'Finish what was running', 'done',
+     'Two memory-reclaim lines that were already being tested on the console when phase 4 began: finished and read.'),
+    ('2', 'Desk work before console time', 'done',
+     'Guards that never fire on the test route, or that act outside memory. Settled from the code and the logs, '
+     'without console time.'),
+    ('3', 'Memory batches A to D', 'done',
+     'Holds at the big load, memory drains, reserves, scratch memory and wait timers, each taken out against the '
+     'control. Most were quiet; the drain moved. Batch D\'s one lead did not repeat on the control.'),
+    ('4', 'Everything else on the same shader store', 'done',
+     'Driver cache, pipelines, texture cache, game-specific patches, thread placement and the JIT. Tested in mixes, '
+     'then alone where a mix moved; each was quiet alone. Closed 2 Dec.'),
+    ('5', 'Lines that need their own shader store', 'partial',
+     "These lines are part of the shader store's name, so each needs a store of its own before it can be taken out. "
+     'One at a time so far: four quiet, and lazy present moved (without it, memory runs tighter and the big load is '
+     'about 10 s slower). Six more run 10 to 12 Dec. Three pointer lines are not yet tested; the upscale lines go with lane 6.'),
+    ('6', 'Lines the field route cannot answer', 'partial',
+     'Lines that change the picture, act only in movies, or act only after about 9 minutes of play, so they need other '
+     'routes. The long-play line was quiet; the picture and movie lines are to be redone on the control.'),
+    ('7', 'Weak verdicts: re-open or accept', 'done',
+     'Lines whose earlier verdict rested on thin evidence: re-tested or accepted. The JIT set was split line by line; '
+     'its page table is worth about 1 fps. Closed 2 Dec.'),
+    ('8', 'Open questions on the roadmap', 'partial',
+     'Questions that aren\'t one line. Memory after the field and memory wear in long play are answered; the park wait '
+     'is to be redone on the control.'),
+    ('9', 'Close the phase', 'partial',
+     'All the quiet lines off together: handheld done, docked on 14 Dec. Then the memory-refusal fit (16 Dec), and '
+     'the verdicts.'),
+]
+MOVED = {'EDEN_PS5_LAZY_PRESENT'}
+
+
+def lanes():
+    W, x0 = 1100, 20
+    cols, cw, lh = 4, 262, 17                 # the lines: 4 a row, in a code font
+    blocks, y = [], 104
+    for no, title, st, summary in LANES:
+        lines = LANE_LINES.get(no, [])
+        d = wrap(summary, 150)
+        h = 34 + len(d) * 17 + (10 + ((len(lines) + cols - 1) // cols) * lh if lines else 0) + 12
+        blocks.append((no, title, st, d, lines, y, h))
+        y += h + 10
+    H = y + 10
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 4: every line of the control\'s settings, by lane (10 Dec 2026)</text>',
+         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">The control\'s settings file has 172 lines. A lane groups the lines that '
+         f'are tested the same way. Lanes 8 and 9 hold no lines of their own.</text>',
+         legend(x0, 84, [('done', 'closed'), ('partial', 'in progress')]),
+         f'<rect x="{x0 + 250}" y="{74}" width="14" height="14" rx="3" fill="#FFFFFF" stroke="{STATE["partial"][1]}" stroke-width="2"/>'
+         f'<text x="{x0 + 270}" y="{85}" font-size="12" fill="{MUTE}">a line whose test moved a number</text>']
+    for no, title, st, d, lines, y, h in blocks:
+        f, b, t = STATE[st]
+        s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{h}" rx="8" fill="{f}" stroke="{b}" stroke-width="1.2"/>')
+        cnt = f'{len(lines)} lines' if lines else 'no lines of its own'
+        s.append(f'<text x="{x0 + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{t}">{no}. {esc(title)}'
+                 f'<tspan font-size="12.5" font-weight="400" dx="10">{cnt}</tspan></text>')
+        for k, line in enumerate(d):
+            s.append(f'<text x="{x0 + 14}" y="{y + 44 + k * 17}" font-size="12.5" fill="{t}">{esc(line)}</text>')
+        ly = y + 44 + len(d) * 17 + 6
+        for j, name in enumerate(lines):
+            lx, yy = x0 + 14 + (j % cols) * cw, ly + (j // cols) * lh
+            if name in MOVED:
+                s.append(f'<rect x="{lx - 4}" y="{yy - 12}" width="{len(name) * 6.4 + 8:.0f}" height="16" rx="3" fill="#FFFFFF" '
+                         f'stroke="{STATE["partial"][1]}" stroke-width="2"/>')
+            s.append(f'<text x="{lx}" y="{yy}" font-size="10.5" {MONO} fill="{t}">{esc(name)}</text>')
+    s.append('</svg>')
+    return '\n'.join(s)
+
+
+LANE_LINES = {
+    '0': [
+        'EDEN_NX2_TC_LOG', 'EDEN_NX2_HANG_WATCH', 'RADV_PS5_MEMORY_REPORT',
+        'EDEN_NX2_JUNK_TRACE', 'EDEN_NX2_RADV_STALL_DUMP', 'EDEN_GBB_FPS_5S',
+        'EDEN_UP_OOT_FRAME_WAIT', 'EDEN_NX2_DMA_SNAPSHOT', 'EDEN_UP_BLIT_EDGE_CLAMP',
+        'EDEN_UP_WIDE_COMPUTE_SSBOS', 'EDEN_UP_SHADER_PREP', 'RADV_PS5_SUBMIT_THREAD',
+        'EDEN_NX2_GPU_TRANSCODE_MIB', 'EDEN_UP_HEAP_WAIT_MS', 'EDEN_UP_FRITCHII_USAGE_TRACKER',
+        'EDEN_NX2_RADV_COPY_PROP_FREE', 'EDEN_UP_MEM_CENSUS', 'EDEN_PERF_REPORT',
+        'EDEN_GPU_TIME', 'EDEN_NX2_SPLIT_WAITS', 'EDEN_UP_OOT_NATIVE_ZSTD',
+        'EDEN_UP_SKIP_STALE_UPLOADS', 'EDEN_UP_AREA_VMA_SNAPSHOT', 'EDEN_UP_PRESSURE_DRAIN_COUNT',
+        'EDEN_UP_BIG_IMAGE_LOG', 'EDEN_UP_PASSED_ACQUIRE_COUNT', 'EDEN_UP_GPU_READ_THROUGH',
+        'EDEN_UP_FAULT_RESERVE', 'EDEN_UP_FAULT_LAST_TRY', 'EDEN_UP_GPU_READ_THROUGH_LOADS',
+        'EDEN_UP_GPU_READ_THROUGH_LOADS_MIB', 'EDEN_UP_GPU_READ_THROUGH_LOADS_HOLD_MIB', 'EDEN_UP_GPU_READ_THROUGH_LOADS_WAIT_MS',
+        'EDEN_UP_GPU_READ_THROUGH_LOADS_CLOSE_S', 'EDEN_TEST_DISCARD_SAVE', 'EDEN_TEST_BOOT',
+        'EDEN_TEST_SCRIPT', 'EDEN_GUEST_SWAP', 'EDEN_UP_PACK_PRESSURE_MS',
+        'EDEN_UP_PACK_PRESSURE_MIB', 'EDEN_UP_PACK_PRESSURE_COLD_S', 'EDEN_GUEST_SWAP_AHEAD_MIB',
+        'EDEN_GUEST_SWAP_COLD_S',
+    ],
+    '1': [
+        'EDEN_UP_PACK_ON_REFUSAL', 'EDEN_GUEST_SWAP_RECLAIM',
+    ],
+    '2': [
+        'EDEN_UP_HEAP_RESCUE', 'RADV_PS5_INTERNAL_RESERVE_MIB', 'EDEN_UP_VK_OOM_RETRY',
+        'EDEN_UP_GPU_BADALLOC_BACKSTOP', 'EDEN_JIT_RESERVE_LEND', 'EDEN_UP_JIT_LEND_UNDER_FLOOR',
+        'EDEN_NX2_GRAPHICS_PIPELINE_OOM_RETRY', 'EDEN_UP_SHADER_SET_STREAM', 'EDEN_UP_SHADER_SET_INDEX',
+        'EDEN_UP_SHADER_SET_PREPASS_WORKERS', 'EDEN_UP_SHADER_SET_COMPUTE', 'EDEN_UP_SHADER_SET_MESH',
+        'EDEN_NX2_PIPELINE_FAIL_SOFT', 'EDEN_NX2_UPLOAD_CAP_MIB', 'EDEN_UP_CACHE_KEEP_GOOD',
+        'EDEN_NX2_DEFER_WRITEBACK_OOM',
+    ],
+    '3': [
+        'EDEN_UP_LOAD_HOLD', 'EDEN_UP_LOAD_HOLD_FREE_MIB', 'EDEN_UP_HEAP_HOLD_AT_LOAD',
+        'EDEN_UP_HEAP_HOLD_REFILL_MIB', 'EDEN_UP_HEAP_HOLD_SPARE_MIB', 'EDEN_UP_PRESSURE_DRAIN',
+        'EDEN_UP_PRESSURE_DRAIN_PENDING_MIB', 'EDEN_UP_DRAIN_AT_AREA', 'EDEN_GUEST_RESERVE_FLOOR',
+        'EDEN_UP_RESERVE_TABLES', 'EDEN_UP_DMA_SCRATCH_MIB', 'EDEN_UP_TABLE_RESERVE',
+        'EDEN_AREA_CHANGE_SCRATCH_RELEASE', 'EDEN_HEAP_KEEP_ARENAS', 'EDEN_MEMORY_REPORT_THREAD',
+        'EDEN_UP_GUEST_WRITE_WAIT_MS', 'EDEN_UP_JIT_COMMIT_WAIT_MS', 'EDEN_UP_NEW_WAIT_MS',
+        'EDEN_UP_BLOCK_WAIT_TRIM',
+    ],
+    '4': [
+        'EDEN_UP_DRIVER_CACHE_EVERY', 'MESA_SHADER_CACHE_MAX_SIZE', 'RADV_PS5_DISK_CACHE_SKIP_KNOWN',
+        'RADV_PS5_DISK_CACHE_PUT_NEW', 'RADV_PS5_DISK_CACHE_ZLIB_LEVEL', 'EDEN_UP_PREP_UNREAD_HANDLE',
+        'EDEN_PIPELINE_MEMORY_GATE_MIB', 'EDEN_PIPELINE_MEMORY_GATE_MS', 'EDEN_PIPELINE_MEMORY_GATE_WORKERS',
+        'EDEN_UP_SHADER_REMOVAL_REFRESH', 'EDEN_UP_KEEP_BOOT_PIPELINES', 'EDEN_UP_KEEP_BOOT_PIPELINES_FLOOR_MIB',
+        'EDEN_UP_FIRST_START_LIST_WRITE', 'EDEN_NX2_TRANSCODE_WAIT', 'EDEN_UP_AREA_BUDGET',
+        'EDEN_UP_STALE_TARGETS', 'EDEN_UP_TC_SHORT_COLLECT', 'EDEN_UP_TC_OOM_SPARE_FRAMES',
+        'EDEN_NX2_OOT_DYNAMIC_FPS', 'EDEN_UP_OOT_FAST_LOOKUP', 'EDEN_UP_OOT_POLL_BACKOFF',
+        'EDEN_PS5_PIN', 'EDEN_PS5_PLACE', 'EDEN_UP_FRITCHII_WIDEAFF',
+        'EDEN_JIT_DISPATCH_BITS', 'EDEN_NX2_RADV_MESH_COMPUTE_LATE_DEREFS', 'EDEN_NUP_CACHE_MIB',
+        'EDEN_UP_IR_FREE_RUNTIME', 'EDEN_JIT_CACHE_MIB', 'RADV_PS5_DISK_CACHE_DRAIN_EXIT',
+    ],
+    '5': [
+        'EDEN_GMMU_SPARSE', 'EDEN_PS5_LAZY_PRESENT', 'EDEN_NX2_TENSOR',
+        'EDEN_NX2_TENSOR_ONLY', 'EDEN_NX2_TENSOR_BACKGROUND', 'EDEN_NX2_NET_BARRIER',
+        'EDEN_NX2_TABLE_POOL_MIB', 'EDEN_NX2_PAIRED_POINTERS', 'EDEN_NX2_NATIVE_TABLES',
+        'EDEN_NX2_FETCH_COUNT', 'EDEN_GBB_TRUST_COPY', 'EDEN_NX2_RESNAPSHOT',
+        'EDEN_NX2_DOWNLOAD_GUARDS', 'EDEN_STREAM_RING_MIB', 'EDEN_UP_FRITCHII_GRHAND',
+        'EDEN_NX2_TRANSCODE_KEEP_MIB', 'EDEN_NX2_TRANSCODE_THREADS', 'EDEN_TC_SCRATCH_KEEP_MIB',
+        'EDEN_NX2_PIPELINE_WORKERS', 'EDEN_UP_SHADER_PREP_SOURCE_STAMP', 'EDEN_UP_CANONICAL_KEYS',
+        'EDEN_NX2_UPSCALE_SAME_SIZE',
+    ],
+    '6': [
+        'EDEN_NX2_OOT_MAX_RESOLUTION', 'EDEN_NX2_OOT_VISUAL_WORKAROUND', 'EDEN_NX2_RADV_MESH_COMPUTE',
+        'EDEN_NX2_AV1_THREADS', 'EDEN_NX2_AV1_FRAME_DELAY', 'EDEN_KERNEL_RESOURCE_MIB',
+    ],
+    '7': [
+        'EDEN_JIT_TABLE', 'EDEN_JIT_FCMP_ADC', 'EDEN_JIT_CHECKBIT_FLAGS',
+        'EDEN_JIT_FREE_MOVES', 'EDEN_JIT_R13', 'EDEN_JIT_PAGE_REUSE',
+        'EDEN_NX2_NO_UPLOAD_STORE', 'EDEN_NX2_CRAM_RESERVE_MIB', 'EDEN_VMA_BLOCK_MIB',
+        'EDEN_UP_WAIT_RECLAIM', 'EDEN_NX2_BC_COLLECT_MIB', 'EDEN_NX2_TC_TEMP_BUFFER_FRAMES',
+        'EDEN_NX2_TEX_TRIM_MIB', 'EDEN_NX2_AREA_EVICT', 'EDEN_NX2_TC_EXPECTED_MIB',
+        'EDEN_NX2_TC_CRITICAL_MIB', 'EDEN_NX2_TC_KEEP_ASYNC', 'EDEN_NX2_RADV_MESH_COMPUTE_LONE',
+        'EDEN_NX2_ZPASS_PAUSE', 'EDEN_GBB_NAN_GUARD', 'EDEN_GBB_POSITION_INVARIANT',
+        'EDEN_NX2_MASK_UNWRITTEN', 'EDEN_UP_VDEC_BUSY', 'EDEN_UP_FS_NO_THROTTLE',
+        'EDEN_UP_AM_THREADS', 'EDEN_UP_MOVIE_PACE', 'EDEN_UP_MOVIE_CLOCK',
+        'EDEN_UP_NUP_LAZY_DECODE', 'EDEN_GBB_PIPELINE_SAVE_20S', 'EDEN_NX2_PRELOAD_ALL_PIPELINES',
+        'EDEN_UP_IR_FREE', 'EDEN_NX2_UPSCALE_SQUARE', 'EDEN_NX2_COND_TRACE',
+        'EDEN_NX2_QUERY_KEEP_PENDING',
+    ],
+}
 
 
 # The frame relay on the alpha (EVALUATION/CURRENT.md, corpus read of 4 Dec 2026: 484 field-route runs, ms a frame)
@@ -161,9 +338,8 @@ def relay():
 
 
 if __name__ == '__main__':
-    d = json.loads(pathlib.Path(sys.argv[1]).read_text())
-    out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-    (out / 'roadmap.svg').write_text(roadmap(d))
+    out = pathlib.Path(sys.argv[-1]); out.mkdir(parents=True, exist_ok=True)
+    (out / 'roadmap.svg').write_text(roadmap())
     (out / 'phase4-lanes.svg').write_text(lanes())
     (out / 'frame-relay.svg').write_text(relay())
     print('wrote', out / 'roadmap.svg', out / 'phase4-lanes.svg', out / 'frame-relay.svg')

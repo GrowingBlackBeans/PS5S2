@@ -74,7 +74,7 @@ measuring itself. Since 10 December, a result counts only if it ran on the alpha
 
 ## The roadmap
 
-<p align="center"><img src="docs/img/ps5s2/roadmap.svg" width="100%" alt="The roadmap: phases 0 to 6 with every item as a box, coloured done, part done or not started"></p>
+<p align="center"><img src="docs/img/ps5s2/roadmap.svg" width="100%" alt="The roadmap: phases 0 to 6, each with its goal and what it means, and its main pieces of work coloured done, in progress or not started"></p>
 
 Seven phases, built on round 1's game. Each one ends on a condition, not a date. Round 2's games reuse the regime
 and start at phase 3 (make the control real) for each game.
@@ -85,9 +85,9 @@ and start at phase 3 (make the control real) for each game.
 | 1. Read what we already have | Every run scored, the report published | **met** |
 | 2. Write the rules down | Rules and the score row in the repo | **met** |
 | 3. Make the control real | The control is stable | **met** |
-| 4. Explain the control | No control switch unexplained | **in progress**: 18 of 27 items done, 8 part done |
-| 5. Build the gate | The gate is live; the freeze ends | **nearly**: 11 of 12 items done |
-| 6. Finish the regime | Every box has a number | **started**: 1 of 13 done, 6 part done |
+| 4. Explain the control | No control switch unexplained | **in progress**: 8 of 13 items done, 5 in progress |
+| 5. Build the gate | The gate is live; the freeze ends | **nearly**: 6 of 7 items done |
+| 6. Finish the regime | Every box has a number | **started**: 1 of 10 items done, 6 in progress |
 
 ### Phase 4: explain the control
 The alpha's settings file has 172 lines. Phase 4 asks which of them do anything on Ocarina of Time, a batch at a time, each
@@ -95,7 +95,7 @@ line tested on and off against the control on a scripted route. The lines are gr
 to be tested. Lines in the same lane are tested the same way: a desk read, a batch on the control's own shader store, a
 store of their own, or a route other than the field.
 
-<p align="center"><img src="docs/img/ps5s2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9, with their line counts and states"></p>
+<p align="center"><img src="docs/img/ps5s2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9: what each lane tested and found, and every settings line in it"></p>
 
 - **Done:**
   - lanes 4 and 7, batches A to D, the docked screen of the quiet lines (9b), and the report thread (RT);

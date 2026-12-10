@@ -1,56 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 584" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1100" height="584" rx="12" fill="#FFFFFF"/>
-<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">Phase 4: every line of the control, by lane (10 Dec 2026)</text>
-<text x="20" y="56" font-size="13" fill="#5F5E5A">The control's settings file has 172 lines. Each lane groups lines that are tested the same way; 172 lines sit in lanes 0-7.</text>
-<rect x="20" y="74" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11"/><text x="40" y="85" font-size="12" fill="#5F5E5A">closed</text><rect x="92" y="74" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="112" y="85" font-size="12" fill="#5F5E5A">in progress</text><rect x="199" y="74" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/><text x="219" y="85" font-size="12" fill="#5F5E5A">part ran off the control base</text>
-<rect x="20" y="104" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="129" font-size="15" font-weight="600" fill="#27500A">0</text>
-<text x="60" y="129" font-size="14" font-weight="600" fill="#27500A">Already explained</text>
-<text x="380" y="129" font-size="13" fill="#27500A">43 lines</text>
-<text x="460" y="129" font-size="12" fill="#27500A">no starts needed</text>
-<rect x="20" y="150" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="175" font-size="15" font-weight="600" fill="#27500A">1</text>
-<text x="60" y="175" font-size="14" font-weight="600" fill="#27500A">Finish what was running</text>
-<text x="380" y="175" font-size="13" fill="#27500A">2 lines</text>
-<text x="460" y="175" font-size="12" fill="#27500A"></text>
-<rect x="20" y="196" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="221" font-size="15" font-weight="600" fill="#27500A">2</text>
-<text x="60" y="221" font-size="14" font-weight="600" fill="#27500A">Desk work before console time</text>
-<text x="380" y="221" font-size="13" fill="#27500A">16 lines</text>
-<text x="460" y="221" font-size="12" fill="#27500A"></text>
-<rect x="20" y="242" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="267" font-size="15" font-weight="600" fill="#27500A">3</text>
-<text x="60" y="267" font-size="14" font-weight="600" fill="#27500A">Memory batches A to D</text>
-<text x="380" y="267" font-size="13" fill="#27500A">19 lines</text>
-<text x="460" y="267" font-size="12" fill="#27500A">B, C, CR read; D not repeated on the control (DG)</text>
-<rect x="20" y="288" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="313" font-size="15" font-weight="600" fill="#27500A">4</text>
-<text x="60" y="313" font-size="14" font-weight="600" fill="#27500A">Everything else, same store</text>
-<text x="380" y="313" font-size="13" fill="#27500A">30 lines</text>
-<text x="460" y="313" font-size="12" fill="#27500A">mixes, singles, partners read; closed 2 Dec</text>
-<rect x="20" y="334" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="32" y="359" font-size="15" font-weight="600" fill="#633806">5</text>
-<text x="60" y="359" font-size="14" font-weight="600" fill="#633806">Lines that need their own shader store</text>
-<text x="380" y="359" font-size="13" fill="#633806">22 lines</text>
-<text x="460" y="359" font-size="12" fill="#633806">L5S line by line: m1-m4 quiet, m5 moved; m6, r1-r5 10-12 Dec; 5p, 5v to run on the control</text>
-<rect x="20" y="380" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="32" y="405" font-size="15" font-weight="600" fill="#633806">6</text>
-<text x="60" y="405" font-size="14" font-weight="600" fill="#633806">Lines the field route cannot answer</text>
-<text x="380" y="405" font-size="13" fill="#633806">6 lines</text>
-<text x="460" y="405" font-size="12" fill="#633806">6c quiet (ours); 6a, 6b ran off the control base: to redo</text>
-<rect x="1062" y="392" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/>
-<rect x="20" y="426" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="32" y="451" font-size="15" font-weight="600" fill="#27500A">7</text>
-<text x="60" y="451" font-size="14" font-weight="600" fill="#27500A">Weak verdicts: re-open or accept</text>
-<text x="380" y="451" font-size="13" fill="#27500A">34 lines</text>
-<text x="460" y="451" font-size="12" fill="#27500A">the JIT set split (L7W); closed 2 Dec</text>
-<rect x="20" y="472" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="32" y="497" font-size="15" font-weight="600" fill="#633806">8</text>
-<text x="60" y="497" font-size="14" font-weight="600" fill="#633806">Open questions on the roadmap</text>
-<text x="460" y="497" font-size="12" fill="#633806">memory after the field, wear in play answered; park wait to redo on the control</text>
-<rect x="1062" y="484" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/>
-<rect x="20" y="518" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="32" y="543" font-size="15" font-weight="600" fill="#633806">9</text>
-<text x="60" y="543" font-size="14" font-weight="600" fill="#633806">Close the phase</text>
-<text x="460" y="543" font-size="12" fill="#633806">all quiet lines off (9B) read; docked split 9CF 14 Dec; refusal fit 16 Dec; verdicts</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1825" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1100" height="1825" rx="12" fill="#FFFFFF"/>
+<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">Phase 4: every line of the control's settings, by lane (10 Dec 2026)</text>
+<text x="20" y="56" font-size="13" fill="#5F5E5A">The control's settings file has 172 lines. A lane groups the lines that are tested the same way. Lanes 8 and 9 hold no lines of their own.</text>
+<rect x="20" y="74" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11"/><text x="40" y="85" font-size="12" fill="#5F5E5A">closed</text><rect x="92" y="74" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="112" y="85" font-size="12" fill="#5F5E5A">in progress</text>
+<rect x="270" y="74" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#854F0B" stroke-width="2"/><text x="290" y="85" font-size="12" fill="#5F5E5A">a line whose test moved a number</text>
+<rect x="20" y="104" width="1060" height="277" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="128" font-size="15" font-weight="600" fill="#27500A">0. Already explained<tspan font-size="12.5" font-weight="400" dx="10">43 lines</tspan></text>
+<text x="34" y="148" font-size="12.5" fill="#27500A">Logging, diagnostic and test-harness lines, plus the guest-swap lines, which already had clear verdicts (turning the swapper off crashed 3 of 3</text>
+<text x="34" y="165" font-size="12.5" fill="#27500A">starts). Nothing left to run.</text>
+<text x="34" y="188" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TC_LOG</text>
+<text x="296" y="188" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_HANG_WATCH</text>
+<text x="558" y="188" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_MEMORY_REPORT</text>
+<text x="820" y="188" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_JUNK_TRACE</text>
+<text x="34" y="205" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_RADV_STALL_DUMP</text>
+<text x="296" y="205" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GBB_FPS_5S</text>
+<text x="558" y="205" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_OOT_FRAME_WAIT</text>
+<text x="820" y="205" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_DMA_SNAPSHOT</text>
+<text x="34" y="222" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_BLIT_EDGE_CLAMP</text>
+<text x="296" y="222" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_WIDE_COMPUTE_SSBOS</text>
+<text x="558" y="222" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_PREP</text>
+<text x="820" y="222" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_SUBMIT_THREAD</text>
+<text x="34" y="239" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_GPU_TRANSCODE_MIB</text>
+<text x="296" y="239" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_HEAP_WAIT_MS</text>
+<text x="558" y="239" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FRITCHII_USAGE_TRACKER</text>
+<text x="820" y="239" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_RADV_COPY_PROP_FREE</text>
+<text x="34" y="256" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_MEM_CENSUS</text>
+<text x="296" y="256" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PERF_REPORT</text>
+<text x="558" y="256" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GPU_TIME</text>
+<text x="820" y="256" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_SPLIT_WAITS</text>
+<text x="34" y="273" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_OOT_NATIVE_ZSTD</text>
+<text x="296" y="273" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SKIP_STALE_UPLOADS</text>
+<text x="558" y="273" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_AREA_VMA_SNAPSHOT</text>
+<text x="820" y="273" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PRESSURE_DRAIN_COUNT</text>
+<text x="34" y="290" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_BIG_IMAGE_LOG</text>
+<text x="296" y="290" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PASSED_ACQUIRE_COUNT</text>
+<text x="558" y="290" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH</text>
+<text x="820" y="290" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FAULT_RESERVE</text>
+<text x="34" y="307" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FAULT_LAST_TRY</text>
+<text x="296" y="307" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH_LOADS</text>
+<text x="558" y="307" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH_LOADS_MIB</text>
+<text x="820" y="307" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH_LOADS_HOLD_MIB</text>
+<text x="34" y="324" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH_LOADS_WAIT_MS</text>
+<text x="296" y="324" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_READ_THROUGH_LOADS_CLOSE_S</text>
+<text x="558" y="324" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_TEST_DISCARD_SAVE</text>
+<text x="820" y="324" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_TEST_BOOT</text>
+<text x="34" y="341" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_TEST_SCRIPT</text>
+<text x="296" y="341" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GUEST_SWAP</text>
+<text x="558" y="341" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PACK_PRESSURE_MS</text>
+<text x="820" y="341" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PACK_PRESSURE_MIB</text>
+<text x="34" y="358" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PACK_PRESSURE_COLD_S</text>
+<text x="296" y="358" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GUEST_SWAP_AHEAD_MIB</text>
+<text x="558" y="358" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GUEST_SWAP_COLD_S</text>
+<rect x="20" y="391" width="1060" height="90" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="415" font-size="15" font-weight="600" fill="#27500A">1. Finish what was running<tspan font-size="12.5" font-weight="400" dx="10">2 lines</tspan></text>
+<text x="34" y="435" font-size="12.5" fill="#27500A">Two memory-reclaim lines that were already being tested on the console when phase 4 began: finished and read.</text>
+<text x="34" y="458" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PACK_ON_REFUSAL</text>
+<text x="296" y="458" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GUEST_SWAP_RECLAIM</text>
+<rect x="20" y="491" width="1060" height="141" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="515" font-size="15" font-weight="600" fill="#27500A">2. Desk work before console time<tspan font-size="12.5" font-weight="400" dx="10">16 lines</tspan></text>
+<text x="34" y="535" font-size="12.5" fill="#27500A">Guards that never fire on the test route, or that act outside memory. Settled from the code and the logs, without console time.</text>
+<text x="34" y="558" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_HEAP_RESCUE</text>
+<text x="296" y="558" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_INTERNAL_RESERVE_MIB</text>
+<text x="558" y="558" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_VK_OOM_RETRY</text>
+<text x="820" y="558" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GPU_BADALLOC_BACKSTOP</text>
+<text x="34" y="575" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_RESERVE_LEND</text>
+<text x="296" y="575" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_JIT_LEND_UNDER_FLOOR</text>
+<text x="558" y="575" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_GRAPHICS_PIPELINE_OOM_RETRY</text>
+<text x="820" y="575" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_SET_STREAM</text>
+<text x="34" y="592" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_SET_INDEX</text>
+<text x="296" y="592" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_SET_PREPASS_WORKERS</text>
+<text x="558" y="592" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_SET_COMPUTE</text>
+<text x="820" y="592" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_SET_MESH</text>
+<text x="34" y="609" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_PIPELINE_FAIL_SOFT</text>
+<text x="296" y="609" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_UPLOAD_CAP_MIB</text>
+<text x="558" y="609" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_CACHE_KEEP_GOOD</text>
+<text x="820" y="609" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_DEFER_WRITEBACK_OOM</text>
+<rect x="20" y="642" width="1060" height="175" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="666" font-size="15" font-weight="600" fill="#27500A">3. Memory batches A to D<tspan font-size="12.5" font-weight="400" dx="10">19 lines</tspan></text>
+<text x="34" y="686" font-size="12.5" fill="#27500A">Holds at the big load, memory drains, reserves, scratch memory and wait timers, each taken out against the control. Most were quiet; the drain moved.</text>
+<text x="34" y="703" font-size="12.5" fill="#27500A">Batch D&#x27;s one lead did not repeat on the control.</text>
+<text x="34" y="726" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_LOAD_HOLD</text>
+<text x="296" y="726" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_LOAD_HOLD_FREE_MIB</text>
+<text x="558" y="726" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_HEAP_HOLD_AT_LOAD</text>
+<text x="820" y="726" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_HEAP_HOLD_REFILL_MIB</text>
+<text x="34" y="743" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_HEAP_HOLD_SPARE_MIB</text>
+<text x="296" y="743" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PRESSURE_DRAIN</text>
+<text x="558" y="743" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PRESSURE_DRAIN_PENDING_MIB</text>
+<text x="820" y="743" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_DRAIN_AT_AREA</text>
+<text x="34" y="760" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GUEST_RESERVE_FLOOR</text>
+<text x="296" y="760" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_RESERVE_TABLES</text>
+<text x="558" y="760" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_DMA_SCRATCH_MIB</text>
+<text x="820" y="760" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_TABLE_RESERVE</text>
+<text x="34" y="777" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_AREA_CHANGE_SCRATCH_RELEASE</text>
+<text x="296" y="777" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_HEAP_KEEP_ARENAS</text>
+<text x="558" y="777" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_MEMORY_REPORT_THREAD</text>
+<text x="820" y="777" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_GUEST_WRITE_WAIT_MS</text>
+<text x="34" y="794" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_JIT_COMMIT_WAIT_MS</text>
+<text x="296" y="794" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_NEW_WAIT_MS</text>
+<text x="558" y="794" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_BLOCK_WAIT_TRIM</text>
+<rect x="20" y="827" width="1060" height="226" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="851" font-size="15" font-weight="600" fill="#27500A">4. Everything else on the same shader store<tspan font-size="12.5" font-weight="400" dx="10">30 lines</tspan></text>
+<text x="34" y="871" font-size="12.5" fill="#27500A">Driver cache, pipelines, texture cache, game-specific patches, thread placement and the JIT. Tested in mixes, then alone where a mix moved; each was</text>
+<text x="34" y="888" font-size="12.5" fill="#27500A">quiet alone. Closed 2 Dec.</text>
+<text x="34" y="911" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_DRIVER_CACHE_EVERY</text>
+<text x="296" y="911" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">MESA_SHADER_CACHE_MAX_SIZE</text>
+<text x="558" y="911" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_DISK_CACHE_SKIP_KNOWN</text>
+<text x="820" y="911" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_DISK_CACHE_PUT_NEW</text>
+<text x="34" y="928" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_DISK_CACHE_ZLIB_LEVEL</text>
+<text x="296" y="928" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_PREP_UNREAD_HANDLE</text>
+<text x="558" y="928" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PIPELINE_MEMORY_GATE_MIB</text>
+<text x="820" y="928" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PIPELINE_MEMORY_GATE_MS</text>
+<text x="34" y="945" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PIPELINE_MEMORY_GATE_WORKERS</text>
+<text x="296" y="945" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_SHADER_REMOVAL_REFRESH</text>
+<text x="558" y="945" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_KEEP_BOOT_PIPELINES</text>
+<text x="820" y="945" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_KEEP_BOOT_PIPELINES_FLOOR_MIB</text>
+<text x="34" y="962" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FIRST_START_LIST_WRITE</text>
+<text x="296" y="962" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TRANSCODE_WAIT</text>
+<text x="558" y="962" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_AREA_BUDGET</text>
+<text x="820" y="962" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_STALE_TARGETS</text>
+<text x="34" y="979" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_TC_SHORT_COLLECT</text>
+<text x="296" y="979" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_TC_OOM_SPARE_FRAMES</text>
+<text x="558" y="979" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_OOT_DYNAMIC_FPS</text>
+<text x="820" y="979" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_OOT_FAST_LOOKUP</text>
+<text x="34" y="996" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_OOT_POLL_BACKOFF</text>
+<text x="296" y="996" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PS5_PIN</text>
+<text x="558" y="996" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_PS5_PLACE</text>
+<text x="820" y="996" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FRITCHII_WIDEAFF</text>
+<text x="34" y="1013" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_DISPATCH_BITS</text>
+<text x="296" y="1013" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_RADV_MESH_COMPUTE_LATE_DEREFS</text>
+<text x="558" y="1013" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NUP_CACHE_MIB</text>
+<text x="820" y="1013" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_IR_FREE_RUNTIME</text>
+<text x="34" y="1030" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_CACHE_MIB</text>
+<text x="296" y="1030" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">RADV_PS5_DISK_CACHE_DRAIN_EXIT</text>
+<rect x="20" y="1063" width="1060" height="209" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+<text x="34" y="1087" font-size="15" font-weight="600" fill="#633806">5. Lines that need their own shader store<tspan font-size="12.5" font-weight="400" dx="10">22 lines</tspan></text>
+<text x="34" y="1107" font-size="12.5" fill="#633806">These lines are part of the shader store&#x27;s name, so each needs a store of its own before it can be taken out. One at a time so far: four quiet, and</text>
+<text x="34" y="1124" font-size="12.5" fill="#633806">lazy present moved (without it, memory runs tighter and the big load is about 10 s slower). Six more run 10 to 12 Dec. Three pointer lines are not yet</text>
+<text x="34" y="1141" font-size="12.5" fill="#633806">tested; the upscale lines go with lane 6.</text>
+<text x="34" y="1164" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_GMMU_SPARSE</text>
+<rect x="292" y="1152" width="142" height="16" rx="3" fill="#FFFFFF" stroke="#854F0B" stroke-width="2"/>
+<text x="296" y="1164" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_PS5_LAZY_PRESENT</text>
+<text x="558" y="1164" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TENSOR</text>
+<text x="820" y="1164" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TENSOR_ONLY</text>
+<text x="34" y="1181" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TENSOR_BACKGROUND</text>
+<text x="296" y="1181" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_NET_BARRIER</text>
+<text x="558" y="1181" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TABLE_POOL_MIB</text>
+<text x="820" y="1181" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_PAIRED_POINTERS</text>
+<text x="34" y="1198" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_NATIVE_TABLES</text>
+<text x="296" y="1198" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_FETCH_COUNT</text>
+<text x="558" y="1198" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_GBB_TRUST_COPY</text>
+<text x="820" y="1198" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_RESNAPSHOT</text>
+<text x="34" y="1215" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_DOWNLOAD_GUARDS</text>
+<text x="296" y="1215" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_STREAM_RING_MIB</text>
+<text x="558" y="1215" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_UP_FRITCHII_GRHAND</text>
+<text x="820" y="1215" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TRANSCODE_KEEP_MIB</text>
+<text x="34" y="1232" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_TRANSCODE_THREADS</text>
+<text x="296" y="1232" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_TC_SCRATCH_KEEP_MIB</text>
+<text x="558" y="1232" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_PIPELINE_WORKERS</text>
+<text x="820" y="1232" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_UP_SHADER_PREP_SOURCE_STAMP</text>
+<text x="34" y="1249" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_UP_CANONICAL_KEYS</text>
+<text x="296" y="1249" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_UPSCALE_SAME_SIZE</text>
+<rect x="20" y="1282" width="1060" height="124" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+<text x="34" y="1306" font-size="15" font-weight="600" fill="#633806">6. Lines the field route cannot answer<tspan font-size="12.5" font-weight="400" dx="10">6 lines</tspan></text>
+<text x="34" y="1326" font-size="12.5" fill="#633806">Lines that change the picture, act only in movies, or act only after about 9 minutes of play, so they need other routes. The long-play line was quiet;</text>
+<text x="34" y="1343" font-size="12.5" fill="#633806">the picture and movie lines are to be redone on the control.</text>
+<text x="34" y="1366" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_OOT_MAX_RESOLUTION</text>
+<text x="296" y="1366" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_OOT_VISUAL_WORKAROUND</text>
+<text x="558" y="1366" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_RADV_MESH_COMPUTE</text>
+<text x="820" y="1366" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_AV1_THREADS</text>
+<text x="34" y="1383" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_NX2_AV1_FRAME_DELAY</text>
+<text x="296" y="1383" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#633806">EDEN_KERNEL_RESOURCE_MIB</text>
+<rect x="20" y="1416" width="1060" height="243" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+<text x="34" y="1440" font-size="15" font-weight="600" fill="#27500A">7. Weak verdicts: re-open or accept<tspan font-size="12.5" font-weight="400" dx="10">34 lines</tspan></text>
+<text x="34" y="1460" font-size="12.5" fill="#27500A">Lines whose earlier verdict rested on thin evidence: re-tested or accepted. The JIT set was split line by line; its page table is worth about 1 fps.</text>
+<text x="34" y="1477" font-size="12.5" fill="#27500A">Closed 2 Dec.</text>
+<text x="34" y="1500" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_TABLE</text>
+<text x="296" y="1500" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_FCMP_ADC</text>
+<text x="558" y="1500" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_CHECKBIT_FLAGS</text>
+<text x="820" y="1500" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_FREE_MOVES</text>
+<text x="34" y="1517" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_R13</text>
+<text x="296" y="1517" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_JIT_PAGE_REUSE</text>
+<text x="558" y="1517" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_NO_UPLOAD_STORE</text>
+<text x="820" y="1517" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_CRAM_RESERVE_MIB</text>
+<text x="34" y="1534" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_VMA_BLOCK_MIB</text>
+<text x="296" y="1534" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_WAIT_RECLAIM</text>
+<text x="558" y="1534" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_BC_COLLECT_MIB</text>
+<text x="820" y="1534" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TC_TEMP_BUFFER_FRAMES</text>
+<text x="34" y="1551" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TEX_TRIM_MIB</text>
+<text x="296" y="1551" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_AREA_EVICT</text>
+<text x="558" y="1551" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TC_EXPECTED_MIB</text>
+<text x="820" y="1551" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TC_CRITICAL_MIB</text>
+<text x="34" y="1568" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_TC_KEEP_ASYNC</text>
+<text x="296" y="1568" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_RADV_MESH_COMPUTE_LONE</text>
+<text x="558" y="1568" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_ZPASS_PAUSE</text>
+<text x="820" y="1568" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GBB_NAN_GUARD</text>
+<text x="34" y="1585" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GBB_POSITION_INVARIANT</text>
+<text x="296" y="1585" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_MASK_UNWRITTEN</text>
+<text x="558" y="1585" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_VDEC_BUSY</text>
+<text x="820" y="1585" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_FS_NO_THROTTLE</text>
+<text x="34" y="1602" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_AM_THREADS</text>
+<text x="296" y="1602" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_MOVIE_PACE</text>
+<text x="558" y="1602" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_MOVIE_CLOCK</text>
+<text x="820" y="1602" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_NUP_LAZY_DECODE</text>
+<text x="34" y="1619" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_GBB_PIPELINE_SAVE_20S</text>
+<text x="296" y="1619" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_PRELOAD_ALL_PIPELINES</text>
+<text x="558" y="1619" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_UP_IR_FREE</text>
+<text x="820" y="1619" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_UPSCALE_SQUARE</text>
+<text x="34" y="1636" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_COND_TRACE</text>
+<text x="296" y="1636" font-size="10.5" font-family="SFMono-Regular,Menlo,Consolas,monospace" fill="#27500A">EDEN_NX2_QUERY_KEEP_PENDING</text>
+<rect x="20" y="1669" width="1060" height="63" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+<text x="34" y="1693" font-size="15" font-weight="600" fill="#633806">8. Open questions on the roadmap<tspan font-size="12.5" font-weight="400" dx="10">no lines of its own</tspan></text>
+<text x="34" y="1713" font-size="12.5" fill="#633806">Questions that aren&#x27;t one line. Memory after the field and memory wear in long play are answered; the park wait is to be redone on the control.</text>
+<rect x="20" y="1742" width="1060" height="63" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+<text x="34" y="1766" font-size="15" font-weight="600" fill="#633806">9. Close the phase<tspan font-size="12.5" font-weight="400" dx="10">no lines of its own</tspan></text>
+<text x="34" y="1786" font-size="12.5" fill="#633806">All the quiet lines off together: handheld done, docked on 14 Dec. Then the memory-refusal fit (16 Dec), and the verdicts.</text>
 </svg>
