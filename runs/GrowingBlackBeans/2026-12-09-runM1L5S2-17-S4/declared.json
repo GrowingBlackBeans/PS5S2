@@ -1,0 +1,24 @@
+{
+  "run_id": "runM1L5S2-17-S4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed",
+  "intent": "Phase 4 M1B-F batch L5S2: store control: the control env on its own title-built store.",
+  "batch": "M1 batch L5S2",
+  "batch_position": 17,
+  "rules_sha1_12": "a27ba0d045be",
+  "cache_copy": "l5-s (this arm's own store, BATCH-L5S2-RULES.md)",
+  "arm": {
+    "name": "M1L5S2-s",
+    "unit": "store control",
+    "lines_removed": []
+  }
+}
