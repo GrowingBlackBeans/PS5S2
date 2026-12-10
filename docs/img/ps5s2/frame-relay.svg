@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1100" height="430" rx="12" fill="#FFFFFF"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">Where a frame goes: a relay (the alpha, Ocarina of Time)</text>
+<text x="20" y="56" font-size="13" fill="#5F5E5A">Each stage mostly waits for the one before it; none is saturated. Field walk, then after the load. Corpus read of 4 Dec: 484 runs.</text>
+<rect x="20" y="70" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780"/><text x="40" y="81" font-size="12" fill="#5F5E5A">within the budget</text><rect x="169" y="70" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="189" y="81" font-size="12" fill="#5F5E5A">the back: the main cost</text><rect x="360" y="70" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/><text x="380" y="81" font-size="12" fill="#5F5E5A">over the budget after the load</text>
+<rect x="20" y="92" width="236" height="118" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+<text x="32" y="116" font-size="14" font-weight="600" fill="#444441">The game&#x27;s CPU</text>
+<text x="32" y="136" font-size="12" fill="#444441">runs the game</text>
+<text x="32" y="168" font-size="12" fill="#444441">walk</text><text x="244" y="168" font-size="13" font-weight="600" fill="#444441" text-anchor="end">~11 ms</text>
+<text x="32" y="190" font-size="12" fill="#444441">after the load</text><text x="244" y="190" font-size="13" font-weight="600" fill="#444441" text-anchor="end">~16 ms</text>
+<line x1="260" y1="151.0" x2="288" y2="151.0" stroke="#5F5E5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="292" y="92" width="236" height="118" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/>
+<text x="304" y="116" font-size="14" font-weight="600" fill="#444441">Graphics thread, front</text>
+<text x="304" y="136" font-size="12" fill="#444441">reads commands, waits on the back</text>
+<text x="304" y="168" font-size="12" fill="#444441">walk</text><text x="516" y="168" font-size="13" font-weight="600" fill="#444441" text-anchor="end">~19 ms waiting</text>
+<text x="304" y="190" font-size="12" fill="#444441">after the load</text><text x="516" y="190" font-size="13" font-weight="600" fill="#444441" text-anchor="end">not measured</text>
+<line x1="532" y1="151.0" x2="560" y2="151.0" stroke="#5F5E5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="564" y="92" width="236" height="118" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+<text x="576" y="116" font-size="14" font-weight="600" fill="#633806">Graphics thread, back</text>
+<text x="576" y="136" font-size="12" fill="#633806">turns them into Vulkan work</text>
+<text x="576" y="168" font-size="12" fill="#633806">walk</text><text x="788" y="168" font-size="13" font-weight="600" fill="#633806" text-anchor="end">~30 ms busy</text>
+<text x="576" y="190" font-size="12" fill="#633806">after the load</text><text x="788" y="190" font-size="13" font-weight="600" fill="#633806" text-anchor="end">~37 ms busy</text>
+<line x1="804" y1="151.0" x2="832" y2="151.0" stroke="#5F5E5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="836" y="92" width="236" height="118" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1.5"/>
+<text x="848" y="116" font-size="14" font-weight="600" fill="#712B13">The PS5&#x27;s GPU</text>
+<text x="848" y="136" font-size="12" fill="#712B13">draws the frame</text>
+<text x="848" y="168" font-size="12" fill="#712B13">walk</text><text x="1060" y="168" font-size="13" font-weight="600" fill="#712B13" text-anchor="end">~30 ms busy</text>
+<text x="848" y="190" font-size="12" fill="#712B13">after the load</text><text x="1060" y="190" font-size="13" font-weight="600" fill="#712B13" text-anchor="end">~41 ms busy</text>
+<path d="M954.0,214 V236 H138.0 V218" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="546.0" y="252" font-size="12" fill="#5F5E5A" text-anchor="middle">the next frame waits for this one</text>
+<text x="20" y="282" font-size="14" font-weight="600" fill="#1A201D">The whole frame, against the 30 fps budget</text>
+<text x="20" y="319" font-size="13" fill="#1A201D">Field walk</text>
+<rect x="170" y="300" width="587.2" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="765.2" y="319" font-size="13" font-weight="600" fill="#633806">54 ms (18.5 fps)</text>
+<text x="20" y="359" font-size="13" fill="#1A201D">After the load</text>
+<rect x="170" y="340" width="772.1" height="28" rx="5" fill="#FAECE7" stroke="#993C1D"/>
+<text x="950.1" y="359" font-size="13" font-weight="600" fill="#712B13">71 ms (14.1 fps)</text>
+<line x1="532.1" y1="292" x2="532.1" y2="376" stroke="#3B6D11" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="538.1" y="398" font-size="12" fill="#27500A">33.3 ms: 30 fps</text>
+</svg>

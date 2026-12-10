@@ -65,16 +65,7 @@ What the alpha does, measured over about 480 scripted starts on 13.60, handheld,
 The frame is a relay: the game's CPU, then the emulator's graphics thread, then the PS5's GPU, mostly taking turns.
 No single stage is saturated. After the load, the GPU alone is over the 30 fps budget.
 
-```mermaid
-flowchart LR
-    G["The game's CPU<br/>~11 ms walking · ~16 ms after the load"] --> F["Graphics thread, front<br/>reads the game's commands"]
-    F --> B["Graphics thread, back<br/>turns them into Vulkan work<br/>~30 ms busy · ~37 ms after the load"]
-    B --> P["The PS5's GPU<br/>~30 ms busy · ~41 ms after the load"]
-    P -. "the next frame waits" .-> G
-```
-
-<sub>Milliseconds a frame on the field walk, then after the load; whole-corpus read of 4 December, 484 alpha runs.
-The 30 fps budget is 33.3 ms.</sub>
+<p align="center"><img src="docs/img/ps5s2/frame-relay.svg" width="100%" alt="The frame relay: the game's CPU, the graphics thread's front and back, and the PS5's GPU, with milliseconds a frame on the field walk and after the load, against the 33.3 ms budget"></p>
 
 **Since the alpha, no new patches go in until we can measure what a change does.** With three people, three builds,
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the

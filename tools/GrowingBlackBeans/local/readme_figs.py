@@ -2,7 +2,7 @@
 
     python3 -I tools/GrowingBlackBeans/local/readme_figs.py ROADMAP_JSON OUT_DIR
 
-Writes OUT_DIR/roadmap.svg (phases 0-6, every item a box coloured by its state, from roadmap.json) and
+Writes OUT_DIR/frame-relay.svg (the frame relay on the alpha), OUT_DIR/roadmap.svg (phases 0-6, every item a box coloured by its state, from roadmap.json) and
 OUT_DIR/phase4-lanes.svg (phase 4's lanes 0-9, from LANES below). Each figure is drawn on its own white card, so it
 reads the same in GitHub's light and dark themes. Standard library only. Nothing here comes from any game's picture.
 """
@@ -104,9 +104,66 @@ def lanes():
     return '\n'.join(s)
 
 
+# The frame relay on the alpha (EVALUATION/CURRENT.md, corpus read of 4 Dec 2026: 484 field-route runs, ms a frame)
+STAGES = [
+    ("The game's CPU", 'runs the game', '~11 ms', '~16 ms', 'notyet'),
+    ('Graphics thread, front', 'reads commands, waits on the back', '~19 ms waiting', 'not measured', 'notyet'),
+    ('Graphics thread, back', 'turns them into Vulkan work', '~30 ms busy', '~37 ms busy', 'partial'),
+    ("The PS5's GPU", 'draws the frame', '~30 ms busy', '~41 ms busy', 'offbase'),
+]
+FRAMES = [('Field walk', 54, 'partial'), ('After the load', 71, 'offbase')]
+
+
+def relay():
+    W, x0, bw, bh, ag = 1100, 20, 236, 118, 36
+    y0 = 92
+    H = 430
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
+         '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+         f'<path d="M0,0 L10,5 L0,10 z" fill="{MUTE}"/></marker></defs>',
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Where a frame goes: a relay (the alpha, Ocarina of Time)</text>',
+         f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Each stage mostly waits for the one before it; none is saturated. '
+         f'Field walk, then after the load. Corpus read of 4 Dec: 484 runs.</text>',
+         legend(x0, 80, [('notyet', 'within the budget'), ('partial', 'the back: the main cost'), ('offbase', 'over the budget after the load')])]
+    for i, (name, role, walk, after, st) in enumerate(STAGES):
+        x = x0 + i * (bw + ag)
+        f, b, tc = STATE[st]
+        s.append(f'<rect x="{x}" y="{y0}" width="{bw}" height="{bh}" rx="8" fill="{f}" stroke="{b}" stroke-width="1.5"/>')
+        s.append(f'<text x="{x + 12}" y="{y0 + 24}" font-size="14" font-weight="600" fill="{tc}">{esc(name)}</text>')
+        s.append(f'<text x="{x + 12}" y="{y0 + 44}" font-size="12" fill="{tc}">{esc(role)}</text>')
+        s.append(f'<text x="{x + 12}" y="{y0 + 76}" font-size="12" fill="{tc}">walk</text>'
+                 f'<text x="{x + bw - 12}" y="{y0 + 76}" font-size="13" font-weight="600" fill="{tc}" text-anchor="end">{esc(walk)}</text>')
+        s.append(f'<text x="{x + 12}" y="{y0 + 98}" font-size="12" fill="{tc}">after the load</text>'
+                 f'<text x="{x + bw - 12}" y="{y0 + 98}" font-size="13" font-weight="600" fill="{tc}" text-anchor="end">{esc(after)}</text>')
+        if i < len(STAGES) - 1:
+            s.append(f'<line x1="{x + bw + 4}" y1="{y0 + bh / 2}" x2="{x + bw + ag - 4}" y2="{y0 + bh / 2}" stroke="{MUTE}" stroke-width="2" marker-end="url(#ah)"/>')
+    last = x0 + (len(STAGES) - 1) * (bw + ag) + bw / 2
+    yb = y0 + bh
+    s.append(f'<path d="M{last},{yb + 4} V{yb + 26} H{x0 + bw / 2} V{yb + 8}" fill="none" stroke="{MUTE}" stroke-width="1.5" '
+             f'stroke-dasharray="5 4" marker-end="url(#ah)"/>')
+    s.append(f'<text x="{(last + x0 + bw / 2) / 2}" y="{yb + 42}" font-size="12" fill="{MUTE}" text-anchor="middle">the next frame waits for this one</text>')
+    # frame time against the budget
+    gy, lx, gx, gw, scale = 300, x0, x0 + 150, W - 2 * x0 - 190, 80.0
+    s.append(f'<text x="{lx}" y="{gy - 18}" font-size="14" font-weight="600" fill="{INK}">The whole frame, against the 30 fps budget</text>')
+    for j, (label, ms, st) in enumerate(FRAMES):
+        y = gy + j * 40
+        f, b, tc = STATE[st]
+        w = gw * ms / scale
+        s.append(f'<text x="{lx}" y="{y + 19}" font-size="13" fill="{INK}">{esc(label)}</text>')
+        s.append(f'<rect x="{gx}" y="{y}" width="{w:.1f}" height="28" rx="5" fill="{f}" stroke="{b}"/>')
+        s.append(f'<text x="{gx + w + 8:.1f}" y="{y + 19}" font-size="13" font-weight="600" fill="{tc}">{ms} ms ({1000 / ms:.1f} fps)</text>')
+    bx = gx + gw * 33.3 / scale
+    s.append(f'<line x1="{bx:.1f}" y1="{gy - 8}" x2="{bx:.1f}" y2="{gy + 76}" stroke="{STATE["done"][1]}" stroke-width="2" stroke-dasharray="6 4"/>')
+    s.append(f'<text x="{bx + 6:.1f}" y="{gy + 98}" font-size="12" fill="{STATE["done"][2]}">33.3 ms: 30 fps</text>')
+    s.append('</svg>')
+    return '\n'.join(s)
+
+
 if __name__ == '__main__':
     d = json.loads(pathlib.Path(sys.argv[1]).read_text())
     out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     (out / 'roadmap.svg').write_text(roadmap(d))
     (out / 'phase4-lanes.svg').write_text(lanes())
-    print('wrote', out / 'roadmap.svg', out / 'phase4-lanes.svg')
+    (out / 'frame-relay.svg').write_text(relay())
+    print('wrote', out / 'roadmap.svg', out / 'phase4-lanes.svg', out / 'frame-relay.svg')
