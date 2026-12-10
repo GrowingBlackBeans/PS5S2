@@ -27,6 +27,7 @@ the remaining cache size, with m4 and m5.
 | after-black window worst, ms | 94.8-95.1 | 93.5-94.6 | 93.5-96.5 | 0.86 / 0.20 |
 
 m2's room at the black is the lowest p (0.083 against s; 0.029 against the 16 controls, reported, not tested by the
-rules). It's narrower than s's range, not below it.
+rules). It sits at the bottom of s's range: all four under s's median (about 1,124) and two of four under its lowest
+(1,056). Still quiet by the rules at 0.083, and worth watching (corrected after Vampinity's review).
 
 **A test, not a removal:** nothing changes in the play settings; those change only through you.
