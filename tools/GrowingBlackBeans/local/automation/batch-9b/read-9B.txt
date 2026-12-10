@@ -1,0 +1,23 @@
+batch 9B: 16 of 16 back, 8 eligible controls
+every quiet line: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 0-2  controls 0-7  p 0.4263 (reported beside the tries)
+    graphics refusals          arm 0-13  controls 1-12  p 0.7535
+    at the black MiB           arm 1109-1396  controls 1032-1326  p 0.5071
+    s under 16 MiB             arm 18-30  controls 6-32  p 0.3152
+    worst after the black ms   arm 1377-3651.3  controls 1229.1-2845.3  p 0.2283
+    load s                     arm 12.2-26.8  controls 11.6-23.6  p 0.3333
+    field walk fps             arm 18.35-19.21  controls 18.88-19.55  p 0.0626
+    list-write line            arm [0, 0, 0, 0]  controls [1, 1, 1, 1, 1, 1, 1, 1] (reported, not tested)
+    every-1,024 line           arm [0, 0, 0, 0]  controls [1, 1, 1, 1, 1, 1, 1, 1] (reported, not tested)
+    play builds freed          arm [0, 0, 0, 0]  controls [6, 6, 6, 6, 6, 6, 6, 6] (reported, not tested)
+    wide affinity thread lines arm [0, 0, 0, 0]  controls [13, 13, 13, 13, 13, 13, 13, 13] (reported, not tested)
+    GPU bad_alloc caught       arm [0, 0, 0, 0]  controls [0, 0, 0, 0, 0, 0, 0, 0] (reported, not tested)
+trust copy: quiet: removed, no harm seen | proof in the controls all, absent in the arm NO
+    distinct failed images     arm 0-1  controls 0-7  p 0.3030 (reported beside the tries)
+    graphics refusals          arm 0-5  controls 1-12  p 0.0808
+    at the black MiB           arm 1167-1339  controls 1032-1326  p 0.2929
+    s under 16 MiB             arm 14-30  controls 6-32  p 0.5980
+    worst after the black ms   arm 1198.1-2218  controls 1229.1-2845.3  p 0.5495
+    load s                     arm 9.6-23.2  controls 11.6-23.6  p 0.9071
+    field walk fps             arm 18.99-19.5  controls 18.88-19.55  p 0.6364
+    GPU bad_alloc caught       arm [0, 0, 0, 0]  controls [0, 0, 0, 0, 0, 0, 0, 0] (reported, not tested)

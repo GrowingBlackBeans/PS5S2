@@ -1,0 +1,16 @@
+{
+ "sitting": "L5S2",
+ "time": "2026-12-10 01:40 UTC",
+ "rules_sha1": "a27ba0d045be",
+ "stores_sha1": "5219497be110",
+ "plan": "l5s2-01-36.json",
+ "plan_sha1": "d151db045cf4",
+ "singles": {
+  "a": "m3 EDEN_NX2_TRANSCODE_KEEP_MIB",
+  "b": "m4 EDEN_GMMU_SPARSE",
+  "d": "m5 EDEN_PS5_LAZY_PRESENT",
+  "s": "store control"
+ },
+ "amendment_1": "BATCH-L5S-AMENDMENT-1.md",
+ "amendment_1_sha1": "f89b53c13b86"
+}

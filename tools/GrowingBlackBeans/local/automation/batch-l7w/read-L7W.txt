@@ -1,0 +1,51 @@
+batch L7W: 36 of 36 back, 11 eligible controls
+  runM1L7W-07-C3: not an eligible control
+direct page table: MOVED on field walk fps | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-4  controls 0-6  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 3-22  controls 2-13  p 0.2791
+    at the black MiB           arm 919-1185  controls 897-1323  p 0.6410
+    s under 16 MiB             arm 12-28  controls 10-38  p 0.4864
+    worst after the black ms   arm 1218.2-2638.1  controls 1198.7-3529.1  p 0.4117
+    load s                     arm 20.2-26.4  controls 18.6-26.2  p 0.1883
+    field walk fps             arm 18.01-18.31  controls 18.67-19.43  p 0.0007
+float compare and carry: quiet: removed, no harm seen | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-4  controls 0-6  p 0.8799 (reported beside the tries)
+    graphics refusals          arm 2-8  controls 2-13  p 0.4425
+    at the black MiB           arm 1069-1225  controls 897-1323  p 0.8322
+    s under 16 MiB             arm 8-28  controls 10-38  p 0.3341
+    worst after the black ms   arm 1244-2192.7  controls 1198.7-3529.1  p 0.2022
+    load s                     arm 19.5-21.2  controls 18.6-26.2  p 0.4425
+    field walk fps             arm 18.81-19.09  controls 18.67-19.43  p 0.2176
+check-bit flags: quiet: removed, no harm seen | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-1  controls 0-6  p 0.1370 (reported beside the tries)
+    graphics refusals          arm 0-7  controls 2-13  p 0.1399
+    at the black MiB           arm 1119-1248  controls 897-1323  p 0.6410
+    s under 16 MiB             arm 18-44  controls 10-38  p 0.7524
+    worst after the black ms   arm 1238.8-1782.1  controls 1198.7-3529.1  p 0.1326
+    load s                     arm 10.5-26.1  controls 18.6-26.2  p 0.0601
+    field walk fps             arm 18.52-18.91  controls 18.67-19.43  p 0.0381
+free moves: MOVED on graphics refusals | proof in the controls NOT all, absent in the arm NO
+    only the tries moved: "retries moved", not "memory moved"
+    distinct failed images     arm 3-6  controls 0-6  p 0.0799 (reported beside the tries)
+    graphics refusals          arm 9-29  controls 2-13  p 0.0066
+    at the black MiB           arm 1054-1204  controls 897-1323  p 0.8066
+    s under 16 MiB             arm 22-38  controls 10-38  p 0.2073
+    worst after the black ms   arm 2512.4-4825.8  controls 1198.7-3529.1  p 0.0652
+    load s                     arm 21.7-27.6  controls 18.6-26.2  p 0.0623
+    field walk fps             arm 18.87-19.24  controls 18.67-19.43  p 0.7495
+r13 allocated: quiet: removed, no harm seen | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-7  controls 0-6  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 0-26  controls 2-13  p 0.6571
+    at the black MiB           arm 1087-1311  controls 897-1323  p 0.5707
+    s under 16 MiB             arm 18-42  controls 10-38  p 0.8015
+    worst after the black ms   arm 1052.9-4785.1  controls 1198.7-3529.1  p 0.8725
+    load s                     arm 12.5-26.5  controls 18.6-26.2  p 0.2264
+    field walk fps             arm 18.9-19.52  controls 18.67-19.43  p 0.9429
+page reuse: quiet: removed, no harm seen | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-2  controls 0-6  p 0.2645 (reported beside the tries)
+    graphics refusals          arm 0-15  controls 2-13  p 0.5546
+    at the black MiB           arm 1100-1355  controls 897-1323  p 0.3495
+    s under 16 MiB             arm 8-34  controls 10-38  p 0.2293
+    worst after the black ms   arm 1071.9-2318.6  controls 1198.7-3529.1  p 0.2396
+    load s                     arm 10.9-21.4  controls 18.6-26.2  p 0.0527
+    field walk fps             arm 18.58-19.17  controls 18.67-19.43  p 0.0930

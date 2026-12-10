@@ -1,0 +1,67 @@
+{
+ "m1": {
+  "copy": "l5s-m1",
+  "line": "EDEN_STREAM_RING_MIB",
+  "shader_store": "prep_5df9cb6b",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run50-l5s-m1-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "m2": {
+  "copy": "l5s-m2",
+  "line": "EDEN_TC_SCRATCH_KEEP_MIB",
+  "shader_store": "prep_80e39e53",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run53-l5s-m2-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "m3": {
+  "copy": "l5s-m3",
+  "line": "EDEN_NX2_TRANSCODE_KEEP_MIB",
+  "shader_store": "prep_664c116a",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run112-l5s-m3-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "m4": {
+  "copy": "l5s-m4",
+  "line": "EDEN_GMMU_SPARSE",
+  "shader_store": "prep_f6c3088f",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run115-l5s-m4-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "m5": {
+  "copy": "l5s-m5",
+  "line": "EDEN_PS5_LAZY_PRESENT",
+  "shader_store": "prep_b90262c0",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run118-l5s-m5-proof",
+  "records": 80770,
+  "mib": 755
+ }
+}

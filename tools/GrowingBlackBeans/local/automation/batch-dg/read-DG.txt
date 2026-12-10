@@ -1,0 +1,17 @@
+batch DG: 19 of 19 back, 12 eligible controls
+  runM1DG-03-C2: not an eligible control
+  runM1DG-05-C4: not an eligible control
+  runM1DG-11-C9: not an eligible control
+guest write wait: no number moved (the call is the CALL line below)
+    distinct failed images     arm 0-4  controls 0-4  p 0.5308 (reported beside the tries)
+    graphics refusals          arm 0-11  controls 0-7  p 0.0286
+    at the black MiB           arm 630-923  controls 448-1044  p 0.9780
+    s under 16 MiB             arm 22-36  controls 18-46  p 0.5659
+    worst after the black ms   arm 28960.1-32358.7  controls 23336-36550.8  p 0.9000
+    load s                     arm 160.6-171.6  controls 154.9-178  p 0.6093
+    field walk fps             arm 12.76-13.72  controls 12.24-13.98  p 0.4901
+    fault waits, arm     : 0 (longest 0, over 2 s 0), 1 (longest 4, over 2 s 0), 0 (longest 0, over 2 s 0), 0 (longest 0, over 2 s 0)
+    fault waits, controls: 2 (longest 77, over 2 s 0), 0 (longest 0, over 2 s 0), 1 (longest 2, over 2 s 0), 1 (longest 84, over 2 s 0), 0 (longest 0, over 2 s 0), 1 (longest 22, over 2 s 0), 1 (longest 203, over 2 s 0), 1 (longest 3, over 2 s 0), 9 (longest 2094, over 2 s 2), 1 (longest 3, over 2 s 0), 2 (longest 82, over 2 s 0), 0 (longest 0, over 2 s 0)
+    wait outcomes: {'got-block': 20}
+    loads, sorted: 154.9 C, 157.5 C, 158.6 C, 160.2 C, 160.6 g, 162.3 C, 163.2 C, 164 C, 164.3 C, 165.6 g, 167 g, 168.2 C, 168.9 C, 171.6 g, 171.9 C, 178 C
+  CALL: NOT REPEATED HERE: waits over 2 s were seen and the load did not move faster

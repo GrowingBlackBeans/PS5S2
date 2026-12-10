@@ -1,0 +1,121 @@
+"""Batch L4S (lane 4's singles) into GHB's runs/GrowingBlackBeans/<date>-<id>/ (repack_l4.py's pattern, 1 Dec 2026).
+
+    python3 -I automation/repack_l4s.py GHB_CLONE STAGE_DIR DATE [--runs DIR] [--only runM1L4S-NN-.. ...]
+
+DATE is the local date of start 1 (the night's start: L4 packed under 29 Nov for the night of 29-30 Nov). --runs is
+where the runM1L4S folders are (PKG at the top level; sessions/<date>/runs once filed). --only packs just those
+starts, for a re-pack or a try. --batch L4B is kept to test this script against L4B's notes already in GHB
+(PR #54): the same text must come out, apart from the head line.
+
+The GHB clone must have tools/ checked out (the packer imports tools/pack-run.py): in a sparse clone,
+`git sparse-checkout add tools`, and stage with `git add --sparse`. Audit after (TECHNICAL.md, 22 Nov and 25 Nov).
+Stops at the first start whose note it can't write from the logs: a crash, a start not completed, a control not
+eligible, a start without its restore, a FAST start. Write those notes by hand.
+"""
+import argparse, importlib.util, json, os, pathlib, shutil, subprocess, sys
+P = pathlib.Path(os.path.expanduser('~/Desktop/work/EglantinePS5-package'))
+STK = os.path.expanduser('~/Desktop/work/gbb-tools/stk')
+sys.path.insert(0, str(P / 'sessions/2026-11-22/findings/phase4')); import batch_kit as K  # noqa: E402
+sys.path.insert(0, str(P / 'automation')); import repack_common as RC  # noqa: E402
+_s = importlib.util.spec_from_file_location('state_check', P / 'automation/state-check.py')
+SC = importlib.util.module_from_spec(_s); _s.loader.exec_module(SC)
+LOGS = ('eden_log.txt', 'stderr.log', 'heap.log', 'boot-trace.txt')
+
+OUT = lambda s: s + ' removed'
+BATCH = {
+    'L4S': dict(n=44, folder='batch-l4s-rules', read='docs/GrowingBlackBeans/batch-l4s-read-2026-12-01.md', what="lane 4's singles",
+                arm={'C': 'control',
+                     'a': OUT('a: thread placement alone (PS5_PIN, PS5_PLACE)'),
+                     'b': OUT('b: UP_OOT_POLL_BACKOFF alone'),
+                     'd': OUT('d: JIT_DISPATCH_BITS alone'),
+                     'e': OUT('e: UP_TC_SHORT_COLLECT alone'),
+                     'f': OUT('f: UP_TC_OOM_SPARE_FRAMES alone'),
+                     'g': OUT('g: MESA_SHADER_CACHE_MAX_SIZE alone'),
+                     'j': OUT('j: RADV_PS5_DISK_CACHE_PUT_NEW alone'),
+                     'k': OUT('k: UP_STALE_TARGETS alone')}),
+    # test only: L4B as repack_l4.py packed it (30 Nov), to check this script's notes against PR #54's
+    'L4B': dict(n=44, folder='batch-l4b-rules', read='docs/GrowingBlackBeans/batch-l4-read-2026-11-30.md', what="lane 4's second mix",
+                arm={'C': 'control',
+                     'a': OUT('group a: PIPELINE_MEMORY_GATE_MIB/_MS/_WORKERS, RADV_PS5_DISK_CACHE_ZLIB_LEVEL, NX2_RADV_MESH_COMPUTE_LATE_DEREFS, UP_AREA_BUDGET'),
+                     'b': OUT('group b: PS5_PIN/PS5_PLACE, UP_PREP_UNREAD_HANDLE, RADV_PS5_DISK_CACHE_DRAIN_EXIT, UP_OOT_POLL_BACKOFF'),
+                     'd': OUT('group d: JIT_DISPATCH_BITS, UP_FIRST_START_LIST_WRITE, UP_DRIVER_CACHE_EVERY, UP_TC_SHORT_COLLECT'),
+                     'e': OUT('group e: UP_TC_OOM_SPARE_FRAMES, UP_IR_FREE_RUNTIME, MESA_SHADER_CACHE_MAX_SIZE, UP_FRITCHII_WIDEAFF'),
+                     'f': OUT('group f: UP_KEEP_BOOT_PIPELINES/_FLOOR_MIB, RADV_PS5_DISK_CACHE_SKIP_KNOWN, UP_OOT_FAST_LOOKUP, JIT_CACHE_MIB'),
+                     'g': OUT('group g: UP_SHADER_REMOVAL_REFRESH, RADV_PS5_DISK_CACHE_PUT_NEW, UP_STALE_TARGETS'),
+                     'h': OUT('h: NX2_OOT_DYNAMIC_FPS alone (the game\'s own fixed frame step)'),
+                     'j': OUT('j: NX2_TRANSCODE_WAIT alone')}),
+}
+
+
+def num(x):
+    f = lambda k, fmt: 'none (not measured)' if x[k] is None else format(x[k], fmt)
+    return (f"Graphics refusals to script_end {x['refusals']}; largest block at the black {f('black', ',')} MiB; {f('u16', 'g')} s under 16 MiB; "
+            f"worst frame after the black {f('worst', ',.0f')} ms; load {f('load', 'g')} s; field walk {f('walk', '.2f')} fps; distinct failed shapes {x['shapes']}.")
+
+
+def stage(ST, src, name):
+    d = ST / name; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    for f in (*LOGS, 'env.txt', 'script.txt', 'declared.json'):
+        if (src / f).exists(): shutil.copy(src / f, d / f)
+    return d
+
+
+def pack(G, d, rid, note, date):
+    tgt = G / 'runs/GrowingBlackBeans' / f'{date}-{rid}'
+    if tgt.exists(): shutil.rmtree(tgt)
+    (d / 'NOTE.md').write_text(note)
+    out = subprocess.run(['python3', '-I', f'{STK}/pack_run.py', str(d), '--out', str(G), '--id', rid, '--date', date,
+                          '--alpha-env', RC.ALPHA], capture_output=True, text=True)
+    if out.returncode: raise SystemExit(f'{rid} PACK FAILED {out.stdout[-600:]} {out.stderr[-600:]}')
+    shutil.copy(d / 'NOTE.md', tgt / 'NOTE.md')
+    print(rid, 'packed')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('ghb'); ap.add_argument('stage'); ap.add_argument('date')
+    ap.add_argument('--runs'); ap.add_argument('--only', nargs='*'); ap.add_argument('--batch', default='L4S')
+    A = ap.parse_args(); b = A.batch; B = BATCH[b]
+    G, ST = pathlib.Path(A.ghb), pathlib.Path(A.stage); O = pathlib.Path(A.runs) if A.runs else P
+    assert (G / 'tools/pack-run.py').exists(), 'the GHB clone has no tools/ checked out: git sparse-checkout add tools'
+    _, rsha = K.rules(b)
+    head = (f"Batch {b}, {B['what']} (alpha T186 01.219.028, base PS5 13.60, handheld 1x, warm field route c4fada64155f, "
+            f"rules {rsha} in docs/GrowingBlackBeans/{B['folder']}/). Run on the runner (Vampinity's PR 38 at 31ace18), "
+            f"one sitting, the night of {A.date}, with the whole cache restored before every start. The read is in {B['read']}.")
+    rows = []
+    for i, a, n, r in K.plan(b):
+        if A.only and r not in A.only: continue
+        src = O / r
+        _script, ring, fps, _gate, state = SC.check(str(src))
+        if state != 'normal': raise SystemExit(f'{r}: state {state}')
+        w = json.loads((src / 'runner-result.json').read_text()).get('warm_restore') or {}
+        if not w.get('ok'): raise SystemExit(f'{r}: no restore recorded')
+        t = w['trees']
+        rline = (f"Whole-cache restore before this start: copy {w['copy']} (made {w['copy_made']}), {w['files']} files, "
+                 f"{w['bytes']/2**30:.1f} GiB, {w['seconds']:.0f} s, at {w['at']} (the runner's clock); read back "
+                 f"{t['user-cache']['read_back']} + {t['cache']['read_back']} files; user-cache digest {t['user-cache']['digest'][:12]}, "
+                 f"cache digest {t['cache']['digest'][:12]} (the same in every start).")
+        d = stage(ST, src, r); x = K.row(P, src, STK)  # src: cut_late needs runner-warm-note.json (1 Dec)
+        if b in K.CUT_CLOSE_OK and a == 'C' and x['cut_late']: x['eligible'] = True
+        rows.append((b, i, r, a, x))
+        if b == 'L4B' and a == 'h':
+            end = ("The script stopped when a WAIT timed out at 288 s: EDEN_TEST steer_timeout line=57 at about 240 s, point 1 of 11, "
+                   "the player seen on the minimap 4 times in 299 looks. The game was still running (about 18 fps); no crash, no hang. "
+                   "The field walk stalled at its first point and its window never completed, so none of the six numbers exist for this start: by the rules a hold.")
+            nums = "No numbers: the route was lost at the field walk's first point."
+        else:
+            if not x.get('ok'): raise SystemExit(f'{r}: not completed, write its note by hand')
+            if a == 'C' and not x.get('eligible'): raise SystemExit(f'{r}: control not eligible, write its note by hand')
+            end = ("Script done; the log was cut during the close, after every window (counts: amendment 2)." if a == 'C' and x['cut_late']
+                   else "Script done; the app closed cleanly.")
+            nums = num(x)
+        note = (f"# {r}, batch {b} start {i} of {B['n']}: {B['arm'][a]} ({A.date})\n\n- {head}\n"
+                f"- Boot warm: 80,770 known, 3 records read (3 own), Total Pipeline Count 4; settings as written. {end}\n"
+                f"- Field state normal (state-check: median ring words a frame 90-140 s {ring:.0f}k).\n"
+                f"- {rline}\n- VMA dumps left on the console: {RC.vma(src)}.\n- {nums}\n")
+        pack(G, d, r, note, A.date)
+    json.dump(rows, open(ST / 'rows.json', 'w'), default=str)
+
+
+if __name__ == '__main__':
+    main()

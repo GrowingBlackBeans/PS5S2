@@ -1,0 +1,12 @@
+{
+  "author": "GrowingBlackBeans",
+  "run_id": "runXX",
+  "batch": "",
+  "arm": "control",
+  "control": true,
+  "route": "zelda-first-start-watch-wait-30s.v6.txt",
+  "intended_cache": "cold",
+  "runner": "manual",
+  "console": "base PS5 13.60",
+  "notes": ""
+}

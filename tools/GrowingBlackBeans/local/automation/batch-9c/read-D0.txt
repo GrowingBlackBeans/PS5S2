@@ -1,0 +1,46 @@
+D0: 8 docked starts; handheld side: 16 L5 controls (auto-20261207-071018-l5-01-32)
+
+1. THE STORE
+  d0-docked-C1: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C2: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C3: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C4: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C5: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C6: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C7: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  d0-docked-C8: {'shader_store': 'prep_5093ab9e', 'store_state': 'reused', 'pipelines_known': 80770, 'left_to_prepare': 0, 'own_records': 3, 'total_pipeline_count': 4}
+  ws2 reused with 0 left: 8 of 8
+
+2. CRASHES
+  d0-docked-C1: completed
+  d0-docked-C2: completed
+  d0-docked-C3: completed
+  d0-docked-C4: completed
+  d0-docked-C5: completed
+  d0-docked-C6: completed
+  d0-docked-C7: completed
+  d0-docked-C8: completed
+  8 of 8 completed; handheld L5 controls 16 of 16
+  -> step 2 base: the control env (7 or 8 of 8 completed)
+
+3. THE ROOM (docked vs handheld; reported)
+  graphics refusals          docked 29-79 (median 55.5, n 8)   handheld 1-15 (median 4.5, n 16)
+  at the black MiB           docked 928-1235 (median 1046.5, n 8)   handheld 925-1292 (median 1142, n 16)
+  s under 16 MiB             docked 70-238 (median 172, n 8)   handheld 8-40 (median 28, n 16)
+  worst after the black ms   docked 4500.6-13416.6 (median 7146.4, n 8)   handheld 1133.7-4822.6 (median 1974.7, n 16)
+  load s                     docked 36.7-69.9 (median 52.65, n 8)   handheld 10.9-28 (median 20.3, n 16)
+  field walk fps             docked 18.17-19.18 (median 18.69, n 8)   handheld 18.73-19.44 (median 19.035, n 16)
+  after-black window worst   docked 96.2-101.5 (median 99, n 8)   handheld 93.8-95.6 (median 94.8, n 16)
+
+4. GUARDS (the reach check's texts, starts with any, and lines)
+  heap rescue                  docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  bad-alloc backstop           docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  driver pipeline, no memory   docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  upload refused               docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  cache kept whole             docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  pipeline OOM retry           docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  descriptor pool retry        docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  lent under floor             docked 3/8 starts (85 lines)   handheld 3/16 (90)
+  1080p buffer refused         docked 5/8 starts (7 lines)   handheld 4/16 (4)
+  lost memory wait             docked 0/8 starts (0 lines)   handheld 0/16 (0)
+  log keys docked but in no handheld control: EDEN_UP_AREA_VMA_SNAPSHOT (1 of 8 starts)

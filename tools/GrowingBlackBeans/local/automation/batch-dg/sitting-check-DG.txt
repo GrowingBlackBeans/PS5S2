@@ -1,0 +1,32 @@
+runM1DG-03-C2: not eligible
+runM1DG-05-C4: not eligible
+runM1DG-11-C9: not eligible
+sitting 1: ['runM1DG-01-C1']
+sitting 2: ['runM1DG-04-C3', 'runM1DG-06-C5', 'runM1DG-08-C6', 'runM1DG-09-C7', 'runM1DG-10-C8', 'runM1DG-14-C10', 'runM1DG-15-C11', 'runM1DG-16-C12']
+sitting 3: ['runM1DG-17-C13', 'runM1DG-18-C14', 'runM1DG-19-C15']
+
+3 vs 1+2  (3 against 9; smallest possible p 0.0091)
+  graphics refusals            median         2  against         2  p 0.605
+  at the black MiB             median       530  against       750  p 0.427
+  s under 16 MiB               median      22.0  against      26.0  p 0.350
+  worst after the black ms     median   28537.7  against   30459.6  p 0.895
+  load s                       median     168.2  against     162.3  p 0.414
+  field walk fps               median     13.33  against     13.34  p 0.864
+
+2 vs 3  (8 against 3; smallest possible p 0.0121: CAN NOT FLAG)
+  graphics refusals            median       2.5  against         2  p 0.497
+  at the black MiB             median     765.0  against       530  p 0.400
+  s under 16 MiB               median      26.0  against      22.0  p 0.448
+  worst after the black ms     median   29813.3  against   28537.7  p 0.939
+  load s                       median    161.25  against     168.2  p 0.121
+  field walk fps               median      13.4  against     13.33  p 0.933
+
+1 vs 2  (1 against 8; smallest possible p 0.2222: CAN NOT FLAG)
+  graphics refusals            median         2  against       2.5  p 0.889
+  at the black MiB             median       694  against     765.0  p 0.778
+  s under 16 MiB               median      32.0  against      26.0  p 0.889
+  worst after the black ms     median   34788.0  against   29813.3  p 0.333
+  load s                       median     178.0  against    161.25  p 0.111
+  field walk fps               median     13.12  against      13.4  p 0.889
+
+sittings alike (no p < 0.01 where one can show): the pooled read stands

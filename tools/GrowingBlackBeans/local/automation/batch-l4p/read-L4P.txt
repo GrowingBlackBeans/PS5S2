@@ -1,0 +1,52 @@
+batch L4P: 36 of 36 back, 12 eligible controls
+memory gate: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 1-4  controls 0-9  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 3-11  controls 0-26  p 0.7462
+    at the black MiB           arm 1103-1221  controls 992-1364  p 0.6044
+    s under 16 MiB             arm 16-18  controls 10-46  p 0.0401
+    worst after the black ms   arm 1244.5-2216.1  controls 1219.8-4252.8  p 0.9308
+    load s                     arm 10.7-20.8  controls 11.2-26.8  p 0.2077
+    field walk fps             arm 19-19.5  controls 18.61-19.64  p 0.6099
+    gate: builds waited (last report) arm [0, 0, 0, 0]  controls [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (reported, not tested)
+keep boot pipelines: quiet: removed, no harm seen | proof in the controls all, absent in the arm NO
+    distinct failed images     arm 1-3  controls 0-9  p 0.5000 (reported beside the tries)
+    graphics refusals          arm 3-11  controls 0-26  p 0.5753
+    at the black MiB           arm 1048-1215  controls 992-1364  p 0.3121
+    s under 16 MiB             arm 22-46  controls 10-46  p 0.3962
+    worst after the black ms   arm 1255.5-5051.9  controls 1219.8-4252.8  p 0.1324
+    load s                     arm 18.5-23.7  controls 11.2-26.8  p 0.7610
+    field walk fps             arm 18.63-19.27  controls 18.61-19.64  p 0.5060
+first-start list write: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 0-6  controls 0-9  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 3-26  controls 0-26  p 0.3352
+    at the black MiB           arm 1116-1297  controls 992-1364  p 0.4736
+    s under 16 MiB             arm 8-48  controls 10-46  p 0.5489
+    worst after the black ms   arm 1088.9-4258.5  controls 1219.8-4252.8  p 0.1538
+    load s                     arm 18.7-26.6  controls 11.2-26.8  p 0.6049
+    field walk fps             arm 18.68-19.1  controls 18.61-19.64  p 0.1868
+driver cache every: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 0-6  controls 0-9  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 0-15  controls 0-26  p 0.5995
+    at the black MiB           arm 1030-1234  controls 992-1364  p 0.4000
+    s under 16 MiB             arm 8-26  controls 10-46  p 0.1445
+    worst after the black ms   arm 1073-2110.4  controls 1219.8-4252.8  p 0.3676
+    load s                     arm 8.1-26.5  controls 11.2-26.8  p 0.5588
+    field walk fps             arm 18.65-19.31  controls 18.61-19.64  p 0.6280
+    driver cache writes        arm [0, 0, 0, 0]  controls [2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2] (reported, not tested)
+IR free in play: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 0-5  controls 0-9  p 0.6731 (reported beside the tries)
+    graphics refusals          arm 0-14  controls 0-26  p 0.5297
+    at the black MiB           arm 1011-1210  controls 992-1364  p 0.3912
+    s under 16 MiB             arm 24-54  controls 10-46  p 0.3412
+    worst after the black ms   arm 1059.9-3213.5  controls 1219.8-4252.8  p 0.8808
+    load s                     arm 18.6-24  controls 11.2-26.8  p 0.8665
+    field walk fps             arm 19.26-19.53  controls 18.61-19.64  p 0.1011
+    play builds freed          arm [0, 0, 0, 0]  controls [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] (reported, not tested)
+wide affinity: quiet: removed, no change seen | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 2-4  controls 0-9  p 1.0000 (reported beside the tries)
+    graphics refusals          arm 6-14  controls 0-26  p 0.7698
+    at the black MiB           arm 1148-1395  controls 992-1364  p 0.2703
+    s under 16 MiB             arm 20-34  controls 10-46  p 0.9055
+    worst after the black ms   arm 1489.6-3672.7  controls 1219.8-4252.8  p 0.3923
+    load s                     arm 20.6-24.4  controls 11.2-26.8  p 0.3841
+    field walk fps             arm 18.63-19.41  controls 18.61-19.64  p 0.8604

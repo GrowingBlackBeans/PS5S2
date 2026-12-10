@@ -1,0 +1,38 @@
+{
+ "m": {
+  "copy": "l5-m",
+  "shader_store": "prep_48fc9457",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run5-l5-m-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "r": {
+  "copy": "l5-r",
+  "shader_store": "prep_100f9ab6",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run12-l5-r-proof",
+  "records": 80770,
+  "mib": 755
+ },
+ "s": {
+  "copy": "l5-s",
+  "shader_store": "prep_5093ab9e",
+  "store_state": "reused",
+  "pipelines_known": 80770,
+  "left_to_prepare": 0,
+  "own_records": 1,
+  "total_pipeline_count": 1,
+  "proof_run": "run15-l5-s-proof",
+  "records": 80770,
+  "mib": 755
+ }
+}

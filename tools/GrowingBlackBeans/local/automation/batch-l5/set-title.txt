@@ -1,0 +1,4 @@
+# Lane 5 set start (5 Dec 2026): the shader set pass runs before the game; this script only ends the start.
+# Its clock counts from the game's start (EDEN_GUEST_START), which comes after the pass. No input: the game
+# stays at the title, and the runner ends the start 10 s after END (auto-run-wait.py --tail).
+30 END

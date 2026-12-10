@@ -1,0 +1,12 @@
+batch 9C: 16 of 16 back, 8 eligible controls
+the 25 memory lines: MOVED on field walk fps | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 3-10  controls 3-15  p 0.3815 (reported beside the tries)
+    graphics refusals          arm 10-74  controls 19-92  p 0.9492
+    at the black MiB           arm 836-1224  controls 900-1126  p 0.6503
+    s under 16 MiB             arm 188-280  controls 84-274  p 0.1308
+    worst after the black ms   arm 4305.5-9954.6  controls 4801.3-9865.8  p 0.0690
+    load s                     arm 43.7-57.6  controls 48.4-78.6  p 0.1122
+    field walk fps             arm 17.98-18.43  controls 18.61-19  p 0.0002
+    after-black window worst   arm 97.2-108.5  controls 97.6-99.5  p 0.0272
+    after-black fps, back ms   arm [(13.3, 39.0), (13.5, 38.8), (13.4, 37.4), (13.25, 39.4), (13.2, 40.4), (13.3, 39.3), (13.0, 41.3), (13.2, 39.6)]  controls [(13.4, 37.3), (13.5, 37.1), (13.4, 39.5), (13.5, 37.1), (13.4, 39.4), (13.3, 39.0), (13.4, 37.3), (13.5, 39.1)] (reported, not tested)
+    GPU bad_alloc caught       arm [0, 0, 0, 0, 0, 0, 0, 0]  controls [0, 0, 0, 0, 0, 0, 0, 0] (reported, not tested)

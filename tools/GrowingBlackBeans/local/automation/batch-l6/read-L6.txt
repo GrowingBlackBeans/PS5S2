@@ -1,0 +1,11 @@
+batch L6: 12 of 12 back, 8 eligible controls
+kernel resource cap: quiet: removed, no harm seen | proof in the controls NOT all, absent in the arm NO
+    distinct failed images     arm 0-3  controls 0-6  p 0.3697 (reported beside the tries)
+    graphics refusals          arm 2-13  controls 1-20  p 0.3414
+    at the black MiB           arm 1021-1262  controls 994-1321  p 0.2727
+    s under 16 MiB             arm 20-40  controls 10-70  p 0.9273
+    worst after the black ms   arm 1248.8-4888.1  controls 1188.5-5510.4  p 0.9273
+    load s                     arm 12-22.9  controls 7.7-28.2  p 0.8404
+    field walk fps             arm 18.99-19.56  controls 18.86-19.57  p 0.7313
+    the cap ran out            arm [0, 0, 0, 0]  controls [0, 0, 0, 0, 0, 0, 0, 0] (reported, not tested)
+    title resource in use      arm [0, 0, 0, 0]  controls [0, 0, 0, 0, 0, 0, 0, 0] (reported, not tested)

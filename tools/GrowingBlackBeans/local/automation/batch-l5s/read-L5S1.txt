@@ -1,0 +1,48 @@
+batch L5S1: 32 of 32 back, 16 eligible controls
+m1 EDEN_STREAM_RING_MIB: quiet: the lines, no change seen against the store control | proof in the controls all, absent in the arm yes
+    graphics refusals          arm 2-12  store control 0-24  p 1.0000
+    at the black MiB           arm 962-1249  store control 1056-1245  p 0.8545
+    s under 16 MiB             arm 18-40  store control 14-36  p 0.8929
+    worst after the black ms   arm 1188-3280.9  store control 1201.8-4857.3  p 0.6667
+    load s                     arm 18.2-24.1  store control 10.5-26.5  p 0.7535
+    field walk fps             arm 18.99-19.35  store control 18.86-19.52  p 0.4566
+    after-black window worst   arm 94.8-95.1  store control 93.5-96.5  p 0.8606
+    distinct failed images     arm 1-5  store control 0-5  p 0.5960 (reported beside the tries)
+    against the controls (the lines and the store together; reported, not tested):
+    graphics refusals          arm 2-12  controls 0-18  p 0.2157
+    at the black MiB           arm 962-1249  controls 968-1365  p 0.2336
+    s under 16 MiB             arm 18-40  controls 4-46  p 0.7350
+    worst after the black ms   arm 1188-3280.9  controls 1042.9-6452.7  p 0.5862
+    load s                     arm 18.2-24.1  controls 8.6-32.6  p 0.2405
+    field walk fps             arm 18.99-19.35  controls 18.49-19.81  p 0.9234
+    after-black window worst   arm 94.8-95.1  controls 93.3-96.8  p 0.4863
+    after-black fps, back ms   arm [(14.1, 36.8), (14.2, 37.5), (14.1, 37.2), (14.1, 36.9)]  controls [(13.9, 38.6), (14.1, 38.1), (14.0, 38.0), (14.1, 37.9), (13.8, 37.3), (14.1, 37.4), (13.9, 38.3), (14.1, 37.2), (14.2, 37.0), (14.25, 37.2), (14.2, 36.9), (14.2, 36.9), (14.1, 37.5), (14.05, 37.4), (14.2, 36.7), (14.3, 37.3)] (reported, not tested)
+m2 EDEN_TC_SCRATCH_KEEP_MIB: quiet: the lines, no change seen against the store control | proof in the controls all, absent in the arm yes
+    graphics refusals          arm 3-21  store control 0-24  p 0.9677
+    at the black MiB           arm 1021-1096  store control 1056-1245  p 0.0828
+    s under 16 MiB             arm 20-42  store control 14-36  p 0.8970
+    worst after the black ms   arm 1234.1-7390.8  store control 1201.8-4857.3  p 0.5758
+    load s                     arm 18.6-31.2  store control 10.5-26.5  p 0.4141
+    field walk fps             arm 18.76-19.9  store control 18.86-19.52  p 0.8040
+    after-black window worst   arm 93.5-94.6  store control 93.5-96.5  p 0.1980
+    distinct failed images     arm 0-3  store control 0-5  p 0.3455 (reported beside the tries)
+    against the controls (the lines and the store together; reported, not tested):
+    graphics refusals          arm 3-21  controls 0-18  p 0.1787
+    at the black MiB           arm 1021-1096  controls 968-1365  p 0.0287
+    s under 16 MiB             arm 20-42  controls 4-46  p 0.7354
+    worst after the black ms   arm 1234.1-7390.8  controls 1042.9-6452.7  p 0.0584
+    load s                     arm 18.6-31.2  controls 8.6-32.6  p 0.1028
+    field walk fps             arm 18.76-19.9  controls 18.49-19.81  p 0.8766
+    after-black window worst   arm 93.5-94.6  controls 93.3-96.8  p 0.2361
+    after-black fps, back ms   arm [(14.15, 37.2), (14.05, 37.5), (14.2, 37.3), (14.1, 37.9)]  controls [(13.9, 38.6), (14.1, 38.1), (14.0, 38.0), (14.1, 37.9), (13.8, 37.3), (14.1, 37.4), (13.9, 38.3), (14.1, 37.2), (14.2, 37.0), (14.25, 37.2), (14.2, 36.9), (14.2, 36.9), (14.1, 37.5), (14.05, 37.4), (14.2, 36.7), (14.3, 37.3)] (reported, not tested)
+store control (8 starts): quiet: the store's build, no change seen
+    distinct failed images     arm 0-5  controls 0-5  p 0.1466 (reported beside the tries)
+    against the controls:
+    graphics refusals          arm 0-24  controls 0-18  p 0.1852
+    at the black MiB           arm 1056-1245  controls 968-1365  p 0.1116
+    s under 16 MiB             arm 14-36  controls 4-46  p 0.7807
+    worst after the black ms   arm 1201.8-4857.3  controls 1042.9-6452.7  p 0.2345
+    load s                     arm 10.5-26.5  controls 8.6-32.6  p 0.2693
+    field walk fps             arm 18.86-19.52  controls 18.49-19.81  p 0.5577
+    after-black window worst   arm 93.5-96.5  controls 93.3-96.8  p 0.5672
+    after-black fps, back ms   arm [(13.9, 37.7), (14.2, 36.2), (14.05, 38.2), (14.2, 37.0), (13.95, 36.5), (13.9, 38.1), (14.2, 36.8), (14.4, 35.9)]  controls [(13.9, 38.6), (14.1, 38.1), (14.0, 38.0), (14.1, 37.9), (13.8, 37.3), (14.1, 37.4), (13.9, 38.3), (14.1, 37.2), (14.2, 37.0), (14.25, 37.2), (14.2, 36.9), (14.2, 36.9), (14.1, 37.5), (14.05, 37.4), (14.2, 36.7), (14.3, 37.3)] (reported, not tested)

@@ -1,0 +1,11 @@
+batch RT: 12 of 12 back, 8 eligible controls
+memory report thread: MOVED on after-black window worst | proof in the controls all, absent in the arm yes
+    distinct failed images     arm 0-10  controls 1-5  p 0.4384 (reported beside the tries)
+    graphics refusals          arm 0-36  controls 2-15  p 0.3172
+    at the black MiB           arm 1057-1275  controls 1093-1331  p 0.1879
+    s under 16 MiB             arm 6-40  controls 12-48  p 0.5737
+    worst after the black ms   arm 1396.1-5834.8  controls 1228.1-2571.3  p 0.1010
+    load s                     arm 9.5-31.6  controls 18-24.5  p 0.7879
+    field walk fps             arm 18.66-19.35  controls 18.79-19.45  p 0.8808
+    after-black window worst   arm 214.8-223.7  controls 93-96.1  p 0.0020
+    after-black fps, back ms   arm [(13.2, 39.5), (13.6, 39.6), (13.2, 40.1), (13.9, 38.9)]  controls [(14.0, 38.0), (14.1, 36.3), (14.0, 38.2), (14.1, 38.0), (13.9, 38.6), (14.0, 37.6), (13.9, 38.1), (14.0, 37.6)] (reported, not tested)
