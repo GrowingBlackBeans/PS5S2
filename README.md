@@ -65,12 +65,25 @@ What the alpha does, measured over about 480 scripted starts on 13.60, handheld,
 The frame is a relay: the game's CPU, then the emulator's graphics thread, then the PS5's GPU, mostly taking turns.
 No single stage is saturated. After the load, the GPU alone is over the 30 fps budget.
 
+```mermaid
+flowchart LR
+    G["The game's CPU<br/>~11 ms walking · ~16 ms after the load"] --> F["Graphics thread, front<br/>reads the game's commands"]
+    F --> B["Graphics thread, back<br/>turns them into Vulkan work<br/>~30 ms busy · ~37 ms after the load"]
+    B --> P["The PS5's GPU<br/>~30 ms busy · ~41 ms after the load"]
+    P -. "the next frame waits" .-> G
+```
+
+<sub>Milliseconds a frame on the field walk, then after the load; whole-corpus read of 4 December, 484 alpha runs.
+The 30 fps budget is 33.3 ms.</sub>
+
 **Since the alpha, no new patches go in until we can measure what a change does.** With three people, three builds,
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the
 measuring itself. Since 10 December, a result counts only if it ran on the alpha's own build and the control env
 (MEASURING.md §1a, checked by `tools/GrowingBlackBeans/local/stk/base_check.py`).
 
 ## The roadmap
+
+<p align="center"><img src="docs/img/ps5s2/roadmap.svg" width="100%" alt="The roadmap: phases 0 to 6 with every item as a box, coloured done, part done or not started"></p>
 
 Seven phases, built on round 1's game. Each one ends on a condition, not a date. Round 2's games reuse the regime
 and start at phase 3 (make the control real) for each game.
@@ -87,7 +100,12 @@ and start at phase 3 (make the control real) for each game.
 
 ### Phase 4: explain the control
 The alpha's settings file has 172 lines. Phase 4 asks which of them do anything on Ocarina of Time, a batch at a time, each
-line tested on and off against the control on a scripted route.
+line tested on and off against the control on a scripted route. The lines are grouped into **lanes**, by how they have
+to be tested. Lines in the same lane are tested the same way: a desk read, a batch on the control's own shader store, a
+store of their own, or a route other than the field.
+
+<p align="center"><img src="docs/img/ps5s2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9, with their line counts and states"></p>
+
 - **Done:**
   - lanes 4 and 7, batches A to D, the docked screen of the quiet lines (9b), and the report thread (RT);
   - a read of the whole corpus: 2,012 runs, two independent reads that agree.
@@ -112,7 +130,9 @@ checks and the memory readers are in. **Left:**
 - the first real change through the gate.
 
 ### Phase 6: finish the regime
-Every box on the coverage map gets a number. **In:**
+The **coverage map** has one box per thing that decides whether a game is good to play: frame time, hitches,
+memory at each load, flashes, crashes, audio, input lag. Phase 6 ends when every box has a number from a tool that
+repeats, not a guess. **In:**
 - all five scripted routes;
 - unattended starts on a runner;
 - the evaluation pipeline and its living report;
@@ -137,6 +157,23 @@ through the gate and judged on all four numbers. Its order:
 
 **Estimate (10 December): alpha v2 about the end of January 2027.** The range runs from about 20 January to
 mid-February.
+
+```mermaid
+gantt
+    title The road to alpha v2 (estimated, 10 December 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Phases
+    Phase 4 met (lane 5, 9CF, RF)        :p4, 2026-12-10, 2026-12-20
+    Batch IN (instrument costs)          :in, 2026-12-20, 2026-12-23
+    Gate live + phase 6 minimum          :g, 2026-12-23, 2027-01-05
+    section Candidates
+    Stable candidates S1′, S3, S2        :s, 2027-01-05, 2027-01-15
+    Fast candidates F1, then F2 or F3    :f, 2027-01-12, 2027-01-24
+    section Release
+    Release check (routes, long play)    :r, 2027-01-24, 2027-01-31
+    Alpha v2 (estimate)                  :milestone, 2027-01-31, 0d
+```
 
 | Step | When (estimated) | What it takes |
 |---|---|---|

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 584" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1100" height="584" rx="12" fill="#FFFFFF"/>
+<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">Phase 4: every line of the control, by lane (10 Dec 2026)</text>
+<text x="20" y="56" font-size="13" fill="#5F5E5A">The control's settings file has 172 lines. Each lane groups lines that are tested the same way; 172 lines sit in lanes 0-7.</text>
+<rect x="20" y="74" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11"/><text x="40" y="85" font-size="12" fill="#5F5E5A">closed</text><rect x="92" y="74" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="112" y="85" font-size="12" fill="#5F5E5A">in progress</text><rect x="199" y="74" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/><text x="219" y="85" font-size="12" fill="#5F5E5A">part ran off the control base</text>
+<rect x="20" y="104" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="129" font-size="15" font-weight="600" fill="#27500A">0</text>
+<text x="60" y="129" font-size="14" font-weight="600" fill="#27500A">Already explained</text>
+<text x="380" y="129" font-size="13" fill="#27500A">43 lines</text>
+<text x="460" y="129" font-size="12" fill="#27500A">no starts needed</text>
+<rect x="20" y="150" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="175" font-size="15" font-weight="600" fill="#27500A">1</text>
+<text x="60" y="175" font-size="14" font-weight="600" fill="#27500A">Finish what was running</text>
+<text x="380" y="175" font-size="13" fill="#27500A">2 lines</text>
+<text x="460" y="175" font-size="12" fill="#27500A"></text>
+<rect x="20" y="196" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="221" font-size="15" font-weight="600" fill="#27500A">2</text>
+<text x="60" y="221" font-size="14" font-weight="600" fill="#27500A">Desk work before console time</text>
+<text x="380" y="221" font-size="13" fill="#27500A">16 lines</text>
+<text x="460" y="221" font-size="12" fill="#27500A"></text>
+<rect x="20" y="242" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="267" font-size="15" font-weight="600" fill="#27500A">3</text>
+<text x="60" y="267" font-size="14" font-weight="600" fill="#27500A">Memory batches A to D</text>
+<text x="380" y="267" font-size="13" fill="#27500A">19 lines</text>
+<text x="460" y="267" font-size="12" fill="#27500A">B, C, CR read; D not repeated on the control (DG)</text>
+<rect x="20" y="288" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="313" font-size="15" font-weight="600" fill="#27500A">4</text>
+<text x="60" y="313" font-size="14" font-weight="600" fill="#27500A">Everything else, same store</text>
+<text x="380" y="313" font-size="13" fill="#27500A">30 lines</text>
+<text x="460" y="313" font-size="12" fill="#27500A">mixes, singles, partners read; closed 2 Dec</text>
+<rect x="20" y="334" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="32" y="359" font-size="15" font-weight="600" fill="#633806">5</text>
+<text x="60" y="359" font-size="14" font-weight="600" fill="#633806">Lines that need their own shader store</text>
+<text x="380" y="359" font-size="13" fill="#633806">22 lines</text>
+<text x="460" y="359" font-size="12" fill="#633806">L5S line by line: m1-m4 quiet, m5 moved; m6, r1-r5 10-12 Dec; 5p, 5v to run on the control</text>
+<rect x="20" y="380" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="32" y="405" font-size="15" font-weight="600" fill="#633806">6</text>
+<text x="60" y="405" font-size="14" font-weight="600" fill="#633806">Lines the field route cannot answer</text>
+<text x="380" y="405" font-size="13" fill="#633806">6 lines</text>
+<text x="460" y="405" font-size="12" fill="#633806">6c quiet (ours); 6a, 6b ran off the control base: to redo</text>
+<rect x="1062" y="392" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/>
+<rect x="20" y="426" width="1060" height="40" rx="7" fill="#EAF3DE" stroke="#3B6D11"/>
+<text x="32" y="451" font-size="15" font-weight="600" fill="#27500A">7</text>
+<text x="60" y="451" font-size="14" font-weight="600" fill="#27500A">Weak verdicts: re-open or accept</text>
+<text x="380" y="451" font-size="13" fill="#27500A">34 lines</text>
+<text x="460" y="451" font-size="12" fill="#27500A">the JIT set split (L7W); closed 2 Dec</text>
+<rect x="20" y="472" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="32" y="497" font-size="15" font-weight="600" fill="#633806">8</text>
+<text x="60" y="497" font-size="14" font-weight="600" fill="#633806">Open questions on the roadmap</text>
+<text x="460" y="497" font-size="12" fill="#633806">memory after the field, wear in play answered; park wait to redo on the control</text>
+<rect x="1062" y="484" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-dasharray="4 3"/>
+<rect x="20" y="518" width="1060" height="40" rx="7" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="32" y="543" font-size="15" font-weight="600" fill="#633806">9</text>
+<text x="60" y="543" font-size="14" font-weight="600" fill="#633806">Close the phase</text>
+<text x="460" y="543" font-size="12" fill="#633806">all quiet lines off (9B) read; docked split 9CF 14 Dec; refusal fit 16 Dec; verdicts</text>
+</svg>
