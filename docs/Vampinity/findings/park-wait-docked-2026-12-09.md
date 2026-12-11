@@ -1,5 +1,10 @@
 # Park wait, docked: about +2.4 fps on the field walk over three sittings, with two costs to know
 
+> **Base: OFF the control's base (MEASURING.md §1a).** Every start ran on T191bsqW (01.219.028, Dec 3 2026 20:18:17)
+> with the v4.0d play env (the control env + 7 play lines), not on the alpha T186 + the control env. The numbers hold for
+> that build only: this informs, but it can't close a roadmap item, settle a switch or count toward phase 4. Park wait is
+> redone on the agreed base. See docs/Vampinity/BASE-CHECK-2026-12-10.md.
+
 *9 Dec 2026. Runs: pw8d (run2634-2646), pw8e (run2656-2668), pw8f (run2670-2675) and pw8g (run2688-2695, this PR).
 pw8d, pw8e and pw8f are in PR #91.*
 

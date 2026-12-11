@@ -1,0 +1,26 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2725-l6bmov-t-t1-load",
+ "batch": "6b",
+ "kit": "v10d",
+ "arm": "t (EDEN_NX2_AV1_THREADS=8 removed)",
+ "start": "t-t1",
+ "role": "warm-up",
+ "arm_lines": [
+  "EDEN_NX2_AV1_THREADS=8 removed"
+ ],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "the warm-up start (it builds the arm's store)",
+ "route": "first-start opening (route-v10e, 1,000 s cap)",
+ "intended_cache": "empty (the warm-up builds it)",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW",
+  "env": "v4.0d play env"
+ },
+ "ending": "script_end",
+ "notes": "Movie 2 (C+5..C+150): 9,242 frames, 59.9 fps, 12 late dropped (body 10), worst 5 s frame line 65.2 ms, 2 pipelines built in the window. Movie 1 (second figure): 48.42 fps, 218 late dropped, worst 209.5 ms.",
+ "written": "2026-12-09"
+}

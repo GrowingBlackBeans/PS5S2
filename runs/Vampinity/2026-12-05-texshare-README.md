@@ -1,5 +1,10 @@
 # TEX_SHARE alone, 5 Dec 2026: three starts on, three off, on the field-load route (runs 2584 to 2589)
 
+> **Base: OFF the control's base (MEASURING.md §1a).** Every start ran on T191bsqW (01.219.028, Dec 3 2026 20:18:17)
+> with the v4.0d play env (the control env + 7 play lines), not on the alpha T186 + the control env. The numbers hold for
+> that build only: this informs, but it can't close a roadmap item, settle a switch or count toward phase 4. TEX_SHARE is
+> redone only if a decision needs it. See docs/Vampinity/BASE-CHECK-2026-12-10.md.
+
 Six scripted starts in one kit (l6dtex), alternating off and on: off1, on1, off2, on2, off3, on3. Each run folder holds
 the logs as they came off the console, redacted line by line (the console user number, the save-profile id, other
 titles in config.json, private words); timestamps and numbers are unchanged. Each folder has its own `NOTE.md` and

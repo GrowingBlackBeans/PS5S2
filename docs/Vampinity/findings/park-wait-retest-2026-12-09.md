@@ -1,5 +1,10 @@
 # Park wait retest, pw9 (9 Dec): no ask
 
+> **Base: OFF the control's base (MEASURING.md §1a).** Every start ran on T191bsqW (01.219.028, Dec 3 2026 20:18:17)
+> with the v4.0d play env (the control env + 7 play lines), not on the alpha T186 + the control env. The numbers hold for
+> that build only: this informs, but it can't close a roadmap item, settle a switch or count toward phase 4. Park wait is
+> redone on the agreed base. See docs/Vampinity/BASE-CHECK-2026-12-10.md.
+
 Runs 2704-2722. Docked, build T191bsqW on a test copy of the shader store. K = control; P = K + `EDEN_UP_L1639_PARK_WAIT=1`.
 Follows the three park wait sittings pw8d, pw8e and pw8f/pw8g (#91, #96).
 
